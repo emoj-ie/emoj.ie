@@ -17,6 +17,10 @@
   "emojibase-data": {
    "version": "18.0.0",
    "sha256": "ed207c64f31baab5db419686135be3696bbd196a88228a3564383d7918db8f34"
+  },
+  "ucd-full": {
+   "version": "17.0.0",
+   "sha256": "5b50cb1455b9088b8aa1534201f6fd10eedc2e0810c441f0b0093efba4d26b83"
   }
  },
  "counts": {

@@ -3,10 +3,17 @@
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import CopyButton from '$lib/components/CopyButton.svelte';
+  import CopyRow from '$lib/components/CopyRow.svelte';
   import FavoriteButton from '$lib/components/FavoriteButton.svelte';
   import SkinTonePicker from '$lib/components/SkinTonePicker.svelte';
   import { organizationSchema, emojiDetailSchema } from '$lib/utils/seo';
-  import { humanize } from '$lib/utils/copy-formats';
+  import {
+    humanize,
+    formatCodepoints,
+    formatCopyValue,
+    wrapShortcode,
+  } from '$lib/utils/copy-formats';
+  import { detailPageTitle } from '$lib/utils/meaning';
 
   let { data } = $props();
 
@@ -14,10 +21,8 @@
   const emoji = $derived(data.emoji);
   const categoryTitle = $derived(humanize(data.breadcrumbData.categoryKey));
   const subgroupTitle = $derived(humanize(data.breadcrumbData.subgroupKey));
-  const title = $derived(`${emoji.annotation} Emoji | emoj.ie`);
-  const description = $derived(
-    `Copy the ${emoji.annotation} emoji (${emoji.emoji}). Browse ${subgroupTitle} emojis in ${categoryTitle}.`
-  );
+  const title = $derived(detailPageTitle(emoji.annotation));
+  const description = $derived(data.meaning);
   const canonicalUrl = $derived(`${SITE_URL}${emoji.detailRoute}`);
 
   const breadcrumbItems = $derived([
@@ -27,33 +32,31 @@
     { label: emoji.annotation },
   ]);
 
-  const jsonLd = $derived([organizationSchema(), emojiDetailSchema(emoji)]);
+  const jsonLd = $derived([organizationSchema(), emojiDetailSchema(emoji, data.meaning)]);
 
-  interface MetaItem {
-    label: string;
-    value: string;
-    href?: string;
-  }
+  const codepoints = $derived(formatCodepoints(emoji.hexcode));
+  const htmlEntities = $derived(formatCopyValue('html', emoji));
 
-  const metaItems = $derived.by(() => {
-    const items: MetaItem[] = [
-      { label: 'Category', value: categoryTitle, href: data.breadcrumbData.categoryRoute },
-      { label: 'Subgroup', value: subgroupTitle, href: data.breadcrumbData.subgroupRoute },
+  const shortcodeRows = $derived.by(() => {
+    const rows: { label: string; value: string }[] = [];
+    const sets: [string, string[]][] = [
+      ['GitHub', emoji.shortcodes.github],
+      ['Slack', emoji.shortcodes.slack],
+      ['Discord', emoji.shortcodes.discord],
     ];
-    if (emoji.unicode) {
-      items.push({ label: 'Unicode', value: `${emoji.unicode}` });
+    for (const [label, codes] of sets) {
+      if (codes.length > 0) {
+        rows.push({ label: `${label} shortcode`, value: wrapShortcode(codes[0]) });
+      }
     }
-    if (emoji.cldrShortName) {
-      items.push({ label: 'CLDR Name', value: emoji.cldrShortName });
-    }
-    items.push({ label: 'Hex Code', value: emoji.hexLower });
-    if (emoji.tags.length > 0) {
-      items.push({ label: 'Tags', value: emoji.tags.join(', ') });
-    }
-    if (emoji.cldrKeywords.length > 0) {
-      items.push({ label: 'Keywords', value: emoji.cldrKeywords.join(', ') });
-    }
-    return items;
+    return rows;
+  });
+
+  const versionLine = $derived.by(() => {
+    const parts: string[] = [];
+    if (emoji.emojiVersion) parts.push(`Emoji ${emoji.emojiVersion}`);
+    if (emoji.unicode) parts.push(`Unicode ${emoji.unicode}`);
+    return parts.length > 0 ? `Added in ${parts.join(' / ')}` : '';
   });
 </script>
 
@@ -96,29 +99,61 @@
       </div>
     </div>
 
-    <dl class="emoji-meta">
-      {#each metaItems as item (item.label)}
-        <dt>{item.label}</dt>
-        <dd>
-          {#if item.href}
-            <a href={item.href}>{item.value}</a>
-          {:else}
-            {item.value}
-          {/if}
-        </dd>
-      {/each}
-    </dl>
+    <section class="detail-section" aria-labelledby="copy-formats-heading">
+      <h2 id="copy-formats-heading">Copy {emoji.annotation}</h2>
+      <div class="copy-format-list">
+        <CopyRow label="Emoji" value={emoji.emoji} />
+        <CopyRow label="Codepoints" value={codepoints} />
+        <CopyRow label="HTML entities" value={htmlEntities} />
+        {#each shortcodeRows as row (row.label)}
+          <CopyRow label={row.label} value={row.value} />
+        {/each}
+      </div>
+    </section>
+
+    <section class="detail-section" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Facts</h2>
+      <dl class="emoji-meta">
+        {#if versionLine}
+          <dt>Version</dt>
+          <dd>{versionLine}</dd>
+        {/if}
+        <dt>Category</dt>
+        <dd><a href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
+        <dt>Subgroup</dt>
+        <dd><a href={data.breadcrumbData.subgroupRoute}>{subgroupTitle}</a></dd>
+        {#if emoji.cldrShortName}
+          <dt>CLDR name</dt>
+          <dd>{emoji.cldrShortName}</dd>
+        {/if}
+        <dt>Hex code</dt>
+        <dd>{emoji.hexLower}</dd>
+      </dl>
+      {#if emoji.cldrKeywords.length > 0}
+        <h3 class="aka-heading">Also known as</h3>
+        <ul class="keyword-tags" aria-label="Keywords">
+          {#each emoji.cldrKeywords as keyword (keyword)}
+            <li>{keyword}</li>
+          {/each}
+        </ul>
+      {/if}
+    </section>
+
+    <section class="detail-section" aria-labelledby="meaning-heading">
+      <h2 id="meaning-heading">Meaning</h2>
+      <p class="meaning-text">{data.meaning}</p>
+    </section>
 
     {#if data.skinToneVariants.length > 0}
-      <section class="variant-section">
-        <h2>Skin Tone Variants</h2>
+      <section class="detail-section variant-section" aria-labelledby="skin-tones-heading">
+        <h2 id="skin-tones-heading">Skin Tone Variants</h2>
         <SkinTonePicker variants={data.skinToneVariants} />
       </section>
     {/if}
 
     {#if data.otherVariants.length > 0}
-      <section class="variant-section">
-        <h2>Variants</h2>
+      <section class="detail-section variant-section" aria-labelledby="variants-heading">
+        <h2 id="variants-heading">Variants</h2>
         <ul class="variant-list">
           {#each data.otherVariants as variant (variant.assetHex)}
             <li>
@@ -130,6 +165,37 @@
                 emoji={variant.emoji}
               />
               <span>{variant.annotation}</span>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
+
+    <section class="detail-section" aria-labelledby="platforms-heading">
+      <h2 id="platforms-heading">How it looks elsewhere</h2>
+      <p class="platform-note">
+        Appearance varies by platform: what you see here is OpenMoji's design plus your device's own
+        rendering.
+      </p>
+    </section>
+
+    {#if data.related.length > 0}
+      <section class="detail-section" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related emoji</h2>
+        <ul class="related-grid">
+          {#each data.related as item (item.assetHex)}
+            <li>
+              <a href={item.detailRoute} class="related-item" title={item.annotation}>
+                <EmojiImage
+                  hex={item.assetHex}
+                  annotation={item.annotation}
+                  size={40}
+                  useLocal={item.useLocalAsset}
+                  loading="lazy"
+                  emoji={item.emoji}
+                />
+                <span class="related-name">{item.annotation}</span>
+              </a>
             </li>
           {/each}
         </ul>
@@ -151,14 +217,51 @@
     align-items: stretch;
   }
 
-  .variant-section {
+  .detail-section {
     display: grid;
     gap: 0.5rem;
   }
 
-  .variant-section h2 {
+  .detail-section h2 {
     font-size: 1.15rem;
     color: var(--text-strong);
+  }
+
+  .copy-format-list {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .aka-heading {
+    font-size: 0.95rem;
+    color: var(--text-strong);
+    margin-top: 0.5rem;
+  }
+
+  .keyword-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .keyword-tags li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--border-subtle, #eee);
+    border-radius: 1rem;
+    background: var(--bg-subtle, #fafafa);
+    font-size: 0.8rem;
+    color: var(--text-muted, #666);
+  }
+
+  .meaning-text,
+  .platform-note {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--text-body, #333);
+    max-width: 60ch;
   }
 
   .variant-list li {
@@ -170,5 +273,38 @@
   .variant-list li span {
     font-size: 0.9rem;
     text-transform: capitalize;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .related-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--border-subtle, #eee);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--text-body, #333);
+    transition: background-color 0.12s ease;
+  }
+
+  .related-item:hover {
+    background: var(--bg-hover, #f5f5f5);
+  }
+
+  .related-name {
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 </style>

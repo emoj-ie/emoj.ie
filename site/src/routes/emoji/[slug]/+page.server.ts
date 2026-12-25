@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
+import { describeEmoji } from '$lib/utils/meaning';
 import type { EntryGenerator } from './$types';
 
 // Every base (non-variant) emoji gets a page. Do not rely on crawling:
@@ -46,11 +47,34 @@ export async function load({ params }) {
       useLocalAsset: v.useLocalAsset,
     }));
 
+  // Related emoji (issue #12): the dataset's precomputed list (same subgroup,
+  // then shared keywords; capped at 12), resolved to linkable mini-entries.
+  const byHexcode = new Map(model.emojiEntries.map((e) => [e.hexcode, e]));
+  const related = (emoji.related || [])
+    .map((hex) => byHexcode.get(hex))
+    .filter((e): e is NonNullable<typeof e> => e !== undefined && !e.isVariant)
+    .map((e) => ({
+      emoji: e.emoji,
+      annotation: e.annotation,
+      assetHex: e.assetHex,
+      useLocalAsset: e.useLocalAsset,
+      detailRoute: e.detailRoute,
+    }));
+
+  const meaning = describeEmoji({
+    annotation: emoji.annotation,
+    group: emoji.group,
+    subgroup: emoji.subgroup,
+    cldrKeywords: emoji.cldrKeywords,
+    tags: emoji.tags,
+  });
+
   return {
     emoji: {
       annotation: emoji.annotation,
       emoji: emoji.emoji,
       hexLower: emoji.hexLower,
+      hexcode: emoji.hexcode,
       assetHex: emoji.assetHex,
       pageSlug: emoji.pageSlug,
       detailRoute: emoji.detailRoute,
@@ -60,10 +84,14 @@ export async function load({ params }) {
       useLocalAsset: emoji.useLocalAsset,
       cdnAssetPath: emoji.cdnAssetPath,
       unicode: emoji.unicode ?? null,
+      emojiVersion: emoji.emojiVersion ?? null,
+      shortcodes: emoji.shortcodes ?? { github: [], slack: [], discord: [] },
       cldrShortName: emoji.cldrShortName,
       cldrKeywords: emoji.cldrKeywords,
       tags: emoji.tags,
     },
+    meaning,
+    related,
     skinToneVariants,
     otherVariants,
     breadcrumbData: {

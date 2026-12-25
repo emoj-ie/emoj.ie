@@ -16,11 +16,12 @@ sha256-verified inputs in `site/data-pipeline/sources.json`.
 
 ## Inputs (pinned in `sources.json`)
 
-| Source                                                          | What it provides                                                                                                        | License      |
-| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------ |
-| OpenMoji `openmoji.json` (GitHub release tag)                   | The emoji inventory: hexcodes, annotations, groups/subgroups, tags, skin-tone structure, Unicode version, display order | CC BY-SA 4.0 |
-| `cldr-annotations-full` + `cldr-annotations-derived-full` (npm) | `keywords` and `tts` (screen-reader name), joined by codepoints                                                         | Unicode-3.0  |
-| `emojibase-data` (npm)                                          | `emojiVersion` and the three shortcode sets                                                                             | MIT          |
+| Source                                                          | What it provides                                                                                                                                                                  | License      |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| OpenMoji `openmoji.json` (GitHub release tag)                   | The emoji inventory: hexcodes, annotations, groups/subgroups, tags, skin-tone structure, Unicode version, display order                                                           | CC BY-SA 4.0 |
+| `cldr-annotations-full` + `cldr-annotations-derived-full` (npm) | `keywords` and `tts` (screen-reader name), joined by codepoints                                                                                                                   | Unicode-3.0  |
+| `emojibase-data` (npm)                                          | `emojiVersion` and the three shortcode sets                                                                                                                                       | MIT          |
+| `ucd-full` (npm, UCD 17.0.0)                                    | `DerivedAge` → `unicodeVersion`: max age over the sequence's codepoints. OpenMoji's `unicode` field actually holds the _Emoji_ version (1F600 reads 1, not 6.1), so it is unused. | Unicode-3.0  |
 
 Shortcode set mapping (the spec'd `slack.json`/`discord.json` don't exist in
 emojibase): `github` ← `github.json`, `slack` ← `iamcal.json` (the Slack set),
@@ -58,7 +59,8 @@ dataset) and the build fails at ≥ 2%.
   tags: string[];         // OpenMoji tags (search input)
   openmojiTags: string[]; // OpenMoji extra tags
   tts: string;            // CLDR screen-reader name ("" when CLDR has none)
-  unicodeVersion: string; // e.g. "1.0"; "" for extras
+  unicodeVersion: string; // real Unicode version: max UCD DerivedAge over the
+                          // codepoints (1F600 → "6.1"); "" for extras
   emojiVersion: string;   // from Emojibase, e.g. "12.1"; "" for extras
   shortcodes: { github: string[]; slack: string[]; discord: string[] };
   isVariant: boolean;     // skin-tone / right-facing / gender variants fold into their base page

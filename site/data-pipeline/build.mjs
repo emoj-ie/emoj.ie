@@ -186,6 +186,45 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     }
   }
 
+  // Unicode "age" per codepoint (UCD DerivedAge): the real Unicode version,
+  // as opposed to the Emoji spec version. OpenMoji's `unicode` field actually
+  // holds the Emoji version (1F600 reads 1, not 6.1), so it is NOT a source
+  // for this; a record's Unicode version is the max age of its codepoints.
+  const derivedAge = JSON.parse(
+    await fsp.readFile(resolved['ucd-full'].extracted['package/DerivedAge.json'], 'utf8')
+  )
+    .DerivedAge.map(({ range, unicodeVersion }) => ({
+      start: parseInt(range[0], 16),
+      end: parseInt(range[1] ?? range[0], 16),
+      version: unicodeVersion,
+    }))
+    .sort((x, y) => x.start - y.start);
+  function ageOfCodepoint(cp) {
+    let lo = 0;
+    let hi = derivedAge.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const r = derivedAge[mid];
+      if (cp < r.start) hi = mid - 1;
+      else if (cp > r.end) lo = mid + 1;
+      else return r.version;
+    }
+    return '';
+  }
+  function unicodeVersionOf(hexcode) {
+    let best = '';
+    let bestNum = -1;
+    for (const part of hexcode.split('-')) {
+      const version = ageOfCodepoint(parseInt(part, 16));
+      const num = Number.parseFloat(version);
+      if (Number.isFinite(num) && num > bestNum) {
+        bestNum = num;
+        best = version;
+      }
+    }
+    return best;
+  }
+
   const emojiVersionByHex = new Map();
   for (const entry of emojibase) {
     emojiVersionByHex.set(stripFe0f(normalizeHex(entry.hexcode)), entry.version);
@@ -375,7 +414,9 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
         tags: splitList(e.tags),
         openmojiTags: splitList(e.openmoji_tags),
         tts: item.tts,
-        unicodeVersion: formatVersion(e.unicode),
+        // '' for OpenMoji extras: their private-use codepoints carry a
+        // meaningless age of 1.1.
+        unicodeVersion: item.group.startsWith('extras-') ? '' : unicodeVersionOf(item.hexLower),
         emojiVersion: item.emojiVersion,
         shortcodes: item.shortcodes,
         isVariant: item.isVariant,

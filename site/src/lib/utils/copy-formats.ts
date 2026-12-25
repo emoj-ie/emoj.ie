@@ -34,3 +34,17 @@ export function formatCopyValue(mode: string, entry: CopyEntry): string {
 export function humanize(value = ''): string {
   return String(value).replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
 }
+
+/** "1f600-200d" → "U+1F600 U+200D" (every codepoint, FE0F/ZWJ included). */
+export function formatCodepoints(hex = ''): string {
+  return normalizeHex(hex)
+    .split('-')
+    .filter(Boolean)
+    .map((part) => `U+${part.toUpperCase()}`)
+    .join(' ');
+}
+
+/** Wrap a platform shortcode value for display/copy: "grinning" → ":grinning:". */
+export function wrapShortcode(code = ''): string {
+  return code ? `:${code}:` : '';
+}
