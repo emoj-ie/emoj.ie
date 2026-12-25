@@ -1,8 +1,10 @@
 <script lang="ts">
   /**
-   * Renders an emoji SVG image with CDN fallback metadata.
-   * Port of astro-site EmojiImage.astro.
+   * Renders an emoji SVG image with a working fallback chain:
+   * local asset → CDN copy → native emoji glyph (emojiImageFallback action).
    */
+  import { emojiImageFallback } from '$lib/utils/emoji-img';
+
   let {
     hex,
     annotation,
@@ -10,6 +12,7 @@
     useLocal = true,
     loading = 'lazy',
     emoji = '',
+    decorative = false,
   }: {
     hex: string;
     annotation: string;
@@ -17,6 +20,9 @@
     useLocal?: boolean;
     loading?: 'lazy' | 'eager';
     emoji?: string;
+    /** When true the image is presentational (alt="") — use where the
+     *  accessible name is provided by adjacent text. */
+    decorative?: boolean;
   } = $props();
 
   const upperHex = $derived(hex.toUpperCase());
@@ -27,15 +33,20 @@
 <span class="emoji-image-wrap">
   <img
     {src}
-    alt={annotation}
+    alt={decorative ? '' : annotation}
     width={size}
     height={size}
     {loading}
     decoding="async"
     data-cdn-src={cdnSrc}
+    use:emojiImageFallback
   />
   {#if emoji}
-    <span class="emoji-image-fallback" aria-hidden="true">{emoji}</span>
+    <span
+      class="emoji-image-fallback"
+      aria-hidden="true"
+      style={`font-size: ${Math.max(14, Math.round(size * 0.7))}px`}>{emoji}</span
+    >
   {/if}
 </span>
 
@@ -56,7 +67,6 @@
     inset: 0;
     display: grid;
     place-items: center;
-    font-size: 2rem;
     line-height: 1;
     opacity: 0;
     pointer-events: none;

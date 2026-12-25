@@ -1,0 +1,104 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/**
+ * Regression guard for issue #47: a broken category tile image on the live
+ * homepage. Every emoji <img> on launch-critical surfaces must either have
+ * loaded successfully or have been replaced by the intentional fallback
+ * (image hidden, native emoji glyph revealed by the emojiImageFallback
+ * action). A visible broken-image glyph is never acceptable.
+ *
+ * First-screen surfaces (home, categories, subgroups) reference only local
+ * SVGs, so there every image must actually load — the fallback state is
+ * allowed only for CDN-sourced images (e.g. skin-tone variants), whose
+ * availability this test environment cannot guarantee.
+ */
+
+const CATEGORY_PAGES = [
+  '/activities/',
+  '/animals-nature/',
+  '/flags/',
+  '/food-drink/',
+  '/objects/',
+  '/people-body/',
+  '/smileys-emotion/',
+  '/symbols/',
+  '/travel-places/',
+];
+
+interface ImgReport {
+  src: string;
+  ok: boolean;
+  fallbackShown: boolean;
+}
+
+async function auditEmojiImages(page: Page): Promise<ImgReport[]> {
+  // Force lazy images into view, then wait for the network to settle.
+  await page.evaluate(async () => {
+    for (const img of document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) {
+      img.loading = 'eager';
+    }
+    await Promise.all(
+      Array.from(document.images)
+        .filter((img) => !img.complete)
+        .map(
+          (img) =>
+            new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            })
+        )
+    );
+  });
+  await page.waitForLoadState('networkidle');
+
+  return page.evaluate(() =>
+    Array.from(
+      document.querySelectorAll<HTMLImageElement>('.emoji-image-wrap img, img[data-cdn-src]')
+    ).map((img) => {
+      const fallback = img.parentElement?.querySelector<HTMLElement>('.emoji-image-fallback');
+      const fallbackShown =
+        img.style.visibility === 'hidden' && !!fallback && fallback.style.opacity === '1';
+      return {
+        src: img.getAttribute('src') || '',
+        ok: img.complete && img.naturalWidth > 0,
+        fallbackShown,
+      };
+    })
+  );
+}
+
+test.describe('No broken emoji images', () => {
+  for (const path of ['/', ...CATEGORY_PAGES]) {
+    test(`local images all load on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const report = await auditEmojiImages(page);
+      expect(report.length).toBeGreaterThan(0);
+
+      const localImages = report.filter((r) => r.src.startsWith('/assets/'));
+      expect(localImages.length).toBeGreaterThan(0);
+
+      const broken = report.filter((r) => !r.ok && !r.fallbackShown);
+      expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
+
+      // First-screen local assets must genuinely load — fallback is not
+      // good enough here, the files are supposed to exist.
+      const localBroken = localImages.filter((r) => !r.ok);
+      expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
+    });
+  }
+
+  test('subgroup grid images all load', async ({ page }) => {
+    await page.goto('/people-body/hand-fingers-closed/');
+    const report = await auditEmojiImages(page);
+    const localBroken = report.filter((r) => r.src.startsWith('/assets/') && !r.ok);
+    expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
+  });
+
+  test('detail page with skin tones never shows a broken image', async ({ page }) => {
+    await page.goto('/emoji/flexed-biceps/');
+    const report = await auditEmojiImages(page);
+    expect(report.length).toBeGreaterThan(1);
+    const broken = report.filter((r) => !r.ok && !r.fallbackShown);
+    expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
+  });
+});

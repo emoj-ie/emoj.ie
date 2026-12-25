@@ -1,5 +1,6 @@
 <script lang="ts">
   import { loadSearchData } from '$lib/search/index';
+  import EmojiImage from './EmojiImage.svelte';
   import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
 
   let query = $state('');
@@ -69,14 +70,6 @@
     }
   }
 
-  function getResultImgSrc(entry: SearchEntry): string {
-    const hex = String(entry.hexcode || entry.hexLower || '').toUpperCase();
-    if (entry.useLocalAsset !== false) {
-      return `/assets/emoji/base/${hex}.svg`;
-    }
-    return `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${hex}.svg`;
-  }
-
   function getResultLink(entry: SearchEntry): string {
     if (entry.detailRoute) {
       // Search data has old format: "emoji/grinning-face--1f3a8/"
@@ -125,14 +118,16 @@
     <div class="search-overlay" role="listbox" aria-label="Search results">
       {#each results as entry (entry.hexcode || entry.hexLower)}
         <a href={getResultLink(entry)} class="search-result" role="option">
-          <img
-            src={getResultImgSrc(entry)}
-            alt=""
-            width="28"
-            height="28"
-            loading="lazy"
-            class="search-result-img"
-          />
+          <span class="search-result-img">
+            <EmojiImage
+              hex={String(entry.hexcode || entry.hexLower || '')}
+              annotation={String(entry.annotation || '')}
+              size={28}
+              useLocal={entry.useLocalAsset !== false}
+              emoji={String(entry.emoji || '')}
+              decorative
+            />
+          </span>
           <span class="search-result-text">
             <span class="search-result-emoji" aria-hidden="true">{entry.emoji || ''}</span>
             <span class="search-result-name">{entry.annotation || ''}</span>
@@ -221,6 +216,10 @@
 
   .search-result-img {
     flex-shrink: 0;
+    display: inline-grid;
+  }
+
+  .search-result-img :global(img) {
     object-fit: contain;
   }
 
