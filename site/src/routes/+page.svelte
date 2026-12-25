@@ -1,10 +1,19 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import { organizationSchema, websiteSchema } from '$lib/utils/seo';
   import { humanize } from '$lib/utils/copy-formats';
+  import { warmUpSearchData } from '$lib/search/index';
 
   let { data } = $props();
+
+  // Warm the search index while the browser is idle so the first search
+  // keystroke doesn't pay for the fetch. Never blocks first paint.
+  onMount(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
+    idle(() => warmUpSearchData());
+  });
 
   const title = 'Search, Copy, And Explore Emojis | emoj.ie';
   const description =
