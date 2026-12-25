@@ -1,0 +1,130 @@
+/// <reference types="@sveltejs/kit" />
+/// <reference no-default-lib="true"/>
+/// <reference lib="esnext" />
+/// <reference lib="webworker" />
+
+/**
+ * Offline support (issue #11). Scope, so nobody guesses: after one visit —
+ * home, full search (index precached), copying anything search finds, and
+ * any previously visited page (runtime cache-on-visit). NOT a goal:
+ * precaching ~2,000 detail pages or 4,000+ SVGs.
+ *
+ * Cache invalidation: `version` from $service-worker changes on every build,
+ * which renames the caches; activate deletes the old ones. Deploying a
+ * change therefore wins within one navigation (navigations are
+ * network-first) — no manual kill switch needed.
+ */
+// Deliberately NOT importing `files`: SvelteKit inlines the whole list into
+// the bundle, and ours holds 4,000+ emoji SVG paths (~80 KB of text) that we
+// would filter out anyway. The static files we precache are named here; if
+// one is renamed, cache.addAll rejects and the install fails loudly in the
+// offline Playwright spec.
+import { build, version } from '$service-worker';
+
+const sw = self as unknown as ServiceWorkerGlobalScope;
+
+const CACHE_PREFIX = 'emojie-';
+const CACHE_NAME = `${CACHE_PREFIX}${version}`;
+
+// App shell: the built JS/CSS graph plus hand-picked static files. Emoji
+// SVGs stay cache-on-visit.
+const shell = [
+  ...build,
+  '/site.webmanifest',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/favicon-32x32.png',
+  '/favicon-16x16.png',
+  '/logo.svg',
+  '/android-chrome-192x192.png',
+];
+// Pages and data that make the offline scope work.
+const PRECACHE_PAGES = ['/', '/offline/', '/search-index.json'];
+
+sw.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll([...shell, ...PRECACHE_PAGES]))
+      .then(() => sw.skipWaiting())
+  );
+});
+
+sw.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => sw.clients.claim())
+  );
+});
+
+async function networkFirstNavigation(request: Request): Promise<Response> {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request);
+    // Cache-on-visit for successful navigations only. A 404 must never be
+    // stored as that URL's content.
+    if (response.ok) {
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch {
+    // Offline: previously visited page, else the offline fallback.
+    // Only ever reached on fetch FAILURE, never on a 404 response.
+    const cached = await cache.match(request);
+    return cached ?? (await cache.match('/offline/')) ?? Response.error();
+  }
+}
+
+async function staleWhileRevalidate(request: Request): Promise<Response> {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  const refresh = fetch(request)
+    .then((response) => {
+      if (response.ok) {
+        cache.put(request, response.clone());
+      }
+      return response;
+    })
+    .catch(() => undefined);
+  return cached ?? (await refresh) ?? Response.error();
+}
+
+async function cacheFirst(request: Request): Promise<Response> {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) {
+    cache.put(request, response.clone());
+  }
+  return response;
+}
+
+sw.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  // Third-party requests (analytics, CDN fallback) pass through untouched.
+  if (url.origin !== sw.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirstNavigation(request));
+    return;
+  }
+
+  if (url.pathname === '/search-index.json' || url.pathname.endsWith('.svg')) {
+    event.respondWith(staleWhileRevalidate(request));
+    return;
+  }
+
+  event.respondWith(cacheFirst(request));
+});
