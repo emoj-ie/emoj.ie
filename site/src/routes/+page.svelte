@@ -37,6 +37,7 @@
                 size={56}
                 useLocal={cat.previewEmoji.useLocalAsset}
                 emoji={cat.previewEmoji.emoji}
+                loading="eager"
               />
             {/if}
           </span>

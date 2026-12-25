@@ -50,6 +50,7 @@
                 size={56}
                 useLocal={sg.previewEmoji.useLocalAsset}
                 emoji={sg.previewEmoji.emoji}
+                loading="eager"
               />
             {/if}
           </span>

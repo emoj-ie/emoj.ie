@@ -66,6 +66,7 @@ const TIMEOUTS = {
   build: 40 * MINUTE,
   vitest: 15 * MINUTE,
   playwright: 20 * MINUTE,
+  lighthouse: 20 * MINUTE,
   browserEvidence: 15 * MINUTE,
 };
 
@@ -322,6 +323,7 @@ const REQUIRED_CHECKS = [
   'astro-build',
   'vitest',
   'playwright-built-output',
+  'lighthouse-budget',
   'accessibility',
   'screenshots',
   'evidence-manifest',
@@ -927,6 +929,110 @@ async function main() {
         servedFrom: 'site/build (vite preview)',
         resultsFile,
         durationMs: result.durationMs,
+      };
+    });
+
+    // 10b — Lighthouse performance budget --------------------------------------
+    // The budget (#1, encoded in site/lighthouserc.json) is non-waivable: a
+    // change that breaks it must not merge. `lhci collect` runs Lighthouse
+    // against the already-built output served statically — never a rebuild
+    // (`lhci autorun` is avoided because it re-runs `npm run build`, so the
+    // validated bytes would no longer be the ones the astro-build check saw).
+    await runState.check('lighthouse-budget', async () => {
+      const rcPath = path.join(appDir, 'lighthouserc.json');
+      if (!fs.existsSync(rcPath)) {
+        throw new Error('site/lighthouserc.json missing — the performance budget is not encoded');
+      }
+      const bin = path.join(appDir, 'node_modules', '.bin', 'lhci');
+      if (!fs.existsSync(bin)) {
+        throw new Error('@lhci/cli is not installed in site/node_modules — required check unavailable');
+      }
+      if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+        throw new Error(
+          `${path.relative(workspace, distDir)}/index.html missing — Lighthouse would not test production output`,
+        );
+      }
+      const browser = await resolveChromium(appDir);
+      if (!browser.installed) {
+        throw new Error(
+          `Playwright chromium is not installed (${browser.reason}) — the budget check cannot run`,
+        );
+      }
+      const env = { CI: '1', CHROME_PATH: browser.executablePath };
+
+      const collect = await run(bin, ['collect'], {
+        cwd: appDir,
+        env,
+        timeout: TIMEOUTS.lighthouse,
+        logFile: logFileFor('lighthouse-collect'),
+        label: 'lhci-collect',
+      });
+      if (collect.code !== 0) {
+        throw new Error(`lhci collect failed (exit ${collect.code}${collect.timedOut ? ', timed out' : ''})`);
+      }
+
+      // Guard against a silent no-op: the config asserts 3 page archetypes
+      // over 3 runs each. Fewer runs collected means the budget was not
+      // actually evaluated as written.
+      const lhciDir = path.join(appDir, '.lighthouseci');
+      const lhrFiles = fs.existsSync(lhciDir)
+        ? (await fsp.readdir(lhciDir)).filter((f) => f.startsWith('lhr-') && f.endsWith('.json'))
+        : [];
+      if (lhrFiles.length < 9) {
+        throw new Error(
+          `lhci collect produced ${lhrFiles.length} Lighthouse run(s) — expected 9 (3 URLs × 3 runs); no silent no-op runs allowed`,
+        );
+      }
+      const urls = new Set();
+      for (const file of lhrFiles) {
+        const lhr = JSON.parse(await fsp.readFile(path.join(lhciDir, file), 'utf8'));
+        urls.add(lhr.requestedUrl);
+      }
+      if (urls.size < 3) {
+        throw new Error(`lhci collect covered ${urls.size} URL(s) — expected the 3 page archetypes`);
+      }
+
+      const assertRun = await run(bin, ['assert'], {
+        cwd: appDir,
+        env,
+        timeout: TIMEOUTS.lighthouse,
+        logFile: logFileFor('lighthouse-assert'),
+        label: 'lhci-assert',
+      });
+      if (assertRun.code !== 0) {
+        throw new Error(
+          `performance budget broken: lhci assert failed (exit ${assertRun.code}) — the failed assertions are in logs/lighthouse-assert.log`,
+        );
+      }
+
+      const lighthouseReportDir = path.join(evidenceDir, 'lighthouse');
+      const upload = await run(
+        bin,
+        ['upload', '--upload.target=filesystem', `--upload.outputDir=${lighthouseReportDir}`],
+        {
+          cwd: appDir,
+          env,
+          timeout: TIMEOUTS.lighthouse,
+          logFile: logFileFor('lighthouse-upload'),
+          label: 'lhci-upload',
+        },
+      );
+      if (upload.code !== 0) {
+        throw new Error(`lhci upload to the evidence directory failed (exit ${upload.code})`);
+      }
+      const reportManifest = await readJsonIfPresent(path.join(lighthouseReportDir, 'manifest.json'));
+      if (!reportManifest) {
+        throw new Error(`lhci upload wrote no manifest.json under ${lighthouseReportDir}`);
+      }
+      const representative = (Array.isArray(reportManifest) ? reportManifest : [])
+        .filter((entry) => entry.isRepresentativeRun)
+        .map((entry) => ({ url: entry.url, performance: entry.summary?.performance ?? null }));
+      return {
+        runs: lhrFiles.length,
+        urls: [...urls],
+        representative,
+        reportDir: lighthouseReportDir,
+        durationMs: collect.durationMs + assertRun.durationMs,
       };
     });
 
