@@ -18,7 +18,11 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "prepare": "svelte-kit sync || echo ''",
-    "lighthouse": "lhci collect && lhci assert"
+    "lighthouse": "lhci collect && lhci assert",
+    "data:download": "node data-pipeline/download.mjs",
+    "data:build": "node data-pipeline/build.mjs && node data-pipeline/validate.mjs",
+    "data:validate": "node data-pipeline/validate.mjs",
+    "data:verify": "node data-pipeline/verify.mjs"
   },
   "devDependencies": {
     "@lhci/cli": "^0.18.0",

@@ -11,7 +11,7 @@ describe('loadEmojiModel', () => {
 
   it('loads real data with correct total count', async () => {
     const model = await loadEmojiModel();
-    // grouped-openmoji.json has 4284 entries
+    // the canonical dataset has 4284 records
     expect(model.emojiEntries.length).toBeGreaterThan(4000);
   });
 

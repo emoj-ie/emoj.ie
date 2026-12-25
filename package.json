@@ -1,12 +1,11 @@
 {
-  "name": "emoj-ie",
-  "private": true,
-  "version": "2.0.0",
-  "description": "Data inputs and local-CI tooling for emoj.ie — the web app lives in site/",
-  "scripts": {
-    "dev": "npm --prefix site run dev",
-    "build": "npm --prefix site run build",
-    "test": "node --test tests/*.test.mjs",
-    "build:enrichment": "node utils/data/build-enrichment.mjs"
-  }
+	"name": "emoj-ie",
+	"private": true,
+	"version": "2.0.0",
+	"description": "Data inputs and local-CI tooling for emoj.ie \u2014 the web app lives in site/",
+	"scripts": {
+		"dev": "npm --prefix site run dev",
+		"build": "npm --prefix site run build",
+		"test": "node --test tests/*.test.mjs"
+	}
 }

@@ -7,10 +7,8 @@ The fastest, friendliest emoji utility: search, copy, and explore every emoji �
 | Path | What it is |
 | --- | --- |
 | `site/` | **The application**: SvelteKit 2 + Svelte 5, `@sveltejs/adapter-static`, fully prerendered. |
-| `openmoji.json`, `grouped-openmoji.json` | Emoji dataset (OpenMoji 15.1) — input to the build. |
 | `assets/emoji/base/` | Committed OpenMoji SVGs served as `/assets/emoji/base/{HEX}.svg`. |
-| `data/` | CLDR-derived enrichment data (`emoji-enrichment.json`). |
-| `utils/openmoji-grouper.js`, `utils/data/` | Data-pipeline scripts: regroup the dataset, rebuild enrichment. |
+| `site/data-pipeline/` | **The data pipeline**: pinned, sha256-verified inputs (OpenMoji, CLDR, Emojibase) → the committed canonical dataset in `site/src/lib/data/generated/`. See `site/src/lib/data/SCHEMA.md`. |
 | `utils/ci/` | **Local CI and release tooling** — see `utils/ci/README.md`. No GitHub-hosted CI exists by policy (`.github/workflows/README.md`). |
 | `tests/` | Tests for the repo tooling itself (`npm test` at the root). The app's tests live in `site/tests` and `site/src/**/*.test.ts`. |
 | `docs/`, `.planning/` | Operating model, strategy and planning documents. |
@@ -32,7 +30,7 @@ npm run check      # svelte-check
 npm run lighthouse # performance-budget gate against the built output (run build first)
 ```
 
-Root conveniences: `npm run dev` / `npm run build` forward to `site/`; `npm run build:enrichment` rebuilds `data/emoji-enrichment.json`; `node utils/openmoji-grouper.js` rebuilds `grouped-openmoji.json` from `openmoji.json`.
+Root conveniences: `npm run dev` / `npm run build` forward to `site/`. Data commands (run in `site/`): `npm run data:build` rebuilds the canonical dataset from the pinned inputs; `npm run data:validate` checks the committed dataset offline; `npm run data:verify` proves it matches a fresh pinned build byte-for-byte.
 
 ## CI and releases
 
