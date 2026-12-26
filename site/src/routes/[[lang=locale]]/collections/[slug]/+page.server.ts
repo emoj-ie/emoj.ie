@@ -8,6 +8,10 @@ export const prerender = true;
 export const entries: EntryGenerator = async () => COLLECTIONS.map((c) => ({ slug: c.slug }));
 
 export const load: PageServerLoad = async ({ params }) => {
+  // GA pages for this route arrive with issue #24.
+  if (params.lang) {
+    error(404, 'Not available as Gaeilge yet');
+  }
   const collection = COLLECTIONS.find((c) => c.slug === params.slug);
   if (!collection) {
     error(404, 'Unknown collection');

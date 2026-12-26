@@ -1,10 +1,15 @@
+import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { COLLECTIONS } from '$lib/discovery/collections';
 import type { PageServerLoad } from './$types';
 
 export const prerender = true;
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ params }) => {
+  // GA pages for this route arrive with issue #24.
+  if (params.lang) {
+    error(404, 'Not available as Gaeilge yet');
+  }
   const model = await loadEmojiModel();
   const byHex = new Map(model.emojiEntries.map((e) => [e.hexcode, e]));
   const byStripped = new Map(model.emojiEntries.map((e) => [e.hexcode.replace(/-FE0F/g, ''), e]));

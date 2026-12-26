@@ -14,6 +14,8 @@ const PAGES = [
   '/smileys-emotion/face-smiling/',
   '/emoji/grinning-face/',
   '/new/',
+  '/ga/',
+  '/ga/emoji/seamrog/',
   '/collections/',
   '/collections/irish-weather/',
   '/definitely-not-a-page/', // 404 surface

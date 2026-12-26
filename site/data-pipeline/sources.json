@@ -13,7 +13,10 @@
       "url": "https://registry.npmjs.org/cldr-annotations-full/-/cldr-annotations-full-49.1.0.tgz",
       "sha256": "35c835ec1d78a1ce261f0a9bccb599776e2809152ec61a2ac94655f4e9392682",
       "file": "cldr-annotations-full-49.1.0.tgz",
-      "extract": ["package/annotations/en/annotations.json"],
+      "extract": [
+        "package/annotations/en/annotations.json",
+        "package/annotations/ga/annotations.json"
+      ],
       "license": "Unicode-3.0"
     },
     "cldr-annotations-derived-full": {
@@ -21,7 +24,10 @@
       "url": "https://registry.npmjs.org/cldr-annotations-derived-full/-/cldr-annotations-derived-full-49.1.0.tgz",
       "sha256": "33b4490826f0cb6590dd1e7f15ec34982750869460e5fae08684e9179564147c",
       "file": "cldr-annotations-derived-full-49.1.0.tgz",
-      "extract": ["package/annotationsDerived/en/annotations.json"],
+      "extract": [
+        "package/annotationsDerived/en/annotations.json",
+        "package/annotationsDerived/ga/annotations.json"
+      ],
       "license": "Unicode-3.0"
     },
     "emojibase-data": {
