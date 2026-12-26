@@ -48,7 +48,7 @@ test.describe('emoji detail page content', () => {
 
   test('flag page meaning reads naturally', async ({ page }) => {
     await page.goto('/emoji/ireland/');
-    const meaning = await page.locator('.meaning-text').textContent();
+    const meaning = await page.locator('.meaning-text').first().textContent();
     expect(meaning).toContain('flag of Ireland');
     expect(meaning).not.toMatch(/flag and flag/);
   });

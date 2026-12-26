@@ -89,3 +89,26 @@ test.describe('GEO: AI-assistant discovery surface', () => {
     );
   });
 });
+
+test.describe('GEO: per-emoji FAQ (issue #76)', () => {
+  test('detail page shows question-form headings with answers', async ({ page }) => {
+    await page.goto('/emoji/shamrock/');
+    const questions = page.locator('.faq-q');
+    expect(await questions.count()).toBeGreaterThanOrEqual(2);
+    await expect(questions.first()).toHaveText('What does the shamrock emoji mean?');
+  });
+
+  test('FAQPage JSON-LD mirrors the visible questions', async ({ page }) => {
+    await page.goto('/emoji/shamrock/');
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faqBlock = blocks.map((b) => JSON.parse(b)).find((b) => b['@type'] === 'FAQPage');
+    expect(faqBlock).toBeTruthy();
+    const visible = await page.locator('.faq-q').allTextContents();
+    expect(faqBlock.mainEntity.map((m: { name: string }) => m.name)).toEqual(visible);
+  });
+
+  test('GA detail page asks in Irish with the Irish name', async ({ page }) => {
+    await page.goto('/ga/emoji/seamrog/');
+    await expect(page.locator('.faq-q').first()).toHaveText('Cad a chiallaíonn seamróg?');
+  });
+});
