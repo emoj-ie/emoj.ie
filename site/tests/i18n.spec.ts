@@ -38,6 +38,14 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
+test('GA detail pages carry GA accessible names on the hero and copy control', async ({ page }) => {
+  await page.goto('/ga/emoji/seamrog/');
+  await expect(page.locator('.emoji-detail-hero img')).toHaveAttribute('alt', 'seamróg');
+  await expect(page.locator('.emoji-actions .copy-btn').first()).toHaveAccessibleName(
+    /Cóipeáil: seamróg/
+  );
+});
+
 test('GA detail pages link the GA version page, not the EN one', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
   const versionLink = page.locator('.emoji-meta a[href*="/new/"]').first();

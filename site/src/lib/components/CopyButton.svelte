@@ -4,16 +4,24 @@
   import { copyEmoji } from '$lib/utils/copy';
   import { applySkinTone } from '$lib/utils/skin-tone-apply';
   import { getSkinTone } from '$lib/state/skin-tone.svelte';
+  import { page } from '$app/state';
+  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
 
   let {
     emoji,
     hex,
     annotation,
+    displayLabel = annotation,
   }: {
     emoji: string;
     hex: string;
+    /** Canonical EN annotation — feeds shortcode/format generation. */
     annotation: string;
+    /** Locale-facing name for accessible labels (GA name on /ga/ pages). */
+    displayLabel?: string;
   } = $props();
+
+  const uiLocale = $derived(lfp(page.params.lang));
 
   let copyMode = $state<CopyMode>(getCopyMode());
   let copied = $state(false);
@@ -71,7 +79,7 @@
       type="button"
       class={['copy-btn', { copied }]}
       onclick={handleCopy}
-      aria-label="Click to copy {annotation} as {copyMode}"
+      aria-label="{t(uiLocale, 'copy')}: {displayLabel}"
     >
       {#if copied}
         <span class="copy-feedback">Copied!</span>

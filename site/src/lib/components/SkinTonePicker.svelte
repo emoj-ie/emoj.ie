@@ -1,6 +1,7 @@
 <script lang="ts">
   import { getSkinTone, setSkinTone } from '$lib/state/skin-tone.svelte';
   import { writeClipboard } from '$lib/utils/copy';
+  import { track, currentLocale } from '$lib/analytics';
 
   interface Variant {
     emoji: string;
@@ -28,6 +29,9 @@
     // Copy the emoji — synchronous start, central fallback (issue #17).
     writeClipboard(emoji).then((ok) => {
       if (!ok) return;
+      // Swatch clicks are copies too: same KPI, only on a confirmed write
+      // (#26/#69).
+      track('copy', { format: 'emoji', source: 'detail', locale: currentLocale() });
       copiedHex = badgeKey;
       setTimeout(() => {
         copiedHex = '';

@@ -135,7 +135,7 @@
       <div class="emoji-detail-hero">
         <EmojiImage
           hex={emoji.assetHex}
-          annotation={emoji.annotation}
+          annotation={displayName}
           size={96}
           useLocal={emoji.useLocalAsset}
           loading="eager"
@@ -153,7 +153,12 @@
       </div>
 
       <div class="emoji-actions">
-        <CopyButton emoji={emoji.emoji} hex={emoji.hexLower} annotation={emoji.annotation} />
+        <CopyButton
+          emoji={emoji.emoji}
+          hex={emoji.hexLower}
+          annotation={emoji.annotation}
+          displayLabel={displayName}
+        />
         <FavoriteButton hex={emoji.hexLower} />
       </div>
     </div>
