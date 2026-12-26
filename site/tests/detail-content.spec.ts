@@ -27,7 +27,7 @@ test.describe('emoji detail page content', () => {
     await expect(page.locator('.keyword-tags li').first()).toBeVisible();
 
     // Meaning
-    await expect(page.locator('.meaning-text')).toContainText('grinning face emoji');
+    await expect(page.locator('.meaning-text').first()).toContainText('grinning face emoji');
 
     // Platform note (text-only licensing rule)
     await expect(page.locator('.platform-note')).toContainText('OpenMoji');
