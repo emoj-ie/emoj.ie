@@ -64,7 +64,9 @@
   {title}
   {description}
   {canonicalUrl}
-  ogImage={emoji.cdnAssetPath}
+  ogImage={`${SITE_URL}/og/${emoji.pageSlug}.png`}
+  ogImageWidth={1200}
+  ogImageHeight={630}
   noindex={emoji.noindex}
   {jsonLd}
 />

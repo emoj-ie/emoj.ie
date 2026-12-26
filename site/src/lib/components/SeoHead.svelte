@@ -8,6 +8,8 @@
     description,
     canonicalUrl,
     ogImage = '',
+    ogImageWidth = 0,
+    ogImageHeight = 0,
     noindex = false,
     jsonLd = [],
   }: {
@@ -15,12 +17,17 @@
     description: string;
     canonicalUrl: string;
     ogImage?: string;
+    ogImageWidth?: number;
+    ogImageHeight?: number;
     noindex?: boolean;
     jsonLd?: object[];
   } = $props();
 
   const siteUrl = 'https://emoj.ie';
-  const image = $derived(ogImage || `${siteUrl}/android-chrome-512x512.png`);
+  // Pages without a card of their own share the committed brand card.
+  const image = $derived(ogImage || `${siteUrl}/og/default.png`);
+  const imageWidth = $derived(ogImage ? ogImageWidth : 1200);
+  const imageHeight = $derived(ogImage ? ogImageHeight : 630);
 
   const jsonLdHtml = $derived(
     jsonLd
@@ -43,6 +50,10 @@
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={image} />
+  {#if imageWidth && imageHeight}
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+  {/if}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
