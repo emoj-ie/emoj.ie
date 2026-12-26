@@ -79,6 +79,33 @@ for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml']) {
   }
 }
 
+// Reverse drift check: every indexable page in the build must be listed in
+// exactly the sitemaps (noindex pages and the 404 fallback stay out). Zero
+// drift in either direction.
+const sitemapUrls = new Set();
+for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml']) {
+  const file = path.join(buildDir, sitemap);
+  if (!fs.existsSync(file)) continue;
+  for (const match of fs
+    .readFileSync(file, 'utf8')
+    .matchAll(/<loc>https:\/\/emoj\.ie([^<]*)<\/loc>/g)) {
+    sitemapUrls.add(match[1]);
+  }
+}
+for (const file of htmlFiles(buildDir)) {
+  if (path.basename(file) !== 'index.html') continue; // 404.html etc.
+  const rel = path.relative(buildDir, path.dirname(file)).split(path.sep).join('/');
+  const normalized = rel === '' ? '/' : '/' + rel + '/';
+  const html = fs.readFileSync(file, 'utf8');
+  const noindex = /<meta name="robots" content="noindex/.test(html);
+  checked += 1;
+  if (noindex && sitemapUrls.has(normalized)) {
+    broken.push(`sitemap lists noindex page: ${normalized}`);
+  } else if (!noindex && !sitemapUrls.has(normalized)) {
+    broken.push(`indexable page missing from sitemaps: ${normalized}`);
+  }
+}
+
 if (broken.length > 0) {
   console.error(`Broken internal references (${broken.length}):`);
   for (const line of broken.slice(0, 50)) console.error(`  ${line}`);
