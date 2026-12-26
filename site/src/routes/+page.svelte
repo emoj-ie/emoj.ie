@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import RecentsStrip from '$lib/components/RecentsStrip.svelte';
+  import Discovery from '$lib/components/Discovery.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import { organizationSchema, websiteSchema } from '$lib/utils/seo';
@@ -56,4 +57,10 @@
       {/each}
     </div>
   </section>
+  <Discovery />
+
+  <p class="collections-link-row">
+    Want a shortcut? Browse the <a href="/collections/">hand-picked collections</a> — from Party Time
+    to genuinely Irish Weather.
+  </p>
 </main>
