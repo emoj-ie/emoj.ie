@@ -37,32 +37,29 @@ export function dublinDateString(now: Date = new Date()): string {
 
 /** Context-line pool in the site voice, keyed by group. `{emoji}` and
  * `{name}` are replaced at render. Picked by the same day-hash, so the
- * line is stable per day too. */
+ * line is stable per day too. Two lines per group: these strings ship in
+ * the home bundle, and the third of each paid no rent under the 71,680 B
+ * script budget (trimmed when the /compare/ route manifest landed). */
 const LINES: Record<string, string[]> = {
   'smileys-emotion': [
-    "Today's star: {emoji} {name}! Sprinkle it somewhere unexpected.",
     '{emoji} {name} woke up and chose main-character energy.',
     'Forecast: 100% chance of {emoji} {name} today.',
   ],
   'people-body': [
     '{emoji} {name} reporting for duty. Put it to work.',
     "Today's hero: {emoji} {name}. Every group chat needs one.",
-    'Give it up for {emoji} {name} — carrying the conversation since forever.',
   ],
   'animals-nature': [
     'A wild {emoji} {name} appeared! It wants to be in your next message.',
-    "Today's creature feature: {emoji} {name}.",
     '{emoji} {name} says hello. Say it back somewhere nice.',
   ],
   'food-drink': [
     "Today's special: {emoji} {name}. Chef's kiss optional.",
-    'On the menu today: {emoji} {name}. No calories, all flavour.',
     '{emoji} {name} — because every chat is better with a snack.',
   ],
   activities: [
     "Today's plan: {emoji} {name}. Attendance mandatory, fun guaranteed.",
     '{emoji} {name} o\u2019clock. You know what to do.',
-    'Activity of the day: {emoji} {name}. Warm-up not required.',
   ],
 };
 
