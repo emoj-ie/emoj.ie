@@ -22,6 +22,9 @@
   // The header survives client-side navigation between / and /ga/, so the
   // cached index must be keyed by locale or an EN index serves Irish pages.
   let loadedLocale: string | null = null;
+  // Monotonic guard: two overlapping loads (fast locale switch) must not
+  // let the slower, superseded locale win the cache.
+  let loadGeneration = 0;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
@@ -36,8 +39,11 @@
     // keystroke can't rank against the other locale's data.
     dataLoaded = false;
     isLoading = true;
+    const generation = ++loadGeneration;
     try {
-      searchData = await loadSearchData(locale);
+      const loaded = await loadSearchData(locale);
+      if (generation !== loadGeneration) return; // superseded by a newer load
+      searchData = loaded;
       dataLoaded = true;
       loadedLocale = locale;
       // A query typed while the index was loading was dropped by the
@@ -46,7 +52,7 @@
     } catch (err) {
       console.error('Failed to load search data:', err);
     } finally {
-      isLoading = false;
+      if (generation === loadGeneration) isLoading = false;
     }
   }
 
