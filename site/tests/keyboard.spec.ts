@@ -93,14 +93,39 @@ test.describe('journey C: grid keyboard navigation', () => {
   });
 });
 
+test.describe('search keyboard highlight', () => {
+  test('ArrowDown then Enter copies the SECOND result, not the first', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('/');
+    await page.locator('.search-island input[type="search"]').pressSequentially('book');
+    const options = page.locator('.search-island .search-result');
+    await expect(options.nth(1)).toBeVisible();
+    const second = (await options.nth(1).locator('.search-result-emoji').textContent())?.trim();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    expect(await readClipboard(page)).toBe(second);
+  });
+
+  test('ArrowDown then Shift+Enter opens the SECOND result', async ({ page }) => {
+    await page.goto('/');
+    await page.keyboard.press('/');
+    await page.locator('.search-island input[type="search"]').pressSequentially('book');
+    const options = page.locator('.search-island .search-result');
+    await expect(options.nth(1)).toBeVisible();
+    const href = await options.nth(1).getAttribute('href');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Shift+Enter');
+    await page.waitForURL(`**${href}`);
+  });
+});
+
 test.describe('skin tone persistence across pages', () => {
   test('tone set on one page applies to search-copy on another', async ({ page }) => {
     // Set 🏽 (medium) on the thumbs-up detail page
     await page.goto('/emoji/thumbs-up/');
-    await page
-      .locator('.skin-tone-btn')
-      .nth(2) // light, medium-light, MEDIUM
-      .click();
+    // Pick by accessible name, not index — the grid's first swatch is the
+    // "Default (no skin tone)" reset, before the five tone variants.
+    await page.getByRole('button', { name: /medium skin tone$/ }).click();
     // Copy thumbs up from search on a different page
     await page.goto('/flags/');
     await page.keyboard.press('/');
@@ -109,6 +134,20 @@ test.describe('skin tone persistence across pages', () => {
     await page.keyboard.press('Enter');
     const copied = await readClipboard(page);
     expect(copied).toContain('\u{1F3FD}'); // medium tone modifier present
+  });
+
+  test('the default swatch clears a previously picked tone', async ({ page }) => {
+    await page.goto('/emoji/thumbs-up/');
+    await page.getByRole('button', { name: /medium skin tone$/ }).click();
+    await page.getByRole('button', { name: 'Default (no skin tone)' }).click();
+    await page.goto('/flags/');
+    await page.keyboard.press('/');
+    await page.locator('.search-island input[type="search"]').pressSequentially('thumbs up');
+    await expect(page.locator('.search-island .search-result').first()).toBeVisible();
+    await page.keyboard.press('Enter');
+    const copied = await readClipboard(page);
+    expect(copied).toContain('\u{1F44D}'); // thumbs up…
+    expect(copied).not.toMatch(/[\u{1F3FB}-\u{1F3FF}]/u); // …with no tone modifier
   });
 });
 
@@ -163,7 +202,7 @@ test.describe('detail page tab order (issue #19)', () => {
     // Header controls come before page content; the copy button appears
     // before the favorite button, which precedes the copy-format rows.
     const joined = order.join(' > ');
-    const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy grinning face'));
+    const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy: grinning face'));
     const favIdx = order.findIndex((o) => o.includes('Favorite'));
     expect(copyIdx, joined).toBeGreaterThan(-1);
     expect(favIdx, joined).toBeGreaterThan(copyIdx);

@@ -14,7 +14,7 @@ The fastest, friendliest emoji utility: search, copy, and explore every emoji â€
 | `docs/`, `.planning/` | Operating model, strategy and planning documents. |
 | `press-kit/` | Logo and brand assets. |
 
-The pre-SvelteKit site (vanilla-JS generator and the later Astro migration) was removed; it is fully recoverable at the git tag [`legacy-vanilla-site`](https://github.com/emoj-ie/emoj.ie/releases/tag/legacy-vanilla-site).
+The pre-SvelteKit site (vanilla-JS generator and the later Astro migration) was removed; it is fully recoverable at commit [`a47097ac`](https://github.com/emoj-ie/emoj.ie/commit/a47097ac940f7a29f75dd64654f2429164972586) (also tagged `legacy-vanilla-site` where tags are published â€” restoration verified: `git worktree add <dir> a47097ac` yields the complete legacy tree, CNAME included).
 
 ## Getting started
 

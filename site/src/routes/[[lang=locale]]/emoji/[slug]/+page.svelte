@@ -135,7 +135,7 @@
       <div class="emoji-detail-hero">
         <EmojiImage
           hex={emoji.assetHex}
-          annotation={emoji.annotation}
+          annotation={displayName}
           size={96}
           useLocal={emoji.useLocalAsset}
           loading="eager"
@@ -145,13 +145,20 @@
       </div>
 
       <div class="emoji-detail-art">
-        <span class="detail-native-emoji" role="img" aria-label={emoji.annotation}>
+        <!-- Decorative duplicate of the labelled hero image above: hidden
+             from AT so the emoji is announced once, not twice. -->
+        <span class="detail-native-emoji" aria-hidden="true">
           {emoji.emoji}
         </span>
       </div>
 
       <div class="emoji-actions">
-        <CopyButton emoji={emoji.emoji} hex={emoji.hexLower} annotation={emoji.annotation} />
+        <CopyButton
+          emoji={emoji.emoji}
+          hex={emoji.hexLower}
+          annotation={emoji.annotation}
+          displayLabel={displayName}
+        />
         <FavoriteButton hex={emoji.hexLower} />
       </div>
     </div>
@@ -159,11 +166,11 @@
     <section class="detail-section" aria-labelledby="copy-formats-heading">
       <h2 id="copy-formats-heading">{t(loc, 'copySection')} {displayName}</h2>
       <div class="copy-format-list">
-        <CopyRow label="Emoji" value={emoji.emoji} />
-        <CopyRow label="Codepoints" value={codepoints} />
-        <CopyRow label="HTML entities" value={htmlEntities} />
+        <CopyRow label="Emoji" value={emoji.emoji} format="emoji" />
+        <CopyRow label="Codepoints" value={codepoints} format="unicode" />
+        <CopyRow label="HTML entities" value={htmlEntities} format="html" />
         {#each shortcodeRows as row (row.label)}
-          <CopyRow label={row.label} value={row.value} />
+          <CopyRow label={row.label} value={row.value} format="shortcode" />
         {/each}
       </div>
     </section>
@@ -176,7 +183,9 @@
           <dd>
             {t(loc, 'addedIn')}
             {#if emoji.emojiVersion}
-              <a class="hit-target" href="/new/{versionSlug(emoji.emojiVersion)}/"
+              <a
+                class="hit-target"
+                href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
                 >Emoji {emoji.emojiVersion}</a
               >{#if emoji.unicode}&nbsp;/ Unicode {emoji.unicode}{/if}
             {:else}
@@ -213,7 +222,7 @@
     {#if data.skinToneVariants.length > 0}
       <section class="detail-section variant-section" aria-labelledby="skin-tones-heading">
         <h2 id="skin-tones-heading">{t(loc, 'skinTones')}</h2>
-        <SkinTonePicker variants={data.skinToneVariants} />
+        <SkinTonePicker variants={data.skinToneVariants} baseEmoji={emoji.emoji} />
       </section>
     {/if}
 

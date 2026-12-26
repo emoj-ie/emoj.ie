@@ -2735,8 +2735,13 @@ kbd {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Delay must be zeroed too: staggered entrances (card-enter) use
+       `backwards` fill, so a delayed tile would sit translated/scaled for
+       up to 360ms and then snap into place — motion, not less motion. */
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }

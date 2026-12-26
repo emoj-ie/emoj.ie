@@ -48,6 +48,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const REQUIRED_STATUS = 'ai-company/local-ci';
 const API = 'https://api.github.com';
@@ -57,11 +58,17 @@ const REQUIRED_CHECKS = [
   'no-hosted-ci',
   'node-version-pin',
   'dependency-install',
+  'data-validate',
   'dependency-audit',
   'playwright-browsers',
   'astro-build',
+  'links-and-sitemaps',
   'vitest',
   'playwright-built-output',
+  // The non-waivable performance budget (#8): a manifest that never ran
+  // lighthouse must NOT publish success, whatever its verdict field says.
+  'lighthouse-budget',
+  'search-index-budget',
   'accessibility',
   'screenshots',
   'evidence-manifest',
@@ -260,6 +267,13 @@ SELECT correlation_id, head_sha, verdict, recorded_at FROM local_ci_runs WHERE c
 // main
 // ---------------------------------------------------------------------------
 
+/** Required checks the manifest must carry as passes — exported for tests. */
+export function missingRequiredChecks(manifest) {
+  return REQUIRED_CHECKS.filter(
+    (name) => !manifest.checks?.some((check) => check.name === name && check.status === 'pass'),
+  );
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const dryRun = args['dry-run'] === true;
@@ -304,9 +318,7 @@ async function main() {
         're-run run-local-ci.mjs with --pr <number>',
     );
   }
-  const missing = REQUIRED_CHECKS.filter(
-    (name) => !manifest.checks?.some((check) => check.name === name && check.status === 'pass'),
-  );
+  const missing = missingRequiredChecks(manifest);
   const verdictPass = manifest.verdict === 'pass' && missing.length === 0;
   if (manifest.verdict === 'pass' && missing.length > 0) {
     refuse(`manifest claims verdict "pass" but these required checks did not pass: ${missing.join(', ')}`);
@@ -594,7 +606,11 @@ async function postToDiscord(summary) {
   return { postedAt: nowIso(), status: response.status };
 }
 
-main().catch((error) => {
-  process.stderr.write(`\npublish-local-ci: ${error && error.stack ? error.stack : String(error)}\n`);
-  process.exit(1);
-});
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) {
+  main().catch((error) => {
+    process.stderr.write(`\npublish-local-ci: ${error && error.stack ? error.stack : String(error)}\n`);
+    process.exit(1);
+  });
+}

@@ -17,6 +17,6 @@
       "package": "@sveltejs/ts-content-mapper"
     }
   ],
-  "include": ["src", "test", "*"],
+  "include": ["src", "tests", "*"],
   "exclude": ["src/service-worker.ts", "src/service-worker"]
 }

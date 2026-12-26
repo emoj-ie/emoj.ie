@@ -76,21 +76,33 @@ sw.addEventListener('activate', (event) => {
   );
 });
 
-async function networkFirstNavigation(
-  request: Request,
-  preload: Promise<Response | undefined> | undefined
-): Promise<Response> {
+/**
+ * A cache write that must survive the fetch event: waitUntil keeps the
+ * worker alive until the put settles (otherwise the browser may kill it
+ * right after respondWith resolves, losing the write), and a failed put
+ * (e.g. storage quota) must never surface as an unhandled rejection.
+ */
+function putInBackground(event: FetchEvent, key: string | Request, response: Response): void {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.put(key, response))
+      .catch(() => {})
+  );
+}
+
+async function networkFirstNavigation(request: Request, event: FetchEvent): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
   // Normalize away the query string (?utm_source=…) so a cached page is
   // found however the URL was decorated.
   const pageUrl = new URL(request.url);
   pageUrl.search = '';
   try {
-    const response = (await preload) ?? (await fetch(request));
+    const response = (await event.preloadResponse) ?? (await fetch(request));
     // Cache-on-visit for successful navigations only. A 404 must never be
     // stored as that URL's content.
     if (response.ok) {
-      cache.put(pageUrl.href, response.clone());
+      putInBackground(event, pageUrl.href, response.clone());
     }
     return response;
   } catch {
@@ -111,27 +123,30 @@ async function networkFirstNavigation(
   }
 }
 
-async function staleWhileRevalidate(request: Request): Promise<Response> {
+async function staleWhileRevalidate(request: Request, event: FetchEvent): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
   const refresh = fetch(request)
     .then((response) => {
       if (response.ok) {
-        cache.put(request, response.clone());
+        putInBackground(event, request, response.clone());
       }
       return response;
     })
     .catch(() => undefined);
+  // On a cache hit the response returns immediately; keep the worker alive
+  // until the background refresh lands or the next generation never comes.
+  event.waitUntil(refresh);
   return cached ?? (await refresh) ?? Response.error();
 }
 
-async function cacheFirst(request: Request): Promise<Response> {
+async function cacheFirst(request: Request, event: FetchEvent): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
   if (response.ok) {
-    cache.put(request, response.clone());
+    putInBackground(event, request, response.clone());
   }
   return response;
 }
@@ -145,7 +160,7 @@ sw.addEventListener('fetch', (event) => {
   if (url.origin !== sw.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirstNavigation(request, event.preloadResponse));
+    event.respondWith(networkFirstNavigation(request, event));
     return;
   }
 
@@ -154,9 +169,9 @@ sw.addEventListener('fetch', (event) => {
     url.pathname === '/search-index.ga.json' ||
     url.pathname.endsWith('.svg')
   ) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(request, event));
     return;
   }
 
-  event.respondWith(cacheFirst(request));
+  event.respondWith(cacheFirst(request, event));
 });

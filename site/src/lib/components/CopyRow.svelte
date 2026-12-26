@@ -1,26 +1,29 @@
 <script lang="ts">
-  let { label, value, copyValue }: { label: string; value: string; copyValue?: string } = $props();
+  import { writeClipboard } from '$lib/utils/copy';
+  import { track, currentLocale, type CopyFormat } from '$lib/analytics';
+
+  let {
+    label,
+    value,
+    copyValue,
+    format,
+  }: { label: string; value: string; copyValue?: string; format: CopyFormat } = $props();
 
   let copied = $state(false);
+  let failed = $state(false);
 
   async function handleCopy() {
-    const text = copyValue ?? value;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      // Safari fallback: synchronous copy in click handler
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-    copied = true;
+    // Central copy service: synchronous-start write, honest result —
+    // "Copied!" must not show over an unchanged clipboard.
+    const ok = await writeClipboard(copyValue ?? value);
+    // These rows are copies too: same KPI, closed-set props, only on a
+    // confirmed write (#26/#69).
+    if (ok) track('copy', { format, source: 'detail', locale: currentLocale() });
+    copied = ok;
+    failed = !ok;
     setTimeout(() => {
       copied = false;
+      failed = false;
     }, 1500);
   }
 </script>
@@ -34,7 +37,7 @@
     onclick={handleCopy}
     aria-label="Copy {label}"
   >
-    {copied ? 'Copied!' : 'Copy'}
+    {copied ? 'Copied!' : failed ? 'Blocked' : 'Copy'}
   </button>
 </div>
 

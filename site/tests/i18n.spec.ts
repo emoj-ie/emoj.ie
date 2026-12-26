@@ -29,9 +29,27 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
   await page.goto('/emoji/shamrock/');
   await page.locator('a.locale-switch').click();
   await page.waitForURL('**/ga/emoji/seamrog/');
+  // Client-side navigation must retarget <html lang> too — screen readers
+  // pick pronunciation rules from it (issue #22 review).
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ga');
   await page.locator('a.locale-switch').click();
   await page.waitForURL('**/emoji/shamrock/');
   expect(new URL(page.url()).pathname).toBe('/emoji/shamrock/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('GA detail pages carry GA accessible names on the hero and copy control', async ({ page }) => {
+  await page.goto('/ga/emoji/seamrog/');
+  await expect(page.locator('.emoji-detail-hero img')).toHaveAttribute('alt', 'seamróg');
+  await expect(page.locator('.emoji-actions .copy-btn').first()).toHaveAccessibleName(
+    /Cóipeáil: seamróg/
+  );
+});
+
+test('GA detail pages link the GA version page, not the EN one', async ({ page }) => {
+  await page.goto('/ga/emoji/seamrog/');
+  const versionLink = page.locator('.emoji-meta a[href*="/new/"]').first();
+  await expect(versionLink).toHaveAttribute('href', /^\/ga\/new\//);
 });
 
 test('switcher falls back to the other home when no counterpart exists', async ({ page }) => {

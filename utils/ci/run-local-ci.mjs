@@ -71,11 +71,23 @@ const TIMEOUTS = {
 };
 
 /**
- * The repo-wide Node version pin. `site/package.json`'s `engines.node` must
- * allow it and `.nvmrc` must pin a major version that satisfies it — a fresh
- * `nvm use && npm ci` must produce no engines warning.
+ * The repo-wide Node version policy. `site/package.json`'s `engines.node`
+ * must behave exactly like this range, `.nvmrc` must pin a version that
+ * satisfies it, and the worker must run one — a fresh `nvm use && npm ci`
+ * must produce no engines warning. The shape mirrors the strictest locked
+ * dependencies (jsdom, w3c-xmlserializer need `^24.15.0 || >=26.0.0`):
+ * a plain >=24 would admit Node 24.0–24.14 and 25, which they refuse.
  */
-const MINIMUM_NODE_MAJOR = 22;
+const REQUIRED_NODE_RANGE = '^24.15.0 || >=26.0.0';
+/** Versions on both sides of every boundary of REQUIRED_NODE_RANGE. */
+const NODE_RANGE_PROBES = [
+  ['24.14.9', false],
+  ['24.15.0', true],
+  ['24.999.999', true],
+  ['25.0.0', false],
+  ['26.0.0', true],
+  ['27.999.999', true],
+];
 
 /** `npm audit` severities at or above this level fail the run; below it, warn only. */
 const AUDIT_FAIL_LEVEL = 'high';
@@ -563,20 +575,19 @@ async function main() {
       if (typeof engineRange !== 'string' || engineRange.trim() === '') {
         throw new Error('site/package.json declares no engines.node — a Node version pin is required');
       }
-      // ">=22" is asserted as all three of its parts, not just the floor: the
-      // range must admit 22.0.0, admit later 22.x releases, and exclude
-      // everything below 22. An exact pin like "22" admits 22.0.0 but not
-      // 22.1.0, so it would still warn on any 22.x upgrade — it is not a
-      // >=22 policy and is rejected here.
-      const admitsFloor = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.0.0`, engineRange);
-      const admitsLater = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.999.999`, engineRange);
-      const excludesOlder = !nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR - 1}.999.999`, engineRange);
-      if (!admitsFloor || !admitsLater || !excludesOlder) {
-        throw new Error(
-          `site/package.json engines.node "${engineRange}" does not express the required policy ` +
-            `>=${MINIMUM_NODE_MAJOR} (admits ${MINIMUM_NODE_MAJOR}.0.0: ${admitsFloor}, ` +
-            `admits ${MINIMUM_NODE_MAJOR}.x: ${admitsLater}, excludes <${MINIMUM_NODE_MAJOR}: ${excludesOlder})`,
-        );
+      // The range is asserted BEHAVIORALLY: it must agree with
+      // REQUIRED_NODE_RANGE on versions either side of every boundary, so a
+      // cosmetic rewrite passes but a semantic drift (a floor that admits
+      // versions the lockfile's own engines exclude) fails.
+      for (const [probe, expected] of NODE_RANGE_PROBES) {
+        const actual = nodeVersionSatisfies(probe, engineRange);
+        if (actual !== expected) {
+          throw new Error(
+            `site/package.json engines.node "${engineRange}" does not express the required policy ` +
+              `"${REQUIRED_NODE_RANGE}": Node ${probe} should be ${expected ? 'admitted' : 'excluded'} ` +
+              `but is ${actual ? 'admitted' : 'excluded'}`,
+          );
+        }
       }
 
       const nvmrcPath = path.join(workspace, '.nvmrc');
@@ -588,14 +599,22 @@ async function main() {
       // accept "22garbage" or an alias such as "lts/*" and read it as Node 22,
       // even though this check cannot verify what version nvm would actually
       // resolve either to — an unresolvable pin is a failure, not a Node 22.
-      const nvmrcMatch = nvmrcRaw.match(/^v?(\d+)(?:\.\d+)?(?:\.\d+)?$/);
+      const nvmrcMatch = nvmrcRaw.match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$/);
       if (!nvmrcMatch) {
         throw new Error(
-          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "22", "22.11" or "v22.11.0") — ` +
+          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "26", "26.15" or "v26.15.1") — ` +
             'aliases and trailing text are rejected because this check cannot verify the version they would resolve to',
         );
       }
-      if (!nodeVersionSatisfies(`${nvmrcMatch[1]}.0.0`, engineRange)) {
+      // Probe the pin at its lowest resolvable version (missing parts are
+      // zeros): a bare "24" could resolve below the 24.15 floor, so it is
+      // rejected; "26" probes 26.0.0 and passes.
+      if (
+        !nodeVersionSatisfies(
+          `${nvmrcMatch[1]}.${nvmrcMatch[2] || '0'}.${nvmrcMatch[3] || '0'}`,
+          engineRange,
+        )
+      ) {
         throw new Error(
           `.nvmrc pins Node ${nvmrcRaw}, which does not satisfy site/package.json engines.node "${engineRange}" — ` +
             'a fresh `nvm use && npm ci` would emit an engines warning',
@@ -1300,10 +1319,17 @@ export function nodeVersionSatisfies(version, range) {
     const comparators = group.split(/\s*,\s*|\s+/).filter(Boolean);
     if (comparators.length === 0) return false;
     return comparators.every((comparator) => {
-      const match = comparator.match(/^(>=|<=|>|<|=)?\s*(v?\d.*)$/);
+      const match = comparator.match(/^(\^|>=|<=|>|<|=)?\s*(v?\d.*)$/);
       if (!match) return false;
       const target = parseVersionTuple(match[2]);
       if (!target) return false;
+      // ^X.Y.Z means >=X.Y.Z <(X+1).0.0 (engines use majors >=1 only).
+      if (match[1] === '^') {
+        return (
+          compareVersionTuples(actual, target) >= 0 &&
+          compareVersionTuples(actual, [target[0] + 1, 0, 0]) < 0
+        );
+      }
       const cmp = compareVersionTuples(actual, target);
       switch (match[1] || '=') {
         case '>=':

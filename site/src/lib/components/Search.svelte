@@ -1,8 +1,7 @@
 <script lang="ts">
   import { setSearchFocused } from '$lib/state/builder.svelte';
-  import { localeFromParam as lfp } from '$lib/i18n/messages';
   import { page } from '$app/state';
-  import { t, localeFromParam } from '$lib/i18n/messages';
+  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
@@ -26,7 +25,8 @@
   // Monotonic guard: two overlapping loads (fast locale switch) must not
   // let the slower, superseded locale win the cache.
   let loadGeneration = 0;
-  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+  let announceTimer: ReturnType<typeof setTimeout> | null = null;
+  const uiLocale = $derived(lfp(page.params.lang));
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
   // Roving result highlight for ↓/↑/Enter (issue #17).
@@ -57,10 +57,22 @@
     }
   }
 
+  /** An empty field announces nothing: cancel a pending count and clear a
+   * stale one, or Escape/backspace would leave "No results" (or the
+   * previous count) in the live region for a field with no query. */
+  function clearAnnouncement() {
+    if (announceTimer) {
+      clearTimeout(announceTimer);
+      announceTimer = null;
+    }
+    resultAnnouncement = '';
+  }
+
   async function performSearch() {
     if (!query.trim()) {
       results = [];
       isOpen = false;
+      clearAnnouncement();
       return;
     }
 
@@ -80,20 +92,22 @@
     await tick();
     searchMs = performance.now() - started;
     searchSeq += 1;
-    // Announced once per settled search (the 150ms debounce is the
-    // settle), not per keystroke (issue #19).
-    resultAnnouncement =
-      results.length === 0
-        ? 'No results'
-        : `${results.length} result${results.length === 1 ? '' : 's'}`;
+    // The RESULTS render per keystroke (issue #10 budgets input→results at
+    // 50ms and ranking takes single-digit ms — a debounce would be pure
+    // added latency). Only the aria-live ANNOUNCEMENT settles, so screen
+    // readers hear one count per pause, not one per keystroke (issue #19).
+    if (announceTimer) clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      announceTimer = null;
+      // "Results: 3" / "Torthaí: 3" — one shape for both locales and for
+      // zero; the label-first form sidesteps Irish numeral mutations.
+      resultAnnouncement = `${t(uiLocale, 'resultsCount')}: ${results.length}`;
+    }, 150);
   }
 
   function handleInput(e: Event) {
     query = (e.target as HTMLInputElement).value;
-    if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      performSearch();
-    }, 150);
+    performSearch();
   }
 
   let searchTracked = false;
@@ -123,6 +137,7 @@
         results = [];
         isOpen = false;
         activeIndex = -1;
+        clearAnnouncement();
       } else {
         inputEl?.blur();
       }
@@ -133,13 +148,8 @@
       e.preventDefault();
       moveHighlight(-1);
     } else if (e.key === 'Enter') {
-      // Flush a pending debounce first: Enter within 150ms of the last
-      // keystroke must act on THIS query's results, not the previous one's.
-      if (debounceTimer) {
-        clearTimeout(debounceTimer);
-        debounceTimer = null;
-        performSearch();
-      }
+      // Results render synchronously on input, so this is always the
+      // current query's list and a prior ArrowDown highlight survives.
       const entry = results[activeIndex];
       if (!entry) return;
       e.preventDefault();
@@ -200,19 +210,17 @@
     <input
       bind:this={inputEl}
       type="search"
-      placeholder={t(localeFromParam(page.params.lang), 'searchPlaceholder')}
-      aria-label="Search emojis"
+      placeholder={t(uiLocale, 'searchPlaceholder')}
+      aria-label={t(uiLocale, 'searchPlaceholder')}
       autocomplete="off"
       value={query}
       oninput={handleInput}
       onfocus={handleFocus}
       onblur={() => {
-        // A debounced performSearch landing after blur would fire a
-        // phantom 'search' event and re-arm searchTracked for a field
-        // nobody is typing in.
-        if (debounceTimer) {
-          clearTimeout(debounceTimer);
-          debounceTimer = null;
+        // Drop a pending announcement for a field nobody is reading.
+        if (announceTimer) {
+          clearTimeout(announceTimer);
+          announceTimer = null;
         }
         setSearchFocused(false);
         searchTracked = false;
@@ -245,7 +253,7 @@
       class="search-overlay"
       id="search-results-listbox"
       role="listbox"
-      aria-label="Search results"
+      aria-label={t(uiLocale, 'searchResultsLabel')}
     >
       {#each results as entry, i (entry.hexcode || entry.hexLower)}
         <a

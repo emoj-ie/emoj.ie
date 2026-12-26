@@ -128,7 +128,23 @@ export async function buildOgImages({ outDir, log = console.log } = {}) {
   await fsp.mkdir(outDir, { recursive: true });
   await fsp.mkdir(cacheDir, { recursive: true });
 
-  const versionSalt = [LAYOUT_VERSION, sharp.versions.sharp, sharp.versions.vips].join('|');
+  // The salt must cover everything that shapes the pixels: the manual
+  // layout version alone goes stale when the template code or the pinned
+  // font change, so hash this script's own source and the font assets too.
+  const selfBytes = await fsp.readFile(fileURLToPath(import.meta.url));
+  const assetFiles = (await fsp.readdir(assetsDir)).sort();
+  const assetHash = crypto.createHash('sha256');
+  assetHash.update(selfBytes);
+  for (const name of assetFiles) {
+    assetHash.update(name);
+    assetHash.update(await fsp.readFile(path.join(assetsDir, name)));
+  }
+  const versionSalt = [
+    LAYOUT_VERSION,
+    sharp.versions.sharp,
+    sharp.versions.vips,
+    assetHash.digest('hex'),
+  ].join('|');
   let rendered = 0;
   let cached = 0;
   let withoutArt = 0;
