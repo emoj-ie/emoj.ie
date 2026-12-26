@@ -31,6 +31,10 @@
 
   afterNavigate((navigation) => {
     if (navigation.type === 'enter') return;
+    // The server hook sets <html lang> only at render time; the language
+    // switcher navigates client-side, so screen readers would keep the old
+    // pronunciation rules without this (issue #22 review).
+    document.documentElement.lang = page.params?.lang === 'ga' ? 'ga' : 'en';
     const main = document.getElementById('main-content');
     if (main) {
       main.setAttribute('tabindex', '-1');

@@ -13,6 +13,10 @@ export type Locale = 'en' | 'ga';
 export interface Messages {
   siteTagline: string;
   searchPlaceholder: string;
+  searchLabel: string;
+  searchResultsLabel: string;
+  noResults: string;
+  resultsCount: string;
   skipToContent: string;
   breadcrumbHome: string;
   copy: string;
@@ -50,6 +54,10 @@ const messages = {
   en: {
     siteTagline: 'The fast, friendly emoji reference',
     searchPlaceholder: 'Search emojis...',
+    searchLabel: 'Search emojis',
+    searchResultsLabel: 'Search results',
+    noResults: 'No results',
+    resultsCount: 'Results',
     skipToContent: 'Skip To Main Content',
     breadcrumbHome: 'Home',
     copy: 'Copy',
@@ -83,6 +91,10 @@ const messages = {
   ga: {
     siteTagline: 'An tagairt emoji atá tapa agus cairdiúil',
     searchPlaceholder: 'Cuardaigh emojis...',
+    searchLabel: 'Cuardaigh emojis',
+    searchResultsLabel: 'Torthaí cuardaigh',
+    noResults: 'Gan torthaí',
+    resultsCount: 'Torthaí',
     skipToContent: 'Léim go dtí an príomhábhar',
     breadcrumbHome: 'Baile',
     copy: 'Cóipeáil',

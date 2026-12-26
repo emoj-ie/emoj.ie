@@ -63,20 +63,22 @@ function execCommandFallback(value: string): boolean {
  * (tone only affects the plain-emoji mode), update recents, show the toast.
  * Everything up to the clipboard call is synchronous.
  */
-export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): string {
+export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Promise<boolean> {
   const mode = getCopyMode();
   const toned = applySkinTone(entry.emoji, getSkinTone());
   const value = mode === 'emoji' ? toned : formatCopyValue(mode, { ...entry, emoji: toned });
+  // The write STARTS synchronously in the gesture (Safari rule); everything
+  // below observes its outcome. The KPI emits exactly once per CONFIRMED
+  // copy (#26/#69) — never for a write the browser refused.
   const written = writeClipboard(value);
-  // Analytics strictly after the clipboard write has been issued (#26).
-  track('copy', { format: mode, source, locale: currentLocale() });
-  written.then((ok) => {
+  return written.then((ok) => {
     if (ok) {
+      track('copy', { format: mode, source, locale: currentLocale() });
       addRecent(entry.hexLower);
       showToast(`Copied ${toned}!`);
     } else {
       showToast(`Couldn't copy — your browser blocked clipboard access`);
     }
+    return ok;
   });
-  return value;
 }

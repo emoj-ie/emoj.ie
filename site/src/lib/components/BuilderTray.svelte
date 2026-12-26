@@ -25,13 +25,13 @@
     const value = builder.items.join('');
     const count = builder.items.length;
     const written = writeClipboard(value);
-    // Analytics strictly after the clipboard write has been issued (#26).
-    track('builder-copy', { count: bucketCount(count) });
-    written.then((ok) =>
+    written.then((ok) => {
+      // KPI only on a confirmed copy (#26/#69).
+      if (ok) track('builder-copy', { count: bucketCount(count) });
       showToast(
         ok ? `Copied ${count} emoji! 🎉` : `Couldn't copy — your browser blocked clipboard access`
-      )
-    );
+      );
+    });
   }
 
   function focusItem(index: number) {

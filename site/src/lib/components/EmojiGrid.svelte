@@ -80,8 +80,10 @@
   function activateTile(item: EmojiItem) {
     if (builder.active) {
       addToBuilder(applySkinTone(item.emoji, getSkinTone()));
+      bounce(item.hexLower);
     } else {
-      // Copy — string built synchronously in the gesture.
+      // Copy — string built synchronously in the gesture; the bounce is
+      // success feedback, so it waits for the confirmed result.
       copyEmoji(
         {
           emoji: item.emoji,
@@ -89,9 +91,14 @@
           annotation: item.annotation,
         },
         'grid'
-      );
+      ).then((ok) => {
+        if (ok) bounce(item.hexLower);
+      });
     }
-    bouncingHex = item.hexLower;
+  }
+
+  function bounce(hexLower: string) {
+    bouncingHex = hexLower;
     setTimeout(() => {
       bouncingHex = '';
     }, 400);

@@ -124,12 +124,12 @@ with the script at the bottom of this file.
   self-promo — use the Saturday free-for-all thread if the mods bounce a
   standalone post.
 
-**r/gaeilge title:** `Gach emoji as Gaeilge — ainmneacha oifigiúla CLDR ar shuíomh amháin`
+**r/gaeilge title:** `Gach emoji inbhrabhsáilte as Gaeilge — ainmneacha oifigiúla CLDR ar ~78% acu`
 
-> Is mise a rinne é seo. Tá gach emoji — 2,232 acu — ar emoj.ie/ga/ lena
-> n-ainmneacha oifigiúla Gaeilge ó shonraí CLDR Unicode (an tacar céanna a
-> úsáideann Apple agus Google don Ghaeilge ar na gutháin). Brúigh ceann ar
-> bith le cóipeáil é.
+> Is mise a rinne é seo. Tá gach emoji — 2,232 acu — inbhrabhsáilte ar
+> emoj.ie/ga/, agus ainm oifigiúil Gaeilge ó shonraí CLDR Unicode ar ~78%
+> acu (an tacar céanna a úsáideann Apple agus Google don Ghaeilge ar na
+> gutháin). Brúigh ceann ar bith le cóipeáil é.
 >
 > Le bheith macánta faoi na foinsí: is ó CLDR na hainmneacha (clúdach
 > ~78%; ainmneacha Béarla fós ar an gcuid eile go dtí go líonfar an bhearna).
@@ -138,13 +138,14 @@ with the script at the bottom of this file.
 >
 > https://emoj.ie/ga/
 
-**r/ireland title:** `Every emoji with its official Irish name — emoj.ie (a .ie that does what it says)`
+**r/ireland title:** `Every emoji, browsable as Gaeilge — emoj.ie (a .ie that does what it says)`
 
 > Maker here. emoj.ie is a fast emoji copying site, and the bit this sub
-> might enjoy: every single emoji has its official Irish-language name from
-> Unicode's CLDR data — seamróg, croí dearg, féinín agus eile — at
-> emoj.ie/ga/. One tap copies. Feedback on the Irish very welcome; the
-> dataset has gaps we're honest about.
+> might enjoy: all 2,232 emoji are browsable as Gaeilge at emoj.ie/ga/,
+> and about 78% carry their official Irish-language name from Unicode's
+> CLDR data — seamróg, croí dearg, féinín agus eile (the rest keep their
+> English names until the gap closes). One tap copies. Feedback on the
+> Irish very welcome.
 
 - **Metric:** `/ga/` uniques (Plausible page filter).
 
@@ -159,9 +160,10 @@ with the script at the bottom of this file.
 > A chairde,
 >
 > Táim tar éis suíomh beag a thógáil a d'fhéadfadh a bheith úsáideach do
-> bhur bpobal: tá gach emoji (2,232 acu) le fáil ag emoj.ie/ga/ lena
-> ainm oifigiúil Gaeilge ó shonraí CLDR Unicode — seamróg ☘️, croí dearg
-> ❤️, féinín 🤳 agus eile. Cóipeáil le tapáil amháin, oibríonn sé as líne,
+> bhur bpobal: tá gach emoji (2,232 acu) le fáil ag emoj.ie/ga/, agus
+> ainm oifigiúil Gaeilge ó shonraí CLDR Unicode ar thart ar 78% acu —
+> seamróg ☘️, croí dearg ❤️, féinín 🤳 agus eile (ainmneacha Béarla ar an
+> gcuid eile go fóill). Cóipeáil le tapáil amháin, oibríonn sé as líne,
 > agus tá sé saor in aisce gan fógraí.
 >
 > Más fiú libh é a lua le bhur lucht leanúna, bheinn buíoch. Agus má tá
@@ -180,8 +182,9 @@ with the script at the bottom of this file.
   lurk, don't drive-by).
 - **Copy:** the r/sveltejs post, with this lead bolted on:
 
-> A `.ie` that earns the TLD: emoj.ie serves every emoji with its official
-> Irish name (full CLDR dataset — 2,371 Irish pages, prerendered). Built in
+> A `.ie` that earns the TLD: emoj.ie serves every emoji with an Irish
+> page (official CLDR Irish names for ~78% — 2,371 Irish pages,
+> prerendered). Built in
 > Dublin [adjust if untrue], static on GitHub Pages, CI-enforced Lighthouse
 > budget. Notes on how it's built below — feedback welcome on both the
 > engineering and the Gaeilge.

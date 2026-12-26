@@ -27,14 +27,16 @@
     return formatCopyValue(copyMode, { emoji: tonedEmoji, hexLower: hex, annotation });
   }
 
-  function handleCopy() {
+  async function handleCopy() {
     // Central copy service: synchronous clipboard write in the gesture,
-    // recents update, toast + aria-live announcement (issue #17).
-    copyEmoji({ emoji, hexLower: hex, annotation }, 'detail');
-    copied = true;
-    setTimeout(() => {
-      copied = false;
-    }, 1500);
+    // recents update, toast + aria-live announcement (issue #17). The
+    // "Copied!" badge must agree with the toast, so it waits for the result.
+    copied = await copyEmoji({ emoji, hexLower: hex, annotation }, 'detail');
+    if (copied) {
+      setTimeout(() => {
+        copied = false;
+      }, 1500);
+    }
   }
 
   function selectMode(mode: CopyMode) {

@@ -1,7 +1,13 @@
 <script lang="ts">
   import { writeClipboard } from '$lib/utils/copy';
+  import { track, currentLocale, type CopyFormat } from '$lib/analytics';
 
-  let { label, value, copyValue }: { label: string; value: string; copyValue?: string } = $props();
+  let {
+    label,
+    value,
+    copyValue,
+    format,
+  }: { label: string; value: string; copyValue?: string; format: CopyFormat } = $props();
 
   let copied = $state(false);
   let failed = $state(false);
@@ -10,6 +16,9 @@
     // Central copy service: synchronous-start write, honest result —
     // "Copied!" must not show over an unchanged clipboard.
     const ok = await writeClipboard(copyValue ?? value);
+    // These rows are copies too: same KPI, closed-set props, only on a
+    // confirmed write (#26/#69).
+    if (ok) track('copy', { format, source: 'detail', locale: currentLocale() });
     copied = ok;
     failed = !ok;
     setTimeout(() => {

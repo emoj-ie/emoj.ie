@@ -161,11 +161,11 @@
     <section class="detail-section" aria-labelledby="copy-formats-heading">
       <h2 id="copy-formats-heading">{t(loc, 'copySection')} {displayName}</h2>
       <div class="copy-format-list">
-        <CopyRow label="Emoji" value={emoji.emoji} />
-        <CopyRow label="Codepoints" value={codepoints} />
-        <CopyRow label="HTML entities" value={htmlEntities} />
+        <CopyRow label="Emoji" value={emoji.emoji} format="emoji" />
+        <CopyRow label="Codepoints" value={codepoints} format="unicode" />
+        <CopyRow label="HTML entities" value={htmlEntities} format="html" />
         {#each shortcodeRows as row (row.label)}
-          <CopyRow label={row.label} value={row.value} />
+          <CopyRow label={row.label} value={row.value} format="shortcode" />
         {/each}
       </div>
     </section>
@@ -178,7 +178,9 @@
           <dd>
             {t(loc, 'addedIn')}
             {#if emoji.emojiVersion}
-              <a class="hit-target" href="/new/{versionSlug(emoji.emojiVersion)}/"
+              <a
+                class="hit-target"
+                href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
                 >Emoji {emoji.emojiVersion}</a
               >{#if emoji.unicode}&nbsp;/ Unicode {emoji.unicode}{/if}
             {:else}
