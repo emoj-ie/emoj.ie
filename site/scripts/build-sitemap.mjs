@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pageHash, carryDates } from './sitemap-dates.mjs';
 
 const SITE_URL = 'https://emoj.ie';
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,24 +50,39 @@ const gaRoutes = allRoutes.filter((r) => r.startsWith('/ga/'));
 const emojiRoutes = allRoutes.filter((r) => r.startsWith('/emoji/'));
 const coreRoutes = allRoutes.filter((r) => !r.startsWith('/emoji/') && !r.startsWith('/ga/'));
 
-// lastmod = build date. Honest in this repo's deploy model: gh-pages is
-// published only by the release controller after content merges to main,
-// so every deploy follows a real content change. (Per-page dates would
-// require pretending template changes don't change pages — they do.)
-const LASTMOD = new Date().toISOString().slice(0, 10);
+// Per-page lastmod: a page's date advances only when its normalized HTML
+// content actually changed since the committed manifest (see
+// sitemap-dates.mjs). A repeat release or a sitemap-only change leaves
+// unchanged pages' dates alone.
+const manifestPath = path.join(siteDir, 'sitemap-dates.json');
+const prevDates = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  : {};
+const today = new Date().toISOString().slice(0, 10);
+const hashes = {};
+for (const r of allRoutes) {
+  hashes[r] = pageHash(fs.readFileSync(path.join(buildDir, r.slice(1), 'index.html'), 'utf8'));
+}
+const dates = carryDates(prevDates, hashes, today);
+// Persist so the next build can tell changed from unchanged. Committed
+// alongside content changes; in throwaway CI checkouts it is discarded.
+fs.writeFileSync(manifestPath, JSON.stringify(dates, null, 0) + '\n');
 
 function urlset(routes) {
   const urls = routes
-    .map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${LASTMOD}</lastmod></url>`)
+    .map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${dates[r].d}</lastmod></url>`)
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+// The index's lastmod is each child sitemap's newest page date — when its
+// newest content changed, not when the XML file was regenerated.
+const newest = (routes) => routes.reduce((m, r) => (dates[r].d > m ? dates[r].d : m), '');
 const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${newest(coreRoutes)}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc><lastmod>${newest(emojiRoutes)}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc><lastmod>${newest(gaRoutes)}</lastmod></sitemap>
 </sitemapindex>
 `;
 
