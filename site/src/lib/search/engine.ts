@@ -111,6 +111,10 @@ export interface QueryContext {
   phrase: string;
   primaryTokens: string[];
   weightedTokens: Map<string, number>;
+  /** Hyphen-joined n-grams (n=2..4) of consecutive query tokens, so
+   *  multi-word concept triggers stored as 'go-raibh-maith-agat' can
+   *  match the typed phrase. Checked against canon/concept sets only. */
+  phraseTokens: string[];
   emojiChars: string[];
   hexCandidates: string[];
 }
@@ -429,6 +433,14 @@ export function buildQueryContext(rawQuery = ''): QueryContext {
   const primaryTokens = queryTokens.filter((token) => token.length > 1 && !STOPWORDS.has(token));
   const weightedTokens = buildWeightedQueryTokens(query, primaryTokens);
   const phrase = primaryTokens.join(' ');
+  // Built from unfiltered tokens: stopword removal would break phrases
+  // like "go raibh maith agat".
+  const phraseTokens: string[] = [];
+  for (let n = 2; n <= Math.min(4, queryTokens.length); n += 1) {
+    for (let i = 0; i + n <= queryTokens.length; i += 1) {
+      phraseTokens.push(queryTokens.slice(i, i + n).join('-'));
+    }
+  }
 
   return {
     rawQuery,
@@ -436,6 +448,7 @@ export function buildQueryContext(rawQuery = ''): QueryContext {
     phrase,
     primaryTokens,
     weightedTokens,
+    phraseTokens,
     emojiChars: [...new Set(String(rawQuery).match(EMOJI_QUERY_RE) || [])],
     hexCandidates: extractHexCandidates(rawQuery),
   };
@@ -545,6 +558,17 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
 
     if (matched && primaryTokens.includes(token)) {
       directTokenMatches += 1;
+    }
+  }
+
+  // Multi-word concept triggers ('go-raibh-maith-agat'): matched against
+  // phrase n-grams only, outside the per-token math above so an unmatched
+  // n-gram never counts as a missing query token.
+  for (const phraseToken of queryContext.phraseTokens) {
+    if (index.canonTokens.has(phraseToken)) {
+      score += 260;
+    } else if (index.conceptTokens.has(phraseToken)) {
+      score += 43;
     }
   }
 
