@@ -8,6 +8,7 @@
   import { loadSearchData } from '$lib/search/index';
   import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
   import { copyEmoji } from '$lib/utils/copy';
+  import { track, currentLocale } from '$lib/analytics';
 
   let query = $state('');
   let results = $state<SearchEntry[]>([]);
@@ -53,6 +54,12 @@
     results = matched.slice(0, 20);
     activeIndex = results.length > 0 ? 0 : -1;
     isOpen = true;
+    if (!searchTracked) {
+      // Once per session of typing (#26): first result render after focus,
+      // never per keystroke. Re-arms when the field loses focus.
+      searchTracked = true;
+      track('search', { locale: currentLocale() });
+    }
     await tick();
     searchMs = performance.now() - started;
     searchSeq += 1;
@@ -71,6 +78,8 @@
       performSearch();
     }, 150);
   }
+
+  let searchTracked = false;
 
   async function handleFocus() {
     setSearchFocused(true);
@@ -115,11 +124,14 @@
       } else {
         // Copy in the active mode with the active tone — string built and
         // clipboard written synchronously in this gesture (Safari rule).
-        copyEmoji({
-          emoji: String(entry.emoji || ''),
-          hexLower: String(entry.hexLower || entry.hexcode || '').toLowerCase(),
-          annotation: String(entry.annotation || ''),
-        });
+        copyEmoji(
+          {
+            emoji: String(entry.emoji || ''),
+            hexLower: String(entry.hexLower || entry.hexcode || '').toLowerCase(),
+            annotation: String(entry.annotation || ''),
+          },
+          'search'
+        );
       }
     }
   }
@@ -170,7 +182,10 @@
       value={query}
       oninput={handleInput}
       onfocus={handleFocus}
-      onblur={() => setSearchFocused(false)}
+      onblur={() => {
+        setSearchFocused(false);
+        searchTracked = false;
+      }}
       onkeydown={handleKeydown}
       role="combobox"
       aria-expanded={isOpen && results.length > 0}

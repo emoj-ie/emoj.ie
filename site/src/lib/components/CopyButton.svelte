@@ -24,7 +24,7 @@
   function handleCopy() {
     // Central copy service: synchronous clipboard write in the gesture,
     // recents update, toast + aria-live announcement (issue #17).
-    copyEmoji({ emoji, hexLower: hex, annotation });
+    copyEmoji({ emoji, hexLower: hex, annotation }, 'detail');
     copied = true;
     setTimeout(() => {
       copied = false;

@@ -12,6 +12,7 @@
     closeBuilder,
   } from '$lib/state/builder.svelte';
   import { writeClipboard } from '$lib/utils/copy';
+  import { track, bucketCount } from '$lib/analytics';
   import { showToast } from '$lib/state/toast.svelte';
 
   const builder = builderState();
@@ -23,7 +24,10 @@
     // Safari rule: string built + write issued synchronously in the gesture.
     const value = builder.items.join('');
     const count = builder.items.length;
-    writeClipboard(value).then(() => showToast(`Copied ${count} emoji! 🎉`));
+    const written = writeClipboard(value);
+    // Analytics strictly after the clipboard write has been issued (#26).
+    track('builder-copy', { count: bucketCount(count) });
+    written.then(() => showToast(`Copied ${count} emoji! 🎉`));
   }
 
   function focusItem(index: number) {

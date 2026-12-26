@@ -16,7 +16,14 @@
   // keystroke doesn't pay for the fetch. Never blocks first paint.
   onMount(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
-    idle(() => warmUpSearchData(data.locale));
+    const schedule = () => idle(() => warmUpSearchData(data.locale));
+    // Strictly after the load event: first paint must never pay for the
+    // index (search-perf budget, issue #10).
+    if (document.readyState === 'complete') {
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
+    }
   });
 
   const ga = $derived(data.locale === 'ga');
@@ -71,8 +78,9 @@
 
   {#if data.locale === 'en'}
     <p class="collections-link-row">
-      Want a shortcut? Browse the <a href="/collections/">hand-picked collections</a> — from Party Time
-      to genuinely Irish Weather.
+      Want a shortcut? Browse the <a class="hit-target" href="/collections/"
+        >hand-picked collections</a
+      > — from Party Time to genuinely Irish Weather.
     </p>
   {/if}
 </main>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { toggleFavorite, isFavorite } from '$lib/state/favorites.svelte';
+  import { track, currentLocale } from '$lib/analytics';
 
   let { hex }: { hex: string } = $props();
 
@@ -8,6 +9,7 @@
   function handleToggle() {
     toggleFavorite(hex);
     favorited = isFavorite(hex);
+    if (favorited) track('favorite', { locale: currentLocale() });
   }
 </script>
 
@@ -15,7 +17,7 @@
   type="button"
   class="favorite-btn"
   class:active={favorited}
-  aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
+  aria-label={favorited ? 'Favorited — tap to remove' : 'Favorite — tap to save'}
   aria-pressed={favorited}
   onclick={handleToggle}
 >

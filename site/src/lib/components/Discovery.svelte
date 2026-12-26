@@ -3,6 +3,7 @@
   import type { SearchEntry } from '$lib/search/engine';
   import { pickEotd, dublinDateString, type EotdPick } from '$lib/discovery/eotd';
   import { copyEmoji } from '$lib/utils/copy';
+  import { track, currentLocale } from '$lib/analytics';
 
   // Both features hydrate from the search index (already SW-cached and
   // idle-warmed on home): deterministic EotD with zero extra requests,
@@ -14,14 +15,24 @@
   let surpriseKey = $state(0);
 
   $effect(() => {
-    loadSearchData()
-      .then((loaded) => {
-        entries = loaded;
-        eotd = pickEotd(loaded, dublinDateString());
-      })
-      .catch(() => {
-        // Discovery is decorative; the page works without it.
-      });
+    // Strictly after the load event: Discovery is decorative and must
+    // never make first paint pay for the search index (issue #10 budget).
+    const start = () => {
+      loadSearchData()
+        .then((loaded) => {
+          entries = loaded;
+          eotd = pickEotd(loaded, dublinDateString());
+        })
+        .catch(() => {
+          // Discovery is decorative; the page works without it.
+        });
+    };
+    if (document.readyState === 'complete') {
+      start();
+    } else {
+      window.addEventListener('load', start, { once: true });
+      return () => window.removeEventListener('load', start);
+    }
   });
 
   function toCopyable(entry: SearchEntry) {
@@ -33,6 +44,7 @@
   }
 
   function surpriseMe() {
+    track('surprise', { locale: currentLocale() });
     if (!entries || entries.length === 0) return;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const next = entries[Math.floor(Math.random() * entries.length)];
@@ -66,7 +78,7 @@
           <button
             type="button"
             class="copy-btn"
-            onclick={() => eotd && copyEmoji(toCopyable(eotd.entry))}
+            onclick={() => eotd && copyEmoji(toCopyable(eotd.entry), 'discovery')}
           >
             Copy {eotd.entry.emoji}
           </button>
@@ -95,7 +107,7 @@
             <button
               type="button"
               class="copy-btn"
-              onclick={() => surprise && copyEmoji(toCopyable(surprise))}
+              onclick={() => surprise && copyEmoji(toCopyable(surprise), 'discovery')}
             >
               Copy
             </button>

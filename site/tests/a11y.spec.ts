@@ -73,11 +73,19 @@ test.describe('accessibility tree semantics', () => {
 
   test('focus moves to main content on client-side navigation', async ({ page }) => {
     await page.goto('/');
-    const first = page.locator('.panel-card').first();
-    const href = await first.getAttribute('href');
-    await first.click();
-    await page.waitForURL(`**${href}`);
-    const focused = await page.evaluate(() => document.activeElement?.id);
-    expect(focused).toBe('main-content');
+    // The focus handoff only exists on CLIENT-side navigation; a click that
+    // lands before hydration does a full reload instead. Retry the journey
+    // until the router owns the click.
+    await expect
+      .poll(async () => {
+        await page.goto('/');
+        await page.waitForLoadState('networkidle');
+        const first = page.locator('.panel-card').first();
+        const href = await first.getAttribute('href');
+        await first.click();
+        await page.waitForURL(`**${href}`);
+        return page.evaluate(() => document.activeElement?.id);
+      })
+      .toBe('main-content');
   });
 });

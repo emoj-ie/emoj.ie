@@ -28,7 +28,7 @@ test.describe('journey A: / → type → ↓ → Enter copies', () => {
     await page.keyboard.press('Enter');
     expect(await readClipboard(page)).toBe('☘️');
     // Toast visible + aria-live region non-empty
-    const live = page.locator('[aria-live="polite"]');
+    const live = page.locator('.copy-toast-region');
     await expect(live).toContainText('Copied');
     // Recents strip on home now holds the shamrock
     await page.goto('/');
@@ -39,8 +39,13 @@ test.describe('journey A: / → type → ↓ → Enter copies', () => {
 test.describe('journey B: c on a detail page', () => {
   test('c copies the page emoji; unicode mode copies codepoints', async ({ page }) => {
     await page.goto('/emoji/fire/');
-    await page.keyboard.press('c');
-    expect(await readClipboard(page)).toBe('🔥');
+    // Retry until hydration has attached the global key handler.
+    await expect
+      .poll(async () => {
+        await page.keyboard.press('c');
+        return readClipboard(page);
+      })
+      .toBe('🔥');
 
     // Switch copy-mode to unicode via the mode selector
     await page.locator('.mode-toggle').click();
@@ -158,7 +163,7 @@ test.describe('detail page tab order (issue #19)', () => {
     // Header controls come before page content; the copy button appears
     // before the favorite button, which precedes the copy-format rows.
     const joined = order.join(' > ');
-    const copyIdx = order.findIndex((o) => o.includes('Copy grinning face'));
+    const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy grinning face'));
     const favIdx = order.findIndex((o) => o.includes('Favorite'));
     expect(copyIdx, joined).toBeGreaterThan(-1);
     expect(favIdx, joined).toBeGreaterThan(copyIdx);

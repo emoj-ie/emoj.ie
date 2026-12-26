@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
+  import { onMount } from 'svelte';
   import { afterNavigate, onNavigate } from '$app/navigation';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -9,6 +10,7 @@
   import { cycleTheme } from '$lib/state/theme.svelte';
   import { getPageEmoji } from '$lib/state/page-copy.svelte';
   import { copyEmoji } from '$lib/utils/copy';
+  import { track } from '$lib/analytics';
 
   let { children } = $props();
 
@@ -20,6 +22,13 @@
   // Keyboard/SR users must not lose focus on client-side navigation
   // (issue #19): move it to the main landmark on route change. SvelteKit
   // does not do this for us. Initial load keeps the browser's default.
+  onMount(() => {
+    // PWA install event (#26) — typed listener; svelte:window lacks the attr.
+    const onInstalled = () => track('install', {});
+    window.addEventListener('appinstalled', onInstalled);
+    return () => window.removeEventListener('appinstalled', onInstalled);
+  });
+
   afterNavigate((navigation) => {
     if (navigation.type === 'enter') return;
     const main = document.getElementById('main-content');
@@ -63,7 +72,7 @@
       cycleTheme();
     } else if (event.key === 'c') {
       const entry = getPageEmoji();
-      if (entry) copyEmoji(entry);
+      if (entry) copyEmoji(entry, 'detail');
     }
   }
 </script>

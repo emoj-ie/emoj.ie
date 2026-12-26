@@ -12,21 +12,24 @@ import { test, expect } from '@playwright/test';
  */
 
 test.describe('search performance', () => {
-  test('no search index request before interaction', async ({ page }) => {
-    const indexRequests: string[] = [];
-    page.on('request', (request) => {
-      // The service worker precaching the index (issue #11) is background
-      // work after install — only the PAGE must not fetch it before
-      // interaction, because that's what first paint would pay for.
-      if (request.serviceWorker()) return;
-      if (request.url().includes('search-index.json') || request.url().includes('home-data.json')) {
-        indexRequests.push(request.url());
-      }
+  test('no search index request before the load event', async ({ page }) => {
+    // The page may warm the index when idle, but never before the load
+    // event — first paint must not pay for the fetch. Asserted from the
+    // performance timeline so there is no race with test-side timing.
+    await page.goto('/', { waitUntil: 'load' });
+    const verdict = await page.evaluate(() => {
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+      const offenders = performance
+        .getEntriesByType('resource')
+        .filter((e) => e.name.includes('search-index.json') || e.name.includes('home-data.json'))
+        .filter((e) => e.startTime <= nav.loadEventStart)
+        .map(
+          (e) =>
+            `${e.name} @ ${Math.round(e.startTime)}ms (load @ ${Math.round(nav.loadEventStart)}ms)`
+        );
+      return offenders;
     });
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
-    // Before load completes and idle warm-up fires, nothing search-related
-    // may have been requested — first paint must not pay for the index.
-    expect(indexRequests).toEqual([]);
+    expect(verdict).toEqual([]);
   });
 
   test('first results after focus arrive within 1s', async ({ page }) => {

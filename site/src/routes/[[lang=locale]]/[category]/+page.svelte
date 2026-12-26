@@ -85,6 +85,39 @@
 
 <style>
   .sibling-nav {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .sibling-nav h2 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 0 0 0.5rem;
+  }
+
+  .sibling-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .sibling-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min, 56px);
+    padding: 0.45rem 1rem;
+    border: 2px solid var(--border-soft);
+    border-radius: 16px;
+    color: var(--text-body);
+    text-decoration: none;
+    background: var(--bg-elevated);
+  }
+
+  .sibling-nav a:hover,
+  .sibling-nav a:focus-visible {
+    border-color: var(--pop-mint, #3ec6a8);
   }
 </style>
