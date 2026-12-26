@@ -10,8 +10,8 @@ hosted minutes and still produce results outside the evidence chain.
 
 | Removed workflow | Replacement |
 | --- | --- |
-| `site-quality` (`pull_request`, `push: main`) — legacy root-site build, tests, links, a11y, Playwright, Lighthouse | `node utils/ci/run-local-ci.mjs`, run on project-controlled hardware against the exact head SHA. It validates the canonical production application (`astro-site`): build, Vitest, Playwright against the built `dist`, accessibility, screenshots. |
-| `deploy.yml` — hosted Astro build + `actions/deploy-pages` | The local release controller rebuilds the approved `main` SHA with the same command and publishes the resulting `astro-site/dist` (including `.nojekyll`) to the `gh-pages` branch. GitHub Pages serves the root of `gh-pages` and performs no build. |
+| `site-quality` (`pull_request`, `push: main`) — legacy root-site build, tests, links, a11y, Playwright, Lighthouse | `node utils/ci/run-local-ci.mjs`, run on project-controlled hardware against the exact head SHA. It validates the canonical production application (`site/`, SvelteKit): build, Vitest, Playwright against the built `site/build`, accessibility, screenshots. |
+| `deploy.yml` — hosted Astro build + `actions/deploy-pages` | The local release controller rebuilds the approved `main` SHA with the same command and publishes the resulting `site/build` (including `.nojekyll`) to the `gh-pages` branch. GitHub Pages serves the root of `gh-pages` and performs no build. |
 
 The legacy root-site suite was **removed rather than kept as a manual
 fallback**: it tested the pre-Astro root site, not the canonical production

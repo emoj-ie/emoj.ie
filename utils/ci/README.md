@@ -1,9 +1,9 @@
-# `ai-company/local-ci` — local validation of the canonical Astro application
+# `ai-company/local-ci` — local validation of the canonical application (`site/`)
 
 All build, test, browser, accessibility and screenshot work for this repository
 runs on project-controlled hardware. GitHub-hosted Actions perform none of it:
 `.github/workflows/` contains **no workflow files at all** — the legacy
-`site-quality` suite and the hosted Astro `deploy` workflow are both deleted
+`site-quality` suite and the hosted `deploy` workflow are both deleted
 (justification in `.github/workflows/README.md`), so the hosted-job budget is
 zero rather than "manual only".
 
@@ -62,8 +62,8 @@ on it, failing with the exact `install-deps` command when they are not.
 | `dependency-audit` | `npm audit --audit-level=high` in `site`. Any `critical`/`high` severity advisory fails the run; `moderate` and below only log a warning. An unparseable report, a registry error, missing or non-numeric severity counts, or an unexplained non-zero exit with zero critical/high advisories counted all fail the check — none of those states is read as "no advisories". |
 | `playwright-browsers` | The lockfile-pinned chromium is installed into the project-controlled browser cache by this run, and actually launches here — no dependence on a pre-existing user cache. |
 | `astro-build` | `npm run build` succeeds and produces HTML in `site/build`. The check name is historical: `hp-controller` requires it by this name, so renaming it would fail every release. |
-| `vitest` | The Astro app's unit suite passes, with >0 tests and 0 skips. Playwright specs (`tests/*.spec.ts`) are excluded here; they run below. |
-| `playwright-built-output` | `playwright.config.ts` is asserted to serve the built output (never `astro dev`), chromium is asserted to be installed, and the suite passes with >0 tests and 0 skips. |
+| `vitest` | The app's unit suite passes, with >0 tests and 0 skips. Playwright specs (`tests/*.spec.ts`) are excluded here; they run below. |
+| `playwright-built-output` | `playwright.config.ts` is asserted to serve the built output (never a dev server), chromium is asserted to be installed, and the suite passes with >0 tests and 0 skips. |
 | `accessibility` | `utils/ci/browser-evidence.mjs` loads pages from a static server over `dist` and asserts the rules listed below. |
 | `screenshots` | Desktop and mobile PNGs captured from that same built output. |
 | `evidence-manifest` | `manifest.json` written with SHA-256 hashes of every artifact. |

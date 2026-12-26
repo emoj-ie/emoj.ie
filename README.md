@@ -1,67 +1,41 @@
 # emoj.ie
-Website for emoj.ie
 
-## ✨ Features
+The fastest, friendliest emoji utility: search, copy, and explore every emoji — fully static, prerendered, no server.
 
-- 🔍 **Smart Search**: Instant search with live filtering
-- 🏷️ **Advanced Filtering**: Filter by emoji groups and subgroups (accessible via burger menu)
-- 🌙 **Dark Mode**: Toggle between light and dark themes with system preference detection
-- 🍔 **Burger Menu**: Collapsible menu for mobile and desktop with smooth animations
-- 📱 **Responsive Design**: Optimized for all devices and screen sizes
-- ♿ **Accessibility**: Full keyboard navigation and screen reader support
-- 💾 **Offline Support**: Service worker caching for offline use
-- 🎨 **Modern UI**: Sleek design with smooth animations and transitions
+## Repository layout
 
-## 🚀 Getting Started
+| Path | What it is |
+| --- | --- |
+| `site/` | **The application**: SvelteKit 2 + Svelte 5, `@sveltejs/adapter-static`, fully prerendered. |
+| `openmoji.json`, `grouped-openmoji.json` | Emoji dataset (OpenMoji 15.1) — input to the build. |
+| `assets/emoji/base/` | Committed OpenMoji SVGs served as `/assets/emoji/base/{HEX}.svg`. |
+| `data/` | CLDR-derived enrichment data (`emoji-enrichment.json`). |
+| `utils/openmoji-grouper.js`, `utils/data/` | Data-pipeline scripts: regroup the dataset, rebuild enrichment. |
+| `utils/ci/` | **Local CI and release tooling** — see `utils/ci/README.md`. No GitHub-hosted CI exists by policy (`.github/workflows/README.md`). |
+| `tests/` | Tests for the repo tooling itself (`npm test` at the root). The app's tests live in `site/tests` and `site/src/**/*.test.ts`. |
+| `docs/`, `.planning/` | Operating model, strategy and planning documents. |
+| `press-kit/` | Logo and brand assets. |
 
-The site is fully static and works immediately. Features include:
+The pre-SvelteKit site (vanilla-JS generator and the later Astro migration) was removed; it is fully recoverable at the git tag [`legacy-vanilla-site`](https://github.com/emoj-ie/emoj.ie/releases/tag/legacy-vanilla-site).
 
-- **Live Search**: Type to instantly filter emojis
-- **Category Filters**: Narrow down by emoji groups and subgroups
-- **Theme Toggle**: Click the moon/sun icon for dark/light mode
-- **Recent History**: Automatically tracks your recently used emojis
+## Getting started
 
-## 🏗️ Build Pipeline
+```bash
+cd site
+npm ci
+npm run dev        # dev server
+npm run build      # full static build into site/build (copies emoji assets, builds sitemaps)
+npm run preview    # serve the build with GitHub Pages semantics
+npm run test       # vitest unit suite
+npm run test:e2e   # Playwright against the built output
+npm run check      # svelte-check
+```
 
-Phase 1 introduced a deterministic generator with manifest-based sync and legacy redirects.
+Root conveniences: `npm run dev` / `npm run build` forward to `site/`; `npm run build:enrichment` rebuilds `data/emoji-enrichment.json`; `node utils/openmoji-grouper.js` rebuilds `grouped-openmoji.json` from `openmoji.json`.
 
-### Commands
+## CI and releases
 
-- `node utils/openmoji-grouper.js`
-  - Rebuilds `grouped-openmoji.json` from `openmoji.json`
-- `node utils/build/index.mjs --check`
-  - Renders and validates output in a temp build directory without syncing
-- `node utils/build/index.mjs`
-  - Full sync build: regenerates managed emoji routes, redirect stubs, and split sitemaps
-- `node utils/pages-maker.js`
-  - Compatibility alias to `node utils/build/index.mjs`
-
-### Generated Artifacts
-
-- `build-manifest.json`
-  - Source-aware, deterministic manifest of managed roots/files and build stats
-- `sitemap-core.xml`
-  - Home/about/group/subgroup index routes
-- `sitemap-emoji.xml`
-  - Indexable emoji detail routes
-- `sitemap.xml`
-  - Sitemap index referencing split sitemap files
-
-## 🎯 User Experience Highlights
-
-- **Smooth Animations**: Modern transitions and micro-interactions
-- **Touch Optimized**: Perfect mobile experience with touch gestures
-- **Keyboard Friendly**: Full keyboard navigation support
-- **High Contrast**: Excellent readability in both themes
-- **Performance**: Optimized for fast loading and smooth scrolling
-
-## 🛠️ Technical Features
-
-- **CSS Variables**: Modern theming system with CSS custom properties
-- **Progressive Enhancement**: Works without JavaScript
-- **Service Worker**: Offline functionality and caching
-- **Modern Fonts**: Inter font family for crisp readability
-- **Responsive Grid**: Flexible layouts that adapt to any screen size
+Nothing builds or deploys on GitHub-hosted runners — the hosted-job budget is zero, enforced by the `no-hosted-ci` check. Validation runs on project hardware via `node utils/ci/run-local-ci.mjs` and is published as the required `ai-company/local-ci` status; releases rebuild the approved `main` SHA and publish `site/build` to the `gh-pages` branch (`utils/ci/release-main.mjs`). Full contract: `utils/ci/README.md`.
 
 ## 📜 Licensing
 
