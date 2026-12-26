@@ -56,9 +56,10 @@
       {#each variants as variant (variant.hexLower)}
         <button
           type="button"
-          class="skin-tone-btn"
-          class:selected={currentTone === variant.hexLower}
-          class:copied={copiedHex === variant.hexLower}
+          class={['skin-tone-btn', {
+            selected: currentTone === variant.hexLower,
+            copied: copiedHex === variant.hexLower,
+          }]}
           aria-label={variant.annotation}
           title={variant.annotation}
           onclick={() => handlePick(variant)}

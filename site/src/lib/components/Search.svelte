@@ -219,8 +219,7 @@
       {#each results as entry, i (entry.hexcode || entry.hexLower)}
         <a
           href={getResultLink(entry)}
-          class="search-result"
-          class:active={i === activeIndex}
+          class={['search-result', { active: i === activeIndex }]}
           role="option"
           aria-selected={i === activeIndex}
           id="search-option-{i}"

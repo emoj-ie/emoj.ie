@@ -4,19 +4,19 @@
 
   let { hex }: { hex: string } = $props();
 
-  let favorited = $state(isFavorite(hex));
+  // Derived from the reactive favorites store so the button stays correct
+  // when the component is reused across client-side navigations.
+  const favorited = $derived(isFavorite(hex));
 
   function handleToggle() {
     toggleFavorite(hex);
-    favorited = isFavorite(hex);
-    if (favorited) track('favorite', { locale: currentLocale() });
+    if (isFavorite(hex)) track('favorite', { locale: currentLocale() });
   }
 </script>
 
 <button
   type="button"
-  class="favorite-btn"
-  class:active={favorited}
+  class={['favorite-btn', { active: favorited }]}
   aria-label={favorited ? 'Favorited — tap to remove' : 'Favorite — tap to save'}
   aria-pressed={favorited}
   onclick={handleToggle}

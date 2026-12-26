@@ -104,12 +104,11 @@
   }
 </script>
 
-<div class="panel-grid" class:builder-mode={builder.active} bind:this={gridEl}>
+<div class={['panel-grid', { 'builder-mode': builder.active }]} bind:this={gridEl}>
   {#each emojis as item, index (item.hexLower)}
     <a
       href={item.detailRoute}
-      class="panel-card"
-      class:copy-bounce={bouncingHex === item.hexLower}
+      class={['panel-card', { 'copy-bounce': bouncingHex === item.hexLower }]}
       title={item.annotation}
       aria-label="{item.annotation} — {builder.active ? 'add to tray' : 'copy'}"
       style="--stagger-index: {Math.min(index, 12)}"
