@@ -1,0 +1,79 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+/**
+ * Full axe-core pass (issue #19): zero serious or critical violations on
+ * every listed page, in both color themes. This goes beyond the baseline
+ * rule set asserted by utils/ci/browser-evidence.mjs (`accessibility`
+ * check) and must not be merged into or weakened toward it.
+ */
+
+const PAGES = [
+  '/',
+  '/smileys-emotion/',
+  '/smileys-emotion/face-smiling/',
+  '/emoji/grinning-face/',
+  '/new/',
+  '/definitely-not-a-page/', // 404 surface
+];
+
+for (const theme of ['light', 'dark'] as const) {
+  test.describe(`axe — ${theme} theme`, () => {
+    test.use({ colorScheme: theme });
+
+    for (const route of PAGES) {
+      test(`${route} has zero serious/critical violations`, async ({ page }) => {
+        await page.goto(route);
+        const results = await new AxeBuilder({ page }).analyze();
+        const bad = results.violations.filter((v) =>
+          ['serious', 'critical'].includes(v.impact ?? '')
+        );
+        expect(
+          bad.map((v) => `${v.impact}: ${v.id} — ${v.nodes.length} nodes`).join('\n'),
+          bad.map((v) => `${v.id}: ${v.nodes[0]?.html?.slice(0, 120)}`).join('\n')
+        ).toBe('');
+      });
+    }
+  });
+}
+
+test.describe('accessibility tree semantics', () => {
+  test('grid tile exposes "{name} — copy" as a link with hidden image', async ({ page }) => {
+    await page.goto('/smileys-emotion/face-smiling/');
+    const tile = page.locator('.panel-card').first();
+    await expect(tile).toHaveAttribute('aria-label', 'grinning face — copy');
+    await expect(tile.locator('img')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('detail hero exposes role img with the tts name', async ({ page }) => {
+    await page.goto('/emoji/grinning-face/');
+    const hero = page.locator('.detail-native-emoji');
+    await expect(hero).toHaveAttribute('role', 'img');
+    await expect(hero).toHaveAttribute('aria-label', 'grinning face');
+  });
+
+  test('exactly one copy-feedback live region exists', async ({ page }) => {
+    await page.goto('/smileys-emotion/face-smiling/');
+    await expect(page.locator('.copy-toast-region[aria-live="polite"]')).toHaveCount(1);
+  });
+
+  test('search announces result count politely on settle', async ({ page }) => {
+    await page.goto('/');
+    const input = page.locator('.search-island input[type="search"]');
+    await input.click();
+    await input.pressSequentially('cat');
+    await expect(page.locator('.search-island .sr-only[aria-live="polite"]')).toContainText(
+      /\d+ results?/
+    );
+  });
+
+  test('focus moves to main content on client-side navigation', async ({ page }) => {
+    await page.goto('/');
+    const first = page.locator('.panel-card').first();
+    const href = await first.getAttribute('href');
+    await first.click();
+    await page.waitForURL(`**${href}`);
+    const focused = await page.evaluate(() => document.activeElement?.id);
+    expect(focused).toBe('main-content');
+  });
+});

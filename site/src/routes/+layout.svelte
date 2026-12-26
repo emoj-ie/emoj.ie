@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
-  import { onNavigate } from '$app/navigation';
+  import { afterNavigate, onNavigate } from '$app/navigation';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import CopyToast from '$lib/components/CopyToast.svelte';
@@ -15,6 +15,18 @@
   // targets these as ancestor selectors, so a wrapper div works in place of
   // the old body class.
   const bodyClass = $derived(page.data?.bodyClass ?? '');
+
+  // Keyboard/SR users must not lose focus on client-side navigation
+  // (issue #19): move it to the main landmark on route change. SvelteKit
+  // does not do this for us. Initial load keeps the browser's default.
+  afterNavigate((navigation) => {
+    if (navigation.type === 'enter') return;
+    const main = document.getElementById('main-content');
+    if (main) {
+      main.setAttribute('tabindex', '-1');
+      main.focus();
+    }
+  });
 
   // Soft cross-fade between internal pages via the View Transitions API
   // (issue #17). Feature-detected; skipped under reduced motion.

@@ -9,7 +9,7 @@
  * any previously visited page (runtime cache-on-visit). NOT a goal:
  * precaching ~2,000 detail pages or 4,000+ SVGs.
  *
- * Cache invalidation: `version` from $service-worker changes on every build,
+ * Cache invalidation: `version` from $app/env changes on every build,
  * which renames the caches; activate deletes the old ones. Deploying a
  * change therefore wins within one navigation (navigations are
  * network-first) — no manual kill switch needed.
@@ -19,7 +19,10 @@
 // would filter out anyway. The static files we precache are named here; if
 // one is renamed, cache.addAll rejects and the install fails loudly in the
 // offline Playwright spec.
-import { build, version } from '$service-worker';
+// Kit 3: `$service-worker` is gone; its pieces live in $app/manifest
+// (immutable asset URLs) and $app/env (build version).
+import { immutable as build } from '$app/manifest';
+import { version } from '$app/env';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
@@ -29,7 +32,8 @@ const CACHE_NAME = `${CACHE_PREFIX}${version}`;
 // App shell: the built JS/CSS graph plus hand-picked static files. Emoji
 // SVGs stay cache-on-visit.
 const shell = [
-  ...build,
+  // $app/manifest's `immutable` is Array<{ path }> with base-relative paths.
+  ...build.map((entry) => `/${entry.path}`),
   '/site.webmanifest',
   '/favicon.svg',
   '/favicon.ico',

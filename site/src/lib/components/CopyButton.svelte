@@ -64,7 +64,7 @@
       class="copy-btn"
       class:copied
       onclick={handleCopy}
-      aria-label="Copy {annotation} as {copyMode}"
+      aria-label="Click to copy {annotation} as {copyMode}"
     >
       {#if copied}
         <span class="copy-feedback">Copied!</span>
@@ -78,11 +78,11 @@
       type="button"
       class="mode-toggle"
       onclick={toggleModeSelector}
-      aria-label="Change copy format (current: {copyMode})"
+      aria-label="{modeLabel(copyMode)} — change copy format"
       aria-expanded={showModeSelector}
     >
       <span class="mode-current">{modeLabel(copyMode)}</span>
-      <span class="mode-arrow" aria-hidden="true">{showModeSelector ? '\u25B2' : '\u25BC'}</span>
+      <span class="mode-arrow" class:open={showModeSelector}></span>
     </button>
   </div>
 
@@ -162,6 +162,17 @@
     font-weight: 600;
     color: var(--color-success, #16a34a);
     font-size: 0.95rem;
+  }
+
+  .mode-arrow::before {
+    content: '\25BC';
+    display: inline-block;
+    font-size: 0.7em;
+    transition: transform 0.15s ease;
+  }
+
+  .mode-arrow.open::before {
+    transform: rotate(180deg);
   }
 
   .mode-toggle {

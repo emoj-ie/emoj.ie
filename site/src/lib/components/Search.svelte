@@ -20,6 +20,7 @@
   let containerEl: HTMLDivElement | undefined = $state();
   // Roving result highlight for ↓/↑/Enter (issue #17).
   let activeIndex = $state(-1);
+  let resultAnnouncement = $state('');
 
   async function ensureDataLoaded() {
     if (dataLoaded) return;
@@ -51,6 +52,12 @@
     await tick();
     searchMs = performance.now() - started;
     searchSeq += 1;
+    // Announced once per settled search (the 150ms debounce is the
+    // settle), not per keystroke (issue #19).
+    resultAnnouncement =
+      results.length === 0
+        ? 'No results'
+        : `${results.length} result${results.length === 1 ? '' : 's'}`;
   }
 
   function handleInput(e: Event) {
@@ -147,6 +154,7 @@
   data-search-seq={searchSeq}
   data-search-count={results.length}
 >
+  <span class="sr-only" aria-live="polite">{resultAnnouncement}</span>
   <div class="header-search" role="search">
     <input
       bind:this={inputEl}
@@ -215,6 +223,15 @@
 </div>
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   .search-island {
     position: relative;
     flex: 1;

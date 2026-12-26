@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Explicit entries: subgroup pages under component/extras-* are not
 // crawl-reachable from the home page.
@@ -15,7 +15,7 @@ export const entries: EntryGenerator = async () => {
   return params;
 };
 
-export async function load({ params }) {
+export const load: PageServerLoad = async ({ params }) => {
   const model = await loadEmojiModel();
   const category = model.categories.find((c) => c.key === params.category);
   const sg = category?.subgroups.find((s) => s.key === params.subgroup);
@@ -50,4 +50,4 @@ export async function load({ params }) {
     gridEmojis,
     bodyClass: 'page-subgroup',
   };
-}
+};

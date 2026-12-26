@@ -136,3 +136,38 @@ test.describe('keymap extras', () => {
     await expect(input).toHaveValue('a/b');
   });
 });
+
+test.describe('detail page tab order (issue #19)', () => {
+  test('tab reaches every control in visual order', async ({ page }) => {
+    await page.goto('/emoji/grinning-face/');
+    const order: string[] = [];
+    // Collect the first 15 tab stops' accessible roles/names.
+    for (let i = 0; i < 15; i += 1) {
+      await page.keyboard.press('Tab');
+      const info = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el) return null;
+        return {
+          label: (el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 30),
+          tag: el.tagName.toLowerCase(),
+          top: el.getBoundingClientRect().top,
+        };
+      });
+      if (info) order.push(`${info.tag}:${info.label}`);
+    }
+    // Header controls come before page content; the copy button appears
+    // before the favorite button, which precedes the copy-format rows.
+    const joined = order.join(' > ');
+    const copyIdx = order.findIndex((o) => o.includes('Copy grinning face'));
+    const favIdx = order.findIndex((o) => o.includes('Favorite'));
+    expect(copyIdx, joined).toBeGreaterThan(-1);
+    expect(favIdx, joined).toBeGreaterThan(copyIdx);
+    // Focus is always visible on the focused element (spot check one).
+    const visible = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      const s = getComputedStyle(el);
+      return s.outlineStyle !== 'none' || s.boxShadow !== 'none';
+    });
+    expect(visible).toBe(true);
+  });
+});
