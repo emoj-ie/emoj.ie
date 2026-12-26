@@ -318,6 +318,7 @@ const REQUIRED_CHECKS = [
   'no-hosted-ci',
   'node-version-pin',
   'dependency-install',
+  'data-validate',
   'dependency-audit',
   'playwright-browsers',
   'astro-build',
@@ -622,6 +623,28 @@ async function main() {
         throw new Error(`npm ci failed in site (exit ${result.code}${result.timedOut ? ', timed out' : ''})`);
       }
       return { command: 'npm ci', cwd: 'site', durationMs: result.durationMs };
+    });
+
+    // 5b — committed emoji dataset is structurally valid ----------------------
+    // Offline by design (clean checkouts must validate without reaching any
+    // upstream): the full rebuild-and-byte-diff (`npm run data:verify`) is a
+    // developer command for when inputs or pipeline code change.
+    await runState.check('data-validate', async () => {
+      const script = path.join(appDir, 'data-pipeline', 'validate.mjs');
+      if (!fs.existsSync(script)) {
+        throw new Error('site/data-pipeline/validate.mjs missing — required check unavailable');
+      }
+      const result = await run(process.execPath, [script], {
+        cwd: appDir,
+        env: { CI: '1' },
+        timeout: TIMEOUTS.vitest,
+        logFile: logFileFor('data-validate'),
+        label: 'data-validate',
+      });
+      if (result.code !== 0) {
+        throw new Error(`committed emoji dataset failed validation (exit ${result.code}) — see logs/data-validate.log`);
+      }
+      return { command: 'node data-pipeline/validate.mjs', cwd: 'site', durationMs: result.durationMs };
     });
 
     // 6 — npm audit gate: fail on high/critical, warn on moderate ------------

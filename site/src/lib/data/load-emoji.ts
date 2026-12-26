@@ -1,16 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { EmojiEntry, Category, Subgroup, EmojiModel } from './types';
-import {
-  slugify,
-  normalizeHex,
-  ensureTrailingSlash,
-  toBaseAnnotationKey,
-  isLikelyVariantAnnotation,
-  buildSlugMap,
-} from './slug';
+import { ensureTrailingSlash } from './slug';
 
-const SITE_URL = 'https://emoj.ie';
 const CDN_TEMPLATE = 'https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/{HEX}.svg';
 const LOCAL_TEMPLATE = '/assets/emoji/base/{HEX}.svg';
 
@@ -31,75 +23,47 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
 
 const NOINDEX_GROUPS = new Set(['component']);
 
+/** One record of the committed canonical dataset — see SCHEMA.md. */
+interface CanonicalRecord {
+  hexcode: string;
+  emoji: string;
+  annotation: string;
+  slug: string;
+  group: string;
+  subgroup: string;
+  order: number | null;
+  keywords: string[];
+  tags: string[];
+  openmojiTags: string[];
+  tts: string;
+  unicodeVersion: string;
+  emojiVersion: string;
+  shortcodes: { github: string[]; slack: string[]; discord: string[] };
+  isVariant: boolean;
+  baseHex?: string;
+  skintoneVariants?: string[];
+  related: string[];
+}
+
 function compareKeys(a: string, b: string): number {
   return a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true });
 }
 
-function removeVariationSelectorsHex(hex = ''): string {
-  return String(hex)
-    .split('-')
-    .filter((part) => part && part !== 'fe0f')
-    .join('-');
-}
+const isRightFacingVariant = (annotation: string) => /\bfacing right\b/i.test(annotation);
+const isGenderVariant = (annotation: string) => /^(man|woman)\b/i.test(annotation);
 
-function toAnnotationLookupKey(group: string, subgroup: string, annotation: string): string {
-  return `${group}::${subgroup}::${toBaseAnnotationKey(annotation)}`;
-}
-
-function isSkinToneVariant(emoji: any): boolean {
-  // An emoji is a skin tone variant only if it has an actual skin tone applied.
-  // skintone_combination indicates the emoji SUPPORTS skin tones, not that it IS one.
-  // The base emoji has skintone: "" (no tone) and skintone_combination: "single" (supports tones).
-  if (emoji.skintone && String(emoji.skintone).trim()) {
-    return true;
-  }
-  if (emoji.skintone_base_hexcode) {
-    return normalizeHex(emoji.skintone_base_hexcode) !== normalizeHex(emoji.hexcode);
-  }
-  return false;
-}
-
-function isRightFacingVariant(emoji: any): boolean {
-  return /\bfacing right\b/i.test(String(emoji.annotation || ''));
-}
-
-function isGenderVariant(emoji: any): boolean {
-  return /^(man|woman)\b/i.test(String(emoji.annotation || ''));
-}
-
-function chooseBaseCandidate(candidates: any[]): any | null {
-  if (candidates.length === 0) {
-    return null;
-  }
-
-  const nonVariant = candidates.find(
-    (candidate: any) => !isLikelyVariantAnnotation(candidate.annotation)
-  );
-  if (nonVariant) {
-    return nonVariant;
-  }
-
-  return [...candidates].sort((a, b) => a.hexLower.length - b.hexLower.length)[0];
-}
-
-async function readJsonIfExists(filePath: string): Promise<any | null> {
-  try {
-    return JSON.parse(await fs.readFile(filePath, 'utf8'));
-  } catch {
-    return null;
-  }
-}
-
+/** Repo root = the directory holding the emoji SVG assets. Works whether the
+ *  process runs from site/ (vite build, vitest) or from the repo root. */
 async function findRepoRoot(startDir: string): Promise<string> {
   let dir = path.resolve(startDir);
   for (;;) {
     try {
-      await fs.access(path.join(dir, 'grouped-openmoji.json'));
+      await fs.access(path.join(dir, 'assets', 'emoji', 'base'));
       return dir;
     } catch {
       const parent = path.dirname(dir);
       if (parent === dir) {
-        throw new Error(`Could not locate grouped-openmoji.json walking up from ${startDir}`);
+        throw new Error(`Could not locate assets/emoji/base walking up from ${startDir}`);
       }
       dir = parent;
     }
@@ -114,13 +78,16 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
     return cachedModel;
   }
 
-  // Find the repo root by walking up from cwd until grouped-openmoji.json
-  // appears. Works whether the process runs from site/ (vite build, vitest)
-  // or from the repo root.
   const repoRoot = await findRepoRoot(process.cwd());
-
-  const groupedDataPath = path.join(repoRoot, 'grouped-openmoji.json');
-  const enrichmentPath = path.join(repoRoot, 'data', 'emoji-enrichment.json');
+  const generatedPath = path.join(
+    repoRoot,
+    'site',
+    'src',
+    'lib',
+    'data',
+    'generated',
+    'emoji.json'
+  );
 
   // The local SVG set (assets/emoji/base) does not cover every emoji, so
   // useLocalAsset must reflect actual file presence — anything else 404s.
@@ -133,189 +100,112 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
     // No local assets available: everything uses the CDN.
   }
 
-  const grouped = JSON.parse(await fs.readFile(groupedDataPath, 'utf8'));
-  const enrichmentPayload = await readJsonIfExists(enrichmentPath);
-  const enrichmentEntries = enrichmentPayload?.entries || {};
+  const records: CanonicalRecord[] = JSON.parse(await fs.readFile(generatedPath, 'utf8'));
 
-  const groupEntries: [string, any][] = Object.entries(grouped).sort(([a], [b]) =>
-    compareKeys(a, b)
-  );
-
-  const emojiEntries: EmojiEntry[] = [];
-  const annotationLookup = new Map<string, any[]>();
-
-  for (const [groupKey, subgroupObject] of groupEntries) {
-    const subgroupEntries: [string, any[]][] = Object.entries(
-      subgroupObject as Record<string, any[]>
-    ).sort(([a], [b]) => compareKeys(a, b));
-
-    for (const [subgroupKey, emojis] of subgroupEntries) {
-      for (const emoji of emojis) {
-        const slug = slugify(emoji.annotation || emoji.hexcode);
-        const hexLower = normalizeHex(emoji.hexcode);
-        const compactHex = removeVariationSelectorsHex(hexLower);
-        const enrichmentEntry = enrichmentEntries[hexLower] || enrichmentEntries[compactHex] || {};
-
-        const tagsRaw = emoji.tags;
-        const tags: string[] =
-          typeof tagsRaw === 'string'
-            ? tagsRaw
-                .split(',')
-                .map((t: string) => t.trim())
-                .filter(Boolean)
-            : Array.isArray(tagsRaw)
-              ? tagsRaw
-              : [];
-
-        const openmojiTagsRaw = emoji.openmoji_tags;
-        const openmoji_tags: string[] =
-          typeof openmojiTagsRaw === 'string'
-            ? openmojiTagsRaw
-                .split(',')
-                .map((t: string) => t.trim())
-                .filter(Boolean)
-            : Array.isArray(openmojiTagsRaw)
-              ? openmojiTagsRaw
-              : [];
-
-        const entry: EmojiEntry = {
-          annotation: emoji.annotation || '',
-          emoji: emoji.emoji || '',
-          hexcode: emoji.hexcode || '',
-          hexLower,
-          group: groupKey,
-          subgroup: subgroupKey,
-          slug,
-          pageSlug: '', // Set after slug map is built
-          detailRoute: '', // Set after slug map is built
-          isSkinToneVariant: false,
-          isRightFacingVariant: false,
-          isGenderVariant: false,
-          isVariant: false,
-          baseHex: hexLower,
-          noindex: false,
-          indexable: false,
-          assetHex: hexLower.toUpperCase(),
-          localAssetPath: LOCAL_TEMPLATE.replace('{HEX}', hexLower.toUpperCase()),
-          cdnAssetPath: CDN_TEMPLATE.replace('{HEX}', hexLower.toUpperCase()),
-          useLocalAsset: false,
-          cldrShortName: String(enrichmentEntry.cldrShortName || '').trim(),
-          cldrKeywords: Array.isArray(enrichmentEntry.cldrKeywords)
-            ? enrichmentEntry.cldrKeywords
-                .map((keyword: string) => String(keyword || '').trim())
-                .filter(Boolean)
-            : [],
-          tags,
-          openmoji_tags,
-          skintone: emoji.skintone || undefined,
-          skintone_combination: emoji.skintone_combination || undefined,
-          skintone_base_hexcode: emoji.skintone_base_hexcode || undefined,
-          unicode: emoji.unicode || undefined,
-        };
-
-        emojiEntries.push(entry);
-
-        const lookupKey = toAnnotationLookupKey(groupKey, subgroupKey, emoji.annotation || '');
-        if (!annotationLookup.has(lookupKey)) {
-          annotationLookup.set(lookupKey, []);
-        }
-        annotationLookup.get(lookupKey)!.push(entry);
-      }
+  // Base records know their skin-tone variants; invert that so each variant
+  // record can be classified without re-deriving tone data.
+  const skintoneVariantHexes = new Set<string>();
+  for (const record of records) {
+    for (const tone of record.skintoneVariants || []) {
+      skintoneVariantHexes.add(tone);
     }
   }
 
-  // Classify variants
-  for (const entry of emojiEntries) {
-    entry.isSkinToneVariant = isSkinToneVariant(entry);
-    entry.isRightFacingVariant = isRightFacingVariant(entry);
-    entry.isGenderVariant = isGenderVariant(entry);
+  const emojiEntries: EmojiEntry[] = records.map((record) => {
+    const hexLower = record.hexcode.toLowerCase();
+    const assetHex = record.hexcode;
+    const isSkinTone = skintoneVariantHexes.has(record.hexcode);
+    const groupNoindex = NOINDEX_GROUPS.has(record.group);
+    const noindex = groupNoindex || record.isVariant;
 
-    let baseHex = '';
+    return {
+      annotation: record.annotation,
+      emoji: record.emoji,
+      hexcode: record.hexcode,
+      hexLower,
+      group: record.group,
+      subgroup: record.subgroup,
+      slug: record.slug,
+      pageSlug: record.slug,
+      detailRoute: `/emoji/${record.slug}/`,
+      isSkinToneVariant: isSkinTone,
+      isRightFacingVariant: isRightFacingVariant(record.annotation),
+      isGenderVariant: isGenderVariant(record.annotation),
+      isVariant: record.isVariant,
+      baseHex: (record.baseHex || record.hexcode).toLowerCase(),
+      noindex,
+      indexable: !noindex && !record.isVariant,
+      assetHex,
+      localAssetPath: LOCAL_TEMPLATE.replace('{HEX}', assetHex),
+      cdnAssetPath: CDN_TEMPLATE.replace('{HEX}', assetHex),
+      useLocalAsset: localAssetFiles.has(`${assetHex}.svg`),
+      cldrShortName: record.tts,
+      cldrKeywords: record.keywords,
+      tags: record.tags,
+      openmoji_tags: record.openmojiTags,
+      unicode: record.unicodeVersion || undefined,
+      emojiVersion: record.emojiVersion || undefined,
+      shortcodes: record.shortcodes,
+      related: record.related,
+      skintoneVariants: record.skintoneVariants,
+    };
+  });
 
-    if (entry.isSkinToneVariant && entry.skintone_base_hexcode) {
-      baseHex = normalizeHex(entry.skintone_base_hexcode);
-    }
-
-    if (!baseHex && (entry.isRightFacingVariant || entry.isGenderVariant)) {
-      const baseKey = toAnnotationLookupKey(entry.group, entry.subgroup, entry.annotation || '');
-      const candidates = (annotationLookup.get(baseKey) || []).filter(
-        (candidate: any) => candidate.hexLower !== entry.hexLower
-      );
-      const baseCandidate = chooseBaseCandidate(candidates);
-      if (baseCandidate) {
-        baseHex = baseCandidate.hexLower;
-      }
-    }
-
-    if (!baseHex) {
-      baseHex = entry.hexLower;
-    }
-
-    entry.baseHex = baseHex;
-    entry.isVariant =
-      baseHex !== entry.hexLower ||
-      entry.isSkinToneVariant ||
-      entry.isRightFacingVariant ||
-      entry.isGenderVariant;
-  }
-
-  // Set noindex and indexable
-  for (const entry of emojiEntries) {
-    const groupNoindex = NOINDEX_GROUPS.has(entry.group);
-    const variantNoindex = entry.isVariant;
-    entry.noindex = groupNoindex || variantNoindex;
-    entry.indexable = !entry.noindex && !entry.isVariant;
-    entry.useLocalAsset = localAssetFiles.has(`${entry.assetHex}.svg`);
-  }
-
-  // Build slug map and set pageSlug / detailRoute
-  const slugMap = buildSlugMap(emojiEntries);
-  for (const entry of emojiEntries) {
-    const pageSlug = slugMap.get(entry.hexLower) || entry.slug;
-    entry.pageSlug = pageSlug;
-    entry.detailRoute = `/emoji/${pageSlug}/`;
-  }
+  // Display order: groups and subgroups alphabetical, emojis by OpenMoji
+  // order within a subgroup (ties and missing order fall back to hexcode).
+  const orderByHex = new Map(records.map((r) => [r.hexcode, r.order]));
+  emojiEntries.sort((a, b) => {
+    const groupCmp = compareKeys(a.group, b.group);
+    if (groupCmp !== 0) return groupCmp;
+    const subCmp = compareKeys(a.subgroup, b.subgroup);
+    if (subCmp !== 0) return subCmp;
+    const ao = orderByHex.get(a.hexcode);
+    const bo = orderByHex.get(b.hexcode);
+    if (ao != null && bo != null && ao !== bo) return ao - bo;
+    if (ao != null && bo == null) return -1;
+    if (ao == null && bo != null) return 1;
+    return compareKeys(a.hexcode, b.hexcode);
+  });
 
   // Build groups and categories
   const subgroupEntryLookup = new Map<string, EmojiEntry[]>();
+  const groupSubgroups = new Map<string, Set<string>>();
   for (const entry of emojiEntries) {
     const key = `${entry.group}::${entry.subgroup}`;
     if (!subgroupEntryLookup.has(key)) {
       subgroupEntryLookup.set(key, []);
     }
     subgroupEntryLookup.get(key)!.push(entry);
+    if (!groupSubgroups.has(entry.group)) {
+      groupSubgroups.set(entry.group, new Set());
+    }
+    groupSubgroups.get(entry.group)!.add(entry.subgroup);
   }
 
-  const groups: Category[] = [];
-  for (const [groupKey, subgroupObject] of groupEntries) {
+  const groups: Category[] = [...groupSubgroups.keys()].sort(compareKeys).map((groupKey) => {
     const groupRoute = ensureTrailingSlash(groupKey);
     const groupNoindex = NOINDEX_GROUPS.has(groupKey);
 
-    const subgroupItems: Subgroup[] = Object.entries(subgroupObject as Record<string, any[]>)
-      .sort(([a], [b]) => compareKeys(a, b))
-      .map(([subgroupKey]) => {
-        const subgroupRoute = ensureTrailingSlash(`${groupKey}/${subgroupKey}`);
-        const subgroupEmojis = subgroupEntryLookup.get(`${groupKey}::${subgroupKey}`) || [];
+    const subgroupItems: Subgroup[] = [...groupSubgroups.get(groupKey)!]
+      .sort(compareKeys)
+      .map((subgroupKey) => ({
+        key: subgroupKey,
+        title: subgroupKey.replace(/-/g, ' '),
+        route: ensureTrailingSlash(`${groupKey}/${subgroupKey}`),
+        noindex: groupNoindex,
+        description: `Explore ${subgroupKey.replace(/-/g, ' ')} emojis.`,
+        emojis: subgroupEntryLookup.get(`${groupKey}::${subgroupKey}`) || [],
+      }));
 
-        return {
-          key: subgroupKey,
-          title: subgroupKey.replace(/-/g, ' '),
-          route: subgroupRoute,
-          noindex: groupNoindex,
-          description: `Explore ${subgroupKey.replace(/-/g, ' ')} emojis.`,
-          emojis: subgroupEmojis,
-        };
-      });
-
-    groups.push({
+    return {
       key: groupKey,
       title: groupKey.replace(/-/g, ' '),
       route: `/${groupRoute}`,
       noindex: groupNoindex,
       description: GROUP_DESCRIPTIONS[groupKey] || `Explore ${groupKey.replace(/-/g, ' ')} emojis.`,
       subgroups: subgroupItems,
-    });
-  }
+    };
+  });
 
   const categories = groups.map((group) => ({
     key: group.key,
