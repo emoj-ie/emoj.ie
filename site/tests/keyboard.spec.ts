@@ -97,10 +97,9 @@ test.describe('skin tone persistence across pages', () => {
   test('tone set on one page applies to search-copy on another', async ({ page }) => {
     // Set 🏽 (medium) on the thumbs-up detail page
     await page.goto('/emoji/thumbs-up/');
-    await page
-      .locator('.skin-tone-btn')
-      .nth(2) // light, medium-light, MEDIUM
-      .click();
+    // Pick by accessible name, not index — the grid's first swatch is the
+    // "Default (no skin tone)" reset, before the five tone variants.
+    await page.getByRole('button', { name: /medium skin tone$/ }).click();
     // Copy thumbs up from search on a different page
     await page.goto('/flags/');
     await page.keyboard.press('/');
@@ -109,6 +108,20 @@ test.describe('skin tone persistence across pages', () => {
     await page.keyboard.press('Enter');
     const copied = await readClipboard(page);
     expect(copied).toContain('\u{1F3FD}'); // medium tone modifier present
+  });
+
+  test('the default swatch clears a previously picked tone', async ({ page }) => {
+    await page.goto('/emoji/thumbs-up/');
+    await page.getByRole('button', { name: /medium skin tone$/ }).click();
+    await page.getByRole('button', { name: 'Default (no skin tone)' }).click();
+    await page.goto('/flags/');
+    await page.keyboard.press('/');
+    await page.locator('.search-island input[type="search"]').pressSequentially('thumbs up');
+    await expect(page.locator('.search-island .search-result').first()).toBeVisible();
+    await page.keyboard.press('Enter');
+    const copied = await readClipboard(page);
+    expect(copied).toContain('\u{1F44D}'); // thumbs up…
+    expect(copied).not.toMatch(/[\u{1F3FB}-\u{1F3FF}]/u); // …with no tone modifier
   });
 });
 

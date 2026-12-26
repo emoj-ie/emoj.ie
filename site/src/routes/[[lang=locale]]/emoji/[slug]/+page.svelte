@@ -213,7 +213,7 @@
     {#if data.skinToneVariants.length > 0}
       <section class="detail-section variant-section" aria-labelledby="skin-tones-heading">
         <h2 id="skin-tones-heading">{t(loc, 'skinTones')}</h2>
-        <SkinTonePicker variants={data.skinToneVariants} />
+        <SkinTonePicker variants={data.skinToneVariants} baseEmoji={emoji.emoji} />
       </section>
     {/if}
 

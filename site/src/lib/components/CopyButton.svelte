@@ -2,6 +2,8 @@
   import { formatCopyValue, COPY_MODES, type CopyMode } from '$lib/utils/copy-formats';
   import { getCopyMode, setCopyMode } from '$lib/state/copy-mode.svelte';
   import { copyEmoji } from '$lib/utils/copy';
+  import { applySkinTone } from '$lib/utils/skin-tone-apply';
+  import { getSkinTone } from '$lib/state/skin-tone.svelte';
 
   let {
     emoji,
@@ -17,8 +19,12 @@
   let copied = $state(false);
   let showModeSelector = $state(false);
 
+  // Previews must show EXACTLY what copyEmoji will write, tone included —
+  // the button displays the string it claims to copy.
+  const tonedEmoji = $derived(applySkinTone(emoji, getSkinTone()));
+
   function getCopyValue(): string {
-    return formatCopyValue(copyMode, { emoji, hexLower: hex, annotation });
+    return formatCopyValue(copyMode, { emoji: tonedEmoji, hexLower: hex, annotation });
   }
 
   function handleCopy() {
@@ -97,7 +103,7 @@
         >
           <span class="mode-option-label">{modeLabel(mode)}</span>
           <code class="mode-option-preview"
-            >{formatCopyValue(mode, { emoji, hexLower: hex, annotation })}</code
+            >{formatCopyValue(mode, { emoji: tonedEmoji, hexLower: hex, annotation })}</code
           >
         </button>
       {/each}

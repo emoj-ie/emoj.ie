@@ -21,25 +21,41 @@ export interface CopyableEmoji {
   annotation: string;
 }
 
-/** Synchronous-start clipboard write with execCommand fallback. */
-export function writeClipboard(value: string): Promise<void> {
+/**
+ * Synchronous-start clipboard write with execCommand fallback. Resolves
+ * true only when a write path reported success — callers must not show
+ * success feedback otherwise (a denied clipboard permission used to
+ * produce a "Copied!" toast over an unchanged clipboard).
+ */
+export function writeClipboard(value: string): Promise<boolean> {
   try {
-    return navigator.clipboard.writeText(value).catch(() => execCommandFallback(value));
+    return navigator.clipboard.writeText(value).then(
+      () => true,
+      // Best-effort: outside the original gesture some browsers refuse
+      // execCommand too; its boolean return tells us honestly.
+      () => execCommandFallback(value)
+    );
   } catch {
-    execCommandFallback(value);
-    return Promise.resolve();
+    // clipboard API missing entirely — still inside the gesture here.
+    return Promise.resolve(execCommandFallback(value));
   }
 }
 
-function execCommandFallback(value: string): void {
+function execCommandFallback(value: string): boolean {
   const textarea = document.createElement('textarea');
   textarea.value = value;
   textarea.style.position = 'fixed';
   textarea.style.opacity = '0';
   document.body.appendChild(textarea);
   textarea.select();
-  document.execCommand('copy');
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
   document.body.removeChild(textarea);
+  return ok;
 }
 
 /**
@@ -54,7 +70,13 @@ export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): st
   const written = writeClipboard(value);
   // Analytics strictly after the clipboard write has been issued (#26).
   track('copy', { format: mode, source, locale: currentLocale() });
-  addRecent(entry.hexLower);
-  written.then(() => showToast(`Copied ${toned}!`));
+  written.then((ok) => {
+    if (ok) {
+      addRecent(entry.hexLower);
+      showToast(`Copied ${toned}!`);
+    } else {
+      showToast(`Couldn't copy — your browser blocked clipboard access`);
+    }
+  });
   return value;
 }
