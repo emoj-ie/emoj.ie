@@ -27,10 +27,22 @@ export function applySkinTone(emoji: string, toneHex: string): string {
   if (!tone || !emoji) return emoji;
   const toneChar = String.fromCodePoint(parseInt(tone, 16));
   let out = '';
+  let justToned = false;
   for (const ch of emoji) {
     if (/\p{Emoji_Modifier}/u.test(ch)) continue; // drop any existing tone
+    if (ch === '\uFE0F' && justToned) {
+      // A modifier replaces VS16 in an RGI sequence (UTS #51): keeping it
+      // would put BASE TONE FE0F on the clipboard, which stricter
+      // renderers draw as a hand plus a loose tone swatch.
+      justToned = false;
+      continue;
+    }
     out += ch;
-    if (/\p{Emoji_Modifier_Base}/u.test(ch)) out += toneChar;
+    justToned = false;
+    if (/\p{Emoji_Modifier_Base}/u.test(ch)) {
+      out += toneChar;
+      justToned = true;
+    }
   }
   // If nothing accepted a tone, return the original untouched.
   return out.includes(toneChar) ? out : emoji;
