@@ -10,14 +10,17 @@
   <div class="footer-links">
     <span class="footer-attribution">
       Emoji artwork:
-      <a href="https://openmoji.org" target="_blank" rel="noopener noreferrer">OpenMoji</a>
+      <a class="hit-target" href="https://openmoji.org" target="_blank" rel="noopener noreferrer"
+        >OpenMoji</a
+      >
       (<a
+        class="hit-target"
         href="https://creativecommons.org/licenses/by-sa/4.0/"
         target="_blank"
         rel="noopener noreferrer">CC BY-SA 4.0</a
       >)
     </span>
-    <a href="/about/licensing/">Licensing &amp; attribution</a>
+    <a class="hit-target" href="/about/licensing/">Licensing &amp; attribution</a>
   </div>
   <p>&copy; {year} emoj.ie</p>
 </footer>

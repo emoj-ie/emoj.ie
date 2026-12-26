@@ -31,6 +31,7 @@
 
 <style>
   .favorite-btn {
+    min-height: var(--touch-min, 56px);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -40,7 +41,10 @@
     background: var(--bg-surface, #fff);
     cursor: pointer;
     font-size: 0.9rem;
-    transition: all 0.15s ease;
+    transition:
+      transform 0.15s var(--spring-bounce),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
     color: var(--text-body, #333);
     font-family: inherit;
   }

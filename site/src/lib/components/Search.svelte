@@ -172,6 +172,7 @@
 
   .header-search input {
     width: 100%;
+    min-height: var(--touch-min, 56px);
     padding: 0.5rem 2.25rem 0.5rem 0.75rem;
     border: 1px solid var(--border-default, #ddd);
     border-radius: 0.5rem;

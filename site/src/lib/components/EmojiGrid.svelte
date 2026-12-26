@@ -20,8 +20,13 @@
 </script>
 
 <div class="panel-grid">
-  {#each emojis as item (item.hexLower)}
-    <a href={item.detailRoute} class="panel-card" title={item.annotation}>
+  {#each emojis as item, index (item.hexLower)}
+    <a
+      href={item.detailRoute}
+      class="panel-card"
+      title={item.annotation}
+      style="--stagger-index: {Math.min(index, 12)}"
+    >
       <div class="panel-card-hero">
         <span class="emoji-image-wrap">
           <img

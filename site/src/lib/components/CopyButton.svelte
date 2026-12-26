@@ -145,7 +145,10 @@
     cursor: pointer;
     font-family: inherit;
     color: var(--text-body, #333);
-    transition: all 0.15s ease;
+    transition:
+      transform 0.15s var(--spring-bounce),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
 
   .copy-btn:hover {
@@ -207,6 +210,7 @@
   }
 
   .mode-option {
+    min-height: var(--touch-min, 56px);
     display: flex;
     align-items: center;
     justify-content: space-between;

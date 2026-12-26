@@ -115,7 +115,8 @@
           <dd>
             Added in
             {#if emoji.emojiVersion}
-              <a href="/new/{versionSlug(emoji.emojiVersion)}/">Emoji {emoji.emojiVersion}</a
+              <a class="hit-target" href="/new/{versionSlug(emoji.emojiVersion)}/"
+                >Emoji {emoji.emojiVersion}</a
               >{#if emoji.unicode}&nbsp;/ Unicode {emoji.unicode}{/if}
             {:else}
               Unicode {emoji.unicode}
@@ -123,9 +124,9 @@
           </dd>
         {/if}
         <dt>Category</dt>
-        <dd><a href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
+        <dd><a class="hit-target" href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
         <dt>Subgroup</dt>
-        <dd><a href={data.breadcrumbData.subgroupRoute}>{subgroupTitle}</a></dd>
+        <dd><a class="hit-target" href={data.breadcrumbData.subgroupRoute}>{subgroupTitle}</a></dd>
         {#if emoji.cldrShortName}
           <dt>CLDR name</dt>
           <dd>{emoji.cldrShortName}</dd>

@@ -24,7 +24,7 @@
       role="radio"
       aria-checked={current === t.value}
       aria-label={t.label}
-      class="theme-btn"
+      class="theme-btn hit-target"
       class:active={current === t.value}
       onclick={() => handleSwitch(t.value)}
     >
