@@ -45,8 +45,20 @@ export const load: PageServerLoad = async ({ params }) => {
     };
   });
 
+  const totalCount = subgroups.reduce((sum, sg) => sum + sg.totalCount, 0);
+
+  // Sibling categories for the footer nav (issue #23 internal linking).
+  const siblings = model.categories
+    .filter((c) => c.key !== category.key && !c.noindex)
+    .map((c) => ({
+      key: c.key,
+      route: locale === 'ga' ? `/ga/${c.key}/` : c.route,
+    }));
+
   return {
     locale,
+    totalCount,
+    siblings,
     altPath: locale === 'ga' ? category.route : `/ga/${category.key}/`,
     alternates: { en: category.route, ga: `/ga/${category.key}/` },
     category: {

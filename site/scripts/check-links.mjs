@@ -149,6 +149,45 @@ for (const [pageUrl, alts] of altsByPage) {
   }
 }
 
+// ---- title discipline (issue #23) ----
+// Indexable pages: titles must be unique (truncation used to collide long
+// annotation families) and at most 65 visible characters. Emoji and other
+// pictographic characters are excluded from the length count: search
+// engines measure pixels and render them tiny; they exist in the title for
+// uniqueness and SERP recognition.
+let titledPages = 0;
+const seenTitles = new Map();
+const EMOJI_STRIP_RE =
+  /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}\u{E0000}-\u{E007F}\u{1F3FB}-\u{1F3FF}]/gu;
+for (const file of htmlFiles(buildDir)) {
+  if (path.basename(file) !== 'index.html') continue;
+  const rel = path.relative(buildDir, path.dirname(file)).split(path.sep).join('/');
+  const normalized = rel === '' ? '/' : '/' + rel + '/';
+  const html = fs.readFileSync(file, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  const m = html.match(/<title>([^<]*)<\/title>/);
+  if (!m) {
+    broken.push(`missing <title> on ${normalized}`);
+    continue;
+  }
+  const title = m[1]
+    .replaceAll('&amp;', '&')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'");
+  titledPages += 1;
+  const visible = title.replace(EMOJI_STRIP_RE, '').replace(/\s+/g, ' ').trim();
+  if (visible.length > 65) {
+    broken.push(`title ${visible.length} chars (> 65) on ${normalized}: ${visible}`);
+  }
+  if (seenTitles.has(title)) {
+    broken.push(`duplicate title on ${normalized} and ${seenTitles.get(title)}: ${title}`);
+  } else {
+    seenTitles.set(title, normalized);
+  }
+}
+
 if (broken.length > 0) {
   console.error(`Broken internal references (${broken.length}):`);
   for (const line of broken.slice(0, 50)) console.error(`  ${line}`);
@@ -157,5 +196,5 @@ if (broken.length > 0) {
 }
 
 console.log(
-  `link check: ${checked} internal references OK, ${hreflangPages} hreflang pages reciprocal, 0 broken`
+  `link check: ${checked} internal references OK, ${hreflangPages} hreflang pages reciprocal, ${titledPages} titles unique and within budget, 0 broken`
 );

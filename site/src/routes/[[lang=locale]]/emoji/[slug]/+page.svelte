@@ -14,7 +14,7 @@
     formatCopyValue,
     wrapShortcode,
   } from '$lib/utils/copy-formats';
-  import { detailPageTitle } from '$lib/utils/meaning';
+  import { detailPageTitle, detailPageTitleGa } from '$lib/utils/meaning';
   import { versionSlug } from '$lib/data/version-info';
   import { t } from '$lib/i18n/messages';
   import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
@@ -49,10 +49,11 @@
   // GA pages (issue #22 smoke slice): Irish name in title/h1/hero; body
   // sections stay EN until issue #24 completes the locale.
   const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
+  const disambiguator = $derived(data.needsTitleDisambiguation ? emoji.hexcode : '');
   const title = $derived(
     data.locale === 'ga'
-      ? `${displayName} ${emoji.emoji} — ${t('ga', 'detailTitleSuffix')} | emoj.ie`
-      : detailPageTitle(emoji.annotation)
+      ? detailPageTitleGa(displayName, emoji.emoji, disambiguator)
+      : detailPageTitle(emoji.annotation, emoji.emoji, disambiguator)
   );
   const description = $derived(data.meaning);
   const canonicalUrl = $derived(
@@ -266,10 +267,44 @@
         </ul>
       </section>
     {/if}
+    {#if data.inCollections.length > 0}
+      <section class="detail-section" aria-labelledby="in-collections-heading">
+        <h2 id="in-collections-heading">In collections</h2>
+        <ul class="collection-links">
+          {#each data.inCollections as c (c.slug)}
+            <li><a class="hit-target" href="/collections/{c.slug}/">{c.title}</a></li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   </article>
 </main>
 
 <style>
+  .collection-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .collection-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.8rem;
+    border: 2px solid var(--border-soft);
+    border-radius: var(--radius-chip, 14px);
+    background: var(--bg-elevated);
+    color: var(--text-body);
+    text-decoration: none;
+  }
+
+  .collection-links a:hover {
+    border-color: var(--pop-coral, #ff7a6b);
+  }
+
   .detail-native-emoji {
     font-size: clamp(2.2rem, 4.5vw, 4rem);
     line-height: 1;

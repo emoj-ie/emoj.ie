@@ -83,7 +83,7 @@ export function describeEmoji(input: MeaningInput): string {
  * gracefully (whole words, ellipsis) rather than letting long names blow the
  * budget. Suffix per issue #12: "emoji — copy, meaning, codes | emoj.ie".
  */
-export function detailPageTitle(annotation: string): string {
+export function detailPageTitle(annotation: string, emojiChar = '', disambiguator = ''): string {
   const suffix = ' emoji — copy, meaning, codes | emoj.ie';
   const budget = 60 - suffix.length;
   let name = annotation;
@@ -92,7 +92,13 @@ export function detailPageTitle(annotation: string): string {
     const lastSpace = cut.lastIndexOf(' ');
     name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
   }
-  return `${name}${suffix}`;
+  // The emoji character makes every title unique (issue #23: truncation
+  // collides long annotation families) and shows the glyph in the SERP.
+  // It is excluded from the length budget — search engines measure pixels
+  // and render emoji tiny; the CI title check strips it the same way.
+  const char = emojiChar ? ` ${emojiChar}` : '';
+  const disambig = disambiguator ? ` (${disambiguator})` : '';
+  return `${name}${disambig}${char}${suffix}`;
 }
 
 /** Inputs for the GA meaning sentence (issue #24): the Irish annotation
@@ -159,7 +165,7 @@ export function describeEmojiGa(input: MeaningInputGa): string {
 }
 
 /** GA page title, same 60-char budget discipline as EN. */
-export function detailPageTitleGa(annotation: string): string {
+export function detailPageTitleGa(annotation: string, emojiChar = '', disambiguator = ''): string {
   const suffix = ' emoji — cóipeáil, brí, cóid | emoj.ie';
   const budget = 60 - suffix.length;
   let name = annotation;
@@ -168,5 +174,7 @@ export function detailPageTitleGa(annotation: string): string {
     const lastSpace = cut.lastIndexOf(' ');
     name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
   }
-  return `${name}${suffix}`;
+  const char = emojiChar ? ` ${emojiChar}` : '';
+  const disambig = disambiguator ? ` (${disambiguator})` : '';
+  return `${name}${disambig}${char}${suffix}`;
 }

@@ -18,8 +18,12 @@
   );
   const subgroupName = (key: string) =>
     loc === 'ga' ? (subgroupNameGa(key) ?? humanize(key)) : humanize(key);
+  const catNameOf = (key: string) =>
+    loc === 'ga' ? (categoryNameGa(key) ?? humanize(key)) : humanize(key);
   const title = $derived(
-    loc === 'ga' ? `Emojis: ${categoryTitle} | emoj.ie` : `${categoryTitle} Emojis | emoj.ie`
+    loc === 'ga'
+      ? `${categoryTitle} — ${data.totalCount} emoji le cóipeáil | emoj.ie`
+      : `${categoryTitle} emoji — browse & copy all ${data.totalCount} | emoj.ie`
   );
   const canonicalUrl = $derived(`${SITE_URL}${data.category.route}`);
 
@@ -69,4 +73,18 @@
       {/each}
     </div>
   </section>
+  <nav class="sibling-nav" aria-label={loc === 'ga' ? 'Catagóirí eile' : 'More categories'}>
+    <h2>{loc === 'ga' ? 'Catagóirí eile' : 'More categories'}</h2>
+    <ul>
+      {#each data.siblings as sib (sib.key)}
+        <li><a href={sib.route}>{catNameOf(sib.key)}</a></li>
+      {/each}
+    </ul>
+  </nav>
 </main>
+
+<style>
+  .sibling-nav {
+    margin-top: 1.5rem;
+  }
+</style>
