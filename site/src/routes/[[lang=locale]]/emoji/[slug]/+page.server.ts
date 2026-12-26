@@ -3,6 +3,7 @@ import { loadEmojiModel } from '$lib/data/load-emoji';
 import { describeEmoji, describeEmojiGa } from '$lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '$lib/i18n/ga-slugs';
 import { COLLECTIONS } from '$lib/discovery/collections';
+import { COMPARISONS } from '$lib/data/comparisons';
 import { localeFromParam } from '$lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -118,6 +119,21 @@ export const load: PageServerLoad = async ({ params }) => {
           .slice(0, 3)
           .map((c) => ({ slug: c.slug, title: c.title }));
 
+  // Reverse comparison links (issue #76): "X or Y?" pages featuring this
+  // emoji. Like collections these are EN-only, so only EN pages link.
+  const inComparisons =
+    locale === 'ga'
+      ? []
+      : COMPARISONS.filter((c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug).map(
+          (c) => {
+            const otherSlug = c.aSlug === emoji.pageSlug ? c.bSlug : c.aSlug;
+            const other = model.emojiEntries.find(
+              (e) => !e.isVariant && e.pageSlug === otherSlug
+            );
+            return { slug: c.slug, title: c.title, otherEmoji: other?.emoji ?? '' };
+          }
+        );
+
   // Title disambiguation (issue #23): only the FE0F twins (e.g. 1F3F3 vs
   // 1F3F3-FE0F) share annotation AND glyph; everything else is unique once
   // the emoji character is in the title.
@@ -131,6 +147,7 @@ export const load: PageServerLoad = async ({ params }) => {
   return {
     needsTitleDisambiguation,
     inCollections,
+    inComparisons,
     emoji: {
       annotation: emoji.annotation,
       emoji: emoji.emoji,
