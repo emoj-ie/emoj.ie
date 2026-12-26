@@ -16,7 +16,7 @@ export function formatCopyValue(mode: string, entry: CopyEntry): string {
   const hexLower = normalizeHex(entry.hexLower || entry.hexcode || '');
 
   if (safeMode === 'unicode') {
-    return hexLower;
+    return formatCodepoints(hexLower);
   }
 
   if (safeMode === 'shortcode') {

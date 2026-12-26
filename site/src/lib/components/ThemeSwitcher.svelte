@@ -9,10 +9,9 @@
     { value: 'system', label: 'System', icon: '\uD83D\uDCBB' },
   ];
 
-  let current = $state<ThemeValue>(getTheme());
+  const current = $derived(getTheme());
 
   function handleSwitch(value: ThemeValue) {
-    current = value;
     setTheme(value);
   }
 </script>

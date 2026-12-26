@@ -1,0 +1,37 @@
+/**
+ * Skin tone application (issue #17).
+ *
+ * The preference is stored by SkinTonePicker as the picked variant's full
+ * hexLower (e.g. "1f44d-1f3fd"); only the modifier part is globally
+ * meaningful, so extract it on read. Application uses the Unicode
+ * Emoji_Modifier_Base property so no per-emoji data is needed: every
+ * modifier base in the string gets the tone, existing tones are replaced,
+ * non-tonable emoji pass through unchanged.
+ */
+
+const TONE_RANGE = /^1f3f[b-f]$/;
+
+/** "1f44d-1f3fd" or "1f3fd" → "1f3fd"; anything without a tone part → "". */
+export function toneModifierFrom(stored: string): string {
+  for (const part of String(stored || '')
+    .toLowerCase()
+    .split('-')) {
+    if (TONE_RANGE.test(part)) return part;
+  }
+  return '';
+}
+
+/** Apply a tone modifier (hexLower like "1f3fd") to an emoji string. */
+export function applySkinTone(emoji: string, toneHex: string): string {
+  const tone = toneModifierFrom(toneHex);
+  if (!tone || !emoji) return emoji;
+  const toneChar = String.fromCodePoint(parseInt(tone, 16));
+  let out = '';
+  for (const ch of emoji) {
+    if (/\p{Emoji_Modifier}/u.test(ch)) continue; // drop any existing tone
+    out += ch;
+    if (/\p{Emoji_Modifier_Base}/u.test(ch)) out += toneChar;
+  }
+  // If nothing accepted a tone, return the original untouched.
+  return out.includes(toneChar) ? out : emoji;
+}

@@ -70,6 +70,17 @@ export function setTheme(newTheme: ThemeValue): void {
   applyThemeToDocument(newTheme);
 }
 
+/**
+ * The `t` shortcut (issue #17): toggle the RESOLVED theme so the press is
+ * always visible — from 'system' the first press would otherwise be a
+ * no-op half the time. The 3-way picker still offers 'system'.
+ */
+export function cycleTheme(): ThemeValue {
+  const next: ThemeValue = resolveTheme(theme) === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  return next;
+}
+
 export function getResolvedTheme(): 'light' | 'dark' {
   return resolveTheme(theme);
 }

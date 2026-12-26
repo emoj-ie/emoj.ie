@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import RecentsStrip from '$lib/components/RecentsStrip.svelte';
   import SeoHead from '$lib/components/SeoHead.svelte';
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import { organizationSchema, websiteSchema } from '$lib/utils/seo';
@@ -25,6 +26,7 @@
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} />
 
 <main id="main-content" class="page-main">
+  <RecentsStrip />
   <section class="panel-shell home-emoji-shell" aria-label="Emoji Explorer">
     <h1 class="visually-hidden">Emoji Categories</h1>
     <div class="panel-grid" data-level="group">
