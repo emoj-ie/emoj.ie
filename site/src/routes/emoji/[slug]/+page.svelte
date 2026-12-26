@@ -76,6 +76,20 @@
   {jsonLd}
 />
 
+<svelte:head>
+  {#if emoji.useLocalAsset}
+    <!-- The hero SVG is the LCP element on throttled runs: start its
+         request at parse time so the service-worker round-trip doesn't
+         push LCP past the 1800ms budget (issue #19 verification). -->
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/emoji/base/{emoji.assetHex.toUpperCase()}.svg"
+      fetchpriority="high"
+    />
+  {/if}
+</svelte:head>
+
 <Breadcrumbs items={breadcrumbItems} />
 
 <main id="main-content" class="page-main">
@@ -90,12 +104,13 @@
           size={96}
           useLocal={emoji.useLocalAsset}
           loading="eager"
+          fetchpriority="high"
           emoji={emoji.emoji}
         />
       </div>
 
       <div class="emoji-detail-art">
-        <span class="detail-native-emoji" aria-label={emoji.annotation}>
+        <span class="detail-native-emoji" role="img" aria-label={emoji.annotation}>
           {emoji.emoji}
         </span>
       </div>
@@ -269,7 +284,9 @@
     border-radius: 1rem;
     background: var(--bg-subtle, #fafafa);
     font-size: 0.8rem;
-    color: var(--text-muted, #666);
+    /* text-muted on the soft chip bg is ~4.2:1 — just under AA for small
+       text; body color clears it in both themes (issue #19). */
+    color: var(--text-body, #333);
   }
 
   .meaning-text,

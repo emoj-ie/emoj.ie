@@ -10,6 +10,7 @@
     useLocal = true,
     loading = 'lazy',
     emoji = '',
+    fetchpriority = 'auto',
   }: {
     hex: string;
     annotation: string;
@@ -17,6 +18,7 @@
     useLocal?: boolean;
     loading?: 'lazy' | 'eager';
     emoji?: string;
+    fetchpriority?: 'high' | 'auto';
   } = $props();
 
   const upperHex = $derived(hex.toUpperCase());
@@ -31,6 +33,7 @@
     width={size}
     height={size}
     {loading}
+    {fetchpriority}
     decoding="async"
     data-cdn-src={cdnSrc}
   />

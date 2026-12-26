@@ -86,6 +86,7 @@
       class="panel-card"
       class:copy-bounce={bouncingHex === item.hexLower}
       title={item.annotation}
+      aria-label="{item.annotation} — copy"
       style="--stagger-index: {Math.min(index, 12)}"
       tabindex={index === focusIndex ? 0 : -1}
       onkeydown={(e) => handleKeydown(e, index, item)}
@@ -97,7 +98,8 @@
         <span class="emoji-image-wrap">
           <img
             src={imgSrc(item)}
-            alt={item.annotation}
+            alt=""
+            aria-hidden="true"
             width={72}
             height={72}
             loading="lazy"
