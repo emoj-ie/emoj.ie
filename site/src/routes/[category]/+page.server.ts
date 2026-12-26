@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Prerender every category, including the ones not linked from the home
 // page (component, extras-*): the crawler alone would never find them.
@@ -9,7 +9,7 @@ export const entries: EntryGenerator = async () => {
   return model.categories.map((category) => ({ category: category.key }));
 };
 
-export async function load({ params }) {
+export const load: PageServerLoad = async ({ params }) => {
   const model = await loadEmojiModel();
   const category = model.categories.find((c) => c.key === params.category);
 
@@ -50,4 +50,4 @@ export async function load({ params }) {
     subgroups,
     bodyClass: 'page-group',
   };
-}
+};

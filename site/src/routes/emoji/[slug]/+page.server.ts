@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { describeEmoji } from '$lib/utils/meaning';
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Every base (non-variant) emoji gets a page. Do not rely on crawling:
 // detail pages in unlinked groups would be missed.
@@ -10,7 +10,7 @@ export const entries: EntryGenerator = async () => {
   return model.emojiEntries.filter((e) => !e.isVariant).map((e) => ({ slug: e.pageSlug }));
 };
 
-export async function load({ params }) {
+export const load: PageServerLoad = async ({ params }) => {
   const model = await loadEmojiModel();
   const emoji = model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === params.slug);
 
@@ -104,4 +104,4 @@ export async function load({ params }) {
     },
     bodyClass: 'page-detail',
   };
-}
+};

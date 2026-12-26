@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { versionSlug, versionFromSlug } from '$lib/data/version-info';
-import type { EntryGenerator } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 
 // One page per distinct emoji version in the dataset. Explicit entries:
 // nothing links to older versions from crawlable depth-1 pages.
@@ -14,7 +14,7 @@ export const entries: EntryGenerator = async () => {
   return [...versions].map((version) => ({ version: versionSlug(version) }));
 };
 
-export async function load({ params }) {
+export const load: PageServerLoad = async ({ params }) => {
   const version = versionFromSlug(params.version);
   if (!version) {
     error(404, 'Not a version page');
@@ -38,4 +38,4 @@ export async function load({ params }) {
     })),
     bodyClass: 'page-category',
   };
-}
+};
