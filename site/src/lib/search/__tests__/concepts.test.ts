@@ -92,6 +92,6 @@ describe('semantic search fixtures', () => {
 
   it('index stays within the CI gzip budget shape (row count sanity)', () => {
     expect(index.rows.length).toBeGreaterThan(1800);
-    expect(index.version).toBe(2);
+    expect(index.version).toBe(3);
   });
 });

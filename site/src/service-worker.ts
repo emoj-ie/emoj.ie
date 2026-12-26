@@ -42,8 +42,9 @@ const shell = [
   '/logo.svg',
   '/android-chrome-192x192.png',
 ];
-// Pages and data that make the offline scope work.
-const PRECACHE_PAGES = ['/', '/offline/', '/search-index.json'];
+// Pages and data that make the offline scope work. 404.html is the SPA
+// shell: offline, it can render any route whose data is already cached.
+const PRECACHE_PAGES = ['/', '/offline/', '/404.html', '/search-index.json'];
 
 sw.addEventListener('install', (event) => {
   event.waitUntil(
@@ -80,19 +81,33 @@ async function networkFirstNavigation(
   preload: Promise<Response | undefined> | undefined
 ): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
+  // Normalize away the query string (?utm_source=…) so a cached page is
+  // found however the URL was decorated.
+  const pageUrl = new URL(request.url);
+  pageUrl.search = '';
   try {
     const response = (await preload) ?? (await fetch(request));
     // Cache-on-visit for successful navigations only. A 404 must never be
     // stored as that URL's content.
     if (response.ok) {
-      cache.put(request, response.clone());
+      cache.put(pageUrl.href, response.clone());
     }
     return response;
   } catch {
-    // Offline: previously visited page, else the offline fallback.
-    // Only ever reached on fetch FAILURE, never on a 404 response.
-    const cached = await cache.match(request);
-    return cached ?? (await cache.match('/offline/')) ?? Response.error();
+    // Offline, in preference order (only ever reached on fetch FAILURE,
+    // never on a 404 response):
+    // 1. A hard-navigation-cached copy of this page.
+    const cached = await cache.match(pageUrl.href, { ignoreSearch: true });
+    if (cached) return cached;
+    // 2. The SPA shell, when the route's data was cached by an earlier
+    //    client-side visit — the router then renders the real page.
+    const dataUrl = new URL('__data.json', pageUrl.href);
+    if (await cache.match(dataUrl.href, { ignoreSearch: true })) {
+      const shell = await cache.match('/404.html');
+      if (shell) return shell;
+    }
+    // 3. The friendly offline page.
+    return (await cache.match('/offline/')) ?? Response.error();
   }
 }
 
@@ -134,7 +149,11 @@ sw.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname === '/search-index.json' || url.pathname.endsWith('.svg')) {
+  if (
+    url.pathname === '/search-index.json' ||
+    url.pathname === '/search-index.ga.json' ||
+    url.pathname.endsWith('.svg')
+  ) {
     event.respondWith(staleWhileRevalidate(request));
     return;
   }
