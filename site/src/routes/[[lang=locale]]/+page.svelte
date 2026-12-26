@@ -15,7 +15,9 @@
   // Warm the search index while the browser is idle so the first search
   // keystroke doesn't pay for the fetch. Never blocks first paint.
   onMount(() => {
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
+    // bind: a detached Window method can throw "Illegal invocation" in
+    // some engines (Chromium is lenient; others unverified).
+    const idle = window.requestIdleCallback?.bind(window) ?? ((cb: () => void) => setTimeout(cb, 1500));
     const schedule = () => idle(() => warmUpSearchData(data.locale));
     // Strictly after the load event: first paint must never pay for the
     // index (search-perf budget, issue #10).
