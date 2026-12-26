@@ -29,6 +29,7 @@ npm run preview    # serve the build with GitHub Pages semantics
 npm run test       # vitest unit suite
 npm run test:e2e   # Playwright against the built output
 npm run check      # svelte-check
+npm run lighthouse # performance-budget gate against the built output (run build first)
 ```
 
 Root conveniences: `npm run dev` / `npm run build` forward to `site/`; `npm run build:enrichment` rebuilds `data/emoji-enrichment.json`; `node utils/openmoji-grouper.js` rebuilds `grouped-openmoji.json` from `openmoji.json`.

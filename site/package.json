@@ -17,9 +17,11 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "prepare": "svelte-kit sync || echo ''"
+    "prepare": "svelte-kit sync || echo ''",
+    "lighthouse": "lhci collect && lhci assert"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.58.2",
     "@sveltejs/adapter-static": "^3.0.8",
     "@sveltejs/kit": "^2.22.0",

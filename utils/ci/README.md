@@ -64,6 +64,7 @@ on it, failing with the exact `install-deps` command when they are not.
 | `astro-build` | `npm run build` succeeds and produces HTML in `site/build`. The check name is historical: `hp-controller` requires it by this name, so renaming it would fail every release. |
 | `vitest` | The app's unit suite passes, with >0 tests and 0 skips. Playwright specs (`tests/*.spec.ts`) are excluded here; they run below. |
 | `playwright-built-output` | `playwright.config.ts` is asserted to serve the built output (never a dev server), chromium is asserted to be installed, and the suite passes with >0 tests and 0 skips. |
+| `lighthouse-budget` | The performance budget encoded in `site/lighthouserc.json` holds: `lhci collect` runs Lighthouse (throttled mobile) 3 times over each of 3 page archetypes (`/`, `/smileys-emotion/`, `/emoji/grinning-face/`) against the already-built output — never a rebuild — and `lhci assert` enforces, per median run: performance score ≥ 0.95, LCP ≤ 1800 ms, CLS ≤ 0.1, TBT ≤ 200 ms, emoji-detail total transfer ≤ 250 KB, and home-page document+stylesheet+script+font transfer ≤ 200 KB combined. Fewer than 9 runs or fewer than 3 URLs fails the check — no silent no-op runs. The HTML/JSON reports land in the evidence directory under `lighthouse/`. |
 | `accessibility` | `utils/ci/browser-evidence.mjs` loads pages from a static server over `dist` and asserts the rules listed below. |
 | `screenshots` | Desktop and mobile PNGs captured from that same built output. |
 | `evidence-manifest` | `manifest.json` written with SHA-256 hashes of every artifact. |
@@ -85,6 +86,17 @@ depends on `cookie@^0.6.0`. No non-breaking fix exists upstream; `npm audit
 fix --force` would "resolve" it by downgrading `@sveltejs/kit` to `0.0.30`.
 Revisit when SvelteKit ships a release on `cookie` >=0.7.0.
 
+### Performance budget
+
+The budget lives in `site/lighthouserc.json` and is **non-waivable**: no later
+change, including monetization work, may relax these numbers (#1 is the
+authority). Editing a threshold requires an explicit owner-approved pull
+request that touches `lighthouserc.json` alone. Run it locally with
+`cd site && npm run build && npm run lighthouse` (set `CHROME_PATH` if Chrome
+is not on the default lookup path). Lighthouse scores vary with hardware: the
+3-runs-with-median-assertion setup is the flake mitigation — if flake
+persists, raise `numberOfRuns` to 5 before *ever* loosening a threshold.
+
 Accessibility rules asserted on every sampled route (home, category, subgroup,
 detail): `html-has-lang`, `document-title`, `single-h1`, `heading-order`,
 `image-alt`, `link-name`, `button-name`, `form-field-label`, `main-landmark`,
@@ -100,6 +112,7 @@ $AI_COMPANY_EVIDENCE_DIR/
   playwright-results.json
   accessibility-report.json
   logs/<check>.log              # full stdout+stderr per check
+  lighthouse/                   # lhci filesystem upload: manifest.json + per-run HTML/JSON reports
   screenshots/<route>-<viewport>.png
 ```
 
