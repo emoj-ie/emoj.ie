@@ -5,11 +5,7 @@ import type { PageServerLoad } from './$types';
 
 export const prerender = true;
 
-export const load: PageServerLoad = async ({ params }) => {
-  // EN-only editorial until the fluent-Irish review (#76).
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge yet');
-  }
+export const load: PageServerLoad = async () => {
   const model = await loadEmojiModel();
   const bySlug = new Map(model.emojiEntries.map((e) => [e.slug, e]));
   return {

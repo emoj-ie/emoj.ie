@@ -9,10 +9,6 @@ export const prerender = true;
 export const entries: EntryGenerator = async () => COMPARISONS.map((c) => ({ slug: c.slug }));
 
 export const load: PageServerLoad = async ({ params }) => {
-  // EN-only editorial until the fluent-Irish review (#76).
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge yet');
-  }
   const comparison = COMPARISONS.find((c) => c.slug === params.slug);
   if (!comparison) {
     error(404, 'Unknown comparison');
