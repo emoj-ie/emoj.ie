@@ -15,6 +15,10 @@ declare global {
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 test.beforeEach(async ({ page }) => {
+  // The real Plausible script (app.html, defer) unconditionally reassigns
+  // window.plausible when it loads, clobbering the stub on any machine that
+  // can reach plausible.io. Keep it off the wire entirely.
+  await page.route('**://plausible.io/**', (route) => route.abort());
   await page.addInitScript(() => {
     window.__events = [];
     (window as unknown as { plausible: unknown }).plausible = (
