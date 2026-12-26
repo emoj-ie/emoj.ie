@@ -1,6 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { copyEmoji } from '$lib/utils/copy';
+  import { applySkinTone } from '$lib/utils/skin-tone-apply';
+  import { getSkinTone } from '$lib/state/skin-tone.svelte';
+  import { builderState, addToBuilder } from '$lib/state/builder.svelte';
+
+  const builder = builderState();
 
   interface EmojiItem {
     annotation: string;
@@ -63,33 +68,51 @@
           // Shift+Enter opens the detail page (client-side, no reload).
           goto(item.detailRoute);
         } else {
-          // Enter copies — string built synchronously in the gesture.
-          copyEmoji({
-            emoji: item.emoji,
-            hexLower: item.hexLower,
-            annotation: item.annotation,
-          });
-          bouncingHex = item.hexLower;
-          setTimeout(() => {
-            bouncingHex = '';
-          }, 400);
+          activateTile(item);
         }
         break;
     }
   }
+
+  /** Enter (and click, in builder mode): append to the tray when the
+   * builder is active, otherwise copy. Single-copy semantics untouched
+   * when the builder is off (issue #21). */
+  function activateTile(item: EmojiItem) {
+    if (builder.active) {
+      addToBuilder(applySkinTone(item.emoji, getSkinTone()));
+    } else {
+      // Copy — string built synchronously in the gesture.
+      copyEmoji({
+        emoji: item.emoji,
+        hexLower: item.hexLower,
+        annotation: item.annotation,
+      });
+    }
+    bouncingHex = item.hexLower;
+    setTimeout(() => {
+      bouncingHex = '';
+    }, 400);
+  }
+
+  function handleClick(event: MouseEvent, item: EmojiItem) {
+    if (!builder.active) return; // normal navigation
+    event.preventDefault();
+    activateTile(item);
+  }
 </script>
 
-<div class="panel-grid" bind:this={gridEl}>
+<div class="panel-grid" class:builder-mode={builder.active} bind:this={gridEl}>
   {#each emojis as item, index (item.hexLower)}
     <a
       href={item.detailRoute}
       class="panel-card"
       class:copy-bounce={bouncingHex === item.hexLower}
       title={item.annotation}
-      aria-label="{item.annotation} — copy"
+      aria-label="{item.annotation} — {builder.active ? 'add to tray' : 'copy'}"
       style="--stagger-index: {Math.min(index, 12)}"
       tabindex={index === focusIndex ? 0 : -1}
       onkeydown={(e) => handleKeydown(e, index, item)}
+      onclick={(e) => handleClick(e, item)}
       onfocus={() => {
         focusIndex = index;
       }}
@@ -125,5 +148,28 @@
 
   .panel-card.copy-bounce {
     animation: pop-bounce 360ms var(--spring-bounce);
+  }
+
+  /* Builder-mode cue (issue #21): a + badge on hover/focus. */
+  .builder-mode .panel-card {
+    position: relative;
+  }
+
+  .builder-mode .panel-card:hover::after,
+  .builder-mode .panel-card:focus-visible::after {
+    content: '+';
+    position: absolute;
+    top: 0.3rem;
+    right: 0.45rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--pop-mint, #3ec6a8);
+    border-radius: 50%;
+    pointer-events: none;
   }
 </style>

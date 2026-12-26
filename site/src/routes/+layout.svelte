@@ -5,6 +5,7 @@
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import CopyToast from '$lib/components/CopyToast.svelte';
+  import BuilderTray from '$lib/components/BuilderTray.svelte';
   import { cycleTheme } from '$lib/state/theme.svelte';
   import { getPageEmoji } from '$lib/state/page-copy.svelte';
   import { copyEmoji } from '$lib/utils/copy';
@@ -73,5 +74,6 @@
   <Header />
   {@render children()}
   <Footer />
+  <BuilderTray />
   <CopyToast />
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { setSearchFocused } from '$lib/state/builder.svelte';
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
@@ -69,6 +70,7 @@
   }
 
   async function handleFocus() {
+    setSearchFocused(true);
     await ensureDataLoaded();
     if (query.trim() && results.length > 0) {
       isOpen = true;
@@ -165,6 +167,7 @@
       value={query}
       oninput={handleInput}
       onfocus={handleFocus}
+      onblur={() => setSearchFocused(false)}
       onkeydown={handleKeydown}
       role="combobox"
       aria-expanded={isOpen && results.length > 0}
