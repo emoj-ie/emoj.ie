@@ -18,6 +18,12 @@ describe('normalizeHtml', () => {
     );
   });
 
+  it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
+    expect(normalizeHtml(PAGE('a', '1', 'x</section> <!--[-1--><!--]--> <footer>'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section><footer>'))
+    );
+  });
+
   it('keeps real content differences', () => {
     expect(normalizeHtml(PAGE('a', '1', 'old meaning'))).not.toBe(
       normalizeHtml(PAGE('a', '1', 'new meaning'))

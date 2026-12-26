@@ -34,7 +34,14 @@ export function normalizeHtml(html) {
   return html
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
-    .replace(/\bversion\s*:\s*"\d+"/g, 'version:""');
+    .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
+    // HTML comments are hydration scaffolding (<!--[-->, <!--]-->, ...),
+    // never rendered, and browsers collapse whitespace runs: an {#if}
+    // that is false everywhere must not re-date every page. Real content
+    // changes still change the visible markup.
+    .replace(/<!--.*?-->/gs, '')
+    .replace(/\s+/g, ' ')
+    .replace(/> </g, '><');
 }
 
 /** @param {string} html @returns {string} */

@@ -147,7 +147,10 @@ export const load: PageServerLoad = async ({ params }) => {
   return {
     needsTitleDisambiguation,
     inCollections,
-    inComparisons,
+    // Omitted when empty: the field serializes into every page's payload,
+    // and a constant [] would churn 4,446 unpaired/Irish page hashes in
+    // sitemap-dates.json for a section only 27 EN pages render.
+    ...(inComparisons.length > 0 ? { inComparisons } : {}),
     emoji: {
       annotation: emoji.annotation,
       emoji: emoji.emoji,

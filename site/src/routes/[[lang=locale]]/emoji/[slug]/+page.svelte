@@ -306,7 +306,7 @@
         </ul>
       </section>
     {/if}
-    {#if data.inComparisons.length > 0}
+    {#if data.inComparisons?.length}
       <section class="detail-section" aria-labelledby="in-comparisons-heading">
         <h2 id="in-comparisons-heading">Easily confused</h2>
         <ul class="collection-links">
