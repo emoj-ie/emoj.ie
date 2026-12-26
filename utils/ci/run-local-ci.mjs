@@ -322,6 +322,7 @@ const REQUIRED_CHECKS = [
   'dependency-audit',
   'playwright-browsers',
   'astro-build',
+  'links-and-sitemaps',
   'vitest',
   'playwright-built-output',
   'lighthouse-budget',
@@ -827,6 +828,29 @@ async function main() {
       const htmlPages = files.filter((file) => file.endsWith('.html')).length;
       if (htmlPages === 0) throw new Error('site build produced no HTML pages');
       return { distDir, htmlPages, distFiles: files.length, durationMs: result.durationMs };
+    });
+
+
+    // 7b — internal links and sitemap drift --------------------------------
+    // Every same-origin href/src in the prerendered output resolves; every
+    // sitemap URL exists in the build; every indexable page is in a sitemap
+    // (and no noindex page is). Zero drift in either direction (issue #15).
+    await runState.check('links-and-sitemaps', async () => {
+      const script = path.join(appDir, 'scripts', 'check-links.mjs');
+      if (!fs.existsSync(script)) {
+        throw new Error('site/scripts/check-links.mjs missing — required check unavailable');
+      }
+      const result = await run(process.execPath, [script], {
+        cwd: appDir,
+        env: { CI: '1' },
+        timeout: TIMEOUTS.vitest,
+        logFile: logFileFor('links-and-sitemaps'),
+        label: 'check-links',
+      });
+      if (result.code !== 0) {
+        throw new Error(`link/sitemap check failed (exit ${result.code}) — see logs/links-and-sitemaps.log`);
+      }
+      return { command: 'node scripts/check-links.mjs', cwd: 'site', durationMs: result.durationMs };
     });
 
     // 9 — Vitest -------------------------------------------------------------
