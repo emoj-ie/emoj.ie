@@ -17,7 +17,9 @@ export default defineConfig({
   webServer: {
     command: 'npm run preview',
     port: 4173,
-    reuseExistingServer: true,
+    // Never reuse in CI; locally a leftover server once served a stale
+    // build and kept the suite green through real regressions (issue #26).
+    reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },
   projects: [
