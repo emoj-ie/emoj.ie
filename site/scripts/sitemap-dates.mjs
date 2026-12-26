@@ -10,7 +10,9 @@
  */
 import crypto from 'node:crypto';
 
-/** Strip build-varying strings so the hash tracks content, not builds. */
+/** Strip build-varying strings so the hash tracks content, not builds.
+ * @param {string} html
+ * @returns {string} */
 export function normalizeHtml(html) {
   return html
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
@@ -18,6 +20,7 @@ export function normalizeHtml(html) {
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""');
 }
 
+/** @param {string} html @returns {string} */
 export function pageHash(html) {
   return crypto.createHash('sha256').update(normalizeHtml(html)).digest('hex').slice(0, 16);
 }
@@ -26,8 +29,13 @@ export function pageHash(html) {
  * Carry dates forward: same hash keeps the stored date whatever `today`
  * is; a changed or new hash takes `today`. Routes absent from `hashes`
  * (removed pages) are dropped. Returns a route-sorted manifest.
+ * @param {Record<string, {h: string, d: string}>} prev
+ * @param {Record<string, string>} hashes
+ * @param {string} today
+ * @returns {Record<string, {h: string, d: string}>}
  */
 export function carryDates(prev, hashes, today) {
+  /** @type {Record<string, {h: string, d: string}>} */
   const next = {};
   for (const route of Object.keys(hashes).sort()) {
     const h = hashes[route];
