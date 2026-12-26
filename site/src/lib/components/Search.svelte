@@ -57,10 +57,22 @@
     }
   }
 
+  /** An empty field announces nothing: cancel a pending count and clear a
+   * stale one, or Escape/backspace would leave "No results" (or the
+   * previous count) in the live region for a field with no query. */
+  function clearAnnouncement() {
+    if (announceTimer) {
+      clearTimeout(announceTimer);
+      announceTimer = null;
+    }
+    resultAnnouncement = '';
+  }
+
   async function performSearch() {
     if (!query.trim()) {
       results = [];
       isOpen = false;
+      clearAnnouncement();
       return;
     }
 
@@ -128,6 +140,7 @@
         results = [];
         isOpen = false;
         activeIndex = -1;
+        clearAnnouncement();
       } else {
         inputEl?.blur();
       }

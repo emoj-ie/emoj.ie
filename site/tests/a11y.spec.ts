@@ -76,6 +76,29 @@ test.describe('accessibility tree semantics', () => {
     );
   });
 
+  test('clearing the query silences the live region (before the settle)', async ({ page }) => {
+    await page.goto('/');
+    const input = page.locator('.search-island input[type="search"]');
+    await input.click();
+    await input.pressSequentially('cat');
+    // Escape within the 150ms settle: the pending announcement must die with
+    // the query, not fire "No results" for an empty field.
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+    await expect(page.locator('.search-island .sr-only[aria-live="polite"]')).toHaveText('');
+  });
+
+  test('clearing the query silences the live region (after the settle)', async ({ page }) => {
+    await page.goto('/');
+    const input = page.locator('.search-island input[type="search"]');
+    await input.click();
+    await input.pressSequentially('cat');
+    const region = page.locator('.search-island .sr-only[aria-live="polite"]');
+    await expect(region).toContainText(/Results: \d+/);
+    await page.keyboard.press('Escape');
+    await expect(region).toHaveText('');
+  });
+
   test('focus moves to main content on client-side navigation', async ({ page }) => {
     await page.goto('/');
     // Two races to beat: a click landing before hydration does a full
