@@ -19,13 +19,23 @@ const tmp = await fsp.mkdtemp(path.join(os.tmpdir(), 'emoji-data-verify-'));
 // Seed the temp dir with the committed slugs.json so the slug-freeze check
 // runs against the published URLs.
 fs.mkdirSync(tmp, { recursive: true });
-if (fs.existsSync(path.join(GENERATED_DIR, 'slugs.json'))) {
-  await fsp.copyFile(path.join(GENERATED_DIR, 'slugs.json'), path.join(tmp, 'slugs.json'));
+// Seed both frozen-slug baselines so build's freeze checks run in verify.
+for (const frozen of ['slugs.json', 'slugs.ga.json']) {
+  if (fs.existsSync(path.join(GENERATED_DIR, frozen))) {
+    await fsp.copyFile(path.join(GENERATED_DIR, frozen), path.join(tmp, frozen));
+  }
 }
 await buildDataset({ outDir: tmp });
 
 let failed = false;
-for (const file of ['emoji.json', 'slugs.json', 'search-index.json', 'meta.json']) {
+for (const file of [
+  'emoji.json',
+  'slugs.json',
+  'slugs.ga.json',
+  'search-index.json',
+  'search-index.ga.json',
+  'meta.json',
+]) {
   const fresh = await fsp.readFile(path.join(tmp, file));
   const committed = await fsp.readFile(path.join(GENERATED_DIR, file)).catch(() => null);
   if (!committed || !fresh.equals(committed)) {

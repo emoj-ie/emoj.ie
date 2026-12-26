@@ -60,6 +60,14 @@ test('collections stay EN-only under /ga/ (editorial pass later)', async ({ page
   expect(response?.status()).toBe(404);
 });
 
+test('licensing stays EN-only under /ga/ (no SPA-fallback leak)', async ({ page }) => {
+  // Served as 404.html; the client router must NOT then render the English
+  // licensing page under the /ga/ URL (its load guard 404s for lang=ga).
+  const response = await page.goto('/ga/about/licensing/');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('main')).not.toContainText(/OpenMoji|CC BY-SA/i);
+});
+
 test('GA category and subgroup pages render Irish taxonomy', async ({ page }) => {
   await page.goto('/ga/smileys-emotion/');
   expect(await page.locator('html').getAttribute('lang')).toBe('ga');
