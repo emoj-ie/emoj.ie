@@ -1090,21 +1090,26 @@ async function main() {
     // first-interaction search stays cheap. Not waivable (see issue #1).
     await runState.check('search-index-budget', async () => {
       const BUDGET_BYTES = 153600;
-      const artifact = path.join(appDir, 'build', 'search-index.json');
-      if (!fs.existsSync(artifact)) {
-        throw new Error('site/build/search-index.json missing from built output — prerender did not emit the search index');
-      }
       const { gzipSync } = await import('node:zlib');
-      const raw = fs.readFileSync(artifact);
-      const gzBytes = gzipSync(raw, { level: 9 }).length;
-      const parsed = JSON.parse(raw.toString('utf8'));
-      if (!Array.isArray(parsed.rows) || parsed.rows.length < 1800) {
-        throw new Error(`search index has ${parsed.rows?.length ?? 'no'} rows — expected >= 1800`);
+      const results = {};
+      // Each served locale index gets the same budget (issue #24).
+      for (const name of ['search-index.json', 'search-index.ga.json']) {
+        const artifact = path.join(appDir, 'build', name);
+        if (!fs.existsSync(artifact)) {
+          throw new Error(`site/build/${name} missing from built output — prerender did not emit the search index`);
+        }
+        const raw = fs.readFileSync(artifact);
+        const gzBytes = gzipSync(raw, { level: 9 }).length;
+        const parsed = JSON.parse(raw.toString('utf8'));
+        if (!Array.isArray(parsed.rows) || parsed.rows.length < 1800) {
+          throw new Error(`${name} has ${parsed.rows?.length ?? 'no'} rows — expected >= 1800`);
+        }
+        if (gzBytes > BUDGET_BYTES) {
+          throw new Error(`${name} gzips to ${gzBytes} bytes > ${BUDGET_BYTES} budget`);
+        }
+        results[name] = { rawBytes: raw.length, gzBytes, rows: parsed.rows.length };
       }
-      if (gzBytes > BUDGET_BYTES) {
-        throw new Error(`search-index.json gzips to ${gzBytes} bytes > ${BUDGET_BYTES} budget`);
-      }
-      return { rawBytes: raw.length, gzBytes, budgetBytes: BUDGET_BYTES, rows: parsed.rows.length };
+      return { budgetBytes: BUDGET_BYTES, ...results };
     });
 
     // 11 + 12 — accessibility and screenshots from the built output ------------

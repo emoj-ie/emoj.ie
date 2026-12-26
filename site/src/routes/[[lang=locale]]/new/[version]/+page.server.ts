@@ -1,6 +1,8 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { versionSlug, versionFromSlug } from '$lib/data/version-info';
+import { localeFromParam } from '$lib/i18n/messages';
+import { gaEntryForHex } from '$lib/i18n/ga-slugs';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // One page per distinct emoji version in the dataset. Explicit entries:
@@ -11,14 +13,14 @@ export const entries: EntryGenerator = async () => {
   for (const e of model.emojiEntries) {
     if (!e.isVariant && e.emojiVersion) versions.add(e.emojiVersion);
   }
-  return [...versions].map((version) => ({ version: versionSlug(version) }));
+  return [...versions].flatMap((version) => [
+    { lang: undefined, version: versionSlug(version) },
+    { lang: 'ga' as const, version: versionSlug(version) },
+  ]);
 };
 
 export const load: PageServerLoad = async ({ params }) => {
-  // GA pages for this route arrive with issue #24.
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge yet');
-  }
+  const locale = localeFromParam(params.lang);
   const version = versionFromSlug(params.version);
   if (!version) {
     error(404, 'Not a version page');
@@ -30,16 +32,23 @@ export const load: PageServerLoad = async ({ params }) => {
     error(404, 'Unknown emoji version');
   }
 
+  const slugPart = `emoji-${version.replace('.', '-')}`;
   return {
+    locale,
+    altPath: locale === 'ga' ? `/new/${slugPart}/` : `/ga/new/${slugPart}/`,
+    alternates: { en: `/new/${slugPart}/`, ga: `/ga/new/${slugPart}/` },
     version,
-    gridEmojis: emojis.map((e) => ({
-      annotation: e.annotation,
-      emoji: e.emoji,
-      hexLower: e.hexLower,
-      assetHex: e.assetHex,
-      detailRoute: e.detailRoute,
-      useLocalAsset: e.useLocalAsset,
-    })),
+    gridEmojis: emojis.map((e) => {
+      const ga = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
+      return {
+        annotation: ga?.annotation ?? e.annotation,
+        emoji: e.emoji,
+        hexLower: e.hexLower,
+        assetHex: e.assetHex,
+        detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
+        useLocalAsset: e.useLocalAsset,
+      };
+    }),
     bodyClass: 'page-category',
   };
 };

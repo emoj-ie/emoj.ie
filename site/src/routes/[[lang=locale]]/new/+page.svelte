@@ -7,34 +7,51 @@
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  const title = 'New emoji by version — every Emoji release | emoj.ie';
-  const description =
-    'Every Unicode Emoji release, newest first: what landed in each version, with the full list of new emojis to copy.';
-  const canonicalUrl = `${SITE_URL}/new/`;
-  const jsonLd = [organizationSchema(), webPageSchema(title, description, canonicalUrl)];
+  import { t } from '$lib/i18n/messages';
+
+  const ga = $derived(data.locale === 'ga');
+  const title = $derived(
+    ga
+      ? 'Emoji nua de réir leagain | emoj.ie'
+      : 'New emoji by version — every Emoji release | emoj.ie'
+  );
+  const description = $derived(
+    ga
+      ? 'Gach eisiúint Emoji, an ceann is nuaí ar dtús. Gach leagan réidh le cóipeáil.'
+      : 'Every Emoji release, newest first: what landed in each version, ready to copy.'
+  );
+  const canonicalUrl = $derived(ga ? 'https://emoj.ie/ga/new/' : 'https://emoj.ie/new/');
+  const jsonLd = $derived([organizationSchema(), webPageSchema(title, description, canonicalUrl)]);
 </script>
 
-<SeoHead {title} {description} {canonicalUrl} {jsonLd} />
+<SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
-<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: "What's new" }]} />
+<Breadcrumbs
+  items={[
+    { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
+    { label: t(data.locale, 'whatsNew') },
+  ]}
+/>
 
 <main id="main-content" class="page-main">
   <header class="page-header">
-    <h1>New emoji by version</h1>
+    <h1>{ga ? 'Emoji nua de réir leagain' : 'New emoji by version'}</h1>
     <p class="page-intro">
-      Every Emoji release, newest first. Each version page lists everything that landed, ready to
-      copy.
+      {ga
+        ? 'Gach eisiúint Emoji, an ceann is nuaí ar dtús. Tá gach a tháinig i ngach leagan réidh le cóipeáil.'
+        : 'Every Emoji release, newest first. Each version page lists everything that landed, ready to copy.'}
     </p>
   </header>
 
   <section class="version-list">
     {#each data.versions as entry (entry.version)}
-      <a href="/new/{entry.slug}/" class="version-card">
+      <a href="{ga ? '/ga' : ''}/new/{entry.slug}/" class="version-card">
         <div class="version-card-head">
           <h2>Emoji {entry.version}</h2>
           <span class="version-meta">
             {#if entry.year}{entry.year} ·
-            {/if}{entry.count} emojis
+            {/if}{entry.count}
+            {t(data.locale, 'emojisCount')}
           </span>
         </div>
         <div class="version-preview" aria-hidden="true">

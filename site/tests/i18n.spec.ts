@@ -12,7 +12,8 @@ test('/ga/ renders with lang="ga", GA strings, and the smoke shelf', async ({ pa
     'placeholder',
     'Cuardaigh emojis...'
   );
-  await expect(page.locator('.ga-shelf a', { hasText: 'seamróg' })).toBeVisible();
+  // Category cards link into the GA tree.
+  await expect(page.locator('.panel-card').first()).toHaveAttribute('href', /^\/ga\//);
 });
 
 test('GA emoji page serves the Irish name at the CLDR slug', async ({ page }) => {
@@ -50,11 +51,44 @@ test('/ga/nonexistent/ is a 404', async ({ page }) => {
   expect(detail?.status()).toBe(404);
 });
 
-test('EN-only routes are not served under /ga/ yet', async ({ page }) => {
-  for (const url of ['/ga/activities/', '/ga/collections/', '/ga/new/']) {
-    const response = await page.goto(url);
-    expect(response?.status(), url).toBe(404);
-  }
+test('collections stay EN-only under /ga/ (editorial pass later)', async ({ page }) => {
+  const response = await page.goto('/ga/collections/');
+  expect(response?.status()).toBe(404);
+});
+
+test('licensing stays EN-only under /ga/ (no SPA-fallback leak)', async ({ page }) => {
+  // Served as 404.html; the client router must NOT then render the English
+  // licensing page under the /ga/ URL (its load guard 404s for lang=ga).
+  const response = await page.goto('/ga/about/licensing/');
+  expect(response?.status()).toBe(404);
+  await expect(page.locator('main')).not.toContainText(/OpenMoji|CC BY-SA/i);
+});
+
+test('GA category and subgroup pages render Irish taxonomy', async ({ page }) => {
+  await page.goto('/ga/smileys-emotion/');
+  expect(await page.locator('html').getAttribute('lang')).toBe('ga');
+  await expect(page).toHaveTitle(/Straoiseoga agus Mothúcháin/);
+  await page.goto('/ga/smileys-emotion/face-smiling/');
+  await expect(page.locator('h1')).toContainText('aghaidheanna ag gáire');
+});
+
+test('GA search: "grá" returns love emoji linking to /ga/ detail pages', async ({ page }) => {
+  await page.goto('/ga/');
+  const input = page.locator('.header-search input');
+  await input.click();
+  await input.pressSequentially('grá');
+  const first = page.locator('.search-result').first();
+  await expect(first).toBeVisible();
+  const href = await first.getAttribute('href');
+  expect(href).toMatch(/^\/ga\/emoji\//);
+  await expect(page.locator('.search-result')).not.toHaveCount(0);
+});
+
+test('GA detail page shows Irish meaning and keyword chips', async ({ page }) => {
+  await page.goto('/ga/emoji/seamrog/');
+  await expect(page.locator('.meaning-text')).toContainText('seamróg');
+  await expect(page.locator('#facts-heading')).toHaveText('Fíricí');
+  await expect(page.locator('.keyword-tags li').first()).toBeVisible();
 });
 
 test('hreflang pairs present on counterpart pages', async ({ page }) => {

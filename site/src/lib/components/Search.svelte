@@ -1,5 +1,6 @@
 <script lang="ts">
   import { setSearchFocused } from '$lib/state/builder.svelte';
+  import { localeFromParam as lfp } from '$lib/i18n/messages';
   import { page } from '$app/state';
   import { t, localeFromParam } from '$lib/i18n/messages';
   import { tick } from 'svelte';
@@ -18,6 +19,12 @@
   let isLoading = $state(false);
   let dataLoaded = $state(false);
   let searchData: SearchEntry[] = [];
+  // The header survives client-side navigation between / and /ga/, so the
+  // cached index must be keyed by locale or an EN index serves Irish pages.
+  let loadedLocale: string | null = null;
+  // Monotonic guard: two overlapping loads (fast locale switch) must not
+  // let the slower, superseded locale win the cache.
+  let loadGeneration = 0;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
@@ -26,15 +33,26 @@
   let resultAnnouncement = $state('');
 
   async function ensureDataLoaded() {
-    if (dataLoaded) return;
+    const locale = lfp(page.params.lang);
+    if (dataLoaded && loadedLocale === locale) return;
+    // Hold searches while the right locale's index is in flight so a
+    // keystroke can't rank against the other locale's data.
+    dataLoaded = false;
     isLoading = true;
+    const generation = ++loadGeneration;
     try {
-      searchData = await loadSearchData();
+      const loaded = await loadSearchData(locale);
+      if (generation !== loadGeneration) return; // superseded by a newer load
+      searchData = loaded;
       dataLoaded = true;
+      loadedLocale = locale;
+      // A query typed while the index was loading was dropped by the
+      // early return in performSearch — serve it now.
+      if (query.trim()) performSearch();
     } catch (err) {
       console.error('Failed to load search data:', err);
     } finally {
-      isLoading = false;
+      if (generation === loadGeneration) isLoading = false;
     }
   }
 

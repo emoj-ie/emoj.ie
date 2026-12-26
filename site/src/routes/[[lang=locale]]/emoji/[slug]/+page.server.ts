@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
-import { describeEmoji } from '$lib/utils/meaning';
+import { describeEmoji, describeEmojiGa } from '$lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '$lib/i18n/ga-slugs';
 import { localeFromParam } from '$lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -80,21 +80,32 @@ export const load: PageServerLoad = async ({ params }) => {
   const related = (emoji.related || [])
     .map((hex) => byHexcode.get(hex))
     .filter((e): e is NonNullable<typeof e> => e !== undefined && !e.isVariant)
-    .map((e) => ({
-      emoji: e.emoji,
-      annotation: e.annotation,
-      assetHex: e.assetHex,
-      useLocalAsset: e.useLocalAsset,
-      detailRoute: e.detailRoute,
-    }));
+    .map((e) => {
+      const relGa = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
+      return {
+        emoji: e.emoji,
+        annotation: relGa?.annotation ?? e.annotation,
+        assetHex: e.assetHex,
+        useLocalAsset: e.useLocalAsset,
+        detailRoute: relGa ? `/ga/emoji/${relGa.slug}/` : e.detailRoute,
+      };
+    });
 
-  const meaning = describeEmoji({
+  const meaningBase = {
     annotation: emoji.annotation,
     group: emoji.group,
     subgroup: emoji.subgroup,
     cldrKeywords: emoji.cldrKeywords,
     tags: emoji.tags,
-  });
+  };
+  const meaning =
+    locale === 'ga' && gaData
+      ? describeEmojiGa({
+          ...meaningBase,
+          gaAnnotation: gaData.annotation,
+          gaKeywords: gaData.keywords,
+        })
+      : describeEmoji(meaningBase);
 
   return {
     emoji: {
@@ -123,11 +134,12 @@ export const load: PageServerLoad = async ({ params }) => {
     otherVariants,
     breadcrumbData: {
       categoryKey: emoji.group,
-      categoryRoute: parentCategory?.route || `/${emoji.group}/`,
+      categoryRoute:
+        locale === 'ga' ? `/ga/${emoji.group}/` : parentCategory?.route || `/${emoji.group}/`,
       subgroupKey: emoji.subgroup,
-      subgroupRoute: parentSubgroup
-        ? `/${emoji.group}/${parentSubgroup.key}/`
-        : `/${emoji.group}/${emoji.subgroup}/`,
+      subgroupRoute: `${locale === 'ga' ? '/ga' : ''}/${emoji.group}/${
+        parentSubgroup ? parentSubgroup.key : emoji.subgroup
+      }/`,
     },
     bodyClass: 'page-detail',
     locale,

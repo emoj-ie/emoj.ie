@@ -4,15 +4,29 @@
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import { organizationSchema, categoryPageSchema } from '$lib/utils/seo';
   import { humanize } from '$lib/utils/copy-formats';
+  import { t } from '$lib/i18n/messages';
+  import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  const categoryTitle = $derived(humanize(data.category.key));
-  const title = $derived(`${categoryTitle} Emojis | emoj.ie`);
+  const loc = $derived(data.locale);
+  const categoryTitle = $derived(
+    loc === 'ga'
+      ? (categoryNameGa(data.category.key) ?? humanize(data.category.key))
+      : humanize(data.category.key)
+  );
+  const subgroupName = (key: string) =>
+    loc === 'ga' ? (subgroupNameGa(key) ?? humanize(key)) : humanize(key);
+  const title = $derived(
+    loc === 'ga' ? `Emojis: ${categoryTitle} | emoj.ie` : `${categoryTitle} Emojis | emoj.ie`
+  );
   const canonicalUrl = $derived(`${SITE_URL}${data.category.route}`);
 
-  const breadcrumbItems = $derived([{ label: 'Home', href: '/' }, { label: categoryTitle }]);
+  const breadcrumbItems = $derived([
+    { label: t(loc, 'breadcrumbHome'), href: loc === 'ga' ? '/ga/' : '/' },
+    { label: categoryTitle },
+  ]);
 
   // Breadcrumb JSON-LD is rendered by the Breadcrumbs component
   const jsonLd = $derived([organizationSchema(), categoryPageSchema(data.category)]);
@@ -20,6 +34,7 @@
 
 <SeoHead
   {title}
+  alternates={data.alternates}
   description={data.category.description}
   {canonicalUrl}
   noindex={data.category.noindex}
@@ -33,14 +48,10 @@
     <h1 class="visually-hidden">{categoryTitle}</h1>
     <div class="panel-grid panel-grid-balanced">
       {#each data.subgroups as sg (sg.key)}
-        <a
-          class="panel-card panel-card-link"
-          href={sg.route}
-          aria-label={`Open ${humanize(sg.key)}`}
-        >
+        <a class="panel-card panel-card-link" href={sg.route} aria-label={subgroupName(sg.key)}>
           <span class="panel-card-title">
             {sg.previewEmoji ? sg.previewEmoji.emoji : ''}
-            {humanize(sg.key)}
+            {subgroupName(sg.key)}
           </span>
           <span class="panel-card-hero" aria-hidden="true">
             {#if sg.previewEmoji}

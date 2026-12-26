@@ -1,12 +1,10 @@
-import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { versionSlug, VERSION_YEARS } from '$lib/data/version-info';
+import { localeFromParam } from '$lib/i18n/messages';
+import { gaEntryForHex } from '$lib/i18n/ga-slugs';
 
 export async function load({ params }: { params: { lang?: string } }) {
-  // GA pages for this route arrive with issue #24.
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge yet');
-  }
+  const locale = localeFromParam(params.lang);
   const model = await loadEmojiModel();
 
   const byVersion = new Map<string, typeof model.emojiEntries>();
@@ -23,15 +21,24 @@ export async function load({ params }: { params: { lang?: string } }) {
       slug: versionSlug(version),
       year: VERSION_YEARS[version] ?? null,
       count: entries.length,
-      preview: entries.slice(0, 8).map((e) => ({
-        annotation: e.annotation,
-        emoji: e.emoji,
-        hexLower: e.hexLower,
-        assetHex: e.assetHex,
-        detailRoute: e.detailRoute,
-        useLocalAsset: e.useLocalAsset,
-      })),
+      preview: entries.slice(0, 8).map((e) => {
+        const ga = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
+        return {
+          annotation: ga?.annotation ?? e.annotation,
+          emoji: e.emoji,
+          hexLower: e.hexLower,
+          assetHex: e.assetHex,
+          detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
+          useLocalAsset: e.useLocalAsset,
+        };
+      }),
     }));
 
-  return { versions, bodyClass: 'page-category' };
+  return {
+    versions,
+    bodyClass: 'page-category',
+    locale,
+    altPath: locale === 'ga' ? '/new/' : '/ga/new/',
+    alternates: { en: '/new/', ga: '/ga/new/' },
+  };
 }

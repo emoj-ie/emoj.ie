@@ -100,10 +100,14 @@ for (const [hex, slug] of slugEntries) {
 }
 
 // search-index.json: exactly one row per non-variant, slugs agreeing.
-if (searchIndex.version !== 2)
-  fail(`search-index.json version ${searchIndex.version} — expected 2`);
-if (!Array.isArray(searchIndex.rows) || !Array.isArray(searchIndex.groups)) {
-  fail('search-index.json missing rows/groups arrays');
+if (searchIndex.version !== 3)
+  fail(`search-index.json version ${searchIndex.version} — expected 3`);
+if (
+  !Array.isArray(searchIndex.rows) ||
+  !Array.isArray(searchIndex.groups) ||
+  !Array.isArray(searchIndex.subgroups)
+) {
+  fail('search-index.json missing rows/groups/subgroups arrays');
 }
 if (searchIndex.rows.length !== nonVariants.length) {
   fail(
@@ -111,7 +115,7 @@ if (searchIndex.rows.length !== nonVariants.length) {
   );
 }
 for (const row of searchIndex.rows) {
-  const [slug, , , , groupIndex, hexcode] = row;
+  const [slug, , , , groupIndex, hexcode, subgroupIndex] = row;
   const r = byHex.get(hexcode);
   if (!r) fail(`search-index row names missing record ${hexcode}`);
   if (r.slug !== slug)
@@ -119,6 +123,11 @@ for (const row of searchIndex.rows) {
   if (searchIndex.groups[groupIndex] !== r.group) {
     fail(
       `search-index row for ${hexcode} points at group "${searchIndex.groups[groupIndex]}", dataset says "${r.group}"`
+    );
+  }
+  if (searchIndex.subgroups[subgroupIndex] !== (r.subgroup || '')) {
+    fail(
+      `search-index row for ${hexcode} points at subgroup "${searchIndex.subgroups[subgroupIndex]}", dataset says "${r.subgroup}"`
     );
   }
 }
