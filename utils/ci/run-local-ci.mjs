@@ -75,7 +75,7 @@ const TIMEOUTS = {
  * allow it and `.nvmrc` must pin a major version that satisfies it — a fresh
  * `nvm use && npm ci` must produce no engines warning.
  */
-const MINIMUM_NODE_MAJOR = 22;
+const MINIMUM_NODE_MAJOR = 24;
 
 /** `npm audit` severities at or above this level fail the run; below it, warn only. */
 const AUDIT_FAIL_LEVEL = 'high';
@@ -564,10 +564,10 @@ async function main() {
         throw new Error('site/package.json declares no engines.node — a Node version pin is required');
       }
       // ">=22" is asserted as all three of its parts, not just the floor: the
-      // range must admit 22.0.0, admit later 22.x releases, and exclude
-      // everything below 22. An exact pin like "22" admits 22.0.0 but not
-      // 22.1.0, so it would still warn on any 22.x upgrade — it is not a
-      // >=22 policy and is rejected here.
+      // range must admit the floor major's .0.0, admit its later patch
+      // releases, and exclude everything below it. An exact pin like "24"
+      // admits 24.0.0 but not 24.1.0, so it would still warn on upgrades —
+      // it is not a >=24 policy and is rejected here.
       const admitsFloor = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.0.0`, engineRange);
       const admitsLater = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.999.999`, engineRange);
       const excludesOlder = !nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR - 1}.999.999`, engineRange);
@@ -591,7 +591,7 @@ async function main() {
       const nvmrcMatch = nvmrcRaw.match(/^v?(\d+)(?:\.\d+)?(?:\.\d+)?$/);
       if (!nvmrcMatch) {
         throw new Error(
-          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "22", "22.11" or "v22.11.0") — ` +
+          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "26", "26.15" or "v26.15.1") — ` +
             'aliases and trailing text are rejected because this check cannot verify the version they would resolve to',
         );
       }
