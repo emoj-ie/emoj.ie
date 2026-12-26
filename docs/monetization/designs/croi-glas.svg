@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <!-- Print mockup: croí glas — tee print area 30x40cm. Fonts must be outlined before production. -->
+  <g transform="translate(240,260) scale(20)"><path fill="#78B159" d="M35.885 11.833c0-5.45-4.418-9.868-9.867-9.868-3.308 0-6.227 1.633-8.018 4.129-1.791-2.496-4.71-4.129-8.017-4.129-5.45 0-9.868 4.417-9.868 9.868 0 .772.098 1.52.266 2.241C1.751 22.587 11.216 31.568 18 34.034c6.783-2.466 16.249-11.447 17.617-19.959.17-.721.268-1.469.268-2.242z"/></g>
+  <text x="600" y="1200" text-anchor="middle" font-family="'Bricolage Grotesque','Georgia',serif" font-size="110" font-weight="600" fill="#1a1a2e">croí glas</text>
+  
+  <text x="600" y="1560" text-anchor="middle" font-family="monospace" font-size="24" fill="#9ca3af">Emoji art: Twemoji · CC BY 4.0 · twemoji.twitter.com — Ainm: Unicode CLDR</text>
+</svg>
