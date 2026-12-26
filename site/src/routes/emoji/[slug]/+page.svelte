@@ -3,6 +3,7 @@
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import EmojiImage from '$lib/components/EmojiImage.svelte';
   import CopyButton from '$lib/components/CopyButton.svelte';
+  import { setPageEmoji } from '$lib/state/page-copy.svelte';
   import CopyRow from '$lib/components/CopyRow.svelte';
   import FavoriteButton from '$lib/components/FavoriteButton.svelte';
   import SkinTonePicker from '$lib/components/SkinTonePicker.svelte';
@@ -20,6 +21,16 @@
 
   const SITE_URL = 'https://emoj.ie';
   const emoji = $derived(data.emoji);
+
+  // Global `c` shortcut copies this page's emoji (issue #17).
+  $effect(() => {
+    setPageEmoji({
+      emoji: emoji.emoji,
+      hexLower: emoji.hexLower,
+      annotation: emoji.annotation,
+    });
+    return () => setPageEmoji(null);
+  });
   const categoryTitle = $derived(humanize(data.breadcrumbData.categoryKey));
   const subgroupTitle = $derived(humanize(data.breadcrumbData.subgroupKey));
   const title = $derived(detailPageTitle(emoji.annotation));

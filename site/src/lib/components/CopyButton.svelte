@@ -1,7 +1,7 @@
 <script lang="ts">
   import { formatCopyValue, COPY_MODES, type CopyMode } from '$lib/utils/copy-formats';
   import { getCopyMode, setCopyMode } from '$lib/state/copy-mode.svelte';
-  import { addRecent } from '$lib/state/recents.svelte';
+  import { copyEmoji } from '$lib/utils/copy';
 
   let {
     emoji,
@@ -21,23 +21,10 @@
     return formatCopyValue(copyMode, { emoji, hexLower: hex, annotation });
   }
 
-  async function handleCopy() {
-    const value = getCopyValue();
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Safari fallback: synchronous copy in click handler
-      const textarea = document.createElement('textarea');
-      textarea.value = value;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-
-    addRecent(hex);
+  function handleCopy() {
+    // Central copy service: synchronous clipboard write in the gesture,
+    // recents update, toast + aria-live announcement (issue #17).
+    copyEmoji({ emoji, hexLower: hex, annotation });
     copied = true;
     setTimeout(() => {
       copied = false;

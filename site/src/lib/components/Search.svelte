@@ -1,7 +1,9 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
   import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
+  import { copyEmoji } from '$lib/utils/copy';
 
   let query = $state('');
   let results = $state<SearchEntry[]>([]);
@@ -16,6 +18,8 @@
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
+  // Roving result highlight for ↓/↑/Enter (issue #17).
+  let activeIndex = $state(-1);
 
   async function ensureDataLoaded() {
     if (dataLoaded) return;
@@ -42,6 +46,7 @@
     const started = performance.now();
     const matched = filterAndRankEntries(searchData, query);
     results = matched.slice(0, 20);
+    activeIndex = results.length > 0 ? 0 : -1;
     isOpen = true;
     await tick();
     searchMs = performance.now() - started;
@@ -63,12 +68,47 @@
     }
   }
 
+  function moveHighlight(delta: number) {
+    if (results.length === 0) return;
+    activeIndex = (activeIndex + delta + results.length) % results.length;
+    containerEl
+      ?.querySelectorAll('.search-result')
+      [activeIndex]?.scrollIntoView({ block: 'nearest' });
+  }
+
   function handleKeydown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
-      query = '';
-      results = [];
-      isOpen = false;
-      inputEl?.blur();
+      // First Esc clears the query; a second blurs (issue #17 keymap).
+      if (query) {
+        e.preventDefault();
+        query = '';
+        results = [];
+        isOpen = false;
+        activeIndex = -1;
+      } else {
+        inputEl?.blur();
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      moveHighlight(1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      moveHighlight(-1);
+    } else if (e.key === 'Enter') {
+      const entry = results[activeIndex];
+      if (!entry) return;
+      e.preventDefault();
+      if (e.shiftKey) {
+        goto(String(entry.detailRoute || '/'));
+      } else {
+        // Copy in the active mode with the active tone — string built and
+        // clipboard written synchronously in this gesture (Safari rule).
+        copyEmoji({
+          emoji: String(entry.emoji || ''),
+          hexLower: String(entry.hexLower || entry.hexcode || '').toLowerCase(),
+          annotation: String(entry.annotation || ''),
+        });
+      }
     }
   }
 
@@ -118,6 +158,12 @@
       oninput={handleInput}
       onfocus={handleFocus}
       onkeydown={handleKeydown}
+      role="combobox"
+      aria-expanded={isOpen && results.length > 0}
+      aria-controls="search-results-listbox"
+      aria-activedescendant={activeIndex >= 0 && isOpen
+        ? `search-option-${activeIndex}`
+        : undefined}
     />
     <span class="header-search-icon" aria-hidden="true">&#x1F50D;</span>
   </div>
@@ -135,9 +181,21 @@
   {/if}
 
   {#if isOpen && results.length > 0}
-    <div class="search-overlay" role="listbox" aria-label="Search results">
-      {#each results as entry (entry.hexcode || entry.hexLower)}
-        <a href={getResultLink(entry)} class="search-result" role="option">
+    <div
+      class="search-overlay"
+      id="search-results-listbox"
+      role="listbox"
+      aria-label="Search results"
+    >
+      {#each results as entry, i (entry.hexcode || entry.hexLower)}
+        <a
+          href={getResultLink(entry)}
+          class="search-result"
+          class:active={i === activeIndex}
+          role="option"
+          aria-selected={i === activeIndex}
+          id="search-option-{i}"
+        >
           <img
             src={getResultImgSrc(entry)}
             alt=""
@@ -230,8 +288,11 @@
     transition: background-color 0.1s ease;
   }
 
-  .search-result:hover {
-    background-color: var(--bg-hover, #f5f5f5);
+  .search-result:hover,
+  .search-result.active {
+    background-color: var(--bg-soft, #f5f5f5);
+    outline: 2px solid var(--pop-mint, #3ec6a8);
+    outline-offset: -2px;
   }
 
   .search-result-img {

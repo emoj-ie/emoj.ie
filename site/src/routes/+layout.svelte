@@ -1,8 +1,13 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
+  import { onNavigate } from '$app/navigation';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import CopyToast from '$lib/components/CopyToast.svelte';
+  import { cycleTheme } from '$lib/state/theme.svelte';
+  import { getPageEmoji } from '$lib/state/page-copy.svelte';
+  import { copyEmoji } from '$lib/utils/copy';
 
   let { children } = $props();
 
@@ -10,10 +15,51 @@
   // targets these as ancestor selectors, so a wrapper div works in place of
   // the old body class.
   const bodyClass = $derived(page.data?.bodyClass ?? '');
+
+  // Soft cross-fade between internal pages via the View Transitions API
+  // (issue #17). Feature-detected; skipped under reduced motion.
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
+
+  function isTypingTarget(target: EventTarget | null): boolean {
+    if (!(target instanceof HTMLElement)) return false;
+    if (target.isContentEditable) return true;
+    const tag = target.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  }
+
+  // Global keymap (issue #17): `/` focuses search, `t` cycles theme,
+  // `c` copies the current detail page's emoji. All lightweight — no long
+  // tasks, nothing async before clipboard writes.
+  function handleGlobalKeydown(event: KeyboardEvent) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (isTypingTarget(event.target)) return;
+
+    if (event.key === '/') {
+      event.preventDefault();
+      document.querySelector<HTMLInputElement>('.search-island input[type="search"]')?.focus();
+    } else if (event.key === 't') {
+      cycleTheme();
+    } else if (event.key === 'c') {
+      const entry = getPageEmoji();
+      if (entry) copyEmoji(entry);
+    }
+  }
 </script>
+
+<svelte:window onkeydown={handleGlobalKeydown} />
 
 <div class={bodyClass} style="display: contents">
   <Header />
   {@render children()}
   <Footer />
+  <CopyToast />
 </div>
