@@ -14,6 +14,7 @@
     wrapShortcode,
   } from '$lib/utils/copy-formats';
   import { detailPageTitle } from '$lib/utils/meaning';
+  import { versionSlug } from '$lib/data/version-info';
 
   let { data } = $props();
 
@@ -50,13 +51,6 @@
       }
     }
     return rows;
-  });
-
-  const versionLine = $derived.by(() => {
-    const parts: string[] = [];
-    if (emoji.emojiVersion) parts.push(`Emoji ${emoji.emojiVersion}`);
-    if (emoji.unicode) parts.push(`Unicode ${emoji.unicode}`);
-    return parts.length > 0 ? `Added in ${parts.join(' / ')}` : '';
   });
 </script>
 
@@ -116,9 +110,17 @@
     <section class="detail-section" aria-labelledby="facts-heading">
       <h2 id="facts-heading">Facts</h2>
       <dl class="emoji-meta">
-        {#if versionLine}
+        {#if emoji.emojiVersion || emoji.unicode}
           <dt>Version</dt>
-          <dd>{versionLine}</dd>
+          <dd>
+            Added in
+            {#if emoji.emojiVersion}
+              <a href="/new/{versionSlug(emoji.emojiVersion)}/">Emoji {emoji.emojiVersion}</a
+              >{#if emoji.unicode}&nbsp;/ Unicode {emoji.unicode}{/if}
+            {:else}
+              Unicode {emoji.unicode}
+            {/if}
+          </dd>
         {/if}
         <dt>Category</dt>
         <dd><a href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
