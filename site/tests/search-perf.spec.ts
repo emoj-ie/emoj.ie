@@ -14,9 +14,30 @@ import { test, expect } from '@playwright/test';
 test.describe('search performance', () => {
   test('no search index request before the load event', async ({ page }) => {
     // The page may warm the index when idle, but never before the load
-    // event — first paint must not pay for the fetch. Asserted from the
-    // performance timeline so there is no race with test-side timing.
+    // event — first paint must not pay for the fetch. The resource timeline
+    // alone fails open (an entry only appears once the response FINISHES,
+    // so an in-flight early fetch is invisible), so issuance is also
+    // recorded at fetch() time, before the response exists.
+    await page.addInitScript(() => {
+      (window as unknown as { __earlyFetches: string[] }).__earlyFetches = [];
+      const originalFetch = window.fetch.bind(window);
+      window.fetch = (...args: Parameters<typeof fetch>) => {
+        const url = String(args[0] instanceof Request ? args[0].url : args[0]);
+        if (
+          document.readyState !== 'complete' &&
+          (url.includes('search-index') || url.includes('home-data'))
+        ) {
+          (window as unknown as { __earlyFetches: string[] }).__earlyFetches.push(url);
+        }
+        return originalFetch(...args);
+      };
+    });
     await page.goto('/', { waitUntil: 'load' });
+    const earlyFetches = await page.evaluate(
+      () => (window as unknown as { __earlyFetches: string[] }).__earlyFetches
+    );
+    expect(earlyFetches).toEqual([]);
+    // Belt and braces: completed resources must also start after load.
     const verdict = await page.evaluate(() => {
       const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
       const offenders = performance

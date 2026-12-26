@@ -44,8 +44,8 @@
   }
 
   function surpriseMe() {
-    track('surprise', { locale: currentLocale() });
     if (!entries || entries.length === 0) return;
+    track('surprise', { locale: currentLocale() });
     for (let attempt = 0; attempt < 2; attempt += 1) {
       const next = entries[Math.floor(Math.random() * entries.length)];
       if (next !== surprise) {
