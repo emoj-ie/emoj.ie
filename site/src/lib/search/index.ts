@@ -9,26 +9,30 @@
 import { buildEntrySearchIndex, type SearchEntry } from './engine';
 import type { SearchIndexFile, SearchIndexRow } from './build-index';
 
-type ServedRow = [...SearchIndexRow, 0 | 1];
+type ServedRow = SearchIndexRow;
 
 export type SearchLocale = 'en' | 'ga';
 
 const cachedData: Partial<Record<SearchLocale, SearchEntry[]>> = {};
 const loadPromises: Partial<Record<SearchLocale, Promise<SearchEntry[]>>> = {};
 
-function rowToEntry(row: ServedRow, groups: string[], locale: SearchLocale): SearchEntry {
-  const [slug, emoji, annotation, tokens, groupIndex, hexcode, useLocalAsset] = row;
+function rowToEntry(
+  row: ServedRow,
+  groups: string[],
+  subgroups: string[],
+  locale: SearchLocale
+): SearchEntry {
+  const [slug, emoji, annotation, tokens, groupIndex, hexcode, subgroupIndex] = row;
   const entry: SearchEntry = {
     annotation,
     emoji,
     hexcode,
     hexLower: hexcode.toLowerCase(),
     group: groups[groupIndex] || '',
-    subgroup: '',
+    subgroup: subgroups[subgroupIndex] || '',
     tags: tokens,
     slug,
     detailRoute: locale === 'ga' ? `/ga/emoji/${slug}/` : `/emoji/${slug}/`,
-    useLocalAsset: useLocalAsset === 1,
   };
   entry.searchIndex = buildEntrySearchIndex(entry);
   return entry;
@@ -55,7 +59,7 @@ export async function loadSearchData(locale: SearchLocale = 'en'): Promise<Searc
     const index = (await response.json()) as Omit<SearchIndexFile, 'rows'> & {
       rows: ServedRow[];
     };
-    const entries = index.rows.map((row) => rowToEntry(row, index.groups, locale));
+    const entries = index.rows.map((row) => rowToEntry(row, index.groups, index.subgroups ?? [], locale));
     cachedData[locale] = entries;
     return entries;
   })();
