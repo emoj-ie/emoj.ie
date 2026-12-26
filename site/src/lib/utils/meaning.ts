@@ -48,7 +48,7 @@ export function describeEmoji(input: MeaningInput): string {
 
   if (input.group === 'flags') {
     // Flag annotations are place or symbol names ("Ireland", "pirate flag").
-    const isNamedFlag = !/\bflag\b/i.test(name);
+    const isNamedFlag = !/\bflags?\b/i.test(name);
     if (isNamedFlag) {
       return `The flag of ${name}. Copy the ${name} flag emoji to show pride, mark a location, or celebrate anything ${name} does well.`;
     }

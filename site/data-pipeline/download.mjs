@@ -80,7 +80,11 @@ export async function ensureInputs({ log = console.log } = {}) {
 
     const entry = { ...source, path: filePath, extracted: {} };
     if (source.extract) {
-      const destDir = path.join(CACHE_DIR, name);
+      // Key the extraction dir by the tarball's pinned hash: a dir keyed by
+      // name alone would satisfy the "members exist" check with members
+      // extracted from a PREVIOUS version after a pin bump, and the build
+      // would silently use stale inputs on a warm cache.
+      const destDir = path.join(CACHE_DIR, `${name}-${source.sha256.slice(0, 12)}`);
       const missing = source.extract.some((m) => !fs.existsSync(path.join(destDir, m)));
       if (missing) extractMembers(filePath, source.extract, destDir);
       for (const member of source.extract) {
