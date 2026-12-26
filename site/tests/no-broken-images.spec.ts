@@ -67,9 +67,28 @@ async function auditEmojiImages(page: Page): Promise<ImgReport[]> {
   );
 }
 
+/**
+ * Watch the network for local emoji assets that fail. Reading img.src after
+ * the fact is not enough: the error handler may already have SWAPPED a
+ * failed local src to the CDN URL, and the element would then escape a
+ * `src.startsWith('/assets/')` filter entirely. A response listener sees
+ * the original local request no matter what the DOM does afterwards.
+ */
+function trackLocalAssetFailures(page: import('@playwright/test').Page): string[] {
+  const failed: string[] = [];
+  page.on('response', (response) => {
+    const url = new URL(response.url());
+    if (url.pathname.startsWith('/assets/emoji/') && response.status() >= 400) {
+      failed.push(url.pathname);
+    }
+  });
+  return failed;
+}
+
 test.describe('No broken emoji images', () => {
   for (const path of ['/', ...CATEGORY_PAGES]) {
     test(`local images all load on ${path}`, async ({ page }) => {
+      const failedLocal = trackLocalAssetFailures(page);
       await page.goto(path);
       const report = await auditEmojiImages(page);
       expect(report.length).toBeGreaterThan(0);
@@ -81,17 +100,42 @@ test.describe('No broken emoji images', () => {
       expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
 
       // First-screen local assets must genuinely load — fallback is not
-      // good enough here, the files are supposed to exist.
+      // good enough here, the files are supposed to exist. Checked at the
+      // network layer so a src swapped to the CDN cannot hide the miss.
+      expect(failedLocal, `local SVG requests that failed: ${failedLocal.join(', ')}`).toEqual([]);
       const localBroken = localImages.filter((r) => !r.ok);
       expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
     });
   }
 
   test('subgroup grid images all load', async ({ page }) => {
+    const failedLocal = trackLocalAssetFailures(page);
     await page.goto('/people-body/hand-fingers-closed/');
     const report = await auditEmojiImages(page);
     const localBroken = report.filter((r) => r.src.startsWith('/assets/') && !r.ok);
     expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
+    expect(failedLocal, `local SVG requests that failed: ${failedLocal.join(', ')}`).toEqual([]);
+  });
+
+  test('the local-asset detector actually fires when a tile is missing (canary)', async ({
+    page,
+  }) => {
+    const failedLocal = trackLocalAssetFailures(page);
+    let sabotaged = '';
+    // Deliberately 404 the first grid SVG requested: the checks above are
+    // only trustworthy if this makes them scream.
+    await page.route('**/assets/emoji/base/*.svg', (route) => {
+      const pathname = new URL(route.request().url()).pathname;
+      if (!sabotaged) {
+        sabotaged = pathname;
+        return route.fulfill({ status: 404, body: 'not here' });
+      }
+      return route.continue();
+    });
+    await page.goto('/smileys-emotion/');
+    await auditEmojiImages(page);
+    expect(sabotaged).not.toBe('');
+    expect(failedLocal).toContain(sabotaged);
   });
 
   test('detail page with skin tones never shows a broken image', async ({ page }) => {
