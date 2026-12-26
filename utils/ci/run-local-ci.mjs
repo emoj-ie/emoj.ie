@@ -66,15 +66,28 @@ const TIMEOUTS = {
   build: 40 * MINUTE,
   vitest: 15 * MINUTE,
   playwright: 20 * MINUTE,
+  lighthouse: 20 * MINUTE,
   browserEvidence: 15 * MINUTE,
 };
 
 /**
- * The repo-wide Node version pin. `site/package.json`'s `engines.node` must
- * allow it and `.nvmrc` must pin a major version that satisfies it — a fresh
- * `nvm use && npm ci` must produce no engines warning.
+ * The repo-wide Node version policy. `site/package.json`'s `engines.node`
+ * must behave exactly like this range, `.nvmrc` must pin a version that
+ * satisfies it, and the worker must run one — a fresh `nvm use && npm ci`
+ * must produce no engines warning. The shape mirrors the strictest locked
+ * dependencies (jsdom, w3c-xmlserializer need `^24.15.0 || >=26.0.0`):
+ * a plain >=24 would admit Node 24.0–24.14 and 25, which they refuse.
  */
-const MINIMUM_NODE_MAJOR = 22;
+const REQUIRED_NODE_RANGE = '^24.15.0 || >=26.0.0';
+/** Versions on both sides of every boundary of REQUIRED_NODE_RANGE. */
+const NODE_RANGE_PROBES = [
+  ['24.14.9', false],
+  ['24.15.0', true],
+  ['24.999.999', true],
+  ['25.0.0', false],
+  ['26.0.0', true],
+  ['27.999.999', true],
+];
 
 /** `npm audit` severities at or above this level fail the run; below it, warn only. */
 const AUDIT_FAIL_LEVEL = 'high';
@@ -317,11 +330,15 @@ const REQUIRED_CHECKS = [
   'no-hosted-ci',
   'node-version-pin',
   'dependency-install',
+  'data-validate',
   'dependency-audit',
   'playwright-browsers',
   'astro-build',
+  'links-and-sitemaps',
   'vitest',
   'playwright-built-output',
+  'lighthouse-budget',
+  'search-index-budget',
   'accessibility',
   'screenshots',
   'evidence-manifest',
@@ -558,20 +575,19 @@ async function main() {
       if (typeof engineRange !== 'string' || engineRange.trim() === '') {
         throw new Error('site/package.json declares no engines.node — a Node version pin is required');
       }
-      // ">=22" is asserted as all three of its parts, not just the floor: the
-      // range must admit 22.0.0, admit later 22.x releases, and exclude
-      // everything below 22. An exact pin like "22" admits 22.0.0 but not
-      // 22.1.0, so it would still warn on any 22.x upgrade — it is not a
-      // >=22 policy and is rejected here.
-      const admitsFloor = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.0.0`, engineRange);
-      const admitsLater = nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR}.999.999`, engineRange);
-      const excludesOlder = !nodeVersionSatisfies(`${MINIMUM_NODE_MAJOR - 1}.999.999`, engineRange);
-      if (!admitsFloor || !admitsLater || !excludesOlder) {
-        throw new Error(
-          `site/package.json engines.node "${engineRange}" does not express the required policy ` +
-            `>=${MINIMUM_NODE_MAJOR} (admits ${MINIMUM_NODE_MAJOR}.0.0: ${admitsFloor}, ` +
-            `admits ${MINIMUM_NODE_MAJOR}.x: ${admitsLater}, excludes <${MINIMUM_NODE_MAJOR}: ${excludesOlder})`,
-        );
+      // The range is asserted BEHAVIORALLY: it must agree with
+      // REQUIRED_NODE_RANGE on versions either side of every boundary, so a
+      // cosmetic rewrite passes but a semantic drift (a floor that admits
+      // versions the lockfile's own engines exclude) fails.
+      for (const [probe, expected] of NODE_RANGE_PROBES) {
+        const actual = nodeVersionSatisfies(probe, engineRange);
+        if (actual !== expected) {
+          throw new Error(
+            `site/package.json engines.node "${engineRange}" does not express the required policy ` +
+              `"${REQUIRED_NODE_RANGE}": Node ${probe} should be ${expected ? 'admitted' : 'excluded'} ` +
+              `but is ${actual ? 'admitted' : 'excluded'}`,
+          );
+        }
       }
 
       const nvmrcPath = path.join(workspace, '.nvmrc');
@@ -583,14 +599,22 @@ async function main() {
       // accept "22garbage" or an alias such as "lts/*" and read it as Node 22,
       // even though this check cannot verify what version nvm would actually
       // resolve either to — an unresolvable pin is a failure, not a Node 22.
-      const nvmrcMatch = nvmrcRaw.match(/^v?(\d+)(?:\.\d+)?(?:\.\d+)?$/);
+      const nvmrcMatch = nvmrcRaw.match(/^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?$/);
       if (!nvmrcMatch) {
         throw new Error(
-          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "22", "22.11" or "v22.11.0") — ` +
+          `.nvmrc content "${nvmrcRaw}" is not a numeric Node version pin (expected "26", "26.15" or "v26.15.1") — ` +
             'aliases and trailing text are rejected because this check cannot verify the version they would resolve to',
         );
       }
-      if (!nodeVersionSatisfies(`${nvmrcMatch[1]}.0.0`, engineRange)) {
+      // Probe the pin at its lowest resolvable version (missing parts are
+      // zeros): a bare "24" could resolve below the 24.15 floor, so it is
+      // rejected; "26" probes 26.0.0 and passes.
+      if (
+        !nodeVersionSatisfies(
+          `${nvmrcMatch[1]}.${nvmrcMatch[2] || '0'}.${nvmrcMatch[3] || '0'}`,
+          engineRange,
+        )
+      ) {
         throw new Error(
           `.nvmrc pins Node ${nvmrcRaw}, which does not satisfy site/package.json engines.node "${engineRange}" — ` +
             'a fresh `nvm use && npm ci` would emit an engines warning',
@@ -620,6 +644,28 @@ async function main() {
         throw new Error(`npm ci failed in site (exit ${result.code}${result.timedOut ? ', timed out' : ''})`);
       }
       return { command: 'npm ci', cwd: 'site', durationMs: result.durationMs };
+    });
+
+    // 5b — committed emoji dataset is structurally valid ----------------------
+    // Offline by design (clean checkouts must validate without reaching any
+    // upstream): the full rebuild-and-byte-diff (`npm run data:verify`) is a
+    // developer command for when inputs or pipeline code change.
+    await runState.check('data-validate', async () => {
+      const script = path.join(appDir, 'data-pipeline', 'validate.mjs');
+      if (!fs.existsSync(script)) {
+        throw new Error('site/data-pipeline/validate.mjs missing — required check unavailable');
+      }
+      const result = await run(process.execPath, [script], {
+        cwd: appDir,
+        env: { CI: '1' },
+        timeout: TIMEOUTS.vitest,
+        logFile: logFileFor('data-validate'),
+        label: 'data-validate',
+      });
+      if (result.code !== 0) {
+        throw new Error(`committed emoji dataset failed validation (exit ${result.code}) — see logs/data-validate.log`);
+      }
+      return { command: 'node data-pipeline/validate.mjs', cwd: 'site', durationMs: result.durationMs };
     });
 
     // 6 — npm audit gate: fail on high/critical, warn on moderate ------------
@@ -803,6 +849,29 @@ async function main() {
       return { distDir, htmlPages, distFiles: files.length, durationMs: result.durationMs };
     });
 
+
+    // 7b — internal links and sitemap drift --------------------------------
+    // Every same-origin href/src in the prerendered output resolves; every
+    // sitemap URL exists in the build; every indexable page is in a sitemap
+    // (and no noindex page is). Zero drift in either direction (issue #15).
+    await runState.check('links-and-sitemaps', async () => {
+      const script = path.join(appDir, 'scripts', 'check-links.mjs');
+      if (!fs.existsSync(script)) {
+        throw new Error('site/scripts/check-links.mjs missing — required check unavailable');
+      }
+      const result = await run(process.execPath, [script], {
+        cwd: appDir,
+        env: { CI: '1' },
+        timeout: TIMEOUTS.vitest,
+        logFile: logFileFor('links-and-sitemaps'),
+        label: 'check-links',
+      });
+      if (result.code !== 0) {
+        throw new Error(`link/sitemap check failed (exit ${result.code}) — see logs/links-and-sitemaps.log`);
+      }
+      return { command: 'node scripts/check-links.mjs', cwd: 'site', durationMs: result.durationMs };
+    });
+
     // 9 — Vitest -------------------------------------------------------------
     await runState.check('vitest', async () => {
       const bin = path.join(appDir, 'node_modules', '.bin', 'vitest');
@@ -928,6 +997,138 @@ async function main() {
         resultsFile,
         durationMs: result.durationMs,
       };
+    });
+
+    // 10b — Lighthouse performance budget --------------------------------------
+    // The budget (#1, encoded in site/lighthouserc.json) is non-waivable: a
+    // change that breaks it must not merge. `lhci collect` runs Lighthouse
+    // against the already-built output served statically — never a rebuild
+    // (`lhci autorun` is avoided because it re-runs `npm run build`, so the
+    // validated bytes would no longer be the ones the astro-build check saw).
+    await runState.check('lighthouse-budget', async () => {
+      const rcPath = path.join(appDir, 'lighthouserc.json');
+      if (!fs.existsSync(rcPath)) {
+        throw new Error('site/lighthouserc.json missing — the performance budget is not encoded');
+      }
+      const bin = path.join(appDir, 'node_modules', '.bin', 'lhci');
+      if (!fs.existsSync(bin)) {
+        throw new Error('@lhci/cli is not installed in site/node_modules — required check unavailable');
+      }
+      if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+        throw new Error(
+          `${path.relative(workspace, distDir)}/index.html missing — Lighthouse would not test production output`,
+        );
+      }
+      const browser = await resolveChromium(appDir);
+      if (!browser.installed) {
+        throw new Error(
+          `Playwright chromium is not installed (${browser.reason}) — the budget check cannot run`,
+        );
+      }
+      const env = { CI: '1', CHROME_PATH: browser.executablePath };
+
+      const collect = await run(bin, ['collect'], {
+        cwd: appDir,
+        env,
+        timeout: TIMEOUTS.lighthouse,
+        logFile: logFileFor('lighthouse-collect'),
+        label: 'lhci-collect',
+      });
+      if (collect.code !== 0) {
+        throw new Error(`lhci collect failed (exit ${collect.code}${collect.timedOut ? ', timed out' : ''})`);
+      }
+
+      // Guard against a silent no-op: the config asserts 3 page archetypes
+      // over 3 runs each. Fewer runs collected means the budget was not
+      // actually evaluated as written.
+      const lhciDir = path.join(appDir, '.lighthouseci');
+      const lhrFiles = fs.existsSync(lhciDir)
+        ? (await fsp.readdir(lhciDir)).filter((f) => f.startsWith('lhr-') && f.endsWith('.json'))
+        : [];
+      if (lhrFiles.length < 9) {
+        throw new Error(
+          `lhci collect produced ${lhrFiles.length} Lighthouse run(s) — expected 9 (3 URLs × 3 runs); no silent no-op runs allowed`,
+        );
+      }
+      const urls = new Set();
+      for (const file of lhrFiles) {
+        const lhr = JSON.parse(await fsp.readFile(path.join(lhciDir, file), 'utf8'));
+        urls.add(lhr.requestedUrl);
+      }
+      if (urls.size < 3) {
+        throw new Error(`lhci collect covered ${urls.size} URL(s) — expected the 3 page archetypes`);
+      }
+
+      const assertRun = await run(bin, ['assert'], {
+        cwd: appDir,
+        env,
+        timeout: TIMEOUTS.lighthouse,
+        logFile: logFileFor('lighthouse-assert'),
+        label: 'lhci-assert',
+      });
+      if (assertRun.code !== 0) {
+        throw new Error(
+          `performance budget broken: lhci assert failed (exit ${assertRun.code}) — the failed assertions are in logs/lighthouse-assert.log`,
+        );
+      }
+
+      const lighthouseReportDir = path.join(evidenceDir, 'lighthouse');
+      const upload = await run(
+        bin,
+        ['upload', '--upload.target=filesystem', `--upload.outputDir=${lighthouseReportDir}`],
+        {
+          cwd: appDir,
+          env,
+          timeout: TIMEOUTS.lighthouse,
+          logFile: logFileFor('lighthouse-upload'),
+          label: 'lhci-upload',
+        },
+      );
+      if (upload.code !== 0) {
+        throw new Error(`lhci upload to the evidence directory failed (exit ${upload.code})`);
+      }
+      const reportManifest = await readJsonIfPresent(path.join(lighthouseReportDir, 'manifest.json'));
+      if (!reportManifest) {
+        throw new Error(`lhci upload wrote no manifest.json under ${lighthouseReportDir}`);
+      }
+      const representative = (Array.isArray(reportManifest) ? reportManifest : [])
+        .filter((entry) => entry.isRepresentativeRun)
+        .map((entry) => ({ url: entry.url, performance: entry.summary?.performance ?? null }));
+      return {
+        runs: lhrFiles.length,
+        urls: [...urls],
+        representative,
+        reportDir: lighthouseReportDir,
+        durationMs: collect.durationMs + assertRun.durationMs,
+      };
+    });
+
+
+    // 9b — search index stays inside its byte budget -------------------------
+    // Issue #10: the prebuilt /search-index.json must gzip to <= 150 KB so
+    // first-interaction search stays cheap. Not waivable (see issue #1).
+    await runState.check('search-index-budget', async () => {
+      const BUDGET_BYTES = 153600;
+      const { gzipSync } = await import('node:zlib');
+      const results = {};
+      // Each served locale index gets the same budget (issue #24).
+      for (const name of ['search-index.json', 'search-index.ga.json']) {
+        const artifact = path.join(appDir, 'build', name);
+        if (!fs.existsSync(artifact)) {
+          throw new Error(`site/build/${name} missing from built output — prerender did not emit the search index`);
+        }
+        const raw = fs.readFileSync(artifact);
+        const gzBytes = gzipSync(raw, { level: 9 }).length;
+        const parsed = JSON.parse(raw.toString('utf8'));
+        if (!Array.isArray(parsed.rows) || parsed.rows.length < 1800) {
+          throw new Error(`${name} has ${parsed.rows?.length ?? 'no'} rows — expected >= 1800`);
+        }
+        if (gzBytes > BUDGET_BYTES) {
+          throw new Error(`${name} gzips to ${gzBytes} bytes > ${BUDGET_BYTES} budget`);
+        }
+        results[name] = { rawBytes: raw.length, gzBytes, rows: parsed.rows.length };
+      }
+      return { budgetBytes: BUDGET_BYTES, ...results };
     });
 
     // 11 + 12 — accessibility and screenshots from the built output ------------
@@ -1118,10 +1319,17 @@ export function nodeVersionSatisfies(version, range) {
     const comparators = group.split(/\s*,\s*|\s+/).filter(Boolean);
     if (comparators.length === 0) return false;
     return comparators.every((comparator) => {
-      const match = comparator.match(/^(>=|<=|>|<|=)?\s*(v?\d.*)$/);
+      const match = comparator.match(/^(\^|>=|<=|>|<|=)?\s*(v?\d.*)$/);
       if (!match) return false;
       const target = parseVersionTuple(match[2]);
       if (!target) return false;
+      // ^X.Y.Z means >=X.Y.Z <(X+1).0.0 (engines use majors >=1 only).
+      if (match[1] === '^') {
+        return (
+          compareVersionTuples(actual, target) >= 0 &&
+          compareVersionTuples(actual, [target[0] + 1, 0, 0]) < 0
+        );
+      }
       const cmp = compareVersionTuples(actual, target);
       switch (match[1] || '=') {
         case '>=':

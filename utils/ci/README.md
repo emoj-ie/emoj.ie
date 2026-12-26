@@ -1,9 +1,9 @@
-# `ai-company/local-ci` — local validation of the canonical Astro application
+# `ai-company/local-ci` — local validation of the canonical application (`site/`)
 
 All build, test, browser, accessibility and screenshot work for this repository
 runs on project-controlled hardware. GitHub-hosted Actions perform none of it:
 `.github/workflows/` contains **no workflow files at all** — the legacy
-`site-quality` suite and the hosted Astro `deploy` workflow are both deleted
+`site-quality` suite and the hosted `deploy` workflow are both deleted
 (justification in `.github/workflows/README.md`), so the hosted-job budget is
 zero rather than "manual only".
 
@@ -57,13 +57,17 @@ on it, failing with the exact `install-deps` command when they are not.
 | `clean-checkout` | Fresh clone with no working-tree modifications. |
 | `exact-head-sha` | `HEAD` equals the requested SHA — evidence is SHA-bound. |
 | `no-hosted-ci` | No workflow at that SHA declares an automatic trigger (`pull_request`, `pull_request_target`, `push`, `schedule`, `merge_group`) **or** a GitHub-hosted `runs-on:` job — including manual ones, because the permitted hosted-job budget is zero. |
-| `node-version-pin` | `site/package.json`'s `engines.node` actually expresses `>=22` — it admits `22.0.0`, admits later `22.x` releases, and excludes everything below 22, so an exact pin like `"22"` is rejected. The repo's `.nvmrc` must be a wholly numeric pin (`22`, `22.11`, `v22.11.0`; aliases and trailing text are rejected) that satisfies that range, and this worker's own Node must satisfy it too — a fresh `nvm use && npm ci` produces no engines warning. A missing or unparseable value fails the check; it is never read as "no constraint". |
+| `node-version-pin` | `site/package.json`'s `engines.node` behaves exactly like `^24.15.0 || >=26.0.0` on both sides of every boundary (24.14 and 25 excluded, 24.15+, 26+ admitted) — the shape the strictest locked dependencies (jsdom, w3c-xmlserializer) require. The repo's `.nvmrc` must be a wholly numeric pin (`26`, `26.15`, `v26.15.1`; aliases and trailing text are rejected) that satisfies that range, and this worker's own Node must satisfy it too — a fresh `nvm use && npm ci` produces no engines warning. A missing or unparseable value fails the check; it is never read as "no constraint". |
 | `dependency-install` | `npm ci` in `site`, from its lockfile. |
+| `data-validate` | The committed canonical emoji dataset (`site/src/lib/data/generated/`, see `site/src/lib/data/SCHEMA.md`) is structurally valid: schema fields, hexcode format, sorted order, non-variant slug uniqueness, counts, slugs.json consistency. Offline by design; the rebuild-and-byte-diff against the pinned inputs is `npm run data:verify`. |
 | `dependency-audit` | `npm audit --audit-level=high` in `site`. Any `critical`/`high` severity advisory fails the run; `moderate` and below only log a warning. An unparseable report, a registry error, missing or non-numeric severity counts, or an unexplained non-zero exit with zero critical/high advisories counted all fail the check — none of those states is read as "no advisories". |
 | `playwright-browsers` | The lockfile-pinned chromium is installed into the project-controlled browser cache by this run, and actually launches here — no dependence on a pre-existing user cache. |
 | `astro-build` | `npm run build` succeeds and produces HTML in `site/build`. The check name is historical: `hp-controller` requires it by this name, so renaming it would fail every release. |
-| `vitest` | The Astro app's unit suite passes, with >0 tests and 0 skips. Playwright specs (`tests/*.spec.ts`) are excluded here; they run below. |
-| `playwright-built-output` | `playwright.config.ts` is asserted to serve the built output (never `astro dev`), chromium is asserted to be installed, and the suite passes with >0 tests and 0 skips. |
+| `links-and-sitemaps` | `node scripts/check-links.mjs` over the built output: every same-origin reference resolves, every sitemap URL exists, every indexable page is in a sitemap and no noindex page is — zero drift either way. |
+| `vitest` | The app's unit suite passes, with >0 tests and 0 skips. Playwright specs (`tests/*.spec.ts`) are excluded here; they run below. |
+| `playwright-built-output` | `playwright.config.ts` is asserted to serve the built output (never a dev server), chromium is asserted to be installed, and the suite passes with >0 tests and 0 skips. |
+| `lighthouse-budget` | The performance budget encoded in `site/lighthouserc.json` holds: `lhci collect` runs Lighthouse (throttled mobile) 3 times over each of 3 page archetypes (`/`, `/smileys-emotion/`, `/emoji/grinning-face/`) against the already-built output — never a rebuild — and `lhci assert` enforces, per median run: performance score ≥ 0.95, LCP ≤ 1800 ms, CLS ≤ 0.1, TBT ≤ 200 ms, emoji-detail total transfer ≤ 250 KB, and home-page document+stylesheet+script+font transfer ≤ 200 KB combined. Fewer than 9 runs or fewer than 3 URLs fails the check — no silent no-op runs. The HTML/JSON reports land in the evidence directory under `lighthouse/`. |
+| `search-index-budget` | `site/build/search-index.json` exists, has >= 1800 rows, and gzips to <= 150 KB (153,600 bytes). The byte counts are recorded in the check details. Not waivable (issue #1 budget). |
 | `accessibility` | `utils/ci/browser-evidence.mjs` loads pages from a static server over `dist` and asserts the rules listed below. |
 | `screenshots` | Desktop and mobile PNGs captured from that same built output. |
 | `evidence-manifest` | `manifest.json` written with SHA-256 hashes of every artifact. |
@@ -85,6 +89,17 @@ depends on `cookie@^0.6.0`. No non-breaking fix exists upstream; `npm audit
 fix --force` would "resolve" it by downgrading `@sveltejs/kit` to `0.0.30`.
 Revisit when SvelteKit ships a release on `cookie` >=0.7.0.
 
+### Performance budget
+
+The budget lives in `site/lighthouserc.json` and is **non-waivable**: no later
+change, including monetization work, may relax these numbers (#1 is the
+authority). Editing a threshold requires an explicit owner-approved pull
+request that touches `lighthouserc.json` alone. Run it locally with
+`cd site && npm run build && npm run lighthouse` (set `CHROME_PATH` if Chrome
+is not on the default lookup path). Lighthouse scores vary with hardware: the
+3-runs-with-median-assertion setup is the flake mitigation — if flake
+persists, raise `numberOfRuns` to 5 before *ever* loosening a threshold.
+
 Accessibility rules asserted on every sampled route (home, category, subgroup,
 detail): `html-has-lang`, `document-title`, `single-h1`, `heading-order`,
 `image-alt`, `link-name`, `button-name`, `form-field-label`, `main-landmark`,
@@ -100,6 +115,7 @@ $AI_COMPANY_EVIDENCE_DIR/
   playwright-results.json
   accessibility-report.json
   logs/<check>.log              # full stdout+stderr per check
+  lighthouse/                   # lhci filesystem upload: manifest.json + per-run HTML/JSON reports
   screenshots/<route>-<viewport>.png
 ```
 

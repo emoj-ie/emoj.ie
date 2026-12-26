@@ -1,6 +1,8 @@
 <script lang="ts">
   import { getSkinTone, setSkinTone } from '$lib/state/skin-tone.svelte';
   import EmojiImage from './EmojiImage.svelte';
+  import { writeClipboard } from '$lib/utils/copy';
+  import { track, currentLocale } from '$lib/analytics';
 
   interface Variant {
     emoji: string;
@@ -12,33 +14,30 @@
     useLocalAsset?: boolean;
   }
 
-  let { variants }: { variants: Variant[] } = $props();
+  let {
+    variants,
+    baseEmoji = '',
+  }: { variants: Variant[]; baseEmoji?: string } = $props();
 
   let currentTone = $state(getSkinTone());
   let copiedHex = $state('');
 
-  async function handlePick(variant: Variant) {
-    // Update skin tone preference
-    currentTone = variant.hexLower;
-    setSkinTone(variant.hexLower);
+  function handlePick(tone: string, emoji: string, badgeKey: string) {
+    // Update skin tone preference ('' = default yellow, clears the tone).
+    currentTone = tone;
+    setSkinTone(tone);
 
-    // Copy the emoji
-    try {
-      await navigator.clipboard.writeText(variant.emoji);
-    } catch {
-      // Safari fallback
-      const textarea = document.createElement('textarea');
-      textarea.value = variant.emoji;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-
-    copiedHex = variant.hexLower;
-    setTimeout(() => {
-      copiedHex = '';
-    }, 1500);
+    // Copy the emoji — synchronous start, central fallback (issue #17).
+    writeClipboard(emoji).then((ok) => {
+      if (!ok) return;
+      // Swatch clicks are copies too: same KPI, only on a confirmed write
+      // (#26/#69).
+      track('copy', { format: 'emoji', source: 'detail', locale: currentLocale() });
+      copiedHex = badgeKey;
+      setTimeout(() => {
+        copiedHex = '';
+      }, 1500);
+    });
   }
 </script>
 
@@ -46,15 +45,33 @@
   <div class="skin-tone-picker">
     <span class="skin-tone-label">Skin tones</span>
     <div class="skin-tone-grid" role="group" aria-label="Skin tone variants">
+      {#if baseEmoji}
+        <button
+          type="button"
+          class={['skin-tone-btn', 'skin-tone-default', {
+            selected: currentTone === '',
+            copied: copiedHex === 'default',
+          }]}
+          aria-label="Default (no skin tone)"
+          title="Default (no skin tone)"
+          onclick={() => handlePick('', baseEmoji, 'default')}
+        >
+          <span class="skin-tone-glyph" aria-hidden="true">{baseEmoji}</span>
+          {#if copiedHex === 'default'}
+            <span class="copied-badge">Copied!</span>
+          {/if}
+        </button>
+      {/if}
       {#each variants as variant (variant.hexLower)}
         <button
           type="button"
-          class="skin-tone-btn"
-          class:selected={currentTone === variant.hexLower}
-          class:copied={copiedHex === variant.hexLower}
+          class={['skin-tone-btn', {
+            selected: currentTone === variant.hexLower,
+            copied: copiedHex === variant.hexLower,
+          }]}
           aria-label={variant.annotation}
           title={variant.annotation}
-          onclick={() => handlePick(variant)}
+          onclick={() => handlePick(variant.hexLower, variant.emoji, variant.hexLower)}
         >
           <EmojiImage
             hex={variant.assetHex || variant.hexLower}
@@ -114,11 +131,17 @@
     border-color: var(--color-accent, #3b82f6);
   }
 
+  .skin-tone-glyph {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
   .skin-tone-btn :global(.emoji-image-wrap) {
     width: 100%;
     height: 100%;
   }
 
+  /* The swatch image renders inside EmojiImage, so :global is required. */
   .skin-tone-btn :global(img) {
     width: 100%;
     height: 100%;

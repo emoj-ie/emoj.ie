@@ -1,47 +1,50 @@
 <script lang="ts">
   import { formatCopyValue, COPY_MODES, type CopyMode } from '$lib/utils/copy-formats';
   import { getCopyMode, setCopyMode } from '$lib/state/copy-mode.svelte';
-  import { addRecent } from '$lib/state/recents.svelte';
+  import { copyEmoji } from '$lib/utils/copy';
+  import { applySkinTone } from '$lib/utils/skin-tone-apply';
+  import { getSkinTone } from '$lib/state/skin-tone.svelte';
+  import { page } from '$app/state';
+  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
 
   let {
     emoji,
     hex,
     annotation,
+    displayLabel = annotation,
   }: {
     emoji: string;
     hex: string;
+    /** Canonical EN annotation — feeds shortcode/format generation. */
     annotation: string;
+    /** Locale-facing name for accessible labels (GA name on /ga/ pages). */
+    displayLabel?: string;
   } = $props();
+
+  const uiLocale = $derived(lfp(page.params.lang));
 
   let copyMode = $state<CopyMode>(getCopyMode());
   let copied = $state(false);
   let showModeSelector = $state(false);
 
+  // Previews must show EXACTLY what copyEmoji will write, tone included —
+  // the button displays the string it claims to copy.
+  const tonedEmoji = $derived(applySkinTone(emoji, getSkinTone()));
+
   function getCopyValue(): string {
-    return formatCopyValue(copyMode, { emoji, hexLower: hex, annotation });
+    return formatCopyValue(copyMode, { emoji: tonedEmoji, hexLower: hex, annotation });
   }
 
   async function handleCopy() {
-    const value = getCopyValue();
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      // Safari fallback: synchronous copy in click handler
-      const textarea = document.createElement('textarea');
-      textarea.value = value;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
+    // Central copy service: synchronous clipboard write in the gesture,
+    // recents update, toast + aria-live announcement (issue #17). The
+    // "Copied!" badge must agree with the toast, so it waits for the result.
+    copied = await copyEmoji({ emoji, hexLower: hex, annotation }, 'detail');
+    if (copied) {
+      setTimeout(() => {
+        copied = false;
+      }, 1500);
     }
-
-    addRecent(hex);
-    copied = true;
-    setTimeout(() => {
-      copied = false;
-    }, 1500);
   }
 
   function selectMode(mode: CopyMode) {
@@ -74,16 +77,17 @@
   <div class="copy-main">
     <button
       type="button"
-      class="copy-btn"
-      class:copied
+      class={['copy-btn', { copied }]}
       onclick={handleCopy}
-      aria-label="Copy {annotation} as {copyMode}"
+      aria-label="{t(uiLocale, 'copy')}: {displayLabel}"
     >
       {#if copied}
         <span class="copy-feedback">Copied!</span>
       {:else}
         <span class="copy-value"><code>{getCopyValue()}</code></span>
-        <span class="copy-hint">Click to copy</span>
+        <!-- Same key as the aria-label's verb, so the visible text is
+             contained in the accessible name (WCAG 2.5.3) in every locale. -->
+        <span class="copy-hint">{t(uiLocale, 'copy')}</span>
       {/if}
     </button>
 
@@ -91,11 +95,11 @@
       type="button"
       class="mode-toggle"
       onclick={toggleModeSelector}
-      aria-label="Change copy format (current: {copyMode})"
+      aria-label="{modeLabel(copyMode)} — change copy format"
       aria-expanded={showModeSelector}
     >
       <span class="mode-current">{modeLabel(copyMode)}</span>
-      <span class="mode-arrow" aria-hidden="true">{showModeSelector ? '\u25B2' : '\u25BC'}</span>
+      <span class={['mode-arrow', { open: showModeSelector }]}></span>
     </button>
   </div>
 
@@ -105,14 +109,13 @@
         <button
           type="button"
           role="option"
-          class="mode-option"
-          class:active={copyMode === mode}
+          class={['mode-option', { active: copyMode === mode }]}
           aria-selected={copyMode === mode}
           onclick={() => selectMode(mode)}
         >
           <span class="mode-option-label">{modeLabel(mode)}</span>
           <code class="mode-option-preview"
-            >{formatCopyValue(mode, { emoji, hexLower: hex, annotation })}</code
+            >{formatCopyValue(mode, { emoji: tonedEmoji, hexLower: hex, annotation })}</code
           >
         </button>
       {/each}
@@ -145,7 +148,10 @@
     cursor: pointer;
     font-family: inherit;
     color: var(--text-body, #333);
-    transition: all 0.15s ease;
+    transition:
+      transform 0.15s var(--spring-bounce),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
 
   .copy-btn:hover {
@@ -172,6 +178,17 @@
     font-weight: 600;
     color: var(--color-success, #16a34a);
     font-size: 0.95rem;
+  }
+
+  .mode-arrow::before {
+    content: '\25BC';
+    display: inline-block;
+    font-size: 0.7em;
+    transition: transform 0.15s ease;
+  }
+
+  .mode-arrow.open::before {
+    transform: rotate(180deg);
   }
 
   .mode-toggle {
@@ -207,6 +224,7 @@
   }
 
   .mode-option {
+    min-height: var(--touch-min, 56px);
     display: flex;
     align-items: center;
     justify-content: space-between;

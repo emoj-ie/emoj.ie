@@ -6,7 +6,9 @@
  * are all preserved exactly as-is.
  */
 
-import { normalizeHex } from '../data/slug';
+// Explicit .ts extension: this module is imported by the Node-run data
+// pipeline (type stripping resolves no extensionless specifiers).
+import { normalizeHex } from '../data/slug.ts';
 
 /* ---------- Regex constants ---------- */
 const DIACRITIC_RE = /\p{Diacritic}/gu;
@@ -95,6 +97,10 @@ export interface EntrySearchIndex {
   tagTokens: Set<string>;
   groupTokens: Set<string>;
   subgroupTokens: Set<string>;
+  /** Curated canon concept tokens (`~~`, tag weight, additive). */
+  canonTokens: Set<string>;
+  /** Rule-derived concept tokens (`~`, half tag weight, additive). */
+  conceptTokens: Set<string>;
   searchableTokens: Set<string>;
   searchableText: string;
 }
@@ -105,6 +111,10 @@ export interface QueryContext {
   phrase: string;
   primaryTokens: string[];
   weightedTokens: Map<string, number>;
+  /** Hyphen-joined n-grams (n=2..4) of consecutive query tokens, so
+   *  multi-word concept triggers stored as 'go-raibh-maith-agat' can
+   *  match the typed phrase. Checked against canon/concept sets only. */
+  phraseTokens: string[];
   emojiChars: string[];
   hexCandidates: string[];
 }
@@ -284,10 +294,15 @@ function hasWordBoundaryMatch(haystack: string, phrase: string): boolean {
   return source.includes(needle);
 }
 
+/** True for tokens worth indexing as tag-tier tokens: longer than one
+ * character and not a stop word. Shared with the build-time indexer so the
+ * committed index and the runtime agree on what is searchable. */
+export function isIndexableToken(token: string): boolean {
+  return token.length > 1 && !STOPWORDS.has(token);
+}
+
 function cleanTagTokens(tags: string): string[] {
-  return tokenizeSearch(tags, { minLength: 1 }).filter(
-    (token) => !STOPWORDS.has(token) && token.length > 1
-  );
+  return tokenizeSearch(tags, { minLength: 1 }).filter(isIndexableToken);
 }
 
 function buildPrefixedSet(tokens: string[]): Set<string> {
@@ -349,9 +364,25 @@ function findVowelDropToken(token: string, tokenSet: Set<string>): boolean {
 
 export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
   const annotation = normalizeSearchValue(entry.annotation || '');
-  const tags = normalizeSearchValue(
-    Array.isArray(entry.tags) ? entry.tags.join(' ') : entry.tags || ''
-  );
+  // `~word` markers are concept-expansion tokens: split them out before
+  // normalization (which would strip the marker and promote them to full
+  // tag weight). They stay out of searchableText/searchableTokens too.
+  const rawTags = Array.isArray(entry.tags) ? entry.tags.join(' ') : String(entry.tags || '');
+  const canonWords: string[] = [];
+  const conceptWords: string[] = [];
+  const plainTagParts: string[] = [];
+  for (const part of rawTags.split(/\s+/)) {
+    if (part.startsWith('~~')) {
+      const word = normalizeSearchValue(part.slice(2));
+      if (word) canonWords.push(word);
+    } else if (part.startsWith('~')) {
+      const word = normalizeSearchValue(part.slice(1));
+      if (word) conceptWords.push(word);
+    } else if (part) {
+      plainTagParts.push(part);
+    }
+  }
+  const tags = normalizeSearchValue(plainTagParts.join(' '));
   const group = normalizeSearchValue(entry.group || '');
   const subgroup = normalizeSearchValue(entry.subgroup || '');
   const hexLower = normalizeHex(entry.hexLower || entry.hexcode || '');
@@ -359,6 +390,8 @@ export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
 
   const annotationTokens = buildPrefixedSet(tokenizeSearch(annotation, { minLength: 1 }));
   const tagTokens = buildPrefixedSet(cleanTagTokens(tags));
+  const canonTokens = buildPrefixedSet(canonWords);
+  const conceptTokens = buildPrefixedSet(conceptWords);
   const groupTokens = buildPrefixedSet(tokenizeSearch(group, { minLength: 1 }));
   const subgroupTokens = buildPrefixedSet(tokenizeSearch(subgroup, { minLength: 1 }));
   const hexTokens = new Set(
@@ -387,6 +420,8 @@ export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
     tagTokens,
     groupTokens,
     subgroupTokens,
+    canonTokens,
+    conceptTokens,
     searchableTokens,
     searchableText: [annotation, tags, group, subgroup, hexLower].filter(Boolean).join(' '),
   };
@@ -398,6 +433,14 @@ export function buildQueryContext(rawQuery = ''): QueryContext {
   const primaryTokens = queryTokens.filter((token) => token.length > 1 && !STOPWORDS.has(token));
   const weightedTokens = buildWeightedQueryTokens(query, primaryTokens);
   const phrase = primaryTokens.join(' ');
+  // Built from unfiltered tokens: stopword removal would break phrases
+  // like "go raibh maith agat".
+  const phraseTokens: string[] = [];
+  for (let n = 2; n <= Math.min(4, queryTokens.length); n += 1) {
+    for (let i = 0; i + n <= queryTokens.length; i += 1) {
+      phraseTokens.push(queryTokens.slice(i, i + n).join('-'));
+    }
+  }
 
   return {
     rawQuery,
@@ -405,6 +448,7 @@ export function buildQueryContext(rawQuery = ''): QueryContext {
     phrase,
     primaryTokens,
     weightedTokens,
+    phraseTokens,
     emojiChars: [...new Set(String(rawQuery).match(EMOJI_QUERY_RE) || [])],
     hexCandidates: extractHexCandidates(rawQuery),
   };
@@ -499,8 +543,32 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
       fuzzyMatches += 1;
     }
 
+    // Concept expansion (issue #18), additive so curated canon members
+    // rise within a crowd of direct matches while rule-derived
+    // concept-only matches stay below direct ones.
+    if (index.canonTokens.has(token)) {
+      // Canon = author-asserted "this IS what that query means": one tier
+      // below an exact-annotation match (360), above keyword/alias crowds.
+      score += 260 * weight;
+      matched = true;
+    } else if (index.conceptTokens.has(token)) {
+      score += 43 * weight;
+      matched = true;
+    }
+
     if (matched && primaryTokens.includes(token)) {
       directTokenMatches += 1;
+    }
+  }
+
+  // Multi-word concept triggers ('go-raibh-maith-agat'): matched against
+  // phrase n-grams only, outside the per-token math above so an unmatched
+  // n-gram never counts as a missing query token.
+  for (const phraseToken of queryContext.phraseTokens) {
+    if (index.canonTokens.has(phraseToken)) {
+      score += 260;
+    } else if (index.conceptTokens.has(phraseToken)) {
+      score += 43;
     }
   }
 

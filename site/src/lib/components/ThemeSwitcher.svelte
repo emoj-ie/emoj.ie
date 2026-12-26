@@ -9,10 +9,9 @@
     { value: 'system', label: 'System', icon: '\uD83D\uDCBB' },
   ];
 
-  let current = $state<ThemeValue>(getTheme());
+  const current = $derived(getTheme());
 
   function handleSwitch(value: ThemeValue) {
-    current = value;
     setTheme(value);
   }
 </script>
@@ -24,8 +23,7 @@
       role="radio"
       aria-checked={current === t.value}
       aria-label={t.label}
-      class="theme-btn"
-      class:active={current === t.value}
+      class={['theme-btn hit-target', { active: current === t.value }]}
       onclick={() => handleSwitch(t.value)}
     >
       <span class="theme-icon" aria-hidden="true">{t.icon}</span>

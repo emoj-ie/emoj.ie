@@ -20,7 +20,7 @@ describe('formatCopyValue', () => {
   });
 
   it('returns hex code for "unicode" mode', () => {
-    expect(formatCopyValue('unicode', entry)).toBe('1f600');
+    expect(formatCopyValue('unicode', entry)).toBe('U+1F600');
   });
 
   it('returns HTML entity for "html" mode', () => {

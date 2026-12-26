@@ -1,21 +1,23 @@
 <script lang="ts">
   import { toggleFavorite, isFavorite } from '$lib/state/favorites.svelte';
+  import { track, currentLocale } from '$lib/analytics';
 
   let { hex }: { hex: string } = $props();
 
-  let favorited = $state(isFavorite(hex));
+  // Derived from the reactive favorites store so the button stays correct
+  // when the component is reused across client-side navigations.
+  const favorited = $derived(isFavorite(hex));
 
   function handleToggle() {
     toggleFavorite(hex);
-    favorited = isFavorite(hex);
+    if (isFavorite(hex)) track('favorite', { locale: currentLocale() });
   }
 </script>
 
 <button
   type="button"
-  class="favorite-btn"
-  class:active={favorited}
-  aria-label={favorited ? 'Remove from favorites' : 'Add to favorites'}
+  class={['favorite-btn', { active: favorited }]}
+  aria-label={favorited ? 'Favorited — tap to remove' : 'Favorite — tap to save'}
   aria-pressed={favorited}
   onclick={handleToggle}
 >
@@ -31,6 +33,7 @@
 
 <style>
   .favorite-btn {
+    min-height: var(--touch-min, 56px);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -40,7 +43,10 @@
     background: var(--bg-surface, #fff);
     cursor: pointer;
     font-size: 0.9rem;
-    transition: all 0.15s ease;
+    transition:
+      transform 0.15s var(--spring-bounce),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
     color: var(--text-body, #333);
     font-family: inherit;
   }

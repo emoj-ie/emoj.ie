@@ -43,8 +43,11 @@ function collectRoutes(dir, prefix = '/') {
 }
 
 const allRoutes = collectRoutes(buildDir).sort();
+// GA pages (issue #24) get their own sitemap so GSC reports the Irish tree
+// separately; hreflang on the pages ties the pairs together.
+const gaRoutes = allRoutes.filter((r) => r.startsWith('/ga/'));
 const emojiRoutes = allRoutes.filter((r) => r.startsWith('/emoji/'));
-const coreRoutes = allRoutes.filter((r) => !r.startsWith('/emoji/'));
+const coreRoutes = allRoutes.filter((r) => !r.startsWith('/emoji/') && !r.startsWith('/ga/'));
 
 function urlset(routes) {
   const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r}</loc></url>`).join('\n');
@@ -55,16 +58,23 @@ const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc></sitemap>
   <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc></sitemap>
 </sitemapindex>
 `;
 
 fs.writeFileSync(path.join(buildDir, 'sitemap-core.xml'), urlset(coreRoutes));
 fs.writeFileSync(path.join(buildDir, 'sitemap-emoji.xml'), urlset(emojiRoutes));
+fs.writeFileSync(path.join(buildDir, 'sitemap-ga.xml'), urlset(gaRoutes));
 fs.writeFileSync(path.join(buildDir, 'sitemap.xml'), sitemapIndex);
 
 console.log(
-  `sitemaps: ${coreRoutes.length} core routes, ${emojiRoutes.length} emoji routes (noindex pages excluded)`
+  `sitemaps: ${coreRoutes.length} core routes, ${emojiRoutes.length} emoji routes, ${gaRoutes.length} ga routes (noindex pages excluded)`
 );
+
+if (gaRoutes.length < 1500) {
+  console.error('Sanity check failed: expected at least 1500 indexable /ga/ routes.');
+  process.exit(1);
+}
 
 if (emojiRoutes.length < 1500) {
   console.error('Sanity check failed: expected at least 1500 indexable emoji routes.');

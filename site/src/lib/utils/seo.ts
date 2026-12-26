@@ -63,15 +63,26 @@ interface EmojiDetailInput {
   subgroup: string;
 }
 
-export function emojiDetailSchema(emoji: EmojiDetailInput): Record<string, any> {
-  return {
+export function emojiDetailSchema(
+  emoji: EmojiDetailInput,
+  description?: string
+): Record<string, any> {
+  const schema: Record<string, any> = {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
     name: emoji.annotation,
     termCode: emoji.hexLower,
     url: `${SITE_URL}/emoji/${emoji.pageSlug}/`,
-    inDefinedTermSet: `${SITE_URL}/${emoji.group}/${emoji.subgroup}/`,
+    inDefinedTermSet: {
+      '@type': 'DefinedTermSet',
+      name: `${emoji.group} / ${emoji.subgroup}`,
+      url: `${SITE_URL}/${emoji.group}/${emoji.subgroup}/`,
+    },
   };
+  if (description) {
+    schema.description = description;
+  }
+  return schema;
 }
 
 interface BreadcrumbItem {

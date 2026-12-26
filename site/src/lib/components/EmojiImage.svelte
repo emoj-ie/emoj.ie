@@ -13,6 +13,7 @@
     loading = 'lazy',
     emoji = '',
     decorative = false,
+    fetchpriority = 'auto',
   }: {
     hex: string;
     annotation: string;
@@ -23,6 +24,7 @@
     /** When true the image is presentational (alt="") — use where the
      *  accessible name is provided by adjacent text. */
     decorative?: boolean;
+    fetchpriority?: 'high' | 'auto';
   } = $props();
 
   const upperHex = $derived(hex.toUpperCase());
@@ -34,18 +36,20 @@
   <img
     {src}
     alt={decorative ? '' : annotation}
+    aria-hidden={decorative ? 'true' : undefined}
     width={size}
     height={size}
     {loading}
+    {fetchpriority}
     decoding="async"
     data-cdn-src={cdnSrc}
-    use:emojiImageFallback
+    {@attach emojiImageFallback}
   />
   {#if emoji}
     <span
       class="emoji-image-fallback"
       aria-hidden="true"
-      style={`font-size: ${Math.max(14, Math.round(size * 0.7))}px`}>{emoji}</span
+      style={`font-size: ${Math.round(size * 0.7)}px`}>{emoji}</span
     >
   {/if}
 </span>

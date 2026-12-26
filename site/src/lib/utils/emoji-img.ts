@@ -12,8 +12,9 @@
 export function emojiImageFallback(img: HTMLImageElement) {
   function onError(): void {
     const cdn = img.dataset.cdnSrc;
-    if (cdn && !img.dataset.cdnTried && img.src !== cdn) {
-      img.dataset.cdnTried = '1';
+    // img.src reflects the last value set (absolute, like cdn), so equality
+    // alone means the CDN copy was already the one that failed.
+    if (cdn && img.src !== cdn) {
       img.src = cdn;
       return;
     }
@@ -21,7 +22,8 @@ export function emojiImageFallback(img: HTMLImageElement) {
     // so the layout and the overlaid fallback stay in place), reveal the
     // native glyph.
     img.style.visibility = 'hidden';
-    const fallback = img.parentElement?.querySelector<HTMLElement>('.emoji-image-fallback');
+    // The glyph span is the img's next sibling inside EmojiImage's wrap.
+    const fallback = img.nextElementSibling as HTMLElement | null;
     if (fallback) {
       fallback.style.opacity = '1';
     }
@@ -32,9 +34,7 @@ export function emojiImageFallback(img: HTMLImageElement) {
     onError();
   }
 
-  return {
-    destroy() {
-      img.removeEventListener('error', onError);
-    },
+  return () => {
+    img.removeEventListener('error', onError);
   };
 }

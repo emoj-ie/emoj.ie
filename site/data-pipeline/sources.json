@@ -1,0 +1,55 @@
+{
+  "pinnedAt": "2026-12-25",
+  "sources": {
+    "openmoji": {
+      "version": "15.1.0",
+      "url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/15.1.0/data/openmoji.json",
+      "sha256": "04d3915370f10f7e9094747bc1be0402973eeb5f2486df727630e494519dd218",
+      "file": "openmoji-15.1.0.json",
+      "license": "CC-BY-SA-4.0"
+    },
+    "cldr-annotations-full": {
+      "version": "49.1.0",
+      "url": "https://registry.npmjs.org/cldr-annotations-full/-/cldr-annotations-full-49.1.0.tgz",
+      "sha256": "35c835ec1d78a1ce261f0a9bccb599776e2809152ec61a2ac94655f4e9392682",
+      "file": "cldr-annotations-full-49.1.0.tgz",
+      "extract": [
+        "package/annotations/en/annotations.json",
+        "package/annotations/ga/annotations.json"
+      ],
+      "license": "Unicode-3.0"
+    },
+    "cldr-annotations-derived-full": {
+      "version": "49.1.0",
+      "url": "https://registry.npmjs.org/cldr-annotations-derived-full/-/cldr-annotations-derived-full-49.1.0.tgz",
+      "sha256": "33b4490826f0cb6590dd1e7f15ec34982750869460e5fae08684e9179564147c",
+      "file": "cldr-annotations-derived-full-49.1.0.tgz",
+      "extract": [
+        "package/annotationsDerived/en/annotations.json",
+        "package/annotationsDerived/ga/annotations.json"
+      ],
+      "license": "Unicode-3.0"
+    },
+    "emojibase-data": {
+      "version": "18.0.0",
+      "url": "https://registry.npmjs.org/emojibase-data/-/emojibase-data-18.0.0.tgz",
+      "sha256": "ed207c64f31baab5db419686135be3696bbd196a88228a3564383d7918db8f34",
+      "file": "emojibase-data-18.0.0.tgz",
+      "extract": [
+        "package/en/data.json",
+        "package/en/shortcodes/github.json",
+        "package/en/shortcodes/iamcal.json",
+        "package/en/shortcodes/joypixels.json"
+      ],
+      "license": "MIT"
+    },
+    "ucd-full": {
+      "version": "17.0.0",
+      "url": "https://registry.npmjs.org/ucd-full/-/ucd-full-17.0.0.tgz",
+      "sha256": "5b50cb1455b9088b8aa1534201f6fd10eedc2e0810c441f0b0093efba4d26b83",
+      "file": "ucd-full-17.0.0.tgz",
+      "extract": ["package/DerivedAge.json"],
+      "license": "Unicode-3.0"
+    }
+  }
+}

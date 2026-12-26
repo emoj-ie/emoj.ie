@@ -1,0 +1,40 @@
+{
+ "schemaVersion": 1,
+ "sourcesPinnedAt": "2026-12-25",
+ "inputs": {
+  "openmoji": {
+   "version": "15.1.0",
+   "sha256": "04d3915370f10f7e9094747bc1be0402973eeb5f2486df727630e494519dd218"
+  },
+  "cldr-annotations-full": {
+   "version": "49.1.0",
+   "sha256": "35c835ec1d78a1ce261f0a9bccb599776e2809152ec61a2ac94655f4e9392682"
+  },
+  "cldr-annotations-derived-full": {
+   "version": "49.1.0",
+   "sha256": "33b4490826f0cb6590dd1e7f15ec34982750869460e5fae08684e9179564147c"
+  },
+  "emojibase-data": {
+   "version": "18.0.0",
+   "sha256": "ed207c64f31baab5db419686135be3696bbd196a88228a3564383d7918db8f34"
+  },
+  "ucd-full": {
+   "version": "17.0.0",
+   "sha256": "5b50cb1455b9088b8aa1534201f6fd10eedc2e0810c441f0b0093efba4d26b83"
+  }
+ },
+ "counts": {
+  "records": 4284,
+  "nonVariant": 2232,
+  "variants": 2052,
+  "extras": 502
+ },
+ "joinStats": {
+  "total": 4284,
+  "unicodeScoped": 3782,
+  "cldrMisses": 0,
+  "versionMisses": 0,
+  "shortcodeMisses": 0,
+  "extras": 502
+ }
+}
