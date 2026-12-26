@@ -32,7 +32,7 @@
  "joinStats": {
   "total": 4284,
   "unicodeScoped": 3782,
-  "cldrMisses": 14,
+  "cldrMisses": 0,
   "versionMisses": 0,
   "shortcodeMisses": 0,
   "extras": 502

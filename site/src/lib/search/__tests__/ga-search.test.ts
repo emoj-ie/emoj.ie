@@ -54,6 +54,13 @@ const FIXTURES: Array<[string, string[]]> = [
   ['airgead', ['1F4B0']], // money → money bag
   ['tine', ['1F525']], // fire
   ['féinín', ['1F933']], // selfie by GA annotation
+  ['cóipcheart', ['00A9']], // © gets its CLDR ga name (padding fix)
+  ['caipín eochrach', ['0023-FE0F-20E3']], // keycaps get CLDR ga names
+  // Multi-word concept triggers (phrase n-grams in the engine):
+  ['go raibh maith agat', ['1F64F']], // thanks → folded hands
+  ['oíche shamhna', ['1F383']], // Halloween → jack-o-lantern
+  ['lá breithe', ['1F382']], // birthday → cake
+  ['le do thoil', ['1F64F']], // please → folded hands
 ];
 
 describe('GA search fixtures', () => {
