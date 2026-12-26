@@ -113,6 +113,7 @@ ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')
 
 ## Machine-readable
 
+- [Emoji comparisons — which one do I use?](${SITE_URL}/compare/)
 - [Sitemap index](${SITE_URL}/sitemap.xml)
 - [Search index JSON](${SITE_URL}/search-index.json) (compact; schema in the repo)
 - Every page embeds schema.org JSON-LD (WebSite, DefinedTerm, BreadcrumbList)

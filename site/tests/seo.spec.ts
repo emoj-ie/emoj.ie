@@ -112,3 +112,35 @@ test.describe('GEO: per-emoji FAQ (issue #76)', () => {
     await expect(page.locator('.faq-q').first()).toHaveText('Cad a chiallaíonn seamróg?');
   });
 });
+
+test.describe('GEO: comparison pages (issue #76)', () => {
+  test('compare index lists every pair and links work', async ({ page }) => {
+    await page.goto('/compare/');
+    const links = page.locator('.compare-list a');
+    expect(await links.count()).toBeGreaterThanOrEqual(12);
+    await expect(page).toHaveTitle(/Emoji comparisons/);
+  });
+
+  test('shamrock vs four-leaf clover page shows both sides and the difference', async ({
+    page,
+  }) => {
+    await page.goto('/compare/shamrock-vs-four-leaf-clover/');
+    await expect(page.locator('h1')).toContainText('Shamrock vs four-leaf clover');
+    await expect(page.locator('.compare-difference')).toContainText('three');
+    const sides = page.locator('.compare-side');
+    await expect(sides).toHaveCount(2);
+    await expect(sides.first().locator('.compare-link')).toHaveAttribute(
+      'href',
+      '/emoji/shamrock/'
+    );
+    await expect(sides.nth(1).locator('.compare-link')).toHaveAttribute(
+      'href',
+      '/emoji/four-leaf-clover/'
+    );
+  });
+
+  test('GA compare URLs 404 (EN-only editorial for now)', async ({ page }) => {
+    const res = await page.goto('/ga/compare/shamrock-vs-four-leaf-clover/');
+    expect(res!.status()).toBe(404);
+  });
+});
