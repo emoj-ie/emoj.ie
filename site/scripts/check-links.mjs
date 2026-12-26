@@ -13,6 +13,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -61,6 +62,19 @@ for (const file of htmlFiles(buildDir)) {
       broken.push(`${rel}: ${url}`);
     }
   }
+}
+
+// Manifest drift gate: build-sitemap.mjs rewrites sitemap-dates.json from
+// the built pages. If that differs from the committed copy, a content
+// change landed without its regenerated manifest — later clean builds
+// (CI checks out fresh; publication copies only build/) would re-date the
+// changed pages with each build's own day. Rebuild and commit the file.
+try {
+  execSync('git diff --quiet -- sitemap-dates.json', { cwd: siteDir });
+} catch {
+  broken.push(
+    'sitemap-dates.json is stale: run the build and commit the regenerated file with your change'
+  );
 }
 
 // Sitemap cross-check: every listed URL must exist in the build output.

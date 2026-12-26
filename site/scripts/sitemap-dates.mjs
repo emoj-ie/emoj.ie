@@ -10,6 +10,23 @@
  */
 import crypto from 'node:crypto';
 
+/** Render a urlset document for routes with their manifest dates.
+ * @param {string[]} routes
+ * @param {Record<string, {h: string, d: string}>} dates
+ * @param {string} siteUrl
+ * @returns {string} */
+export function urlset(routes, dates, siteUrl) {
+  const urls = routes
+    .map((r) => `  <url><loc>${siteUrl}${r}</loc><lastmod>${dates[r].d}</lastmod></url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+/** @param {string} xml @returns {string} */
+export function xmlHash(xml) {
+  return crypto.createHash('sha256').update(xml).digest('hex').slice(0, 16);
+}
+
 /** Strip build-varying strings so the hash tracks content, not builds.
  * @param {string} html
  * @returns {string} */
@@ -35,6 +52,10 @@ export function pageHash(html) {
  * @returns {Record<string, {h: string, d: string}>}
  */
 export function carryDates(prev, hashes, today) {
+  // (also used for the child sitemaps themselves, keyed by their
+  // '/sitemap-*.xml' path: a sitemap's date advances when its XML —
+  // URL set or any page date — changes, e.g. on a deletion, and never
+  // moves backwards the way "newest page date" would.)
   /** @type {Record<string, {h: string, d: string}>} */
   const next = {};
   for (const route of Object.keys(hashes).sort()) {

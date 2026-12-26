@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pageHash, carryDates } from './sitemap-dates.mjs';
+import { pageHash, carryDates, urlset, xmlHash } from './sitemap-dates.mjs';
 
 const SITE_URL = 'https://emoj.ie';
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,32 +63,44 @@ const hashes = {};
 for (const r of allRoutes) {
   hashes[r] = pageHash(fs.readFileSync(path.join(buildDir, r.slice(1), 'index.html'), 'utf8'));
 }
-const dates = carryDates(prevDates, hashes, today);
-// Persist so the next build can tell changed from unchanged. Committed
-// alongside content changes; in throwaway CI checkouts it is discarded.
+const pageDates = carryDates(
+  Object.fromEntries(Object.entries(prevDates).filter(([k]) => !k.endsWith('.xml'))),
+  hashes,
+  today
+);
+
+// The index's lastmod is when each child sitemap's XML last changed —
+// any URL added, removed or re-dated — tracked by hashing the XML itself
+// so a deletion advances the date instead of moving it backwards.
+const coreXml = urlset(coreRoutes, pageDates, SITE_URL);
+const emojiXml = urlset(emojiRoutes, pageDates, SITE_URL);
+const gaXml = urlset(gaRoutes, pageDates, SITE_URL);
+const sitemapDates = carryDates(
+  Object.fromEntries(Object.entries(prevDates).filter(([k]) => k.endsWith('.xml'))),
+  {
+    '/sitemap-core.xml': xmlHash(coreXml),
+    '/sitemap-emoji.xml': xmlHash(emojiXml),
+    '/sitemap-ga.xml': xmlHash(gaXml),
+  },
+  today
+);
+const dates = { ...pageDates, ...sitemapDates };
+// Persist so the next build can tell changed from unchanged. This file is
+// committed alongside content changes — check-links.mjs fails when the
+// committed copy does not match what the build produced.
 fs.writeFileSync(manifestPath, JSON.stringify(dates, null, 0) + '\n');
 
-function urlset(routes) {
-  const urls = routes
-    .map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${dates[r].d}</lastmod></url>`)
-    .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
-}
-
-// The index's lastmod is each child sitemap's newest page date — when its
-// newest content changed, not when the XML file was regenerated.
-const newest = (routes) => routes.reduce((m, r) => (dates[r].d > m ? dates[r].d : m), '');
 const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${newest(coreRoutes)}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc><lastmod>${newest(emojiRoutes)}</lastmod></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc><lastmod>${newest(gaRoutes)}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${dates['/sitemap-core.xml'].d}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc><lastmod>${dates['/sitemap-emoji.xml'].d}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc><lastmod>${dates['/sitemap-ga.xml'].d}</lastmod></sitemap>
 </sitemapindex>
 `;
 
-fs.writeFileSync(path.join(buildDir, 'sitemap-core.xml'), urlset(coreRoutes));
-fs.writeFileSync(path.join(buildDir, 'sitemap-emoji.xml'), urlset(emojiRoutes));
-fs.writeFileSync(path.join(buildDir, 'sitemap-ga.xml'), urlset(gaRoutes));
+fs.writeFileSync(path.join(buildDir, 'sitemap-core.xml'), coreXml);
+fs.writeFileSync(path.join(buildDir, 'sitemap-emoji.xml'), emojiXml);
+fs.writeFileSync(path.join(buildDir, 'sitemap-ga.xml'), gaXml);
 fs.writeFileSync(path.join(buildDir, 'sitemap.xml'), sitemapIndex);
 
 console.log(
