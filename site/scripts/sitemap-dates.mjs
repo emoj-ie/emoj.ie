@@ -7,6 +7,13 @@
  * content — a repeat release, or a change that only touches other pages —
  * leaves its date alone. The route → {hash, date} manifest is committed
  * (site/sitemap-dates.json) and carried forward build to build.
+ *
+ * Changing normalizeHtml invalidates every stored hash, which would
+ * re-date all pages. Migration protocol: build the BASE branch's content
+ * and regenerate the manifest there first (its dates carry, since only
+ * hashes change), commit that, then apply the content change on top —
+ * and verify by hashing the base build under the new rules: only pages
+ * the change really touches may differ.
  */
 import crypto from 'node:crypto';
 
@@ -36,12 +43,12 @@ export function normalizeHtml(html) {
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
     // HTML comments are hydration scaffolding (<!--[-->, <!--]-->, ...),
-    // never rendered, and browsers collapse whitespace runs: an {#if}
-    // that is false everywhere must not re-date every page. Real content
-    // changes still change the visible markup.
-    .replace(/<!--.*?-->/gs, '')
-    .replace(/\s+/g, ' ')
-    .replace(/> </g, '><');
+    // never rendered: an {#if} that is false everywhere must not re-date
+    // every page. The marker is removed together with the template
+    // whitespace around it, since the same template without the block
+    // emits neither. Whitespace away from markers is untouched — a space
+    // between inline elements or inside <pre> is visible content.
+    .replace(/\s*<!--.*?-->\s*/gs, '');
 }
 
 /** @param {string} html @returns {string} */

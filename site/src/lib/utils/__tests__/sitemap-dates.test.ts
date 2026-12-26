@@ -19,8 +19,23 @@ describe('normalizeHtml', () => {
   });
 
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
+    // With and without the markers and their template whitespace.
     expect(normalizeHtml(PAGE('a', '1', 'x</section> <!--[-1--><!--]--> <footer>'))).toBe(
       normalizeHtml(PAGE('a', '1', 'x</section><footer>'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', 'x</section><!--[-1--><!--]--><footer>'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section><footer>'))
+    );
+  });
+
+  it('keeps visible whitespace: inline separators and preformatted text', () => {
+    // A space between inline elements renders; its removal is a change.
+    expect(normalizeHtml(PAGE('a', '1', '<a>x</a> <a>y</a>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>x</a><a>y</a>'))
+    );
+    // Runs of whitespace in preformatted text are content too.
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a b</pre>'))
     );
   });
 
