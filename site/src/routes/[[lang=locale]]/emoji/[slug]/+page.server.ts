@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { describeEmoji, describeEmojiGa } from '$lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '$lib/i18n/ga-slugs';
+import { COLLECTIONS } from '$lib/discovery/collections';
 import { localeFromParam } from '$lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -107,7 +108,29 @@ export const load: PageServerLoad = async ({ params }) => {
         })
       : describeEmoji(meaningBase);
 
+  // Reverse collection links (issue #23): collections containing this
+  // emoji, capped at 3. Collections are EN-only, so only EN pages link.
+  const strippedHex = emoji.hexcode.replace(/-FE0F/g, '');
+  const inCollections =
+    locale === 'ga'
+      ? []
+      : COLLECTIONS.filter((c) => c.hexcodes.some((h) => h === emoji.hexcode || h === strippedHex))
+          .slice(0, 3)
+          .map((c) => ({ slug: c.slug, title: c.title }));
+
+  // Title disambiguation (issue #23): only the FE0F twins (e.g. 1F3F3 vs
+  // 1F3F3-FE0F) share annotation AND glyph; everything else is unique once
+  // the emoji character is in the title.
+  const needsTitleDisambiguation = model.emojiEntries.some(
+    (other) =>
+      !other.isVariant &&
+      other.hexcode !== emoji.hexcode &&
+      other.hexcode.replace(/-FE0F/g, '') === strippedHex
+  );
+
   return {
+    needsTitleDisambiguation,
+    inCollections,
     emoji: {
       annotation: emoji.annotation,
       emoji: emoji.emoji,

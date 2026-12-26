@@ -23,8 +23,8 @@
   );
   const title = $derived(
     loc === 'ga'
-      ? `Emojis: ${subgroupTitle} | ${categoryTitle} | emoj.ie`
-      : `${subgroupTitle} Emojis | ${categoryTitle} | emoj.ie`
+      ? `${subgroupTitle} — ${data.gridEmojis.length} emoji le cóipeáil | emoj.ie`
+      : `${subgroupTitle} emoji — copy all ${data.gridEmojis.length} | emoj.ie`
   );
   const canonicalUrl = $derived(`${SITE_URL}${data.subgroup.route}`);
 
