@@ -1,5 +1,7 @@
 <script lang="ts">
   import { setSearchFocused } from '$lib/state/builder.svelte';
+  import { page } from '$app/state';
+  import { t, localeFromParam } from '$lib/i18n/messages';
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
@@ -161,7 +163,7 @@
     <input
       bind:this={inputEl}
       type="search"
-      placeholder="Search emojis..."
+      placeholder={t(localeFromParam(page.params.lang), 'searchPlaceholder')}
       aria-label="Search emojis"
       autocomplete="off"
       value={query}

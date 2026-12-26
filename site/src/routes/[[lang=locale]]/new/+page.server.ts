@@ -1,7 +1,12 @@
+import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { versionSlug, VERSION_YEARS } from '$lib/data/version-info';
 
-export async function load() {
+export async function load({ params }: { params: { lang?: string } }) {
+  // GA pages for this route arrive with issue #24.
+  if (params.lang) {
+    error(404, 'Not available as Gaeilge yet');
+  }
   const model = await loadEmojiModel();
 
   const byVersion = new Map<string, typeof model.emojiEntries>();

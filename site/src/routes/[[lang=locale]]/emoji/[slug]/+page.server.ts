@@ -1,22 +1,49 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '$lib/data/load-emoji';
 import { describeEmoji } from '$lib/utils/meaning';
+import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '$lib/i18n/ga-slugs';
+import { localeFromParam } from '$lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
-// Every base (non-variant) emoji gets a page. Do not rely on crawling:
-// detail pages in unlinked groups would be missed.
+// Every base (non-variant) emoji gets an EN page, plus the GA smoke slice
+// under /ga/ (issue #22). Do not rely on crawling: detail pages in
+// unlinked groups would be missed.
 export const entries: EntryGenerator = async () => {
   const model = await loadEmojiModel();
-  return model.emojiEntries.filter((e) => !e.isVariant).map((e) => ({ slug: e.pageSlug }));
+  const en = model.emojiEntries
+    .filter((e) => !e.isVariant)
+    .map((e) => ({ lang: undefined, slug: e.pageSlug }));
+  const ga = allGaEntries().map((g) => ({ lang: 'ga' as const, slug: g.slug }));
+  return [...en, ...ga];
 };
 
 export const load: PageServerLoad = async ({ params }) => {
+  const locale = localeFromParam(params.lang);
   const model = await loadEmojiModel();
-  const emoji = model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === params.slug);
+
+  let gaData: { annotation: string; keywords: string[]; slug: string } | null = null;
+  let emoji;
+  if (locale === 'ga') {
+    const ga = gaEntryForSlug(params.slug);
+    if (!ga) {
+      error(404, 'Emoji not found');
+    }
+    gaData = ga;
+    emoji = model.emojiEntries.find((e) => !e.isVariant && e.hexcode === ga.hexcode);
+  } else {
+    emoji = model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === params.slug);
+  }
 
   if (!emoji) {
     error(404, 'Emoji not found');
   }
+
+  // Cross-locale counterpart (hreflang + the header switcher).
+  const gaCounterpart = gaData ?? gaEntryForHex(emoji.hexcode);
+  const enPath = emoji.detailRoute;
+  const gaPath = gaCounterpart ? `/ga/emoji/${gaCounterpart.slug}/` : null;
+  const altPath = locale === 'ga' ? enPath : gaPath;
+  const alternates = gaPath ? { en: enPath, ga: gaPath } : null;
 
   // Only this emoji's data and its variants reach the page.
   const variants = model.emojiEntries.filter(
@@ -103,5 +130,9 @@ export const load: PageServerLoad = async ({ params }) => {
         : `/${emoji.group}/${emoji.subgroup}/`,
     },
     bodyClass: 'page-detail',
+    locale,
+    altPath,
+    alternates,
+    gaData,
   };
 };

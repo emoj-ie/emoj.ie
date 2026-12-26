@@ -473,6 +473,54 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     JSON.stringify(buildSearchIndex(records)) + '\n'
   );
 
+  // ---- GA smoke slice (issue #22; TEMPORARY scope — issue #24 scales this
+  // to every emoji with a CLDR ga annotation) ----
+  // Irish slugs come from CLDR ga tts via the same slugify rules (NFKD
+  // strips the fadas). Frozen once published, like EN.
+  const GA_SMOKE_HEXCODES = ['2618', '1F340', '1F600', '1F389', '2764', '1F98A'];
+  const cldrGa = JSON.parse(
+    await fsp.readFile(
+      resolved['cldr-annotations-full'].extracted['package/annotations/ga/annotations.json'],
+      'utf8'
+    )
+  ).annotations.annotations;
+  const gaSlugs = {};
+  for (const record of records) {
+    if (record.isVariant || !GA_SMOKE_HEXCODES.includes(record.hexcode)) continue;
+    const gaAnn = cldrGa[record.emoji] ?? cldrGa[record.emoji.replace(/\uFE0F/g, '')];
+    const tts = gaAnn?.tts?.[0];
+    const annotation = tts || record.annotation;
+    gaSlugs[record.hexcode] = {
+      slug: tts ? slugify(tts) : record.slug, // EN-slug fallback per spec
+      annotation,
+      keywords: (gaAnn?.default ?? []).slice(0, 12),
+    };
+  }
+  const gaPath = path.join(outDir, 'slugs.ga.json');
+  if (fs.existsSync(gaPath)) {
+    const prevGa = JSON.parse(await fsp.readFile(gaPath, 'utf8'));
+    const gaBroken = [];
+    for (const [hex, prev] of Object.entries(prevGa)) {
+      if (!(hex in gaSlugs)) gaBroken.push(`${hex}: ga slug "${prev.slug}" DISAPPEARED`);
+      else if (gaSlugs[hex].slug !== prev.slug)
+        gaBroken.push(`${hex}: ga "${prev.slug}" → "${gaSlugs[hex].slug}"`);
+    }
+    if (gaBroken.length > 0) {
+      throw new Error(
+        `GA SLUG FREEZE VIOLATION — published /ga/ URLs would change (${gaBroken.length}):\n` +
+          gaBroken.join('\n')
+      );
+    }
+  }
+  await fsp.writeFile(
+    gaPath,
+    JSON.stringify(
+      Object.fromEntries(Object.entries(gaSlugs).sort(([a], [b]) => compareKeys(a, b))),
+      null,
+      1
+    ) + '\n'
+  );
+
   const meta = {
     schemaVersion: 1,
     // Deliberately no wall-clock timestamp: `npm run data:verify` requires the

@@ -1,0 +1,81 @@
+{
+ "2618": {
+  "slug": "seamrog",
+  "annotation": "seamróg",
+  "keywords": [
+   "Éireannach",
+   "planda",
+   "seamróg"
+  ]
+ },
+ "2764": {
+  "slug": "croi-dearg",
+  "annotation": "croí dearg",
+  "keywords": [
+   "croí",
+   "croí dearg",
+   "grá",
+   "mothúchán"
+  ]
+ },
+ "1F98A": {
+  "slug": "aghaidh-sionnaigh",
+  "annotation": "aghaidh sionnaigh",
+  "keywords": [
+   "aghaidh",
+   "aghaidh sionnaigh",
+   "ainmhí",
+   "éadan",
+   "madra rua",
+   "sionnach"
+  ]
+ },
+ "1F340": {
+  "slug": "seamair-mhuire",
+  "annotation": "seamair Mhuire",
+  "keywords": [
+   "4",
+   "ádh",
+   "ádhúil",
+   "ámharach",
+   "ceithre",
+   "duilleog",
+   "éireannach",
+   "planda",
+   "rath",
+   "seamair",
+   "seamair Mhuire",
+   "séan"
+  ]
+ },
+ "1F389": {
+  "slug": "pleiscin-coisire",
+  "annotation": "pléiscín cóisire",
+  "keywords": [
+   "am spraoi",
+   "ar fheabhas",
+   "ar gor",
+   "breithlá",
+   "ceiliúir",
+   "ceiliúradh",
+   "cóisir",
+   "comóir",
+   "comóradh",
+   "corraithe",
+   "hurú",
+   "lá breithe"
+  ]
+ },
+ "1F600": {
+  "slug": "straoiseog-ghealghaireach",
+  "annotation": "straoiseog ghealgháireach",
+  "keywords": [
+   "aghaidh",
+   "gáire",
+   "meangadh",
+   "sásta",
+   "sona sásta",
+   "straoiseog ghealgháireach"
+  ]
+ }
+}

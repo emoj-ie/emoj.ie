@@ -10,6 +10,10 @@ export const entries: EntryGenerator = async () => {
 };
 
 export const load: PageServerLoad = async ({ params }) => {
+  // GA pages for this route arrive with issue #24.
+  if (params.lang) {
+    error(404, 'Not available as Gaeilge yet');
+  }
   const model = await loadEmojiModel();
   const category = model.categories.find((c) => c.key === params.category);
 

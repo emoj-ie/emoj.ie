@@ -15,6 +15,10 @@ export const entries: EntryGenerator = async () => {
 };
 
 export const load: PageServerLoad = async ({ params }) => {
+  // GA pages for this route arrive with issue #24.
+  if (params.lang) {
+    error(404, 'Not available as Gaeilge yet');
+  }
   const version = versionFromSlug(params.version);
   if (!version) {
     error(404, 'Not a version page');

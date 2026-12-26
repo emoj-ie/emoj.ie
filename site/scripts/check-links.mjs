@@ -106,6 +106,49 @@ for (const file of htmlFiles(buildDir)) {
   }
 }
 
+// ---- hreflang reciprocity (issue #22) ----
+// Every page that declares locale alternates must: point hreflang="en" and
+// "ga" at pages that exist, have x-default equal to the en URL, and be
+// referenced back by its counterpart. One-way hreflang is ignored by
+// search engines, so drift here silently wastes the GA pages.
+let hreflangPages = 0;
+const altRe = /<link rel="alternate" hreflang="([a-z-]+)" href="https:\/\/emoj\.ie([^"]*)"\/?>/g;
+const altsByPage = new Map();
+for (const file of htmlFiles(buildDir)) {
+  if (path.basename(file) !== 'index.html') continue;
+  const rel = path.relative(buildDir, path.dirname(file)).split(path.sep).join('/');
+  const normalized = rel === '' ? '/' : '/' + rel + '/';
+  const html = fs.readFileSync(file, 'utf8');
+  const alts = {};
+  for (const m of html.matchAll(altRe)) alts[m[1]] = m[2];
+  if (Object.keys(alts).length > 0) altsByPage.set(normalized, alts);
+}
+for (const [pageUrl, alts] of altsByPage) {
+  hreflangPages += 1;
+  if (!alts.en || !alts.ga || !alts['x-default']) {
+    broken.push(`hreflang incomplete on ${pageUrl}: ${JSON.stringify(alts)}`);
+    continue;
+  }
+  if (alts['x-default'] !== alts.en) {
+    broken.push(`hreflang x-default must equal en on ${pageUrl}`);
+  }
+  if (alts.en !== pageUrl && alts.ga !== pageUrl) {
+    broken.push(`hreflang on ${pageUrl} does not include the page itself`);
+  }
+  for (const lang of ['en', 'ga']) {
+    const target = alts[lang];
+    const targetFile = path.join(buildDir, target.replace(/\/$/, ''), 'index.html');
+    if (!fs.existsSync(targetFile)) {
+      broken.push(`hreflang ${lang} on ${pageUrl} points at missing page ${target}`);
+      continue;
+    }
+    const counterpart = altsByPage.get(target);
+    if (!counterpart || counterpart.en !== alts.en || counterpart.ga !== alts.ga) {
+      broken.push(`hreflang not reciprocal: ${pageUrl} <-> ${target}`);
+    }
+  }
+}
+
 if (broken.length > 0) {
   console.error(`Broken internal references (${broken.length}):`);
   for (const line of broken.slice(0, 50)) console.error(`  ${line}`);
@@ -113,4 +156,6 @@ if (broken.length > 0) {
   process.exit(1);
 }
 
-console.log(`link check: ${checked} internal references OK, 0 broken`);
+console.log(
+  `link check: ${checked} internal references OK, ${hreflangPages} hreflang pages reciprocal, 0 broken`
+);

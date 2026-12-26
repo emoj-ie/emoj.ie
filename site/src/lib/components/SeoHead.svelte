@@ -12,6 +12,7 @@
     ogImageHeight = 0,
     noindex = false,
     jsonLd = [],
+    alternates = null,
   }: {
     title: string;
     description: string;
@@ -21,6 +22,8 @@
     ogImageHeight?: number;
     noindex?: boolean;
     jsonLd?: object[];
+    /** Locale counterpart paths (site-relative). x-default points at EN. */
+    alternates?: { en: string; ga: string } | null;
   } = $props();
 
   const siteUrl = 'https://emoj.ie';
@@ -40,6 +43,12 @@
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
+
+  {#if alternates}
+    <link rel="alternate" hreflang="en" href="{siteUrl}{alternates.en}" />
+    <link rel="alternate" hreflang="ga" href="{siteUrl}{alternates.ga}" />
+    <link rel="alternate" hreflang="x-default" href="{siteUrl}{alternates.en}" />
+  {/if}
 
   {#if noindex}
     <meta name="robots" content="noindex, follow" />

@@ -16,6 +16,7 @@
   } from '$lib/utils/copy-formats';
   import { detailPageTitle } from '$lib/utils/meaning';
   import { versionSlug } from '$lib/data/version-info';
+  import { t } from '$lib/i18n/messages';
 
   let { data } = $props();
 
@@ -33,16 +34,31 @@
   });
   const categoryTitle = $derived(humanize(data.breadcrumbData.categoryKey));
   const subgroupTitle = $derived(humanize(data.breadcrumbData.subgroupKey));
-  const title = $derived(detailPageTitle(emoji.annotation));
+  // GA pages (issue #22 smoke slice): Irish name in title/h1/hero; body
+  // sections stay EN until issue #24 completes the locale.
+  const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
+  const title = $derived(
+    data.locale === 'ga'
+      ? `${displayName} ${emoji.emoji} — ${t('ga', 'detailTitleSuffix')} | emoj.ie`
+      : detailPageTitle(emoji.annotation)
+  );
   const description = $derived(data.meaning);
-  const canonicalUrl = $derived(`${SITE_URL}${emoji.detailRoute}`);
+  const canonicalUrl = $derived(
+    data.locale === 'ga' && data.alternates
+      ? `${SITE_URL}${data.alternates.ga}`
+      : `${SITE_URL}${emoji.detailRoute}`
+  );
 
-  const breadcrumbItems = $derived([
-    { label: 'Home', href: '/' },
-    { label: categoryTitle, href: data.breadcrumbData.categoryRoute },
-    { label: subgroupTitle, href: data.breadcrumbData.subgroupRoute },
-    { label: emoji.annotation },
-  ]);
+  const breadcrumbItems = $derived(
+    data.locale === 'ga'
+      ? [{ label: t('ga', 'breadcrumbHome'), href: '/ga/' }, { label: displayName }]
+      : [
+          { label: 'Home', href: '/' },
+          { label: categoryTitle, href: data.breadcrumbData.categoryRoute },
+          { label: subgroupTitle, href: data.breadcrumbData.subgroupRoute },
+          { label: emoji.annotation },
+        ]
+  );
 
   const jsonLd = $derived([organizationSchema(), emojiDetailSchema(emoji, data.meaning)]);
 
@@ -74,6 +90,7 @@
   ogImageHeight={630}
   noindex={emoji.noindex}
   {jsonLd}
+  alternates={data.alternates}
 />
 
 <svelte:head>
@@ -94,7 +111,7 @@
 
 <main id="main-content" class="page-main">
   <article class="emoji-detail">
-    <h1 class="emoji-detail-title">{emoji.annotation}</h1>
+    <h1 class="emoji-detail-title">{displayName}</h1>
 
     <div class="emoji-hero-panel">
       <div class="emoji-detail-hero">
