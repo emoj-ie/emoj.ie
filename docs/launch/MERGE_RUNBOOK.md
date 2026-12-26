@@ -1,112 +1,77 @@
-# Merge-day runbook
+# Merge runbook — status and remaining owner steps
 
-Owner-driven, run on the Dell. Everything here was verified in-container on
-2026-12-26; the Dell re-verifies each merge with the local CI harness. The
-stack is 21 PRs reviewed to convergence (your ChatGPT passes + in-session
-review sweeps), each head validated against the full check battery.
+**2026-12-26: the merge happened.** With the owner's go-ahead ("if PRs are
+reviewed and passed, then merge"), all 25 PRs were merged to `main` from the
+cloud session: the 24-PR stack (#49→…→#74, in runbook order) plus #48.
+Every PR had converged reviews and a full 17-check local-CI PASS at its
+content; main's final tree is byte-identical to the integration tree that
+passed svelte-check 494 files 0/0, vitest 155/155, Playwright 137/137, and
+the Lighthouse budget.
 
-## 0. One-time prep (before the first merge)
+Mechanics, for the record: #49 squash-merged; that created the classic
+stacked-squash conflict on #50, so #50's branch was updated from main
+(README resolved to the branch's rewrite) and the rest merged with true
+merge commits, which share history and merged conflict-free. #48 conflicted
+with the stack in four components; the resolution was built and fully
+validated on an integration branch first, then applied to #48's branch.
 
-```bash
-nvm install 26 && nvm use 26        # .nvmrc says 26; engines allow ^24.15.0 || >=26
-node --version                       # expect v26.x
-git push origin legacy-vanilla-site  # publishes the archive tag (refused from the cloud session)
-```
+## What is NOT done: production deploy
 
-The archive tag points at `a47097ac940f7a29f75dd64654f2429164972586`
-(also pinned in README.md, so nothing is lost if the tag push waits).
-
-## 1. Merge order
-
-`#48` is independent (base `main`) — merge it first or last, it doesn't
-interact with the stack. The stack itself merges **bottom-up, one PR at a
-time**, re-targeting is automatic on GitHub when a base branch merges:
-
-| # | PR | Lands |
-|---|----|-------|
-| 1 | #49 | Licensing page + footer credit (#6) |
-| 2 | #50 | Legacy site decommission (#4) |
-| 3 | #51 | lighthouse-budget CI check (#7) |
-| 4 | #52 | Data pipeline v2, slugs frozen (#8) |
-| 5 | #53 | Prebuilt search index (#10) |
-| 6 | #54 | Detail-page enrichment (#12) |
-| 7 | #55 | PWA / offline (#11) |
-| 8 | #56 | OG images (#13) |
-| 9 | #57 | "What's new in Emoji X" pages (#14) |
-| 10 | #58 | 404 recovery + sitemap gate (#15) |
-| 11 | #59 | Design system (#16) |
-| 12 | #60 | Keyboard-first core (#17) |
-| 13 | #61 | Semantic search (#18) |
-| 14 | #62 | A11y enforcement + SvelteKit 3 (#19) |
-| 15 | #63 | Discovery: EOTD, Surprise, collections (#20) |
-| 16 | #64 | Builder tray (#21) |
-| 17 | #65 | i18n architecture (#22) |
-| 18 | #66 | Full Irish locale (#24) |
-| 19 | #71 | SEO: keywords, titles, linking (#23) — note: #71 comes before #68 |
-| 20 | #68 | Launch playbook (#25) |
-| 21 | #69 | Analytics event set (#26) |
-| 22 | #70 | Merch pre-gate (#28) |
-| 23 | #73 | Zero svelte-check warnings |
-| 24 | #74 | Node 26 toolchain |
-
-Squash-merge each (`gh api -X PUT repos/emoj-ie/emoj.ie/pulls/{n}/ccr/auto_merge -f merge_method=squash`
-also works per-PR if you want GitHub to merge as checks publish).
-
-## 2. Per-merge verification (Dell)
-
-For each PR, before merging it:
+Merging to main does not deploy — GitHub Pages serves `gh-pages`, which the
+release controller publishes. The cloud session's permission layer blocked
+running it (it pushes `gh-pages` and hits production), so **the live site
+still serves the old build** until either:
 
 ```bash
-node utils/ci/run-local-ci.mjs --sha <head-sha> --pr <n> --source <repo-path>
-node utils/ci/publish-local-ci.mjs <evidence-dir>   # publishes ai-company/local-ci status
+# On any machine with push rights (Node >= 24.15; 26 preferred):
+node utils/ci/release-main.mjs --sha <merged-main-sha> --repository emoj-ie/emoj.ie
 ```
 
-The publish gate refuses a manifest missing any required check
-(data-validate, links-and-sitemaps, lighthouse-budget, search-index-budget
-among them). The Lighthouse LCP number is authoritative on the Dell; the
-cloud container showed bimodal noise (~1400 vs ~2080 ms) under load that
-was reproduced on an untouched baseline.
+or the owner approves the session running exactly that. The controller
+re-validates main post-merge (`run-local-ci.mjs --post-merge`), publishes
+only `site/build` + `.nojekyll` to `gh-pages`, then verifies production
+serves exactly the published bytes (production-smoke). **Deploy
+verification means the controller's gh-pages-publication and
+production-smoke checks pass for the merged SHA** — eyeballing the footer
+or `/ga/` cannot identify a release.
 
-Practical shortcut: since each PR was validated at its own head *and* every
-later fix was validated at the stack tip, running the full harness once per
-merged PR is belt-and-braces; the minimum safe path is harness-verifying
-the tip (#74's head) and `#48`'s head, then merging the chain in order.
+## Publishing local-CI statuses (corrected per review)
 
-## 3. Known decisions still open
+The publisher takes an explicit manifest flag — it ignores positional
+arguments:
 
-- **#62 tile semantics**: three options posted on the PR thread (dual
-  controls per #19 / activation copies uniformly / keep honest-label
-  links, which is what ships). Reply on the thread with your pick; (c)
-  needs no code change.
-- **Script budget headroom**: home script budget is 71,680 bytes with
-  <100 bytes of headroom. Measured 2026-12-26: code-splitting the search
-  engine does NOT help (the idle warm-up fetches it inside the Lighthouse
-  trace window either way, and splitting adds overhead). Raising the
-  budget line in `site/lighthouserc.json` is an owner decision; the
-  performance *budget discipline* itself is non-waivable.
+```bash
+node utils/ci/publish-local-ci.mjs --manifest "$EVIDENCE_DIR/manifest.json"
+```
 
-## 4. After the last merge
+It verifies the manifest, re-hashes every artifact, and posts the
+`ai-company/local-ci` status **only to the exact head SHA bound in that
+manifest** — one harness run + publish per head you want stamped. There is
+no tip-covers-the-stack shortcut.
 
-1. `git push origin legacy-vanilla-site` if not done in step 0.
-2. Issues: the roadmap issues close via PR keywords on merge (verified:
-   every stack PR carries its `Closes #N` — except #70, which deliberately
-   does NOT close #28: the merch issue stays open until the ≥10k gate and
-   the day-90 review). Tick epic #1 checkboxes as they close. #42–#44 (Dependabot vite/vite-plugin-svelte/typescript)
-   are superseded by the stack's own upgrades — close them; #45
-   (prettier-plugin-svelte) and parts of #46 may still be relevant —
-   rebase or close per taste. #72 ($lib → #lib) was deferred until the
-   stack merged; it's now unblocked.
-3. Plausible: create the goals listed in `docs/launch/PLAYBOOK.md`
-   (copy, search, builder-copy, surprise, pwa-install…) in the dashboard —
-   events already fire; goals are dashboard config only.
-4. Deploy happens via Pages on merge to main; verify
-   https://emoj.ie/ serves the new build (check the footer licensing
-   credit and `/ga/` as smoke).
-5. Google Search Console: submit the new sitemap index.
-6. Launch sequence: `docs/launch/PLAYBOOK.md` — drafts are written;
-   fluent-Irish review of the GA posts before r/gaeilge.
+## Remaining owner steps
 
-## 5. Monitoring note
+1. **Deploy** (above) — the one blocking step.
+2. `git push origin legacy-vanilla-site` — archive tag (points at
+   `a47097ac940f7a29f75dd64654f2429164972586`, also pinned in README).
+3. Node 26 on the Dell when convenient (`nvm install 26`); engines accept
+   24.15+ meanwhile.
+4. Issues: `Closes #N` keywords fired on merge for every stack PR except
+   #70, which deliberately leaves #28 open (merch ≥10k gate). Tick epic #1
+   checkboxes; close superseded Dependabot #42–#44; #45/#46 rebase or close
+   per taste. #72 ($lib → #lib) is now unblocked.
+5. #62 tile-semantics pick (three options on the thread; shipped behavior
+   is option c and needs no change).
+6. Plausible goals per `docs/launch/PLAYBOOK.md`; Search Console: submit
+   `https://emoj.ie/sitemap.xml`; fluent-Irish review; launch sequence.
 
-The cloud session keeps PR subscriptions + a ~4 h check-in cycle and will
-answer new review comments autonomously until you stop it.
+## Standing facts
+
+- Home script budget 71,680 bytes, <100 bytes headroom. Code-splitting the
+  search engine was measured and makes it worse (idle warm-up fetches the
+  chunk inside the Lighthouse trace). Raising the budget line in
+  `site/lighthouserc.json` is an owner decision.
+- Container LCP is bimodally noisy (~1400 vs ~2080 ms on identical builds);
+  the Dell's numbers are authoritative.
+- The cloud session keeps PR subscriptions + a ~4 h check-in cycle and
+  answers new reviews autonomously until told to stop.

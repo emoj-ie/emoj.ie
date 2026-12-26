@@ -33,3 +33,41 @@ test('GA detail pages have no collection links (collections are EN-only)', async
   await page.goto('/ga/emoji/seamrog/');
   await expect(page.locator('.collection-links')).toHaveCount(0);
 });
+
+test.describe('GEO: AI-assistant discovery surface', () => {
+  test('llms.txt is served with the curated index', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    expect(text).toContain('# emoj.ie');
+    expect(text).toContain('/llms-full.txt');
+    expect(text).toContain('/about/licensing/');
+    expect(text).toContain('/ga/emoji/');
+  });
+
+  test('llms-full.txt lists every indexable emoji with codepoints and URL', async ({ request }) => {
+    const res = await request.get('/llms-full.txt');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    const lines = text.split('\n').filter((l) => / \| U\+.+ \| https:\/\/emoj\.ie\/emoji\//.test(l));
+    expect(lines.length).toBeGreaterThan(1500);
+    expect(text).toContain('☘️ shamrock | U+2618 | https://emoj.ie/emoji/shamrock/');
+  });
+
+  test('robots.txt allows AI crawlers explicitly', async ({ request }) => {
+    const res = await request.get('/robots.txt');
+    const text = await res.text();
+    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) {
+      expect(text).toContain(`User-agent: ${bot}`);
+    }
+    expect(text).toContain('Sitemap: https://emoj.ie/sitemap.xml');
+  });
+
+  test('indexable pages carry the explicit robots meta with large previews', async ({ page }) => {
+    await page.goto('/emoji/shamrock/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large'
+    );
+  });
+});
