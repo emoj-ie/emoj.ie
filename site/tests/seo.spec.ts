@@ -51,7 +51,25 @@ test.describe('GEO: AI-assistant discovery surface', () => {
     const text = await res.text();
     const lines = text.split('\n').filter((l) => / \| U\+.+ \| https:\/\/emoj\.ie\/emoji\//.test(l));
     expect(lines.length).toBeGreaterThan(1500);
-    expect(text).toContain('☘️ shamrock | U+2618 | https://emoj.ie/emoji/shamrock/');
+    // Variation selectors must survive: the hexcode key drops FE0F.
+    expect(text).toContain('☘️ shamrock | U+2618 U+FE0F | https://emoj.ie/emoji/shamrock/');
+  });
+
+  test('llms-full.txt code points reconstruct every listed emoji exactly', async ({ request }) => {
+    const text = await (await request.get('/llms-full.txt')).text();
+    const lines = text.split('\n').filter((l) => l.includes(' | U+'));
+    expect(lines.length).toBeGreaterThan(1500);
+    let zwjSeen = 0;
+    for (const line of lines) {
+      const [head, points] = line.split(' | ');
+      const emoji = head.slice(0, head.indexOf(' '));
+      const rebuilt = String.fromCodePoint(
+        ...points.split(' ').map((p) => parseInt(p.slice(2), 16))
+      );
+      expect(rebuilt).toBe(emoji);
+      if (points.includes('U+200D')) zwjSeen += 1;
+    }
+    expect(zwjSeen).toBeGreaterThan(100); // ZWJ sequences round-trip too
   });
 
   test('robots.txt allows AI crawlers explicitly', async ({ request }) => {

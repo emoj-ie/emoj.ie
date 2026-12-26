@@ -48,10 +48,11 @@ function collectEmojiSlugs() {
   return slugs.sort();
 }
 
-function codepoints(hexcode) {
-  return hexcode
-    .split('-')
-    .map((h) => `U+${h.toUpperCase()}`)
+/** Code points of the emitted string itself — the dataset hexcode drops
+ * variation selectors on 359 sequences, so it must not be the source. */
+function codepoints(emoji) {
+  return [...emoji]
+    .map((c) => `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`)
     .join(' ');
 }
 
@@ -88,16 +89,20 @@ const llms = `# emoj.ie
 > page with no client rendering required. ${listed.length} emoji, each with
 > its own detail page in English and Irish (Gaeilge).
 
-Emoji names and keywords are the official Unicode CLDR annotations${cldrVersion ? ` (v${cldrVersion})` : ''};
-artwork is OpenMoji ${openmojiVersion} (CC BY-SA 4.0). Irish names are official
-CLDR ga annotations where they exist. Details: ${SITE_URL}/about/licensing/
+Names are emoji short names derived from Unicode CLDR${cldrVersion ? ` v${cldrVersion}` : ''} via
+OpenMoji ${openmojiVersion} (lightly normalized; OpenMoji's own extras included);
+artwork is OpenMoji (CC BY-SA 4.0). Irish pages use official CLDR ga
+annotations where they exist. Details: ${SITE_URL}/about/licensing/
 
 ## URL structure
 
 - Emoji detail: ${SITE_URL}/emoji/{slug}/ — name, meaning, codepoints,
   shortcodes (GitHub/Slack/Discord), Unicode/emoji version, related emoji
 - Category: ${SITE_URL}/{group}/ and subcategory ${SITE_URL}/{group}/{subgroup}/
-- Irish (Gaeilge): prefix any page with /ga/ — e.g. ${SITE_URL}/ga/emoji/seamrog/
+- Irish (Gaeilge): every emoji and category has an Irish page under /ga/
+  with its own Irish slug (shamrock → ${SITE_URL}/ga/emoji/seamrog/); find
+  them via the GA sitemap ${SITE_URL}/sitemap-ga.xml or each EN page's
+  hreflang alternate — do not construct /ga/ URLs from EN slugs
 - New emoji by Unicode release: ${SITE_URL}/new/
 - Curated collections: ${SITE_URL}/collections/
 
@@ -116,13 +121,13 @@ ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')
 const lines = [];
 lines.push(`# emoj.ie — every emoji (${listed.length})`);
 lines.push('');
-lines.push('Format: {emoji} {name} | {codepoints} | {url}');
+lines.push('Format: {emoji} {short name} | {code points of the emoji string} | {canonical url}');
 for (const g of groups) {
   lines.push('');
   lines.push(`## ${GROUP_TITLES[g] ?? g}`);
   lines.push('');
   for (const e of listed.filter((x) => x.group === g)) {
-    lines.push(`${e.emoji} ${e.annotation} | ${codepoints(e.hexcode)} | ${SITE_URL}/emoji/${e.slug}/`);
+    lines.push(`${e.emoji} ${e.annotation} | ${codepoints(e.emoji)} | ${SITE_URL}/emoji/${e.slug}/`);
   }
 }
 lines.push('');
