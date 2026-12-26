@@ -17,7 +17,10 @@ describe('buildFaq', () => {
     expect(faq[0].q).toBe('What does the shamrock emoji mean?');
     expect(faq[0].a).toBe(base.meaning);
     expect(faq[1].a).toContain('☘️');
-    expect(faq[1].a).toContain(':shamrock:');
+    expect(faq[1].a).toContain('Emoji row');
+    expect(faq[1].a).toContain('On GitHub, type :shamrock:');
+    // 453 emoji have diverging Slack/Discord aliases — never claim them here.
+    expect(faq[1].a).not.toMatch(/Slack|Discord/);
     expect(faq[2].a).toBe('It was added in Emoji 1.0 (Unicode 4.1).');
   });
 
@@ -36,6 +39,28 @@ describe('buildFaq', () => {
   it('omits the shortcode sentence when none exists', () => {
     const faq = buildFaq({ locale: 'en', ...base, shortcode: '' });
     expect(faq[1].a).not.toContain('GitHub');
+  });
+
+  it('never claims Slack/Discord for a diverging-alias fixture (🇮🇪)', () => {
+    const faq = buildFaq({
+      locale: 'en',
+      displayName: 'flag: Ireland',
+      emoji: '🇮🇪',
+      meaning: 'The flag of Ireland.',
+      shortcode: ':ireland:',
+    });
+    expect(faq[1].a).toContain('On GitHub, type :ireland:');
+    expect(faq[1].a).not.toMatch(/Slack|Discord/);
+    const ga = buildFaq({
+      locale: 'ga',
+      displayName: 'bratach: Éire',
+      emoji: '🇮🇪',
+      meaning: 'Bratach na hÉireann.',
+      shortcode: ':ireland:',
+    });
+    expect(ga[1].a).toContain('Ar GitHub, clóscríobh :ireland:');
+    expect(ga[1].a).not.toMatch(/Slack|Discord/);
+    expect(ga[1].a).toContain('ró Emoji');
   });
 });
 

@@ -21,7 +21,10 @@ export interface FaqInput {
   emoji: string;
   /** The page's meaning copy, already locale-appropriate. */
   meaning: string;
-  /** Wrapped shortcode, e.g. ":shamrock:", or '' when none exists. */
+  /** Wrapped GITHUB shortcode, e.g. ":shamrock:", or '' when none exists.
+   * Named as GitHub's alone in the answer: for 453 emoji the Slack/Discord
+   * aliases differ (🇮🇪 is :ireland: / :flag-ie: / :flag_ie:) — the Copy
+   * section's per-platform rows carry those. */
   shortcode?: string;
   emojiVersion?: string;
   unicodeVersion?: string;
@@ -36,8 +39,8 @@ export function buildFaq(input: FaqInput): FaqItem[] {
     items.push({
       q: `Conas ${displayName} a chóipeáil?`,
       a:
-        `Tapáil nó cliceáil an cnaipe cóipeála chun ${emoji} a chur ar an ngearrthaisce.` +
-        (shortcode ? ` Ar GitHub, Slack nó Discord, clóscríobh ${shortcode}.` : ''),
+        `Úsáid an ró Emoji sa rannán Cóipeáil chun ${emoji} a chur ar an ngearrthaisce.` +
+        (shortcode ? ` Ar GitHub, clóscríobh ${shortcode}.` : ''),
     });
     if (emojiVersion || unicodeVersion) {
       items.push({
@@ -54,8 +57,8 @@ export function buildFaq(input: FaqInput): FaqItem[] {
   items.push({
     q: `How do you copy the ${displayName} emoji?`,
     a:
-      `Tap or click the copy button to put ${emoji} on your clipboard.` +
-      (shortcode ? ` On GitHub, Slack or Discord, type ${shortcode}.` : ''),
+      `Use the Emoji row in the Copy section to put ${emoji} on your clipboard.` +
+      (shortcode ? ` On GitHub, type ${shortcode}.` : ''),
   });
   if (emojiVersion || unicodeVersion) {
     items.push({
