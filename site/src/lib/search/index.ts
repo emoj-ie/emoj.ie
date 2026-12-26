@@ -60,6 +60,11 @@ export async function loadSearchData(locale: SearchLocale = 'en'): Promise<Searc
     return entries;
   })();
   loadPromises[locale] = promise;
+  // A rejected promise must not stay cached: the next call (next focus,
+  // next warm-up) should retry the fetch instead of replaying the failure.
+  promise.catch(() => {
+    if (loadPromises[locale] === promise) delete loadPromises[locale];
+  });
   return promise;
 }
 
