@@ -88,8 +88,10 @@ the tip (#74's head) and `#48`'s head, then merging the chain in order.
 ## 4. After the last merge
 
 1. `git push origin legacy-vanilla-site` if not done in step 0.
-2. Issues: #2–#28 close via PR keywords on merge; tick epic #1 checkboxes
-   as they close. #42–#44 (Dependabot vite/vite-plugin-svelte/typescript)
+2. Issues: the roadmap issues close via PR keywords on merge (verified:
+   every stack PR carries its `Closes #N` — except #70, which deliberately
+   does NOT close #28: the merch issue stays open until the ≥10k gate and
+   the day-90 review). Tick epic #1 checkboxes as they close. #42–#44 (Dependabot vite/vite-plugin-svelte/typescript)
    are superseded by the stack's own upgrades — close them; #45
    (prettier-plugin-svelte) and parts of #46 may still be relevant —
    rebase or close per taste. #72 ($lib → #lib) was deferred until the
