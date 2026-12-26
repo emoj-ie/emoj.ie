@@ -28,17 +28,26 @@ describe('messages dictionary', () => {
   });
 });
 
-describe('GA slugs (smoke slice)', () => {
+describe('GA slugs (full locale)', () => {
   it('fadas are stripped by the shared slugify rules', () => {
     expect(slugify('seamróg')).toBe('seamrog');
     expect(slugify('pléiscín cóisire')).toBe('pleiscin-coisire');
     expect(slugify('straoiseog ghealgháireach')).toBe('straoiseog-ghealghaireach');
   });
 
-  it('every GA slug equals slugify of its GA annotation', () => {
+  it('every GA slug derives from its annotation via the shared slugify', () => {
+    // Collisions carry the EN -{hexlower} suffix; EN fallbacks inherit the
+    // (possibly already-suffixed) EN page slug. Either way the slug starts
+    // with slugify(annotation).
     for (const entry of allGaEntries()) {
-      expect(entry.slug, entry.annotation).toBe(slugify(entry.annotation));
+      const base = slugify(entry.annotation);
+      const ok = entry.slug === base || entry.slug.startsWith(`${base}-`);
+      expect(ok, `${entry.hexcode}: ${entry.slug} vs ${base}`).toBe(true);
     }
+  });
+
+  it('full coverage: every non-variant has a GA entry', () => {
+    expect(allGaEntries().length).toBeGreaterThanOrEqual(2200);
   });
 
   it('shamrock resolves both directions at its CLDR ga slug', () => {
@@ -49,6 +58,6 @@ describe('GA slugs (smoke slice)', () => {
 
   it('unknown slugs and hexcodes return null', () => {
     expect(gaEntryForSlug('not-a-slug')).toBeNull();
-    expect(gaEntryForHex('1F9FF')).toBeNull();
+    expect(gaEntryForHex('FFFFF')).toBeNull();
   });
 });

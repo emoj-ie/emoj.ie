@@ -1,5 +1,6 @@
 <script lang="ts">
   import { setSearchFocused } from '$lib/state/builder.svelte';
+  import { localeFromParam as lfp } from '$lib/i18n/messages';
   import { page } from '$app/state';
   import { t, localeFromParam } from '$lib/i18n/messages';
   import { tick } from 'svelte';
@@ -29,7 +30,7 @@
     if (dataLoaded) return;
     isLoading = true;
     try {
-      searchData = await loadSearchData();
+      searchData = await loadSearchData(lfp(page.params.lang));
       dataLoaded = true;
     } catch (err) {
       console.error('Failed to load search data:', err);

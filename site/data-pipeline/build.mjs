@@ -473,28 +473,63 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     JSON.stringify(buildSearchIndex(records)) + '\n'
   );
 
-  // ---- GA smoke slice (issue #22; TEMPORARY scope — issue #24 scales this
-  // to every emoji with a CLDR ga annotation) ----
-  // Irish slugs come from CLDR ga tts via the same slugify rules (NFKD
-  // strips the fadas). Frozen once published, like EN.
-  const GA_SMOKE_HEXCODES = ['2618', '1F340', '1F600', '1F389', '2764', '1F98A'];
-  const cldrGa = JSON.parse(
-    await fsp.readFile(
-      resolved['cldr-annotations-full'].extracted['package/annotations/ga/annotations.json'],
-      'utf8'
-    )
-  ).annotations.annotations;
-  const gaSlugs = {};
+  // ---- Gach emoji as Gaeilge (issue #24; scales the #22 smoke slice) ----
+  // Irish names and keywords from CLDR ga (full + derived, so ZWJ
+  // sequences are covered). GA slugs via the same slugify rules (NFKD
+  // strips the fadas); where CLDR has no ga annotation the EN slug is the
+  // fallback. Collisions get the same -{hexlower} suffix rule as EN.
+  // Frozen once published, like EN.
+  const cldrGaByHex = new Map();
+  for (const file of [
+    ['cldr-annotations-full', 'package/annotations/ga/annotations.json'],
+    ['cldr-annotations-derived-full', 'package/annotationsDerived/ga/annotations.json'],
+  ]) {
+    const parsed = JSON.parse(await fsp.readFile(resolved[file[0]].extracted[file[1]], 'utf8'));
+    const anns = (parsed.annotations ?? parsed.annotationsDerived).annotations;
+    for (const [symbol, record] of Object.entries(anns)) {
+      const key = charToHexKey(symbol);
+      if (!cldrGaByHex.has(key)) {
+        cldrGaByHex.set(key, {
+          keywords: record.default || [],
+          tts: (record.tts || [''])[0] || '',
+        });
+      }
+    }
+  }
+
+  const gaBase = [];
+  let gaFallbacks = 0;
   for (const record of records) {
-    if (record.isVariant || !GA_SMOKE_HEXCODES.includes(record.hexcode)) continue;
-    const gaAnn = cldrGa[record.emoji] ?? cldrGa[record.emoji.replace(/\uFE0F/g, '')];
-    const tts = gaAnn?.tts?.[0];
-    const annotation = tts || record.annotation;
-    gaSlugs[record.hexcode] = {
-      slug: tts ? slugify(tts) : record.slug, // EN-slug fallback per spec
-      annotation,
-      keywords: (gaAnn?.default ?? []).slice(0, 12),
-    };
+    if (record.isVariant) continue;
+    const ga = cldrGaByHex.get(stripFe0f(normalizeHex(record.hexcode)));
+    const tts = ga?.tts || '';
+    if (!tts) gaFallbacks += 1;
+    gaBase.push({
+      hexcode: record.hexcode,
+      slug: tts ? slugify(tts) : record.slug,
+      annotation: tts || record.annotation,
+      keywords: ga?.keywords ?? [],
+      fallback: !tts,
+    });
+  }
+  // Disambiguate duplicate GA slugs with the EN -{hexlower} suffix rule.
+  const gaSlugCounts = new Map();
+  for (const g of gaBase) gaSlugCounts.set(g.slug, (gaSlugCounts.get(g.slug) || 0) + 1);
+  const gaSlugs = {};
+  for (const g of gaBase) {
+    const pageSlug =
+      (gaSlugCounts.get(g.slug) || 0) > 1 ? `${g.slug}-${g.hexcode.toLowerCase()}` : g.slug;
+    gaSlugs[g.hexcode] = { slug: pageSlug, annotation: g.annotation, keywords: g.keywords };
+  }
+  const gaCoverage = ((gaBase.length - gaFallbacks) / gaBase.length) * 100;
+  console.log(
+    `[data] ga locale: ${gaBase.length - gaFallbacks} CLDR ga slugs, ` +
+      `${gaFallbacks} EN fallbacks (${gaCoverage.toFixed(1)}% coverage)`
+  );
+  if (gaFallbacks / gaBase.length >= 0.25) {
+    throw new Error(
+      `GA coverage regression: ${gaFallbacks}/${gaBase.length} EN fallbacks (budget < 25%)`
+    );
   }
   const gaPath = path.join(outDir, 'slugs.ga.json');
   if (fs.existsSync(gaPath)) {
@@ -503,12 +538,12 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     for (const [hex, prev] of Object.entries(prevGa)) {
       if (!(hex in gaSlugs)) gaBroken.push(`${hex}: ga slug "${prev.slug}" DISAPPEARED`);
       else if (gaSlugs[hex].slug !== prev.slug)
-        gaBroken.push(`${hex}: ga "${prev.slug}" → "${gaSlugs[hex].slug}"`);
+        gaBroken.push(`${hex}: ga "${prev.slug}" -> "${gaSlugs[hex].slug}"`);
     }
     if (gaBroken.length > 0) {
       throw new Error(
         `GA SLUG FREEZE VIOLATION — published /ga/ URLs would change (${gaBroken.length}):\n` +
-          gaBroken.join('\n')
+          gaBroken.slice(0, 20).join('\n')
       );
     }
   }
@@ -519,6 +554,28 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
       null,
       1
     ) + '\n'
+  );
+
+  // GA search index (issue #24): same compact format, GA annotation +
+  // GA keywords as tokens. Concept membership still comes from the EN
+  // record (the include/exclude rules are documented against EN keywords);
+  // only the trigger words are Irish.
+  const gaRecords = records.map((r) => {
+    if (r.isVariant) return r;
+    const ga = gaSlugs[r.hexcode];
+    const cldrGa = cldrGaByHex.get(stripFe0f(normalizeHex(r.hexcode)));
+    return {
+      ...r,
+      slug: ga.slug,
+      annotation: ga.annotation,
+      keywords: cldrGa?.keywords ?? [],
+      tags: [],
+      openmojiTags: [],
+    };
+  });
+  await fsp.writeFile(
+    path.join(outDir, 'search-index.ga.json'),
+    JSON.stringify(buildSearchIndex(gaRecords, { locale: 'ga', conceptSource: records })) + '\n'
   );
 
   const meta = {

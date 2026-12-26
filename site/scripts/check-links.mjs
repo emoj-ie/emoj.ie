@@ -64,7 +64,7 @@ for (const file of htmlFiles(buildDir)) {
 }
 
 // Sitemap cross-check: every listed URL must exist in the build output.
-for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml']) {
+for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml', 'sitemap-ga.xml']) {
   const file = path.join(buildDir, sitemap);
   if (!fs.existsSync(file)) {
     broken.push(`missing sitemap: ${sitemap}`);
@@ -83,7 +83,7 @@ for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml']) {
 // exactly the sitemaps (noindex pages and the 404 fallback stay out). Zero
 // drift in either direction.
 const sitemapUrls = new Set();
-for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml']) {
+for (const sitemap of ['sitemap-core.xml', 'sitemap-emoji.xml', 'sitemap-ga.xml']) {
   const file = path.join(buildDir, sitemap);
   if (!fs.existsSync(file)) continue;
   for (const match of fs

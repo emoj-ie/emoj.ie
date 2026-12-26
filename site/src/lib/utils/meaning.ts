@@ -94,3 +94,79 @@ export function detailPageTitle(annotation: string): string {
   }
   return `${name}${suffix}`;
 }
+
+/** Inputs for the GA meaning sentence (issue #24): the Irish annotation
+ * and keywords ride alongside the EN taxonomy fields. */
+export interface MeaningInputGa extends MeaningInput {
+  gaAnnotation: string;
+  gaKeywords: string[];
+}
+
+function joinNaturallyGa(items: string[]): string {
+  if (items.length <= 1) return items[0] || '';
+  return `${items.slice(0, -1).join(', ')} agus ${items[items.length - 1]}`;
+}
+
+/** GA keywords worth saying: not the annotation itself, deduped. */
+function usefulKeywordsGa(input: MeaningInputGa, limit: number): string[] {
+  const annotationLower = input.gaAnnotation.toLowerCase();
+  const seen = new Set<string>();
+  const picked: string[] = [];
+  for (const source of input.gaKeywords) {
+    const keyword = String(source).toLowerCase().trim();
+    if (!keyword || keyword.length < 2) continue;
+    if (keyword === annotationLower || annotationLower.includes(keyword)) continue;
+    if (seen.has(keyword)) continue;
+    seen.add(keyword);
+    picked.push(keyword);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+/**
+ * GA meaning copy (issue #24): deliberately simple, grammatically safe
+ * template shapes — no initial mutations on data-driven words, no gendered
+ * agreement with unknown nouns. ⚠️ Template wording awaits the owner's
+ * fluent review (one pass, flagged on the PR).
+ */
+export function describeEmojiGa(input: MeaningInputGa): string {
+  const name = input.gaAnnotation;
+  const keywords = usefulKeywordsGa(input, 3);
+
+  if (input.group === 'flags') {
+    return `Bratach is ea an emoji "${name}". Cóipeáil í le do bhród a thaispeáint nó áit a cheiliúradh.`;
+  }
+
+  if (input.group === 'symbols') {
+    const usage =
+      keywords.length > 0 ? ` Úsáidtear í le haghaidh ${joinNaturallyGa(keywords)}.` : '';
+    return `Siombail is ea "${name}".${usage} Cóipeáil í nuair nach leor focail.`;
+  }
+
+  if (input.group === 'component') {
+    return `Comhpháirt emoji is ea "${name}" — bloc tógála a úsáidtear in éineacht le emojis eile.`;
+  }
+
+  if (input.group.startsWith('extras-')) {
+    return `Is dearadh breise ón tionscadal OpenMoji é "${name}", lasmuigh den tacar caighdeánach Unicode.`;
+  }
+
+  if (keywords.length > 0) {
+    return `An emoji "${name}". Úsáidtear é le haghaidh ${joinNaturallyGa(keywords)}. Cóipeáil le haon tapáil é.`;
+  }
+  return `An emoji "${name}". Cóipeáil le haon tapáil é agus bain úsáid as.`;
+}
+
+/** GA page title, same 60-char budget discipline as EN. */
+export function detailPageTitleGa(annotation: string): string {
+  const suffix = ' emoji — cóipeáil, brí, cóid | emoj.ie';
+  const budget = 60 - suffix.length;
+  let name = annotation;
+  if (name.length > budget) {
+    const cut = name.slice(0, budget - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+  }
+  return `${name}${suffix}`;
+}

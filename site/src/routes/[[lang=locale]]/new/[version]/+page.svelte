@@ -4,34 +4,44 @@
   import EmojiGrid from '$lib/components/EmojiGrid.svelte';
   import { organizationSchema, webPageSchema } from '$lib/utils/seo';
   import { versionTitle, versionIntro, VERSION_YEARS } from '$lib/data/version-info';
+  import { t } from '$lib/i18n/messages';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  const title = $derived(versionTitle(data.version));
-  const intro = $derived(versionIntro(data.version, data.gridEmojis.length));
+  const ga = $derived(data.locale === 'ga');
+  const title = $derived(
+    ga ? `Emoji nua in Emoji ${data.version} | emoj.ie` : versionTitle(data.version)
+  );
+  const intro = $derived(
+    ga
+      ? `Tháinig ${data.gridEmojis.length} emoji nua in Emoji ${data.version}. Gach ceann réidh le cóipeáil.`
+      : versionIntro(data.version, data.gridEmojis.length)
+  );
   const description = $derived(intro);
-  const canonicalUrl = $derived(`${SITE_URL}/new/emoji-${data.version.replace('.', '-')}/`);
+  const canonicalUrl = $derived(
+    `${SITE_URL}${ga ? '/ga' : ''}/new/emoji-${data.version.replace('.', '-')}/`
+  );
   const year = $derived(VERSION_YEARS[data.version]);
   const jsonLd = $derived([organizationSchema(), webPageSchema(title, intro, canonicalUrl)]);
 </script>
 
-<SeoHead {title} {description} {canonicalUrl} {jsonLd} />
+<SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
 <Breadcrumbs
   items={[
-    { label: 'Home', href: '/' },
-    { label: "What's new", href: '/new/' },
+    { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
+    { label: t(data.locale, 'whatsNew'), href: ga ? '/ga/new/' : '/new/' },
     { label: `Emoji ${data.version}` },
   ]}
 />
 
 <main id="main-content" class="page-main">
   <header class="page-header">
-    <h1>New emoji in Emoji {data.version}</h1>
+    <h1>{ga ? `Emoji nua in Emoji ${data.version}` : `New emoji in Emoji ${data.version}`}</h1>
     <p class="page-intro">{intro}</p>
     {#if year}
-      <p class="page-subline">{data.gridEmojis.length} emojis · released {year}</p>
+      <p class="page-subline">{data.gridEmojis.length} {t(data.locale, 'emojisCount')} · {year}</p>
     {/if}
   </header>
 

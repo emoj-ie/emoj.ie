@@ -26,6 +26,24 @@ export interface Messages {
   detailTitleSuffix: string;
   gaSmokeShelfTitle: string;
   gaSmokeShelfIntro: string;
+  copySection: string;
+  facts: string;
+  version: string;
+  addedIn: string;
+  category: string;
+  subgroup: string;
+  cldrName: string;
+  hexCode: string;
+  alsoKnownAs: string;
+  keywords: string;
+  meaning: string;
+  skinTones: string;
+  variants: string;
+  howItLooks: string;
+  relatedEmoji: string;
+  whatsNew: string;
+  emojisCount: string;
+  browseAll: string;
 }
 
 const messages = {
@@ -43,6 +61,24 @@ const messages = {
     detailTitleSuffix: 'emoji — copy, codepoints, meaning',
     gaSmokeShelfTitle: 'Emojis as Gaeilge',
     gaSmokeShelfIntro: 'A taste of the Irish emoji reference — more on the way.',
+    copySection: 'Copy',
+    facts: 'Facts',
+    version: 'Version',
+    addedIn: 'Added in',
+    category: 'Category',
+    subgroup: 'Subgroup',
+    cldrName: 'CLDR name',
+    hexCode: 'Hex code',
+    alsoKnownAs: 'Also known as',
+    keywords: 'Keywords',
+    meaning: 'Meaning',
+    skinTones: 'Skin Tone Variants',
+    variants: 'Variants',
+    howItLooks: 'How it looks elsewhere',
+    relatedEmoji: 'Related emoji',
+    whatsNew: "What's new",
+    emojisCount: 'emojis',
+    browseAll: 'Browse all',
   },
   ga: {
     siteTagline: 'An tagairt emoji atá tapa agus cairdiúil',
@@ -58,6 +94,24 @@ const messages = {
     detailTitleSuffix: 'emoji — cóipeáil, códphointí, brí',
     gaSmokeShelfTitle: 'Emojis as Gaeilge',
     gaSmokeShelfIntro: 'Blaiseadh den tagairt emoji Ghaeilge — tuilleadh ar an mbealach.',
+    copySection: 'Cóipeáil',
+    facts: 'Fíricí',
+    version: 'Leagan',
+    addedIn: 'Curtha leis in',
+    category: 'Catagóir',
+    subgroup: 'Foghrúpa',
+    cldrName: 'Ainm CLDR',
+    hexCode: 'Cód heics',
+    alsoKnownAs: 'Ainmneacha eile',
+    keywords: 'Eochairfhocail',
+    meaning: 'Brí',
+    skinTones: 'Leaganacha datha craicinn',
+    variants: 'Leaganacha',
+    howItLooks: 'Mar a fheictear in áiteanna eile',
+    relatedEmoji: 'Emojis gaolmhara',
+    whatsNew: 'Nuacht',
+    emojisCount: 'emoji',
+    browseAll: 'Féach ar gach ceann',
   },
 } satisfies Record<Locale, Messages>;
 

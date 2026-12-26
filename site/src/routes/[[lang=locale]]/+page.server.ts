@@ -1,5 +1,4 @@
 import { loadEmojiModel } from '$lib/data/load-emoji';
-import { allGaEntries } from '$lib/i18n/ga-slugs';
 import { localeFromParam } from '$lib/i18n/messages';
 import type { PageServerLoad } from './$types';
 
@@ -9,7 +8,6 @@ const EXCLUDED_HOME_GROUPS = new Set(['component', 'extras-openmoji', 'extras-un
 export const load: PageServerLoad = async ({ params }) => {
   const locale = localeFromParam(params.lang);
   const model = await loadEmojiModel();
-  const byHexcode = new Map(model.emojiEntries.map((e) => [e.hexcode, e]));
 
   const browsableCategories = model.categories
     .filter((cat) => !EXCLUDED_HOME_GROUPS.has(cat.key))
@@ -21,7 +19,7 @@ export const load: PageServerLoad = async ({ params }) => {
         key: cat.key,
         title: cat.title,
         description: cat.description,
-        route: cat.route,
+        route: locale === 'ga' ? `/ga/${cat.key}/` : cat.route,
         previewEmoji: preview
           ? {
               annotation: preview.annotation,
@@ -34,27 +32,11 @@ export const load: PageServerLoad = async ({ params }) => {
       };
     });
 
-  // GA smoke shelf (issue #22): the handful of Irish pages that exist so
-  // far, shown on both home pages so the slice is reachable and crawlable.
-  const smokeShelf = allGaEntries()
-    .map((g) => {
-      const e = byHexcode.get(g.hexcode);
-      return e
-        ? {
-            emoji: e.emoji,
-            gaAnnotation: g.annotation,
-            gaRoute: `/ga/emoji/${g.slug}/`,
-          }
-        : null;
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null);
-
   return {
     browsableCategories,
     bodyClass: 'page-home',
     locale,
     altPath: locale === 'ga' ? '/' : '/ga/',
     alternates: { en: '/', ga: '/ga/' },
-    smokeShelf,
   };
 };

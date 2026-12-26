@@ -17,6 +17,7 @@
   import { detailPageTitle } from '$lib/utils/meaning';
   import { versionSlug } from '$lib/data/version-info';
   import { t } from '$lib/i18n/messages';
+  import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
 
   let { data } = $props();
 
@@ -32,8 +33,19 @@
     });
     return () => setPageEmoji(null);
   });
-  const categoryTitle = $derived(humanize(data.breadcrumbData.categoryKey));
-  const subgroupTitle = $derived(humanize(data.breadcrumbData.subgroupKey));
+  const loc = $derived(data.locale);
+  const categoryTitle = $derived(
+    loc === 'ga'
+      ? (categoryNameGa(data.breadcrumbData.categoryKey) ??
+          humanize(data.breadcrumbData.categoryKey))
+      : humanize(data.breadcrumbData.categoryKey)
+  );
+  const subgroupTitle = $derived(
+    loc === 'ga'
+      ? (subgroupNameGa(data.breadcrumbData.subgroupKey) ??
+          humanize(data.breadcrumbData.subgroupKey))
+      : humanize(data.breadcrumbData.subgroupKey)
+  );
   // GA pages (issue #22 smoke slice): Irish name in title/h1/hero; body
   // sections stay EN until issue #24 completes the locale.
   const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
@@ -51,7 +63,12 @@
 
   const breadcrumbItems = $derived(
     data.locale === 'ga'
-      ? [{ label: t('ga', 'breadcrumbHome'), href: '/ga/' }, { label: displayName }]
+      ? [
+          { label: t('ga', 'breadcrumbHome'), href: '/ga/' },
+          { label: categoryTitle, href: data.breadcrumbData.categoryRoute },
+          { label: subgroupTitle, href: data.breadcrumbData.subgroupRoute },
+          { label: displayName },
+        ]
       : [
           { label: 'Home', href: '/' },
           { label: categoryTitle, href: data.breadcrumbData.categoryRoute },
@@ -139,7 +156,7 @@
     </div>
 
     <section class="detail-section" aria-labelledby="copy-formats-heading">
-      <h2 id="copy-formats-heading">Copy {emoji.annotation}</h2>
+      <h2 id="copy-formats-heading">{t(loc, 'copySection')} {displayName}</h2>
       <div class="copy-format-list">
         <CopyRow label="Emoji" value={emoji.emoji} />
         <CopyRow label="Codepoints" value={codepoints} />
@@ -151,12 +168,12 @@
     </section>
 
     <section class="detail-section" aria-labelledby="facts-heading">
-      <h2 id="facts-heading">Facts</h2>
+      <h2 id="facts-heading">{t(loc, 'facts')}</h2>
       <dl class="emoji-meta">
         {#if emoji.emojiVersion || emoji.unicode}
-          <dt>Version</dt>
+          <dt>{t(loc, 'version')}</dt>
           <dd>
-            Added in
+            {t(loc, 'addedIn')}
             {#if emoji.emojiVersion}
               <a class="hit-target" href="/new/{versionSlug(emoji.emojiVersion)}/"
                 >Emoji {emoji.emojiVersion}</a
@@ -166,21 +183,21 @@
             {/if}
           </dd>
         {/if}
-        <dt>Category</dt>
+        <dt>{t(loc, 'category')}</dt>
         <dd><a class="hit-target" href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
-        <dt>Subgroup</dt>
+        <dt>{t(loc, 'subgroup')}</dt>
         <dd><a class="hit-target" href={data.breadcrumbData.subgroupRoute}>{subgroupTitle}</a></dd>
         {#if emoji.cldrShortName}
-          <dt>CLDR name</dt>
+          <dt>{t(loc, 'cldrName')}</dt>
           <dd>{emoji.cldrShortName}</dd>
         {/if}
-        <dt>Hex code</dt>
+        <dt>{t(loc, 'hexCode')}</dt>
         <dd>{emoji.hexLower}</dd>
       </dl>
-      {#if emoji.cldrKeywords.length > 0}
-        <h3 class="aka-heading">Also known as</h3>
-        <ul class="keyword-tags" aria-label="Keywords">
-          {#each emoji.cldrKeywords as keyword (keyword)}
+      {#if (loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords).length > 0}
+        <h3 class="aka-heading">{t(loc, 'alsoKnownAs')}</h3>
+        <ul class="keyword-tags" aria-label={t(loc, 'keywords')}>
+          {#each loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords as keyword (keyword)}
             <li>{keyword}</li>
           {/each}
         </ul>
@@ -188,20 +205,20 @@
     </section>
 
     <section class="detail-section" aria-labelledby="meaning-heading">
-      <h2 id="meaning-heading">Meaning</h2>
+      <h2 id="meaning-heading">{t(loc, 'meaning')}</h2>
       <p class="meaning-text">{data.meaning}</p>
     </section>
 
     {#if data.skinToneVariants.length > 0}
       <section class="detail-section variant-section" aria-labelledby="skin-tones-heading">
-        <h2 id="skin-tones-heading">Skin Tone Variants</h2>
+        <h2 id="skin-tones-heading">{t(loc, 'skinTones')}</h2>
         <SkinTonePicker variants={data.skinToneVariants} />
       </section>
     {/if}
 
     {#if data.otherVariants.length > 0}
       <section class="detail-section variant-section" aria-labelledby="variants-heading">
-        <h2 id="variants-heading">Variants</h2>
+        <h2 id="variants-heading">{t(loc, 'variants')}</h2>
         <ul class="variant-list">
           {#each data.otherVariants as variant (variant.assetHex)}
             <li>
@@ -220,7 +237,7 @@
     {/if}
 
     <section class="detail-section" aria-labelledby="platforms-heading">
-      <h2 id="platforms-heading">How it looks elsewhere</h2>
+      <h2 id="platforms-heading">{t(loc, 'howItLooks')}</h2>
       <p class="platform-note">
         Appearance varies by platform: what you see here is OpenMoji's design plus your device's own
         rendering.
@@ -229,7 +246,7 @@
 
     {#if data.related.length > 0}
       <section class="detail-section" aria-labelledby="related-heading">
-        <h2 id="related-heading">Related emoji</h2>
+        <h2 id="related-heading">{t(loc, 'relatedEmoji')}</h2>
         <ul class="related-grid">
           {#each data.related as item (item.assetHex)}
             <li>
