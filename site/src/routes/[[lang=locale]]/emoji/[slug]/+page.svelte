@@ -15,6 +15,7 @@
     wrapShortcode,
   } from '$lib/utils/copy-formats';
   import { detailPageTitle, detailPageTitleGa } from '$lib/utils/meaning';
+  import { buildFaq, faqSchema } from '$lib/utils/faq';
   import { versionSlug } from '$lib/data/version-info';
   import { t } from '$lib/i18n/messages';
   import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
@@ -78,7 +79,23 @@
         ]
   );
 
-  const jsonLd = $derived([organizationSchema(), emojiDetailSchema(emoji, data.meaning)]);
+  const faq = $derived(
+    buildFaq({
+      locale: loc,
+      displayName,
+      emoji: emoji.emoji,
+      meaning: data.meaning,
+      shortcode: emoji.shortcodes.github.length > 0 ? wrapShortcode(emoji.shortcodes.github[0]) : '',
+      emojiVersion: emoji.emojiVersion || undefined,
+      unicodeVersion: emoji.unicode || undefined,
+    })
+  );
+
+  const jsonLd = $derived([
+    organizationSchema(),
+    emojiDetailSchema(emoji, data.meaning),
+    faqSchema(faq),
+  ]);
 
   const codepoints = $derived(formatCodepoints(emoji.hexcode));
   const htmlEntities = $derived(formatCopyValue('html', emoji));
@@ -216,7 +233,10 @@
 
     <section class="detail-section" aria-labelledby="meaning-heading">
       <h2 id="meaning-heading">{t(loc, 'meaning')}</h2>
-      <p class="meaning-text">{data.meaning}</p>
+      {#each faq as qa (qa.q)}
+        <h3 class="faq-q">{qa.q}</h3>
+        <p class="meaning-text">{qa.a}</p>
+      {/each}
     </section>
 
     {#if data.skinToneVariants.length > 0}

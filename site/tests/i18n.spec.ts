@@ -108,7 +108,7 @@ test('GA search: "grá" returns love emoji linking to /ga/ detail pages', async 
 
 test('GA detail page shows Irish meaning and keyword chips', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.meaning-text')).toContainText('seamróg');
+  await expect(page.locator('.meaning-text').first()).toContainText('seamróg');
   await expect(page.locator('#facts-heading')).toHaveText('Fíricí');
   await expect(page.locator('.keyword-tags li').first()).toBeVisible();
 });

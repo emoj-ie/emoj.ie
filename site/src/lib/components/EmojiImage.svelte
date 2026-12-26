@@ -49,7 +49,7 @@
     <span
       class="emoji-image-fallback"
       aria-hidden="true"
-      style={`font-size: ${Math.round(size * 0.7)}px`}>{emoji}</span
+      style={`font-size: ${size * 0.7}px`}>{emoji}</span
     >
   {/if}
 </span>
