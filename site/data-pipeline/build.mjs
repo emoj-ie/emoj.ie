@@ -37,7 +37,12 @@ function stripFe0f(hexLower) {
 }
 
 function charToHexKey(symbol) {
-  const codepoints = Array.from(String(symbol), (c) => c.codePointAt(0).toString(16));
+  // Zero-pad to 4 hex digits: record hexcodes are padded ('00A9'), so an
+  // unpadded key ('a9') silently loses CLDR enrichment for every emoji
+  // below U+1000 (©, ®, the keycaps) in both the EN and GA maps.
+  const codepoints = Array.from(String(symbol), (c) =>
+    c.codePointAt(0).toString(16).padStart(4, '0'),
+  );
   return stripFe0f(normalizeHex(codepoints.join('-')));
 }
 

@@ -807,14 +807,20 @@
   ]
  },
  "00A9": {
-  "slug": "copyright",
-  "annotation": "copyright",
-  "keywords": []
+  "slug": "coipcheart",
+  "annotation": "cóipcheart",
+  "keywords": [
+   "c",
+   "cóipcheart"
+  ]
  },
  "00AE": {
-  "slug": "registered",
-  "annotation": "registered",
-  "keywords": []
+  "slug": "claraithe",
+  "annotation": "cláraithe",
+  "keywords": [
+   "cláraithe",
+   "r"
+  ]
  },
  "1F0CF": {
   "slug": "fear-na-gcrub",
@@ -18015,9 +18021,11 @@
   "keywords": []
  },
  "002A-FE0F-20E3": {
-  "slug": "keycap-002a-fe0f-20e3",
-  "annotation": "keycap: *",
-  "keywords": []
+  "slug": "caipin-eochrach-002a-fe0f-20e3",
+  "annotation": "caipín eochrach: *",
+  "keywords": [
+   "caipín eochrach"
+  ]
  },
  "2B0C": {
   "slug": "left-right-black-arrow",
@@ -18235,9 +18243,14 @@
   "keywords": []
  },
  "002D": {
-  "slug": "hyphen-minus",
-  "annotation": "hyphen-minus",
-  "keywords": []
+  "slug": "fleiscin-luide",
+  "annotation": "fleiscín-lúide",
+  "keywords": [
+   "dais",
+   "fleiscín",
+   "fleiscín-lúide",
+   "lúide"
+  ]
  },
  "21A9": {
   "slug": "saighead-dheas-ag-dul-ar-chle",
@@ -18256,9 +18269,11 @@
   ]
  },
  "0023-FE0F-20E3": {
-  "slug": "keycap-0023-fe0f-20e3",
-  "annotation": "keycap: #",
-  "keywords": []
+  "slug": "caipin-eochrach-0023-fe0f-20e3",
+  "annotation": "caipín eochrach: #",
+  "keywords": [
+   "caipín eochrach"
+  ]
  },
  "23CF": {
   "slug": "cnaipe-dichuir",
@@ -19012,54 +19027,94 @@
   ]
  },
  "0030-FE0F-20E3": {
-  "slug": "keycap-0",
-  "annotation": "keycap: 0",
-  "keywords": []
+  "slug": "caipin-eochrach-0",
+  "annotation": "caipín eochrach: 0",
+  "keywords": [
+   "0",
+   "a náid",
+   "caipín eochrach"
+  ]
  },
  "0031-FE0F-20E3": {
-  "slug": "keycap-1",
-  "annotation": "keycap: 1",
-  "keywords": []
+  "slug": "caipin-eochrach-1",
+  "annotation": "caipín eochrach: 1",
+  "keywords": [
+   "1",
+   "a haon",
+   "caipín eochrach"
+  ]
  },
  "0032-FE0F-20E3": {
-  "slug": "keycap-2",
-  "annotation": "keycap: 2",
-  "keywords": []
+  "slug": "caipin-eochrach-2",
+  "annotation": "caipín eochrach: 2",
+  "keywords": [
+   "2",
+   "a dó",
+   "caipín eochrach"
+  ]
  },
  "0033-FE0F-20E3": {
-  "slug": "keycap-3",
-  "annotation": "keycap: 3",
-  "keywords": []
+  "slug": "caipin-eochrach-3",
+  "annotation": "caipín eochrach: 3",
+  "keywords": [
+   "3",
+   "a trí",
+   "caipín eochrach"
+  ]
  },
  "0034-FE0F-20E3": {
-  "slug": "keycap-4",
-  "annotation": "keycap: 4",
-  "keywords": []
+  "slug": "caipin-eochrach-4",
+  "annotation": "caipín eochrach: 4",
+  "keywords": [
+   "4",
+   "a ceathair",
+   "caipín eochrach"
+  ]
  },
  "0035-FE0F-20E3": {
-  "slug": "keycap-5",
-  "annotation": "keycap: 5",
-  "keywords": []
+  "slug": "caipin-eochrach-5",
+  "annotation": "caipín eochrach: 5",
+  "keywords": [
+   "5",
+   "a cúig",
+   "caipín eochrach"
+  ]
  },
  "0036-FE0F-20E3": {
-  "slug": "keycap-6",
-  "annotation": "keycap: 6",
-  "keywords": []
+  "slug": "caipin-eochrach-6",
+  "annotation": "caipín eochrach: 6",
+  "keywords": [
+   "6",
+   "a sé",
+   "caipín eochrach"
+  ]
  },
  "0037-FE0F-20E3": {
-  "slug": "keycap-7",
-  "annotation": "keycap: 7",
-  "keywords": []
+  "slug": "caipin-eochrach-7",
+  "annotation": "caipín eochrach: 7",
+  "keywords": [
+   "7",
+   "a seacht",
+   "caipín eochrach"
+  ]
  },
  "0038-FE0F-20E3": {
-  "slug": "keycap-8",
-  "annotation": "keycap: 8",
-  "keywords": []
+  "slug": "caipin-eochrach-8",
+  "annotation": "caipín eochrach: 8",
+  "keywords": [
+   "8",
+   "a hocht",
+   "caipín eochrach"
+  ]
  },
  "0039-FE0F-20E3": {
-  "slug": "keycap-9",
-  "annotation": "keycap: 9",
-  "keywords": []
+  "slug": "caipin-eochrach-9",
+  "annotation": "caipín eochrach: 9",
+  "keywords": [
+   "9",
+   "a naoi",
+   "caipín eochrach"
+  ]
  },
  "203C": {
   "slug": "comhartha-uaillbhreasa-dubailte",

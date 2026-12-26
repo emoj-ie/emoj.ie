@@ -19,6 +19,9 @@
   let isLoading = $state(false);
   let dataLoaded = $state(false);
   let searchData: SearchEntry[] = [];
+  // The header survives client-side navigation between / and /ga/, so the
+  // cached index must be keyed by locale or an EN index serves Irish pages.
+  let loadedLocale: string | null = null;
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
@@ -27,11 +30,19 @@
   let resultAnnouncement = $state('');
 
   async function ensureDataLoaded() {
-    if (dataLoaded) return;
+    const locale = lfp(page.params.lang);
+    if (dataLoaded && loadedLocale === locale) return;
+    // Hold searches while the right locale's index is in flight so a
+    // keystroke can't rank against the other locale's data.
+    dataLoaded = false;
     isLoading = true;
     try {
-      searchData = await loadSearchData(lfp(page.params.lang));
+      searchData = await loadSearchData(locale);
       dataLoaded = true;
+      loadedLocale = locale;
+      // A query typed while the index was loading was dropped by the
+      // early return in performSearch — serve it now.
+      if (query.trim()) performSearch();
     } catch (err) {
       console.error('Failed to load search data:', err);
     } finally {
