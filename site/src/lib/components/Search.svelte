@@ -99,12 +99,9 @@
     if (announceTimer) clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
       announceTimer = null;
-      // "Results: 3" / "Torthaí: 3" — one shape for both locales; the
-      // label-first form sidesteps Irish numeral mutations entirely.
-      resultAnnouncement =
-        results.length === 0
-          ? t(uiLocale, 'noResults')
-          : `${t(uiLocale, 'resultsCount')}: ${results.length}`;
+      // "Results: 3" / "Torthaí: 3" — one shape for both locales and for
+      // zero; the label-first form sidesteps Irish numeral mutations.
+      resultAnnouncement = `${t(uiLocale, 'resultsCount')}: ${results.length}`;
     }, 150);
   }
 
