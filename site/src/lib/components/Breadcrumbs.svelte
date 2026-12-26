@@ -37,7 +37,7 @@
         {#if index === items.length - 1}
           <span aria-current="page">{item.label}</span>
         {:else if item.href}
-          <a href={item.href}>{item.label}</a>
+          <a class="hit-target" href={item.href}>{item.label}</a>
         {:else}
           <span>{item.label}</span>
         {/if}

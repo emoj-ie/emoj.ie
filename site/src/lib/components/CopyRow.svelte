@@ -30,7 +30,7 @@
   <code class="copy-row-value">{value}</code>
   <button
     type="button"
-    class="copy-row-btn"
+    class="copy-row-btn hit-target"
     class:copied
     onclick={handleCopy}
     aria-label="Copy {label}"
@@ -75,7 +75,10 @@
     font-size: 0.8rem;
     color: var(--text-body, #333);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition:
+      transform 0.15s var(--spring-bounce),
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
 
   .copy-row-btn:hover {
