@@ -82,11 +82,14 @@
       addToBuilder(applySkinTone(item.emoji, getSkinTone()));
     } else {
       // Copy — string built synchronously in the gesture.
-      copyEmoji({
-        emoji: item.emoji,
-        hexLower: item.hexLower,
-        annotation: item.annotation,
-      });
+      copyEmoji(
+        {
+          emoji: item.emoji,
+          hexLower: item.hexLower,
+          annotation: item.annotation,
+        },
+        'grid'
+      );
     }
     bouncingHex = item.hexLower;
     setTimeout(() => {

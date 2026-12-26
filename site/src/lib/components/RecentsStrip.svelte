@@ -29,11 +29,14 @@
   );
 
   function handleCopy(entry: SearchEntry) {
-    copyEmoji({
-      emoji: String(entry.emoji || ''),
-      hexLower: String(entry.hexLower || '').toLowerCase(),
-      annotation: String(entry.annotation || ''),
-    });
+    copyEmoji(
+      {
+        emoji: String(entry.emoji || ''),
+        hexLower: String(entry.hexLower || '').toLowerCase(),
+        annotation: String(entry.annotation || ''),
+      },
+      'recents'
+    );
   }
 </script>
 

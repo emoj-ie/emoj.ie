@@ -13,6 +13,7 @@ import { getCopyMode } from '../state/copy-mode.svelte';
 import { getSkinTone } from '../state/skin-tone.svelte';
 import { addRecent } from '../state/recents.svelte';
 import { showToast } from '../state/toast.svelte';
+import { track, currentLocale, type CopySource } from '../analytics';
 
 export interface CopyableEmoji {
   emoji: string;
@@ -46,11 +47,13 @@ function execCommandFallback(value: string): void {
  * (tone only affects the plain-emoji mode), update recents, show the toast.
  * Everything up to the clipboard call is synchronous.
  */
-export function copyEmoji(entry: CopyableEmoji): string {
+export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): string {
   const mode = getCopyMode();
   const toned = applySkinTone(entry.emoji, getSkinTone());
   const value = mode === 'emoji' ? toned : formatCopyValue(mode, { ...entry, emoji: toned });
   const written = writeClipboard(value);
+  // Analytics strictly after the clipboard write has been issued (#26).
+  track('copy', { format: mode, source, locale: currentLocale() });
   addRecent(entry.hexLower);
   written.then(() => showToast(`Copied ${toned}!`));
   return value;

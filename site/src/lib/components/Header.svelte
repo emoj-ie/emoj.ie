@@ -56,7 +56,7 @@
     color: var(--text-body);
     text-decoration: none;
     border-radius: var(--radius-chip, 14px);
-    min-height: 44px;
+    min-height: var(--touch-min, 56px);
     display: inline-flex;
     align-items: center;
   }
@@ -78,7 +78,7 @@
     border: 2px solid var(--border-soft);
     border-radius: var(--radius-chip, 14px);
     cursor: pointer;
-    min-height: 44px;
+    min-height: var(--touch-min, 56px);
   }
 
   .builder-toggle.active {

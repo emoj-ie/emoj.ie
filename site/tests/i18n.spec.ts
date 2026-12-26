@@ -35,8 +35,12 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
 });
 
 test('switcher falls back to the other home when no counterpart exists', async ({ page }) => {
-  await page.goto('/activities/');
+  // Collections are EN-only (#24 scope), so the switcher falls back to /ga/.
+  await page.goto('/collections/');
   await expect(page.locator('a.locale-switch')).toHaveAttribute('href', '/ga/');
+  // A page with a real counterpart points at it.
+  await page.goto('/activities/');
+  await expect(page.locator('a.locale-switch')).toHaveAttribute('href', '/ga/activities/');
 });
 
 test('unknown locale prefix is a 404', async ({ page }) => {

@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { track } from '$lib/analytics';
+
   import SeoHead from '$lib/components/SeoHead.svelte';
   import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
   import EmojiGrid from '$lib/components/EmojiGrid.svelte';
@@ -12,6 +15,10 @@
   const title = $derived(`${plainTitle} — emoji collection`);
   const canonicalUrl = $derived(`${SITE_URL}/collections/${data.slug}/`);
   const jsonLd = $derived([organizationSchema(), webPageSchema(title, data.blurb, canonicalUrl)]);
+
+  onMount(() => {
+    track('collection-view', { slug: data.slug });
+  });
 </script>
 
 <SeoHead {title} description={data.blurb} {canonicalUrl} {jsonLd} />

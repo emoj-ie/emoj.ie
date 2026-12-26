@@ -73,11 +73,25 @@ test.describe('accessibility tree semantics', () => {
 
   test('focus moves to main content on client-side navigation', async ({ page }) => {
     await page.goto('/');
-    const first = page.locator('.panel-card').first();
-    const href = await first.getAttribute('href');
-    await first.click();
-    await page.waitForURL(`**${href}`);
-    const focused = await page.evaluate(() => document.activeElement?.id);
-    expect(focused).toBe('main-content');
+    // Two races to beat: a click landing before hydration does a full
+    // reload (no handoff — redo the journey), and afterNavigate moves
+    // focus a beat after the URL changes (so the focus check must retry,
+    // not read activeElement once).
+    await expect
+      .poll(async () => {
+        await page.goto('/');
+        await page.waitForLoadState('networkidle');
+        const first = page.locator('.panel-card').first();
+        const href = await first.getAttribute('href');
+        await first.click();
+        await page.waitForURL(`**${href}`);
+        try {
+          await expect(page.locator('#main-content')).toBeFocused({ timeout: 3000 });
+          return 'focused';
+        } catch {
+          return 'not-focused';
+        }
+      })
+      .toBe('focused');
   });
 });
