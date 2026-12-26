@@ -33,3 +33,59 @@ test('GA detail pages have no collection links (collections are EN-only)', async
   await page.goto('/ga/emoji/seamrog/');
   await expect(page.locator('.collection-links')).toHaveCount(0);
 });
+
+test.describe('GEO: AI-assistant discovery surface', () => {
+  test('llms.txt is served with the curated index', async ({ request }) => {
+    const res = await request.get('/llms.txt');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    expect(text).toContain('# emoj.ie');
+    expect(text).toContain('/llms-full.txt');
+    expect(text).toContain('/about/licensing/');
+    expect(text).toContain('/ga/emoji/');
+  });
+
+  test('llms-full.txt lists every indexable emoji with codepoints and URL', async ({ request }) => {
+    const res = await request.get('/llms-full.txt');
+    expect(res.status()).toBe(200);
+    const text = await res.text();
+    const lines = text.split('\n').filter((l) => / \| U\+.+ \| https:\/\/emoj\.ie\/emoji\//.test(l));
+    expect(lines.length).toBeGreaterThan(1500);
+    // Variation selectors must survive: the hexcode key drops FE0F.
+    expect(text).toContain('☘️ shamrock | U+2618 U+FE0F | https://emoj.ie/emoji/shamrock/');
+  });
+
+  test('llms-full.txt code points reconstruct every listed emoji exactly', async ({ request }) => {
+    const text = await (await request.get('/llms-full.txt')).text();
+    const lines = text.split('\n').filter((l) => l.includes(' | U+'));
+    expect(lines.length).toBeGreaterThan(1500);
+    let zwjSeen = 0;
+    for (const line of lines) {
+      const [head, points] = line.split(' | ');
+      const emoji = head.slice(0, head.indexOf(' '));
+      const rebuilt = String.fromCodePoint(
+        ...points.split(' ').map((p) => parseInt(p.slice(2), 16))
+      );
+      expect(rebuilt).toBe(emoji);
+      if (points.includes('U+200D')) zwjSeen += 1;
+    }
+    expect(zwjSeen).toBeGreaterThan(100); // ZWJ sequences round-trip too
+  });
+
+  test('robots.txt allows AI crawlers explicitly', async ({ request }) => {
+    const res = await request.get('/robots.txt');
+    const text = await res.text();
+    for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) {
+      expect(text).toContain(`User-agent: ${bot}`);
+    }
+    expect(text).toContain('Sitemap: https://emoj.ie/sitemap.xml');
+  });
+
+  test('indexable pages carry the explicit robots meta with large previews', async ({ page }) => {
+    await page.goto('/emoji/shamrock/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large'
+    );
+  });
+});

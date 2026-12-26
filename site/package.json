@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run assets && vite dev",
     "build": "npm run assets && vite build",
-    "postbuild": "node scripts/build-sitemap.mjs && node scripts/build-og-images.mjs",
+    "postbuild": "node scripts/build-sitemap.mjs && node scripts/build-llms.mjs && node scripts/build-og-images.mjs",
     "assets": "node scripts/copy-emoji-assets.mjs",
     "preview": "node scripts/serve-build.mjs",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

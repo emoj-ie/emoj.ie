@@ -50,9 +50,11 @@
     <link rel="alternate" hreflang="x-default" href="{siteUrl}{alternates.en}" />
   {/if}
 
-  {#if noindex}
-    <meta name="robots" content="noindex, follow" />
-  {/if}
+  <!-- Indexable pages opt into large image previews (Discover/results). -->
+  <meta
+    name="robots"
+    content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
+  />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
