@@ -15,8 +15,10 @@
  * Variants are not rows — tone handling stays on the base emoji.
  */
 import { tokenizeSearch, isIndexableToken } from './engine.ts';
+import { CONCEPTS } from './concepts.ts';
 
-export const SEARCH_INDEX_VERSION = 1;
+// v2: concept-expansion tokens (prefixed `~`, issue #18) joined the rows.
+export const SEARCH_INDEX_VERSION = 2;
 
 export type SearchIndexRow = [
   slug: string,
@@ -31,6 +33,77 @@ export interface SearchIndexFile {
   version: number;
   groups: string[];
   rows: SearchIndexRow[];
+}
+
+/** FE0F never survives in canonical record hexcodes; authors may write it. */
+function normalizeConceptHex(hex: string): string {
+  return hex.toUpperCase().replace(/-FE0F/g, '');
+}
+
+interface ConceptMatcher {
+  triggers: string[];
+  singleWords: Set<string>;
+  phrases: string[];
+  include: Set<string>;
+  exclude: Set<string>;
+}
+
+const CONCEPT_MATCHERS: ConceptMatcher[] = CONCEPTS.map((cluster) => {
+  const singleWords = new Set<string>();
+  const phrases: string[] = [];
+  for (const term of cluster.keywordAny ?? []) {
+    const normalized = term.toLowerCase().trim();
+    if (normalized.includes(' ')) phrases.push(normalized);
+    else if (normalized) singleWords.add(normalized);
+  }
+  return {
+    triggers: [cluster.id, ...(cluster.triggers ?? [])],
+    singleWords,
+    phrases,
+    include: new Set((cluster.include ?? []).map(normalizeConceptHex)),
+    exclude: new Set((cluster.exclude ?? []).map(normalizeConceptHex)),
+  };
+});
+
+/**
+ * Concept triggers for one record. Two tiers (issue #18):
+ *   `~~trigger` — explicit include member: author-asserted canon, scored
+ *                 like a real keyword (tag weight) and stacking with any
+ *                 direct match, so curated picks rise within the crowd.
+ *   `~trigger`  — keyword-rule member: half tag weight, so rule-derived
+ *                 concept-only matches rank below direct matches.
+ * Deterministic order (table order).
+ */
+function conceptTokensFor(
+  hexcode: string,
+  wordSet: Set<string>,
+  keywordStrings: string[]
+): string[] {
+  const hex = normalizeConceptHex(hexcode);
+  const out: string[] = [];
+  for (const matcher of CONCEPT_MATCHERS) {
+    if (matcher.exclude.has(hex)) continue;
+    if (matcher.include.has(hex)) {
+      for (const trigger of matcher.triggers) out.push(`~~${trigger}`);
+      continue;
+    }
+    let member = false;
+    for (const word of matcher.singleWords) {
+      if (wordSet.has(word)) {
+        member = true;
+        break;
+      }
+    }
+    if (!member && matcher.phrases.length > 0) {
+      member = matcher.phrases.some((phrase) =>
+        keywordStrings.some((keyword) => keyword.includes(phrase))
+      );
+    }
+    if (member) {
+      for (const trigger of matcher.triggers) out.push(`~${trigger}`);
+    }
+  }
+  return out;
 }
 
 interface CanonicalRecordLike {
@@ -81,11 +154,19 @@ export function buildSearchIndex(records: CanonicalRecordLike[]): SearchIndexFil
       }
     }
 
+    // Concept expansion (issue #18): membership by explicit hex list or
+    // keyword rule; triggers land as `~`-prefixed half-weight tokens.
+    const keywordStrings = [...record.keywords, ...record.tags, ...record.openmojiTags].map((k) =>
+      String(k).toLowerCase()
+    );
+    const wordSet = new Set([...annotationWords, ...tokens]);
+    const conceptTokens = conceptTokensFor(record.hexcode, wordSet, keywordStrings);
+
     rows.push([
       record.slug,
       record.emoji,
       record.annotation,
-      [...tokens].sort().join(' '),
+      [...[...tokens].sort(), ...conceptTokens].join(' '),
       groupIndex,
       record.hexcode,
     ]);

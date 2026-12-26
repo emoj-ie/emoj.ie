@@ -100,8 +100,8 @@ for (const [hex, slug] of slugEntries) {
 }
 
 // search-index.json: exactly one row per non-variant, slugs agreeing.
-if (searchIndex.version !== 1)
-  fail(`search-index.json version ${searchIndex.version} — expected 1`);
+if (searchIndex.version !== 2)
+  fail(`search-index.json version ${searchIndex.version} — expected 2`);
 if (!Array.isArray(searchIndex.rows) || !Array.isArray(searchIndex.groups)) {
   fail('search-index.json missing rows/groups arrays');
 }
