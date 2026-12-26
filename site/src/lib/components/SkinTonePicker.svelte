@@ -1,5 +1,6 @@
 <script lang="ts">
   import { getSkinTone, setSkinTone } from '$lib/state/skin-tone.svelte';
+  import EmojiImage from './EmojiImage.svelte';
   import { writeClipboard } from '$lib/utils/copy';
   import { track, currentLocale } from '$lib/analytics';
 
@@ -38,14 +39,6 @@
       }, 1500);
     });
   }
-
-  function imgSrc(variant: Variant): string {
-    const hex = (variant.assetHex || variant.hexLower).toUpperCase();
-    if (variant.useLocalAsset !== false) {
-      return `/assets/emoji/base/${hex}.svg`;
-    }
-    return `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${hex}.svg`;
-  }
 </script>
 
 {#if variants.length > 0}
@@ -80,12 +73,13 @@
           title={variant.annotation}
           onclick={() => handlePick(variant.hexLower, variant.emoji, variant.hexLower)}
         >
-          <img
-            src={imgSrc(variant)}
-            alt={variant.annotation}
-            width="32"
-            height="32"
-            loading="lazy"
+          <EmojiImage
+            hex={variant.assetHex || variant.hexLower}
+            annotation={variant.annotation}
+            size={32}
+            useLocal={variant.useLocalAsset !== false}
+            emoji={variant.emoji}
+            decorative
           />
           {#if copiedHex === variant.hexLower}
             <span class="copied-badge">Copied!</span>
@@ -142,7 +136,13 @@
     line-height: 1;
   }
 
-  .skin-tone-btn img {
+  .skin-tone-btn :global(.emoji-image-wrap) {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The swatch image renders inside EmojiImage, so :global is required. */
+  .skin-tone-btn :global(img) {
     width: 100%;
     height: 100%;
     object-fit: contain;

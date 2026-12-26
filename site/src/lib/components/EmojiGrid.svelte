@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiImage from './EmojiImage.svelte';
   import { goto } from '$app/navigation';
   import { copyEmoji } from '$lib/utils/copy';
   import { applySkinTone } from '$lib/utils/skin-tone-apply';
@@ -22,14 +23,6 @@
   // Roving tabindex (issue #17): one tile in the tab order, arrows move it.
   let focusIndex = $state(0);
   let bouncingHex = $state('');
-
-  function imgSrc(item: EmojiItem): string {
-    const hex = (item.assetHex || item.hexLower).toUpperCase();
-    if (item.useLocalAsset !== false) {
-      return `/assets/emoji/base/${hex}.svg`;
-    }
-    return `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${hex}.svg`;
-  }
 
   function columnCount(): number {
     if (!gridEl) return 1;
@@ -127,17 +120,14 @@
       }}
     >
       <div class="panel-card-hero">
-        <span class="emoji-image-wrap">
-          <img
-            src={imgSrc(item)}
-            alt=""
-            aria-hidden="true"
-            width={72}
-            height={72}
-            loading="lazy"
-            decoding="async"
-          />
-        </span>
+        <EmojiImage
+          hex={item.assetHex || item.hexLower}
+          annotation={item.annotation}
+          size={72}
+          useLocal={item.useLocalAsset !== false}
+          emoji={item.emoji}
+          decorative
+        />
       </div>
       <span class="panel-card-title">{item.annotation}</span>
     </a>
@@ -145,12 +135,13 @@
 </div>
 
 <style>
-  .emoji-image-wrap {
+  /* The wrap and img render inside EmojiImage, so :global is required. */
+  .panel-card :global(.emoji-image-wrap) {
     display: inline-grid;
     place-items: center;
   }
 
-  .emoji-image-wrap img {
+  .panel-card :global(.emoji-image-wrap img) {
     object-fit: contain;
     display: block;
   }

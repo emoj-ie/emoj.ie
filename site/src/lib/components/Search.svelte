@@ -5,6 +5,7 @@
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
+  import EmojiImage from './EmojiImage.svelte';
   import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
   import { copyEmoji } from '$lib/utils/copy';
   import { track, currentLocale } from '$lib/analytics';
@@ -176,14 +177,6 @@
     }
   }
 
-  function getResultImgSrc(entry: SearchEntry): string {
-    const hex = String(entry.hexcode || entry.hexLower || '').toUpperCase();
-    if (entry.useLocalAsset !== false) {
-      return `/assets/emoji/base/${hex}.svg`;
-    }
-    return `https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/${hex}.svg`;
-  }
-
   function getResultLink(entry: SearchEntry): string {
     return String(entry.detailRoute || '/');
   }
@@ -263,14 +256,16 @@
           aria-selected={i === activeIndex}
           id="search-option-{i}"
         >
-          <img
-            src={getResultImgSrc(entry)}
-            alt=""
-            width="28"
-            height="28"
-            loading="lazy"
-            class="search-result-img"
-          />
+          <span class="search-result-img">
+            <EmojiImage
+              hex={entry.hexcode || entry.hexLower || ''}
+              annotation={entry.annotation || ''}
+              size={28}
+              useLocal={entry.useLocalAsset !== false}
+              emoji={entry.emoji}
+              decorative
+            />
+          </span>
           <span class="search-result-text">
             <span class="search-result-emoji" aria-hidden="true">{entry.emoji || ''}</span>
             <span class="search-result-name">{entry.annotation || ''}</span>
@@ -373,6 +368,10 @@
 
   .search-result-img {
     flex-shrink: 0;
+    display: inline-grid;
+  }
+
+  .search-result-img :global(img) {
     object-fit: contain;
   }
 
