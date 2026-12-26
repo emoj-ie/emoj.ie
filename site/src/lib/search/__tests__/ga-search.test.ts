@@ -15,14 +15,14 @@ beforeAll(() => {
   const indexPath = resolve(__dirname, '../../data/generated/search-index.ga.json');
   const index: SearchIndexFile = JSON.parse(readFileSync(indexPath, 'utf8'));
   entries = index.rows.map((row) => {
-    const [slug, emoji, annotation, tokens, groupIndex, hexcode] = row;
+    const [slug, emoji, annotation, tokens, groupIndex, hexcode, subgroupIndex] = row;
     const entry: SearchEntry = {
       annotation,
       emoji,
       hexcode,
       hexLower: hexcode.toLowerCase(),
       group: index.groups[groupIndex] || '',
-      subgroup: '',
+      subgroup: index.subgroups[subgroupIndex] || '',
       tags: tokens,
       slug,
     };

@@ -18,7 +18,7 @@ import { tokenizeSearch, isIndexableToken } from './engine.ts';
 import { CONCEPTS } from './concepts.ts';
 
 // v2: concept-expansion tokens (prefixed `~`, issue #18) joined the rows.
-export const SEARCH_INDEX_VERSION = 2;
+export const SEARCH_INDEX_VERSION = 3;
 
 export type SearchIndexRow = [
   slug: string,
@@ -27,11 +27,13 @@ export type SearchIndexRow = [
   tokens: string,
   groupIndex: number,
   hexcode: string,
+  subgroupIndex: number,
 ];
 
 export interface SearchIndexFile {
   version: number;
   groups: string[];
+  subgroups: string[];
   rows: SearchIndexRow[];
 }
 
@@ -117,6 +119,7 @@ interface CanonicalRecordLike {
   annotation: string;
   slug: string;
   group: string;
+  subgroup: string;
   keywords: string[];
   tags: string[];
   openmojiTags: string[];
@@ -135,6 +138,8 @@ export function buildSearchIndex(
   const conceptByHex = new Map((options.conceptSource ?? records).map((r) => [r.hexcode, r]));
   const groups: string[] = [];
   const groupIndexByName = new Map<string, number>();
+  const subgroups: string[] = [];
+  const subgroupIndexByName = new Map<string, number>();
 
   const rows: SearchIndexRow[] = [];
   for (const record of records) {
@@ -147,7 +152,18 @@ export function buildSearchIndex(
       groupIndexByName.set(record.group, groupIndex);
     }
 
+    const subgroupName = record.subgroup || '';
+    let subgroupIndex = subgroupIndexByName.get(subgroupName);
+    if (subgroupIndex === undefined) {
+      subgroupIndex = subgroups.length;
+      subgroups.push(subgroupName);
+      subgroupIndexByName.set(subgroupName, subgroupIndex);
+    }
+
     const annotationWords = new Set(tokenizeSearch(record.annotation));
+    // Subgroup words ride in their own column (scored at the engine's
+    // subgroup tier), so repeating them in tokens would only cost bytes.
+    const subgroupWords = new Set(tokenizeSearch(subgroupName));
     const tokens = new Set<string>();
     const sources = [
       ...record.keywords,
@@ -161,7 +177,7 @@ export function buildSearchIndex(
       // Shortcodes like "+1" or "flag_ie" tokenize to plain words; colons
       // never appear in emojibase values.
       for (const token of tokenizeSearch(source)) {
-        if (annotationWords.has(token)) continue;
+        if (annotationWords.has(token) || subgroupWords.has(token)) continue;
         if (!isIndexableToken(token)) continue;
         tokens.add(token);
       }
@@ -204,8 +220,9 @@ export function buildSearchIndex(
       [...[...tokens].sort(), ...conceptTokens].join(' '),
       groupIndex,
       record.hexcode,
+      subgroupIndex,
     ]);
   }
 
-  return { version: SEARCH_INDEX_VERSION, groups, rows };
+  return { version: SEARCH_INDEX_VERSION, groups, subgroups, rows };
 }
