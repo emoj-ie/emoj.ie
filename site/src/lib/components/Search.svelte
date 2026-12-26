@@ -183,6 +183,13 @@
       oninput={handleInput}
       onfocus={handleFocus}
       onblur={() => {
+        // A debounced performSearch landing after blur would fire a
+        // phantom 'search' event and re-arm searchTracked for a field
+        // nobody is typing in.
+        if (debounceTimer) {
+          clearTimeout(debounceTimer);
+          debounceTimer = null;
+        }
         setSearchFocused(false);
         searchTracked = false;
       }}
