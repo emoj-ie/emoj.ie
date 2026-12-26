@@ -42,18 +42,23 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test.describe('accessibility tree semantics', () => {
-  test('grid tile exposes "{name} — copy" as a link with hidden image', async ({ page }) => {
+  test('grid tile exposes its name as a link with hidden image', async ({ page }) => {
     await page.goto('/smileys-emotion/face-smiling/');
     const tile = page.locator('.panel-card').first();
-    await expect(tile).toHaveAttribute('aria-label', 'grinning face — copy');
+    // The label must not promise "copy": screen-reader activation fires a
+    // click, which navigates to the detail page (Enter-to-copy is a sighted
+    // keyboard shortcut; success is announced via the toast live region).
+    await expect(tile).toHaveAttribute('aria-label', 'grinning face');
     await expect(tile.locator('img')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  test('detail hero exposes role img with the tts name', async ({ page }) => {
+  test('detail hero announces the emoji exactly once', async ({ page }) => {
     await page.goto('/emoji/grinning-face/');
-    const hero = page.locator('.detail-native-emoji');
-    await expect(hero).toHaveAttribute('role', 'img');
-    await expect(hero).toHaveAttribute('aria-label', 'grinning face');
+    // The artwork image carries the accessible name…
+    await expect(page.locator('.emoji-detail-hero img[alt="grinning face"]')).toHaveCount(1);
+    // …and the native-glyph duplicate is hidden from AT, so the name is
+    // announced once, not twice.
+    await expect(page.locator('.detail-native-emoji')).toHaveAttribute('aria-hidden', 'true');
   });
 
   test('exactly one copy-feedback live region exists', async ({ page }) => {

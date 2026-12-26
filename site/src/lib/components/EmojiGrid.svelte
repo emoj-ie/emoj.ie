@@ -110,7 +110,7 @@
       href={item.detailRoute}
       class={`panel-card${bouncingHex === item.hexLower ? ' copy-bounce' : ''}`}
       title={item.annotation}
-      aria-label="{item.annotation} — {builder.active ? 'add to tray' : 'copy'}"
+      aria-label={builder.active ? `${item.annotation} — add to tray` : item.annotation}
       style="--stagger-index: {Math.min(index, 12)}"
       tabindex={index === focusIndex ? 0 : -1}
       onkeydown={(e) => handleKeydown(e, index, item)}

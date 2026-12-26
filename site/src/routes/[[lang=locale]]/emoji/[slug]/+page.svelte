@@ -145,7 +145,9 @@
       </div>
 
       <div class="emoji-detail-art">
-        <span class="detail-native-emoji" role="img" aria-label={emoji.annotation}>
+        <!-- Decorative duplicate of the labelled hero image above: hidden
+             from AT so the emoji is announced once, not twice. -->
+        <span class="detail-native-emoji" aria-hidden="true">
           {emoji.emoji}
         </span>
       </div>
