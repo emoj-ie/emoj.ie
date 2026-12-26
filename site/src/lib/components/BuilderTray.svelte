@@ -11,7 +11,7 @@
     clearBuilder,
     closeBuilder,
   } from '$lib/state/builder.svelte';
-  import { writeClipboard } from '$lib/utils/copy';
+  import { writeClipboard, COPY_BLOCKED_MESSAGE } from '$lib/utils/copy';
   import { track, bucketCount } from '$lib/analytics';
   import { showToast } from '$lib/state/toast.svelte';
 
@@ -28,9 +28,7 @@
     written.then((ok) => {
       // KPI only on a confirmed copy (#26/#69).
       if (ok) track('builder-copy', { count: bucketCount(count) });
-      showToast(
-        ok ? `Copied ${count} emoji! 🎉` : `Couldn't copy — your browser blocked clipboard access`
-      );
+      showToast(ok ? `Copied ${count} emoji! 🎉` : COPY_BLOCKED_MESSAGE);
     });
   }
 

@@ -72,7 +72,7 @@ test.describe('accessibility tree semantics', () => {
     await input.click();
     await input.pressSequentially('cat');
     await expect(page.locator('.search-island .sr-only[aria-live="polite"]')).toContainText(
-      /\d+ results?/
+      /Results: \d+/
     );
   });
 

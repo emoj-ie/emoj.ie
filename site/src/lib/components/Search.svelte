@@ -1,8 +1,7 @@
 <script lang="ts">
   import { setSearchFocused } from '$lib/state/builder.svelte';
-  import { localeFromParam as lfp } from '$lib/i18n/messages';
   import { page } from '$app/state';
-  import { t, localeFromParam } from '$lib/i18n/messages';
+  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { loadSearchData } from '$lib/search/index';
@@ -27,6 +26,7 @@
   // let the slower, superseded locale win the cache.
   let loadGeneration = 0;
   let announceTimer: ReturnType<typeof setTimeout> | null = null;
+  const uiLocale = $derived(lfp(page.params.lang));
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
   // Roving result highlight for ↓/↑/Enter (issue #17).
@@ -87,15 +87,12 @@
     if (announceTimer) clearTimeout(announceTimer);
     announceTimer = setTimeout(() => {
       announceTimer = null;
-      const loc = lfp(page.params.lang);
-      // "Torthaí: 3" sidesteps Irish numeral mutations (2–6 lenite, 7–10
-      // eclipse); English keeps the natural "3 results".
+      // "Results: 3" / "Torthaí: 3" — one shape for both locales; the
+      // label-first form sidesteps Irish numeral mutations entirely.
       resultAnnouncement =
         results.length === 0
-          ? t(loc, 'noResults')
-          : loc === 'ga'
-            ? `${t(loc, 'resultsCount')}: ${results.length}`
-            : `${results.length} result${results.length === 1 ? '' : 's'}`;
+          ? t(uiLocale, 'noResults')
+          : `${t(uiLocale, 'resultsCount')}: ${results.length}`;
     }, 150);
   }
 
@@ -203,8 +200,8 @@
     <input
       bind:this={inputEl}
       type="search"
-      placeholder={t(localeFromParam(page.params.lang), 'searchPlaceholder')}
-      aria-label={t(localeFromParam(page.params.lang), 'searchLabel')}
+      placeholder={t(uiLocale, 'searchPlaceholder')}
+      aria-label={t(uiLocale, 'searchPlaceholder')}
       autocomplete="off"
       value={query}
       oninput={handleInput}
@@ -246,7 +243,7 @@
       class="search-overlay"
       id="search-results-listbox"
       role="listbox"
-      aria-label={t(localeFromParam(page.params.lang), 'searchResultsLabel')}
+      aria-label={t(uiLocale, 'searchResultsLabel')}
     >
       {#each results as entry, i (entry.hexcode || entry.hexLower)}
         <a

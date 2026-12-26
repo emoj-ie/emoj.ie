@@ -15,6 +15,8 @@ import { addRecent } from '../state/recents.svelte';
 import { showToast } from '../state/toast.svelte';
 import { track, currentLocale, type CopySource } from '../analytics';
 
+export const COPY_BLOCKED_MESSAGE = "Couldn't copy — your browser blocked clipboard access";
+
 export interface CopyableEmoji {
   emoji: string;
   hexLower: string;
@@ -77,7 +79,7 @@ export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Pr
       addRecent(entry.hexLower);
       showToast(`Copied ${toned}!`);
     } else {
-      showToast(`Couldn't copy — your browser blocked clipboard access`);
+      showToast(COPY_BLOCKED_MESSAGE);
     }
     return ok;
   });
