@@ -202,7 +202,7 @@ test.describe('detail page tab order (issue #19)', () => {
     // Header controls come before page content; the copy button appears
     // before the favorite button, which precedes the copy-format rows.
     const joined = order.join(' > ');
-    const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy grinning face'));
+    const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy: grinning face'));
     const favIdx = order.findIndex((o) => o.includes('Favorite'));
     expect(copyIdx, joined).toBeGreaterThan(-1);
     expect(favIdx, joined).toBeGreaterThan(copyIdx);

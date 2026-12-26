@@ -85,7 +85,9 @@
         <span class="copy-feedback">Copied!</span>
       {:else}
         <span class="copy-value"><code>{getCopyValue()}</code></span>
-        <span class="copy-hint">Click to copy</span>
+        <!-- Same key as the aria-label's verb, so the visible text is
+             contained in the accessible name (WCAG 2.5.3) in every locale. -->
+        <span class="copy-hint">{t(uiLocale, 'copy')}</span>
       {/if}
     </button>
 
