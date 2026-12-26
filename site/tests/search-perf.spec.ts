@@ -15,6 +15,10 @@ test.describe('search performance', () => {
   test('no search index request before interaction', async ({ page }) => {
     const indexRequests: string[] = [];
     page.on('request', (request) => {
+      // The service worker precaching the index (issue #11) is background
+      // work after install — only the PAGE must not fetch it before
+      // interaction, because that's what first paint would pay for.
+      if (request.serviceWorker()) return;
       if (request.url().includes('search-index.json') || request.url().includes('home-data.json')) {
         indexRequests.push(request.url());
       }
