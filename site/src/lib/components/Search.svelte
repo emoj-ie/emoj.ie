@@ -133,6 +133,13 @@
       e.preventDefault();
       moveHighlight(-1);
     } else if (e.key === 'Enter') {
+      // Flush a pending debounce first: Enter within 150ms of the last
+      // keystroke must act on THIS query's results, not the previous one's.
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+        debounceTimer = null;
+        performSearch();
+      }
       const entry = results[activeIndex];
       if (!entry) return;
       e.preventDefault();
@@ -243,8 +250,7 @@
       {#each results as entry, i (entry.hexcode || entry.hexLower)}
         <a
           href={getResultLink(entry)}
-          class="search-result"
-          class:active={i === activeIndex}
+          class={['search-result', { active: i === activeIndex }]}
           role="option"
           aria-selected={i === activeIndex}
           id="search-option-{i}"

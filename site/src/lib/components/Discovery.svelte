@@ -10,6 +10,17 @@
   // works offline. Boxes keep fixed min-heights so hydration causes no
   // layout shift (issue #20).
   let entries = $state<SearchEntry[] | null>(null);
+  // Surprise draws from renderable emoji only: extras-* are OpenMoji-/
+  // Unicode-only sequences that show as tofu in a native glyph, and
+  // components/regional indicators are bare modifiers, not emoji.
+  const surprisePool = $derived(
+    (entries ?? []).filter(
+      (e) =>
+        !String(e.group || '').startsWith('extras-') &&
+        String(e.group || '') !== 'component' &&
+        String(e.subgroup || '') !== 'regional-indicator'
+    )
+  );
   let eotd = $state<EotdPick | null>(null);
   let surprise = $state<SearchEntry | null>(null);
   let surpriseKey = $state(0);
@@ -44,10 +55,10 @@
   }
 
   function surpriseMe() {
-    if (!entries || entries.length === 0) return;
+    if (surprisePool.length === 0) return;
     track('surprise', { locale: currentLocale() });
     for (let attempt = 0; attempt < 2; attempt += 1) {
-      const next = entries[Math.floor(Math.random() * entries.length)];
+      const next = surprisePool[Math.floor(Math.random() * surprisePool.length)];
       if (next !== surprise) {
         surprise = next;
         break;
@@ -86,7 +97,16 @@
         </div>
       </div>
     {:else}
-      <p class="discovery-line discovery-waiting">Today's star is warming up…</p>
+      <!-- Prerendered at the same size as the real card: the post-load swap
+           must never paint anything larger, or LCP moves from first paint to
+           index-load time (issue #10 budget). -->
+      <div class="discovery-card">
+        <span class="discovery-emoji" aria-hidden="true"><span>🌟</span></span>
+        <p class="discovery-line discovery-waiting">Today's star is warming up…</p>
+        <div class="discovery-actions">
+          <button type="button" class="copy-btn" disabled>Copy</button>
+        </div>
+      </div>
     {/if}
   </div>
 

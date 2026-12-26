@@ -37,8 +37,7 @@
     </a>
     <button
       type="button"
-      class="builder-toggle"
-      class:active={builder.active}
+      class={['builder-toggle', { active: builder.active }]}
       aria-pressed={builder.active}
       onclick={toggleBuilder}
     >

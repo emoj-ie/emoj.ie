@@ -30,8 +30,7 @@
   <code class="copy-row-value">{value}</code>
   <button
     type="button"
-    class="copy-row-btn hit-target"
-    class:copied
+    class={['copy-row-btn hit-target', { copied }]}
     onclick={handleCopy}
     aria-label="Copy {label}"
   >

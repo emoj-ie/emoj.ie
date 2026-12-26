@@ -56,8 +56,7 @@
 
 {#if builder.active}
   <div
-    class="builder-tray"
-    class:search-hidden={builder.searchFocused}
+    class={['builder-tray', { 'search-hidden': builder.searchFocused }]}
     role="toolbar"
     aria-label="Emoji builder tray"
     bind:this={trayEl}

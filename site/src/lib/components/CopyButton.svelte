@@ -61,8 +61,7 @@
   <div class="copy-main">
     <button
       type="button"
-      class="copy-btn"
-      class:copied
+      class={['copy-btn', { copied }]}
       onclick={handleCopy}
       aria-label="Click to copy {annotation} as {copyMode}"
     >
@@ -82,7 +81,7 @@
       aria-expanded={showModeSelector}
     >
       <span class="mode-current">{modeLabel(copyMode)}</span>
-      <span class="mode-arrow" class:open={showModeSelector}></span>
+      <span class={['mode-arrow', { open: showModeSelector }]}></span>
     </button>
   </div>
 
@@ -92,8 +91,7 @@
         <button
           type="button"
           role="option"
-          class="mode-option"
-          class:active={copyMode === mode}
+          class={['mode-option', { active: copyMode === mode }]}
           aria-selected={copyMode === mode}
           onclick={() => selectMode(mode)}
         >

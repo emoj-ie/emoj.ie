@@ -23,8 +23,7 @@
       role="radio"
       aria-checked={current === t.value}
       aria-label={t.label}
-      class="theme-btn hit-target"
-      class:active={current === t.value}
+      class={['theme-btn hit-target', { active: current === t.value }]}
       onclick={() => handleSwitch(t.value)}
     >
       <span class="theme-icon" aria-hidden="true">{t.icon}</span>
