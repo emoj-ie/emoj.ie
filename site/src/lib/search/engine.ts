@@ -97,6 +97,10 @@ export interface EntrySearchIndex {
   tagTokens: Set<string>;
   groupTokens: Set<string>;
   subgroupTokens: Set<string>;
+  /** Curated canon concept tokens (`~~`, tag weight, additive). */
+  canonTokens: Set<string>;
+  /** Rule-derived concept tokens (`~`, half tag weight, additive). */
+  conceptTokens: Set<string>;
   searchableTokens: Set<string>;
   searchableText: string;
 }
@@ -356,9 +360,25 @@ function findVowelDropToken(token: string, tokenSet: Set<string>): boolean {
 
 export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
   const annotation = normalizeSearchValue(entry.annotation || '');
-  const tags = normalizeSearchValue(
-    Array.isArray(entry.tags) ? entry.tags.join(' ') : entry.tags || ''
-  );
+  // `~word` markers are concept-expansion tokens: split them out before
+  // normalization (which would strip the marker and promote them to full
+  // tag weight). They stay out of searchableText/searchableTokens too.
+  const rawTags = Array.isArray(entry.tags) ? entry.tags.join(' ') : String(entry.tags || '');
+  const canonWords: string[] = [];
+  const conceptWords: string[] = [];
+  const plainTagParts: string[] = [];
+  for (const part of rawTags.split(/\s+/)) {
+    if (part.startsWith('~~')) {
+      const word = normalizeSearchValue(part.slice(2));
+      if (word) canonWords.push(word);
+    } else if (part.startsWith('~')) {
+      const word = normalizeSearchValue(part.slice(1));
+      if (word) conceptWords.push(word);
+    } else if (part) {
+      plainTagParts.push(part);
+    }
+  }
+  const tags = normalizeSearchValue(plainTagParts.join(' '));
   const group = normalizeSearchValue(entry.group || '');
   const subgroup = normalizeSearchValue(entry.subgroup || '');
   const hexLower = normalizeHex(entry.hexLower || entry.hexcode || '');
@@ -366,6 +386,8 @@ export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
 
   const annotationTokens = buildPrefixedSet(tokenizeSearch(annotation, { minLength: 1 }));
   const tagTokens = buildPrefixedSet(cleanTagTokens(tags));
+  const canonTokens = buildPrefixedSet(canonWords);
+  const conceptTokens = buildPrefixedSet(conceptWords);
   const groupTokens = buildPrefixedSet(tokenizeSearch(group, { minLength: 1 }));
   const subgroupTokens = buildPrefixedSet(tokenizeSearch(subgroup, { minLength: 1 }));
   const hexTokens = new Set(
@@ -394,6 +416,8 @@ export function buildEntrySearchIndex(entry: SearchEntry): EntrySearchIndex {
     tagTokens,
     groupTokens,
     subgroupTokens,
+    canonTokens,
+    conceptTokens,
     searchableTokens,
     searchableText: [annotation, tags, group, subgroup, hexLower].filter(Boolean).join(' '),
   };
@@ -504,6 +528,19 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
       score += 14 * weight;
       matched = true;
       fuzzyMatches += 1;
+    }
+
+    // Concept expansion (issue #18), additive so curated canon members
+    // rise within a crowd of direct matches while rule-derived
+    // concept-only matches stay below direct ones.
+    if (index.canonTokens.has(token)) {
+      // Canon = author-asserted "this IS what that query means": one tier
+      // below an exact-annotation match (360), above keyword/alias crowds.
+      score += 260 * weight;
+      matched = true;
+    } else if (index.conceptTokens.has(token)) {
+      score += 43 * weight;
+      matched = true;
     }
 
     if (matched && primaryTokens.includes(token)) {
