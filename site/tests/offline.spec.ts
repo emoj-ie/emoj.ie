@@ -61,6 +61,48 @@ test.describe('offline support', () => {
     await page.goto('/emoji/birthday-cake/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveText("You're offline");
 
+    // A query-string-decorated URL of a cached page still serves the page,
+    // not the fallback (shared links carry ?utm_source=…).
+    await page.goto('/emoji/fire/?utm_source=shared', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toHaveText('fire');
+
+    await context.setOffline(false);
+    await context.close();
+  });
+
+  test('a page visited only via client-side navigation renders offline', async ({ browser }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.goto('/');
+    await waitForServiceWorker(page);
+
+    // Visit a detail page via the CLIENT router only (search → Enter copies;
+    // click a grid link instead). Retry until hydration owns the click.
+    await expect
+      .poll(async () => {
+        await page.goto('/smileys-emotion/face-smiling/');
+        await page.waitForLoadState('networkidle');
+        const first = page.locator('.panel-card').first();
+        const href = await first.getAttribute('href');
+        await first.click();
+        await page.waitForURL(`**${href}`);
+        // A client-side nav leaves no cached HTML for this URL; its
+        // __data.json fetch (cached by the SW) is the marker we rely on.
+        return page.evaluate(() => Boolean(navigator.serviceWorker.controller));
+      })
+      .toBe(true);
+    const detailUrl = page.url();
+    // Let the __data.json cache write settle.
+    await page.waitForTimeout(300);
+
+    await context.setOffline(true);
+    await page.goto(detailUrl, { waitUntil: 'domcontentloaded' });
+    // The SPA shell + cached route data must render the real page, not the
+    // offline fallback.
+    await expect(page.locator('h1')).not.toHaveText("You're offline", { timeout: 5000 });
+    await expect(page.locator('.copy-btn').first()).toBeVisible();
+
     await context.setOffline(false);
     await context.close();
   });
