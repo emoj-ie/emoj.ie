@@ -108,7 +108,7 @@
   {#each emojis as item, index (item.hexLower)}
     <a
       href={item.detailRoute}
-      class={['panel-card', { 'copy-bounce': bouncingHex === item.hexLower }]}
+      class={`panel-card${bouncingHex === item.hexLower ? ' copy-bounce' : ''}`}
       title={item.annotation}
       aria-label="{item.annotation} — {builder.active ? 'add to tray' : 'copy'}"
       style="--stagger-index: {Math.min(index, 12)}"

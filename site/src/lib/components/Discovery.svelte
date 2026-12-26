@@ -86,7 +86,16 @@
         </div>
       </div>
     {:else}
-      <p class="discovery-line discovery-waiting">Today's star is warming up…</p>
+      <!-- Prerendered at the same size as the real card: the post-load swap
+           must never paint anything larger, or LCP moves from first paint to
+           index-load time (issue #10 budget). -->
+      <div class="discovery-card">
+        <span class="discovery-emoji" aria-hidden="true"><span>🌟</span></span>
+        <p class="discovery-line discovery-waiting">Today's star is warming up…</p>
+        <div class="discovery-actions">
+          <button type="button" class="copy-btn" disabled>Copy</button>
+        </div>
+      </div>
     {/if}
   </div>
 
