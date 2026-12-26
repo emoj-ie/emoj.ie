@@ -36,6 +36,14 @@
         "package/en/shortcodes/joypixels.json"
       ],
       "license": "MIT"
+    },
+    "ucd-full": {
+      "version": "17.0.0",
+      "url": "https://registry.npmjs.org/ucd-full/-/ucd-full-17.0.0.tgz",
+      "sha256": "5b50cb1455b9088b8aa1534201f6fd10eedc2e0810c441f0b0093efba4d26b83",
+      "file": "ucd-full-17.0.0.tgz",
+      "extract": ["package/DerivedAge.json"],
+      "license": "Unicode-3.0"
     }
   }
 }

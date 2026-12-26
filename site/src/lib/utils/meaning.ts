@@ -1,0 +1,96 @@
+/**
+ * Template-generated 1–2 sentence "meaning" copy for emoji detail pages
+ * (issue #12). No hand-written content: everything derives from annotation,
+ * keywords, group and subgroup, in the site's friendly voice. Per-group
+ * variants keep awkward cases (flags, symbols, components) reading naturally.
+ */
+import { humanize } from './copy-formats';
+
+export interface MeaningInput {
+  annotation: string;
+  group: string;
+  subgroup: string;
+  cldrKeywords: string[];
+  tags: string[];
+}
+
+function capitalize(value: string): string {
+  return value ? value[0].toUpperCase() + value.slice(1) : value;
+}
+
+/** Keywords worth saying out loud: not the annotation itself, not single
+ *  letters, deduped, lowercase. */
+function usefulKeywords(input: MeaningInput, limit: number): string[] {
+  const annotationLower = input.annotation.toLowerCase();
+  const seen = new Set<string>();
+  const picked: string[] = [];
+  for (const source of [...input.cldrKeywords, ...input.tags]) {
+    const keyword = String(source).toLowerCase().trim();
+    if (!keyword || keyword.length < 2) continue;
+    if (keyword === annotationLower || annotationLower.includes(keyword)) continue;
+    if (seen.has(keyword)) continue;
+    seen.add(keyword);
+    picked.push(keyword);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
+function joinNaturally(items: string[]): string {
+  if (items.length <= 1) return items[0] || '';
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+export function describeEmoji(input: MeaningInput): string {
+  const name = input.annotation;
+  const subgroupName = humanize(input.subgroup);
+  const keywords = usefulKeywords(input, 3);
+
+  if (input.group === 'flags') {
+    // Flag annotations are place or symbol names ("Ireland", "pirate flag").
+    const isNamedFlag = !/\bflag\b/i.test(name);
+    if (isNamedFlag) {
+      return `The flag of ${name}. Copy the ${name} flag emoji to show pride, mark a location, or celebrate anything ${name} does well.`;
+    }
+    return `The ${name} emoji. Copy it to fly a flag in your message — no pole required.`;
+  }
+
+  if (input.group === 'symbols') {
+    // Avoid "recycling symbol symbol": only append the noun when the
+    // annotation doesn't already carry one.
+    const noun = /\b(symbol|sign|mark|button|arrow)s?$/i.test(name) ? '' : ' symbol';
+    const usage = keywords.length > 0 ? ` Often stands for ${joinNaturally(keywords)}.` : '';
+    return `The ${name}${noun}.${usage} Copy it when words alone won't do.`;
+  }
+
+  if (input.group === 'component') {
+    return `${capitalize(name)} is an emoji component — a building block that combines with other emojis rather than standing alone.`;
+  }
+
+  if (input.group.startsWith('extras-')) {
+    return `${capitalize(name)} is an OpenMoji extra — a design from the OpenMoji project beyond the standard Unicode set.`;
+  }
+
+  const family = subgroupName ? `part of the ${subgroupName} family` : `one of our favorites`;
+  if (keywords.length > 0) {
+    return `The ${name} emoji — ${family}. Often used for ${joinNaturally(keywords)}.`;
+  }
+  return `The ${name} emoji — ${family}. Copy it with one tap and put it to work.`;
+}
+
+/**
+ * Detail-page <title>, kept ≤ 60 characters by truncating the annotation
+ * gracefully (whole words, ellipsis) rather than letting long names blow the
+ * budget. Suffix per issue #12: "emoji — copy, meaning, codes | emoj.ie".
+ */
+export function detailPageTitle(annotation: string): string {
+  const suffix = ' emoji — copy, meaning, codes | emoj.ie';
+  const budget = 60 - suffix.length;
+  let name = annotation;
+  if (name.length > budget) {
+    const cut = name.slice(0, budget - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+  }
+  return `${name}${suffix}`;
+}
