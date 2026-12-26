@@ -49,16 +49,24 @@ const gaRoutes = allRoutes.filter((r) => r.startsWith('/ga/'));
 const emojiRoutes = allRoutes.filter((r) => r.startsWith('/emoji/'));
 const coreRoutes = allRoutes.filter((r) => !r.startsWith('/emoji/') && !r.startsWith('/ga/'));
 
+// lastmod = build date. Honest in this repo's deploy model: gh-pages is
+// published only by the release controller after content merges to main,
+// so every deploy follows a real content change. (Per-page dates would
+// require pretending template changes don't change pages — they do.)
+const LASTMOD = new Date().toISOString().slice(0, 10);
+
 function urlset(routes) {
-  const urls = routes.map((r) => `  <url><loc>${SITE_URL}${r}</loc></url>`).join('\n');
+  const urls = routes
+    .map((r) => `  <url><loc>${SITE_URL}${r}</loc><lastmod>${LASTMOD}</lastmod></url>`)
+    .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc></sitemap>
-  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-core.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-emoji.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+  <sitemap><loc>${SITE_URL}/sitemap-ga.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
 </sitemapindex>
 `;
 
