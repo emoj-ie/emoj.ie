@@ -11,3 +11,4 @@ static/assets/
 .lighthouseci
 .lighthouseci-report
 data-pipeline/.cache
+.og-cache
