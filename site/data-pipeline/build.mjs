@@ -20,6 +20,7 @@ import {
   isLikelyVariantAnnotation,
   buildSlugMap,
 } from '../src/lib/data/slug.ts';
+import { buildSearchIndex } from '../src/lib/search/build-index.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_OUT_DIR = path.join(here, '..', 'src', 'lib', 'data', 'generated');
@@ -424,13 +425,11 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
       1
     ) + '\n'
   );
+  // Compact search index (issue #10): one row per non-variant, built by the
+  // shared indexer module so build-time and query-time tokenization agree.
   await fsp.writeFile(
     path.join(outDir, 'search-index.json'),
-    JSON.stringify(
-      { version: 0, placeholder: true, todo: 'built by the #10 indexer module' },
-      null,
-      1
-    ) + '\n'
+    JSON.stringify(buildSearchIndex(records)) + '\n'
   );
 
   const meta = {

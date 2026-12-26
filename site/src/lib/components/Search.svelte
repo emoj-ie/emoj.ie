@@ -1,10 +1,15 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { loadSearchData } from '$lib/search/index';
   import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
 
   let query = $state('');
   let results = $state<SearchEntry[]>([]);
   let isOpen = $state(false);
+  // Milliseconds from ranking start to results rendered, exposed as
+  // data-search-ms for the performance budget spec (tests/search-perf).
+  let searchMs = $state<number | null>(null);
+  let searchSeq = $state(0);
   let isLoading = $state(false);
   let dataLoaded = $state(false);
   let searchData: SearchEntry[] = [];
@@ -25,7 +30,7 @@
     }
   }
 
-  function performSearch() {
+  async function performSearch() {
     if (!query.trim()) {
       results = [];
       isOpen = false;
@@ -34,9 +39,13 @@
 
     if (!dataLoaded) return;
 
+    const started = performance.now();
     const matched = filterAndRankEntries(searchData, query);
     results = matched.slice(0, 20);
-    isOpen = results.length > 0;
+    isOpen = true;
+    await tick();
+    searchMs = performance.now() - started;
+    searchSeq += 1;
   }
 
   function handleInput(e: Event) {
@@ -78,15 +87,7 @@
   }
 
   function getResultLink(entry: SearchEntry): string {
-    if (entry.detailRoute) {
-      // Search data has old format: "emoji/grinning-face--1f3a8/"
-      // Astro pages use: /emoji/grinning-face/ (no hex suffix)
-      // Strip the --hexcode suffix to match.
-      let route = String(entry.detailRoute);
-      if (!route.startsWith('/')) route = `/${route}`;
-      return route.replace(/--[0-9a-f][-0-9a-f]*\//i, '/');
-    }
-    return '/';
+    return String(entry.detailRoute || '/');
   }
 
   // Register click-outside listener
@@ -99,7 +100,13 @@
   });
 </script>
 
-<div class="search-island" bind:this={containerEl}>
+<div
+  class="search-island"
+  bind:this={containerEl}
+  data-search-ms={searchMs === null ? undefined : searchMs.toFixed(1)}
+  data-search-seq={searchSeq}
+  data-search-count={results.length}
+>
   <div class="header-search" role="search">
     <input
       bind:this={inputEl}
@@ -118,6 +125,12 @@
   {#if isLoading && query.trim()}
     <div class="search-overlay">
       <div class="search-loading">Loading search data...</div>
+    </div>
+  {/if}
+
+  {#if isOpen && results.length === 0 && query.trim() && dataLoaded}
+    <div class="search-overlay">
+      <div class="search-empty">No emoji found for “{query.trim()}” — try “cat” or “heart”?</div>
     </div>
   {/if}
 
@@ -198,7 +211,8 @@
     overflow-y: auto;
   }
 
-  .search-loading {
+  .search-loading,
+  .search-empty {
     padding: 1rem;
     text-align: center;
     color: var(--text-muted, #888);

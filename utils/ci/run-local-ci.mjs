@@ -325,6 +325,7 @@ const REQUIRED_CHECKS = [
   'vitest',
   'playwright-built-output',
   'lighthouse-budget',
+  'search-index-budget',
   'accessibility',
   'screenshots',
   'evidence-manifest',
@@ -1057,6 +1058,29 @@ async function main() {
         reportDir: lighthouseReportDir,
         durationMs: collect.durationMs + assertRun.durationMs,
       };
+    });
+
+
+    // 9b — search index stays inside its byte budget -------------------------
+    // Issue #10: the prebuilt /search-index.json must gzip to <= 150 KB so
+    // first-interaction search stays cheap. Not waivable (see issue #1).
+    await runState.check('search-index-budget', async () => {
+      const BUDGET_BYTES = 153600;
+      const artifact = path.join(appDir, 'build', 'search-index.json');
+      if (!fs.existsSync(artifact)) {
+        throw new Error('site/build/search-index.json missing from built output — prerender did not emit the search index');
+      }
+      const { gzipSync } = await import('node:zlib');
+      const raw = fs.readFileSync(artifact);
+      const gzBytes = gzipSync(raw, { level: 9 }).length;
+      const parsed = JSON.parse(raw.toString('utf8'));
+      if (!Array.isArray(parsed.rows) || parsed.rows.length < 1800) {
+        throw new Error(`search index has ${parsed.rows?.length ?? 'no'} rows — expected >= 1800`);
+      }
+      if (gzBytes > BUDGET_BYTES) {
+        throw new Error(`search-index.json gzips to ${gzBytes} bytes > ${BUDGET_BYTES} budget`);
+      }
+      return { rawBytes: raw.length, gzBytes, budgetBytes: BUDGET_BYTES, rows: parsed.rows.length };
     });
 
     // 11 + 12 — accessibility and screenshots from the built output ------------

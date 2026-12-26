@@ -6,7 +6,9 @@
  * are all preserved exactly as-is.
  */
 
-import { normalizeHex } from '../data/slug';
+// Explicit .ts extension: this module is imported by the Node-run data
+// pipeline (type stripping resolves no extensionless specifiers).
+import { normalizeHex } from '../data/slug.ts';
 
 /* ---------- Regex constants ---------- */
 const DIACRITIC_RE = /\p{Diacritic}/gu;
@@ -284,10 +286,15 @@ function hasWordBoundaryMatch(haystack: string, phrase: string): boolean {
   return source.includes(needle);
 }
 
+/** True for tokens worth indexing as tag-tier tokens: longer than one
+ * character and not a stop word. Shared with the build-time indexer so the
+ * committed index and the runtime agree on what is searchable. */
+export function isIndexableToken(token: string): boolean {
+  return token.length > 1 && !STOPWORDS.has(token);
+}
+
 function cleanTagTokens(tags: string): string[] {
-  return tokenizeSearch(tags, { minLength: 1 }).filter(
-    (token) => !STOPWORDS.has(token) && token.length > 1
-  );
+  return tokenizeSearch(tags, { minLength: 1 }).filter(isIndexableToken);
 }
 
 function buildPrefixedSet(tokens: string[]): Set<string> {

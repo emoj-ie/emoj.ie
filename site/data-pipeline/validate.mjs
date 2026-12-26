@@ -22,6 +22,9 @@ function fail(message) {
 }
 
 const records = JSON.parse(await fsp.readFile(path.join(GENERATED_DIR, 'emoji.json'), 'utf8'));
+const searchIndex = JSON.parse(
+  await fsp.readFile(path.join(GENERATED_DIR, 'search-index.json'), 'utf8')
+);
 const slugs = JSON.parse(await fsp.readFile(path.join(GENERATED_DIR, 'slugs.json'), 'utf8'));
 const meta = JSON.parse(await fsp.readFile(path.join(GENERATED_DIR, 'meta.json'), 'utf8'));
 
@@ -94,6 +97,30 @@ for (const [hex, slug] of slugEntries) {
   if (r.isVariant) fail(`slugs.json contains variant ${hex}`);
   if (r.slug !== slug)
     fail(`slugs.json disagrees with emoji.json for ${hex}: "${slug}" vs "${r.slug}"`);
+}
+
+// search-index.json: exactly one row per non-variant, slugs agreeing.
+if (searchIndex.version !== 1)
+  fail(`search-index.json version ${searchIndex.version} — expected 1`);
+if (!Array.isArray(searchIndex.rows) || !Array.isArray(searchIndex.groups)) {
+  fail('search-index.json missing rows/groups arrays');
+}
+if (searchIndex.rows.length !== nonVariants.length) {
+  fail(
+    `search-index.json has ${searchIndex.rows.length} rows, expected ${nonVariants.length} (one per non-variant)`
+  );
+}
+for (const row of searchIndex.rows) {
+  const [slug, , , , groupIndex, hexcode] = row;
+  const r = byHex.get(hexcode);
+  if (!r) fail(`search-index row names missing record ${hexcode}`);
+  if (r.slug !== slug)
+    fail(`search-index row for ${hexcode} has slug "${slug}", dataset says "${r.slug}"`);
+  if (searchIndex.groups[groupIndex] !== r.group) {
+    fail(
+      `search-index row for ${hexcode} points at group "${searchIndex.groups[groupIndex]}", dataset says "${r.group}"`
+    );
+  }
 }
 
 if (meta.counts?.records !== records.length)
