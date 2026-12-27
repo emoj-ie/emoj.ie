@@ -306,6 +306,20 @@
         </ul>
       </section>
     {/if}
+    {#if data.inComparisons?.length}
+      <section class="detail-section" aria-labelledby="in-comparisons-heading">
+        <h2 id="in-comparisons-heading">Easily confused</h2>
+        <ul class="collection-links">
+          {#each data.inComparisons as c (c.slug)}
+            <li>
+              <a class="hit-target" href="/compare/{c.slug}/"
+                >{emoji.emoji} or {c.otherEmoji}? {c.title}</a
+              >
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
   </article>
 </main>
 

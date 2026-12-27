@@ -18,6 +18,43 @@ describe('normalizeHtml', () => {
     );
   });
 
+  it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
+    // A false {#if} around a <section> leaves markers and template
+    // whitespace at the structural seam; both normalize away.
+    expect(normalizeHtml(PAGE('a', '1', 'x</section> <!--[-1--><!--]--> </article>'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section></article>'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', 'x</section><!--[-1--><!--]--><section id="s">'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section><section id="s">'))
+    );
+  });
+
+  it('keeps visible whitespace: inline separators and preformatted text', () => {
+    // A space between inline elements renders; its removal is a change.
+    expect(normalizeHtml(PAGE('a', '1', '<a>x</a> <a>y</a>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>x</a><a>y</a>'))
+    );
+    // Runs of whitespace in preformatted text are content too.
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a b</pre>'))
+    );
+    // A separator NEXT TO a hydration marker is still visible: only the
+    // marker goes, the space stays — including beside an EMPTY inline
+    // block (a false {#if} between inline elements).
+    expect(normalizeHtml(PAGE('a', '1', '<a>Irish</a> <!--[--><a>emoji</a><!--]-->'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>Irish</a><!--[--><a>emoji</a><!--]-->'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', '<a>Irish</a> <!--[-1--><!--]--><a>emoji</a>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>Irish</a><!--[-1--><!--]--><a>emoji</a>'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  <!--[-->b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a <!--[-->b</pre>'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  <!--[-1--><!--]-->b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a <!--[-1--><!--]-->b</pre>'))
+    );
+  });
+
   it('keeps real content differences', () => {
     expect(normalizeHtml(PAGE('a', '1', 'old meaning'))).not.toBe(
       normalizeHtml(PAGE('a', '1', 'new meaning'))

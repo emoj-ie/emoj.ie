@@ -139,6 +139,21 @@ test.describe('GEO: comparison pages (issue #76)', () => {
     );
   });
 
+  test('detail pages link to the comparisons they appear in', async ({ page }) => {
+    await page.goto('/emoji/shamrock/');
+    const section = page.locator('section[aria-labelledby="in-comparisons-heading"]');
+    await expect(section.getByRole('heading', { name: 'Easily confused' })).toBeVisible();
+    const link = section.locator('a[href="/compare/shamrock-vs-four-leaf-clover/"]');
+    await expect(link).toHaveCount(1);
+    await expect(link).toContainText('☘️ or 🍀?');
+    // GA detail pages don't link (comparisons are EN-only)…
+    await page.goto('/ga/emoji/seamrog/');
+    await expect(page.locator('section[aria-labelledby="in-comparisons-heading"]')).toHaveCount(0);
+    // …and an emoji in no comparison has no section.
+    await page.goto('/emoji/eggplant/');
+    await expect(page.locator('section[aria-labelledby="in-comparisons-heading"]')).toHaveCount(0);
+  });
+
   test('GA compare URLs 404 (EN-only editorial for now)', async ({ page }) => {
     const res = await page.goto('/ga/compare/shamrock-vs-four-leaf-clover/');
     expect(res!.status()).toBe(404);

@@ -7,6 +7,13 @@
  * content — a repeat release, or a change that only touches other pages —
  * leaves its date alone. The route → {hash, date} manifest is committed
  * (site/sitemap-dates.json) and carried forward build to build.
+ *
+ * Changing normalizeHtml invalidates every stored hash, which would
+ * re-date all pages. Migration protocol: build the BASE branch's content
+ * and regenerate the manifest there first (its dates carry, since only
+ * hashes change), commit that, then apply the content change on top —
+ * and verify by hashing the base build under the new rules: only pages
+ * the change really touches may differ.
  */
 import crypto from 'node:crypto';
 
@@ -34,7 +41,17 @@ export function normalizeHtml(html) {
   return html
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
-    .replace(/\bversion\s*:\s*"\d+"/g, 'version:""');
+    .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
+    // Hydration scaffolding, never rendered: markers are stripped in
+    // place, keeping all text-node spacing — a space beside a marker,
+    // between inline elements or inside <pre> is visible content.
+    .replace(/<!--.*?-->/gs, '')
+    // Whitespace between section-level siblings is structural and never
+    // rendered (sections are blocks). Collapsing only these two seams
+    // keeps a false {#if} around a <section> from re-dating every page,
+    // without touching spacing anywhere visible.
+    .replace(/<\/section>\s+<\/article>/g, '</section></article>')
+    .replace(/<\/section>\s+<section\b/g, '</section><section');
 }
 
 /** @param {string} html @returns {string} */
