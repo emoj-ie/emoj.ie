@@ -59,7 +59,7 @@ test.describe('offline support', () => {
     // An unvisited page falls back to the offline page — on fetch failure
     // only, never on a 404 response.
     await page.goto('/emoji/birthday-cake/', { waitUntil: 'domcontentloaded' });
-    await expect(page.locator('h1')).toHaveText("You're offline");
+    await expect(page.locator('h1')).toHaveText('You’re offline');
 
     // A query-string-decorated URL of a cached page still serves the page,
     // not the fallback (shared links carry ?utm_source=…).
@@ -83,7 +83,7 @@ test.describe('offline support', () => {
       .poll(async () => {
         await page.goto('/smileys-emotion/face-smiling/');
         await page.waitForLoadState('networkidle');
-        const first = page.locator('.panel-card').first();
+        const first = page.locator('.nm .n').first();
         const href = await first.getAttribute('href');
         await first.click();
         await page.waitForURL(`**${href}`);
@@ -100,7 +100,7 @@ test.describe('offline support', () => {
     await page.goto(detailUrl, { waitUntil: 'domcontentloaded' });
     // The SPA shell + cached route data must render the real page, not the
     // offline fallback.
-    await expect(page.locator('h1')).not.toHaveText("You're offline", { timeout: 5000 });
+    await expect(page.locator('h1')).not.toHaveText('You’re offline', { timeout: 5000 });
     await expect(page.locator('.copy-btn').first()).toBeVisible();
 
     await context.setOffline(false);

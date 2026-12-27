@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CategoryWall from '#lib/components/CategoryWall.svelte';
+  import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
 </script>
 
@@ -9,36 +11,11 @@
   noindex={true}
 />
 
-<main id="main-content" class="page-main">
-  <section class="offline-panel">
-    <span class="offline-emoji" aria-hidden="true">📡</span>
-    <h1>You're offline</h1>
-    <p>
-      This page isn't saved for offline use yet — but the home page and search still work. Pages
-      you've visited before are saved automatically.
-    </p>
-    <a href="/" class="copy-btn">Go to search</a>
-  </section>
+<main id="main-content" class="w-home">
+  <Poster
+    title="You’re offline"
+    sub="This page isn’t saved yet, but search still works, and so does every page you’ve already visited."
+    glyph="📡"
+  />
+  <CategoryWall locale="en" />
 </main>
-
-<style>
-  .offline-panel {
-    display: grid;
-    gap: 1rem;
-    justify-items: center;
-    padding: 2rem 0;
-    text-align: center;
-  }
-
-  .offline-emoji {
-    font: 6rem/1.15 var(--font-emoji);
-  }
-
-  p {
-    max-width: 48ch;
-  }
-
-  a {
-    text-decoration: none;
-  }
-</style>

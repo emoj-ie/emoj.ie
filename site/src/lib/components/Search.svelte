@@ -1,13 +1,17 @@
 <script lang="ts">
-  import { setSearchFocused } from '#lib/state/builder.svelte';
   import { page } from '$app/state';
   import { t, localeFromParam as lfp } from '#lib/i18n/messages';
-  import { tick } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { onMount, tick } from 'svelte';
+  import { afterNavigate, goto } from '$app/navigation';
   import { loadSearchData } from '#lib/search/index';
   import EmojiImage from './EmojiImage.svelte';
+  import CategoryWall from './CategoryWall.svelte';
+  import Icon from './Icon.svelte';
   import { filterAndRankEntries, type SearchEntry } from '#lib/search/engine';
   import { copyEmoji } from '#lib/utils/copy';
+  import { applySkinTone } from '#lib/utils/skin-tone-apply';
+  import { getSkinTone } from '#lib/state/skin-tone.svelte';
+  import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
   import { track, currentLocale } from '#lib/analytics';
 
   let query = $state('');
@@ -17,7 +21,6 @@
   // data-search-ms for the performance budget spec (tests/search-perf).
   let searchMs = $state<number | null>(null);
   let searchSeq = $state(0);
-  let isLoading = $state(false);
   let dataLoaded = $state(false);
   let searchData: SearchEntry[] = [];
   // The header survives client-side navigation between / and /ga/, so the
@@ -40,7 +43,6 @@
     // Hold searches while the right locale's index is in flight so a
     // keystroke can't rank against the other locale's data.
     dataLoaded = false;
-    isLoading = true;
     const generation = ++loadGeneration;
     try {
       const loaded = await loadSearchData(locale);
@@ -53,8 +55,6 @@
       if (query.trim()) performSearch();
     } catch (err) {
       console.error('Failed to load search data:', err);
-    } finally {
-      if (generation === loadGeneration) isLoading = false;
     }
   }
 
@@ -81,7 +81,8 @@
 
     const started = performance.now();
     const matched = filterAndRankEntries(searchData, query);
-    results = matched.slice(0, 20);
+    // Full rows at 3, 4, 6 and 8 across.
+    results = matched.slice(0, 24);
     activeIndex = results.length > 0 ? 0 : -1;
     isOpen = true;
     if (!searchTracked) {
@@ -106,28 +107,69 @@
     }, 150);
   }
 
-  function handleInput(e: Event) {
-    query = (e.target as HTMLInputElement).value;
-    performSearch();
-  }
-
   let searchTracked = false;
 
   async function handleFocus() {
-    setSearchFocused(true);
     await ensureDataLoaded();
     if (query.trim() && results.length > 0) {
       isOpen = true;
     }
   }
 
+  // Someone quick, or on a slow line, types before the page has woken up.
+  // bind:value has already picked the text up; the focus event is long gone.
+  onMount(() => {
+    if (query || document.activeElement === inputEl) ensureDataLoaded();
+  });
+
+  function columns(): number {
+    const list = document.getElementById('search-results-listbox');
+    return list ? getComputedStyle(list).gridTemplateColumns.split(' ').length : 1;
+  }
+
+  /** Move by one, or by a row when there is a row to move to. */
   function moveHighlight(delta: number) {
-    if (results.length === 0) return;
-    activeIndex = (activeIndex + delta + results.length) % results.length;
+    const next = activeIndex + delta;
+    if (next < 0 || next >= results.length) return;
+    activeIndex = next;
     containerEl
       ?.querySelectorAll('.search-result')
       [activeIndex]?.scrollIntoView({ block: 'nearest' });
   }
+
+  function copyResult(entry: SearchEntry) {
+    const emoji = String(entry.emoji || '');
+    if (isBuilderActive()) {
+      addToBuilder(applySkinTone(emoji, getSkinTone()));
+      return;
+    }
+    // Copy in the active mode with the active tone — string built and
+    // clipboard written synchronously in this gesture (Safari rule).
+    copyEmoji(
+      {
+        emoji,
+        hexLower: String(entry.hexLower || entry.hexcode || '').toLowerCase(),
+        annotation: String(entry.annotation || ''),
+        href: getResultLink(entry),
+        picture: needsPicture(entry),
+        world: String(entry.group),
+      },
+      'search'
+    );
+  }
+
+  /** Bonus icons have no character to copy, so they open instead. */
+  function handleResultClick(e: MouseEvent, entry: SearchEntry, i: number) {
+    activeIndex = i;
+    if (e.ctrlKey || e.metaKey || e.shiftKey || entry.group === 'extras-openmoji') {
+      isOpen = false;
+      return;
+    }
+    e.preventDefault();
+    copyResult(entry);
+  }
+
+  const needsPicture = (entry: SearchEntry) => /^(extras|flags)/.test(String(entry.group));
 
   function handleKeydown(e: KeyboardEvent) {
     if (e.key === 'Escape') {
@@ -144,29 +186,27 @@
       }
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      moveHighlight(1);
+      moveHighlight(columns());
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      moveHighlight(-1);
+      moveHighlight(-columns());
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      // Only once the caret has nowhere left to go in the text.
+      if (!isOpen || inputEl?.selectionStart !== query.length) return;
+      if (e.key === 'ArrowLeft' && activeIndex === 0) return;
+      e.preventDefault();
+      moveHighlight(e.key === 'ArrowRight' ? 1 : -1);
     } else if (e.key === 'Enter') {
       // Results render synchronously on input, so this is always the
       // current query's list and a prior ArrowDown highlight survives.
       const entry = results[activeIndex];
       if (!entry) return;
       e.preventDefault();
-      if (e.shiftKey) {
-        goto(String(entry.detailRoute || '/'));
+      if (e.shiftKey || entry.group === 'extras-openmoji') {
+        isOpen = false;
+        goto(getResultLink(entry));
       } else {
-        // Copy in the active mode with the active tone — string built and
-        // clipboard written synchronously in this gesture (Safari rule).
-        copyEmoji(
-          {
-            emoji: String(entry.emoji || ''),
-            hexLower: String(entry.hexLower || entry.hexcode || '').toLowerCase(),
-            annotation: String(entry.annotation || ''),
-          },
-          'search'
-        );
+        copyResult(entry);
       }
     }
   }
@@ -180,6 +220,11 @@
   function getResultLink(entry: SearchEntry): string {
     return String(entry.detailRoute || '/');
   }
+
+  // Results belong to the page they were opened on.
+  afterNavigate(() => {
+    isOpen = false;
+  });
 
   // Register click-outside listener
   $effect(() => {
@@ -198,16 +243,18 @@
   data-search-seq={searchSeq}
   data-search-count={results.length}
 >
-  <span class="sr-only" aria-live="polite">{resultAnnouncement}</span>
+  <span class="sr" aria-live="polite">{resultAnnouncement}</span>
   <div class="header-search" role="search">
+    <Icon name="search" />
     <input
       bind:this={inputEl}
       type="search"
       placeholder={t(uiLocale, 'searchPlaceholder')}
       aria-label={t(uiLocale, 'searchPlaceholder')}
       autocomplete="off"
-      value={query}
-      oninput={handleInput}
+      enterkeyhint="search"
+      bind:value={query}
+      oninput={performSearch}
       onfocus={handleFocus}
       onblur={() => {
         // Drop a pending announcement for a field nobody is reading.
@@ -215,7 +262,6 @@
           clearTimeout(announceTimer);
           announceTimer = null;
         }
-        setSearchFocused(false);
         searchTracked = false;
       }}
       onkeydown={handleKeydown}
@@ -226,24 +272,11 @@
         ? `search-option-${activeIndex}`
         : undefined}
     />
-    <span class="icon"></span>
   </div>
-
-  {#if isLoading && query.trim()}
-    <div class="search-overlay">
-      <div class="search-loading">Loading search data...</div>
-    </div>
-  {/if}
-
-  {#if isOpen && results.length === 0 && query.trim() && dataLoaded}
-    <div class="search-overlay">
-      <div class="search-empty">No emoji found for “{query.trim()}” — try “cat” or “heart”?</div>
-    </div>
-  {/if}
 
   {#if isOpen && results.length > 0}
     <div
-      class="search-overlay"
+      class="search-overlay results"
       id="search-results-listbox"
       role="listbox"
       aria-label={t(uiLocale, 'searchResultsLabel')}
@@ -251,140 +284,27 @@
       {#each results as entry, i (entry.hexcode || entry.hexLower)}
         <a
           href={getResultLink(entry)}
-          class={['search-result', { active: i === activeIndex }]}
+          class={['search-result', `w-${entry.group}`, { active: i === activeIndex }]}
           role="option"
+          tabindex="-1"
           aria-selected={i === activeIndex}
           id="search-option-{i}"
+          onclick={(e) => handleResultClick(e, entry, i)}
         >
-          {#if /^(extras|flags)/.test(String(entry.group))}
-            <EmojiImage
-              hex={entry.hexcode || entry.hexLower || ''}
-              annotation={entry.annotation || ''}
-              size={36}
-              useLocal={entry.useLocalAsset !== false}
-              emoji={entry.emoji}
-              decorative
-            />
-            <span class="search-result-emoji" hidden>{entry.emoji || ''}</span>
-          {:else}
-            <span class="search-result-emoji glyph" aria-hidden="true">{entry.emoji || ''}</span>
-          {/if}
-          <span class="search-result-name">{entry.annotation || ''}</span>
+          <span class="search-result-emoji e" aria-hidden="true"
+            >{#if needsPicture(entry)}<EmojiImage
+                hex={String(entry.hexLower)}
+                emoji={String(entry.emoji)}
+              />{:else}{entry.emoji}{/if}</span
+          >
+          <span class="search-result-name">{entry.annotation}</span>
         </a>
       {/each}
     </div>
+  {:else if isOpen && query.trim() && dataLoaded}
+    <div class="search-overlay">
+      <p class="search-empty">{t(uiLocale, 'noResults')}</p>
+      <CategoryWall locale={uiLocale} />
+    </div>
   {/if}
 </div>
-
-<style>
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  .search-island {
-    position: relative;
-    flex: 1 1 24rem;
-    min-width: 0;
-    max-width: 38rem;
-  }
-
-  @media (max-width: 719px) {
-    .search-island {
-      max-width: none;
-    }
-  }
-
-  .header-search {
-    position: relative;
-  }
-
-  .header-search input {
-    display: block;
-    width: 100%;
-    height: var(--touch-min);
-    padding: 0 1.1rem 0 3.1rem;
-    border: 0;
-    border-radius: 18px;
-    background: var(--field);
-    color: var(--text-strong);
-    font: 500 1.1rem var(--font-body);
-    appearance: none;
-  }
-
-  .header-search input::placeholder {
-    color: var(--text-muted);
-    opacity: 1;
-  }
-
-  .header-search input:focus {
-    outline: 3px solid var(--focus);
-    outline-offset: 0;
-  }
-
-  .header-search .icon {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='m20 20-4.800-4.800'/%3E%3C/svg%3E");
-    position: absolute;
-    left: 1.05rem;
-    top: 17px;
-    color: var(--text-strong);
-    pointer-events: none;
-  }
-
-  .search-overlay {
-    position: absolute;
-    top: calc(100% + 0.4rem);
-    left: 0;
-    right: 0;
-    z-index: 100;
-    max-height: min(26rem, 60vh);
-    overflow-y: auto;
-    padding: 0.4rem;
-    border-radius: 20px;
-    background: var(--bg-elevated);
-    box-shadow: var(--shadow-pop);
-  }
-
-  .search-loading,
-  .search-empty {
-    padding: 1.2rem;
-    text-align: center;
-    color: var(--text-body);
-  }
-
-  .search-result {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    min-height: var(--touch-min);
-    padding: 0.25rem 0.8rem;
-    border-radius: 14px;
-    color: var(--text-strong);
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .search-result:hover,
-  .search-result.active {
-    background: var(--bg-soft);
-  }
-
-  .search-result-emoji {
-    font-size: 30px;
-  }
-
-  .search-result-name {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .search-result-name::first-letter {
-    text-transform: uppercase;
-  }
-</style>

@@ -104,6 +104,6 @@ test.describe('search performance', () => {
     const input = page.locator('.search-island input[type="search"]');
     await input.click();
     await input.fill('xqzqxv');
-    await expect(page.locator('.search-island .search-empty')).toContainText('No emoji found');
+    await expect(page.locator('.search-island .search-empty')).toContainText('Nothing found');
   });
 });

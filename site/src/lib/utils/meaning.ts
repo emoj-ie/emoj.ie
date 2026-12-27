@@ -4,7 +4,7 @@
  * keywords, group and subgroup, in the site's friendly voice. Per-group
  * variants keep awkward cases (flags, symbols, components) reading naturally.
  */
-import { humanize } from './copy-formats';
+import { subgroupName } from '#lib/i18n/taxonomy';
 
 export interface MeaningInput {
   annotation: string;
@@ -36,14 +36,22 @@ function usefulKeywords(input: MeaningInput, limit: number): string[] {
   return picked;
 }
 
-function joinNaturally(items: string[]): string {
+/** Keywords arrive in lower case; peoples and places keep their capital. */
+const PROPER =
+  /\b(irish|english|scottish|welsh|british|french|german|italian|spanish|greek|american|mexican|indian|chinese|japanese|korean|thai|asian|african|christmas|easter|halloween|buddhist|christian|muslim|jewish|hindu|islam|ireland|japan|china)\b/g;
+
+function joinNaturally(words: string[]): string {
+  const items = words.map((w) => w.replace(PROPER, capitalize));
   if (items.length <= 1) return items[0] || '';
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
 export function describeEmoji(input: MeaningInput): string {
   const name = input.annotation;
-  const subgroupName = humanize(input.subgroup);
+  const family = subgroupName('en', input.subgroup)
+    .toLowerCase()
+    .replace(' & ', ' and ')
+    .replace('asian', 'Asian');
   const keywords = usefulKeywords(input, 3);
 
   if (input.group === 'flags') {
@@ -71,11 +79,10 @@ export function describeEmoji(input: MeaningInput): string {
     return `${capitalize(name)} is an OpenMoji extra — a design from the OpenMoji project beyond the standard Unicode set.`;
   }
 
-  const family = subgroupName ? `part of the ${subgroupName} family` : `one of our favorites`;
   if (keywords.length > 0) {
-    return `The ${name} emoji — ${family}. Often used for ${joinNaturally(keywords)}.`;
+    return `The ${name} emoji, one of the ${family} group. Often used for ${joinNaturally(keywords)}.`;
   }
-  return `The ${name} emoji — ${family}. Copy it with one tap and put it to work.`;
+  return `The ${name} emoji, one of the ${family} group. Copy it with one tap and put it to work.`;
 }
 
 /**

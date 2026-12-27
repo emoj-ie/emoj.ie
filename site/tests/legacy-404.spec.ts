@@ -38,3 +38,14 @@ test.describe('404 recovery', () => {
     await expect(page.locator('.rescue-link')).toHaveCount(0);
   });
 });
+
+test('an unknown page settles instead of reloading', async ({ page }) => {
+  let documents = 0;
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) documents += 1;
+  });
+  await page.goto('/not-a-page/');
+  await expect(page.locator('h1')).toHaveText('That page hopped away');
+  await page.waitForTimeout(1000);
+  expect(documents).toBe(1);
+});

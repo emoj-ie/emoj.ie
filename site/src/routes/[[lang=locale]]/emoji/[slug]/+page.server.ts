@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
-import { rendersNatively } from '#lib/data/popular';
+import { CATEGORY_GLYPHS, rendersNatively } from '#lib/data/popular';
+import { isPictureOnly, toTile } from '#lib/data/make-tiles';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
 import { COLLECTIONS } from '#lib/discovery/collections';
@@ -56,26 +57,13 @@ export const load: PageServerLoad = async ({ params }) => {
   const parentCategory = model.categories.find((c) => c.key === emoji.group);
   const parentSubgroup = parentCategory?.subgroups.find((sg) => sg.key === emoji.subgroup);
 
-  const skinToneVariants = variants
-    .filter((v) => v.isSkinToneVariant)
-    .map((v) => ({
-      emoji: v.emoji,
-      hexLower: v.hexLower,
-      annotation: v.annotation,
-      localAssetPath: v.localAssetPath,
-      cdnAssetPath: v.cdnAssetPath,
-      assetHex: v.assetHex,
-      useLocalAsset: v.useLocalAsset,
-    }));
-
-  const otherVariants = variants
-    .filter((v) => !v.isSkinToneVariant)
-    .map((v) => ({
-      emoji: v.emoji,
-      annotation: v.annotation,
-      assetHex: v.assetHex,
-      useLocalAsset: v.useLocalAsset,
-    }));
+  const slim = (v: (typeof variants)[number]) => ({
+    emoji: v.emoji,
+    hexLower: v.hexLower,
+    annotation: v.annotation,
+  });
+  const skinToneVariants = variants.filter((v) => v.isSkinToneVariant).map(slim);
+  const otherVariants = variants.filter((v) => !v.isSkinToneVariant).map(slim);
 
   // Related emoji (issue #12): the dataset's precomputed list (same subgroup,
   // then shared keywords; capped at 12), resolved to linkable mini-entries.
@@ -83,17 +71,7 @@ export const load: PageServerLoad = async ({ params }) => {
   const related = (emoji.related || [])
     .map((hex) => byHexcode.get(hex))
     .filter((e): e is NonNullable<typeof e> => e !== undefined && !e.isVariant)
-    .map((e) => {
-      const relGa = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
-      return {
-        emoji: e.emoji,
-        annotation: relGa?.annotation ?? e.annotation,
-        assetHex: e.assetHex,
-        useLocalAsset: e.useLocalAsset,
-        native: rendersNatively(e),
-        detailRoute: relGa ? `/ga/emoji/${relGa.slug}/` : e.detailRoute,
-      };
-    });
+    .map((e) => toTile(e, locale));
 
   const meaningBase = {
     annotation: emoji.annotation,
@@ -119,7 +97,11 @@ export const load: PageServerLoad = async ({ params }) => {
       ? []
       : COLLECTIONS.filter((c) => c.hexcodes.some((h) => h === emoji.hexcode || h === strippedHex))
           .slice(0, 3)
-          .map((c) => ({ slug: c.slug, title: c.title }));
+          .map((c) => ({
+            slug: c.slug,
+            title: c.title.replace(/\s*\p{Extended_Pictographic}.*$/u, ''),
+            glyphs: c.hexcodes.slice(0, 4).map((h) => byHexcode.get(h)?.emoji ?? ''),
+          }));
 
   // Reverse comparison links (issue #76): "X or Y?" pages featuring this
   // emoji. Like collections these are EN-only, so only EN pages link.
@@ -128,9 +110,9 @@ export const load: PageServerLoad = async ({ params }) => {
       ? []
       : COMPARISONS.filter((c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug).map(
           (c) => {
-            const otherSlug = c.aSlug === emoji.pageSlug ? c.bSlug : c.aSlug;
-            const other = model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === otherSlug);
-            return { slug: c.slug, title: c.title, otherEmoji: other?.emoji ?? '' };
+            const glyph = (slug: string) =>
+              model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === slug)?.emoji ?? '';
+            return { slug: c.slug, title: c.title, a: glyph(c.aSlug), b: glyph(c.bSlug) };
           }
         );
 
@@ -156,14 +138,11 @@ export const load: PageServerLoad = async ({ params }) => {
       emoji: emoji.emoji,
       hexLower: emoji.hexLower,
       hexcode: emoji.hexcode,
-      assetHex: emoji.assetHex,
       pageSlug: emoji.pageSlug,
       detailRoute: emoji.detailRoute,
       group: emoji.group,
       subgroup: emoji.subgroup,
       noindex: emoji.noindex,
-      useLocalAsset: emoji.useLocalAsset,
-      cdnAssetPath: emoji.cdnAssetPath,
       unicode: emoji.unicode ?? null,
       emojiVersion: emoji.emojiVersion ?? null,
       shortcodes: emoji.shortcodes ?? { github: [], slack: [], discord: [] },
@@ -171,6 +150,11 @@ export const load: PageServerLoad = async ({ params }) => {
       cldrKeywords: emoji.cldrKeywords,
       tags: emoji.tags,
     },
+    world: CATEGORY_GLYPHS[emoji.group] ? emoji.group : 'extra',
+    native: rendersNatively(emoji),
+    pictureOnly: isPictureOnly(emoji.group),
+    /** The name in the other language, when it differs. */
+    otherName: locale === 'ga' ? emoji.annotation : (gaCounterpart?.annotation ?? ''),
     meaning,
     related,
     skinToneVariants,

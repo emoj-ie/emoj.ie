@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- First, so the security policy it carries covers everything below. -->
+    %sveltekit.head%
 
     <script>
       // Apply the stored theme before first paint to avoid a flash.
@@ -16,6 +20,9 @@
                 ? 'dark'
                 : 'light';
           document.documentElement.setAttribute('data-theme', resolved);
+          // Keep a row free for recently copied emoji, so it never pushes in.
+          if ((localStorage.getItem('recentEmojis') || '').length > 2)
+            document.documentElement.setAttribute('data-recents', '');
         } catch (e) {
           /* default styling applies */
         }
@@ -30,8 +37,6 @@
     <meta name="theme-color" content="#ffd42e" />
 
     <script defer data-domain="emoj.ie" src="https://plausible.io/js/script.js"></script>
-
-    %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>

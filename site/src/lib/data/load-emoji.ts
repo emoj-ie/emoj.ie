@@ -3,7 +3,6 @@ import path from 'node:path';
 import type { EmojiEntry, Category, Subgroup, EmojiModel } from './types';
 import { ensureTrailingSlash } from './slug';
 
-const CDN_TEMPLATE = 'https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/{HEX}.svg';
 const LOCAL_TEMPLATE = '/assets/emoji/base/{HEX}.svg';
 
 const GROUP_DESCRIPTIONS: Record<string, string> = {
@@ -89,15 +88,14 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
     'emoji.json'
   );
 
-  // The local SVG set (assets/emoji/base) does not cover every emoji, so
   // useLocalAsset must reflect actual file presence — anything else 404s.
-  // Entries without a local file fall back to the OpenMoji CDN.
+  // Entries without a local file are drawn with the device's own glyph.
   const assetDir = path.join(repoRoot, 'assets', 'emoji', 'base');
   let localAssetFiles = new Set<string>();
   try {
     localAssetFiles = new Set(await fs.readdir(assetDir));
   } catch {
-    // No local assets available: everything uses the CDN.
+    // No local assets available: everything uses the device's glyph.
   }
 
   const records: CanonicalRecord[] = JSON.parse(await fs.readFile(generatedPath, 'utf8'));
@@ -137,7 +135,6 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
       indexable: !noindex && !record.isVariant,
       assetHex,
       localAssetPath: LOCAL_TEMPLATE.replace('{HEX}', assetHex),
-      cdnAssetPath: CDN_TEMPLATE.replace('{HEX}', assetHex),
       useLocalAsset: localAssetFiles.has(`${assetHex}.svg`),
       cldrShortName: record.tts,
       cldrKeywords: record.keywords,
@@ -148,6 +145,7 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
       shortcodes: record.shortcodes,
       related: record.related,
       skintoneVariants: record.skintoneVariants,
+      order: record.order ?? Infinity,
     };
   });
 

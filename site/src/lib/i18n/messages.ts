@@ -11,7 +11,6 @@
 export type Locale = 'en' | 'ga';
 
 export interface Messages {
-  siteTagline: string;
   searchPlaceholder: string;
   searchResultsLabel: string;
   resultsCount: string;
@@ -26,8 +25,6 @@ export interface Messages {
   homeIntro: string;
   /** "{name} emoji — copy, codepoints, meaning" style title suffix. */
   detailTitleSuffix: string;
-  gaSmokeShelfTitle: string;
-  gaSmokeShelfIntro: string;
   copySection: string;
   facts: string;
   version: string;
@@ -45,13 +42,37 @@ export interface Messages {
   relatedEmoji: string;
   whatsNew: string;
   emojisCount: string;
-  browseAll: string;
+  menu: string;
+  close: string;
+  categories: string;
+  allCategories: string;
+  newShort: string;
+  compare: string;
+  favourites: string;
+  builder: string;
+  language: string;
+  theme: string;
+  themeLight: string;
+  themeDark: string;
+  themeAuto: string;
+  popular: string;
+  tapToCopy: string;
+  recent: string;
+  details: string;
+  addToBuilder: string;
+  skinTone: string;
+  names: string;
+  noResults: string;
+  otherCategories: string;
+  sections: string;
+  favourite: string;
+  copyBlocked: string;
+  licensing: string;
 }
 
 const messages = {
   en: {
-    siteTagline: 'The fast, friendly emoji reference',
-    searchPlaceholder: 'Search emojis...',
+    searchPlaceholder: 'Search emoji',
     searchResultsLabel: 'Search results',
     resultsCount: 'Results',
     skipToContent: 'Skip To Main Content',
@@ -63,30 +84,52 @@ const messages = {
     localeSwitchLabel: 'Gaeilge',
     homeIntro: 'Find, copy and learn about every emoji — fast.',
     detailTitleSuffix: 'emoji — copy, codepoints, meaning',
-    gaSmokeShelfTitle: 'Emojis as Gaeilge',
-    gaSmokeShelfIntro: 'A taste of the Irish emoji reference — more on the way.',
     copySection: 'Copy',
     facts: 'Facts',
     version: 'Version',
     addedIn: 'Added in',
     category: 'Category',
-    subgroup: 'Subgroup',
+    subgroup: 'Group',
     cldrName: 'CLDR name',
     hexCode: 'Hex code',
     alsoKnownAs: 'Also known as',
     keywords: 'Keywords',
     meaning: 'Meaning',
-    skinTones: 'Skin Tone Variants',
+    skinTones: 'Skin tones',
     variants: 'Variants',
     howItLooks: 'How it looks elsewhere',
     relatedEmoji: 'Related emoji',
     whatsNew: "What's new",
-    emojisCount: 'emojis',
-    browseAll: 'Browse all',
+    emojisCount: 'emoji',
+    menu: 'Menu',
+    close: 'Close',
+    categories: 'Categories',
+    allCategories: 'All categories',
+    newShort: 'New',
+    compare: 'Compare',
+    favourites: 'Favourites',
+    builder: 'Builder',
+    language: 'Language',
+    theme: 'Theme',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    themeAuto: 'Auto',
+    popular: 'Popular',
+    tapToCopy: 'Tap to copy',
+    recent: 'Recent',
+    details: 'Details',
+    addToBuilder: 'Add to builder',
+    skinTone: 'Skin tone',
+    names: 'names',
+    noResults: 'Nothing found. Try a simpler word, or browse:',
+    otherCategories: 'Other categories',
+    sections: 'Sections',
+    favourite: 'Favourite',
+    copyBlocked: "Couldn't copy. Your browser blocked it",
+    licensing: 'Licensing & attribution',
   },
   ga: {
-    siteTagline: 'An tagairt emoji atá tapa agus cairdiúil',
-    searchPlaceholder: 'Cuardaigh emojis...',
+    searchPlaceholder: 'Cuardaigh emoji',
     searchResultsLabel: 'Torthaí cuardaigh',
     resultsCount: 'Torthaí',
     skipToContent: 'Léim go dtí an príomhábhar',
@@ -98,14 +141,12 @@ const messages = {
     localeSwitchLabel: 'English',
     homeIntro: 'Aimsigh, cóipeáil agus foghlaim faoi gach emoji — go tapa.',
     detailTitleSuffix: 'emoji — cóipeáil, códphointí, brí',
-    gaSmokeShelfTitle: 'Emojis as Gaeilge',
-    gaSmokeShelfIntro: 'Blaiseadh den tagairt emoji Ghaeilge — tuilleadh ar an mbealach.',
     copySection: 'Cóipeáil',
     facts: 'Fíricí',
     version: 'Leagan',
     addedIn: 'Curtha leis in',
     category: 'Catagóir',
-    subgroup: 'Foghrúpa',
+    subgroup: 'Grúpa',
     cldrName: 'Ainm CLDR',
     hexCode: 'Cód heics',
     alsoKnownAs: 'Ainmneacha eile',
@@ -117,7 +158,32 @@ const messages = {
     relatedEmoji: 'Emojis gaolmhara',
     whatsNew: 'Nuacht',
     emojisCount: 'emoji',
-    browseAll: 'Féach ar gach ceann',
+    menu: 'Roghchlár',
+    close: 'Dún',
+    categories: 'Catagóirí',
+    allCategories: 'Gach catagóir',
+    newShort: 'Nua',
+    compare: 'Cuir i gcomparáid',
+    favourites: 'Ceanáin',
+    builder: 'Tógálaí',
+    language: 'Teanga',
+    theme: 'Téama',
+    themeLight: 'Geal',
+    themeDark: 'Dorcha',
+    themeAuto: 'Uath.',
+    popular: 'Coitianta',
+    tapToCopy: 'Tapáil chun cóipeáil',
+    recent: 'Le déanaí',
+    details: 'Sonraí',
+    addToBuilder: 'Cuir leis an tógálaí',
+    skinTone: 'Dath craicinn',
+    names: 'ainm',
+    noResults: 'Níor aimsíodh tada. Bain triail as focal níos simplí, nó brabhsáil:',
+    otherCategories: 'Catagóirí eile',
+    sections: 'Rannóga',
+    favourite: 'Cuir le ceanáin',
+    copyBlocked: 'Níorbh fhéidir cóipeáil. Chuir do bhrabhsálaí bac air',
+    licensing: 'Ceadúnú',
   },
 } satisfies Record<Locale, Messages>;
 

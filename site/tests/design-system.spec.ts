@@ -1,69 +1,102 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * Design tokens (issue #16) materialize on real elements — not just
- * declared, but visible in computed styles.
+ * The shape of the design: square, edge to edge, and every row full. Checked
+ * by geometry on real pages, because each of these once looked fine in code
+ * and wrong on a phone.
  */
 
-test.describe('design system tokens', () => {
-  test('design tokens resolve on the root', async ({ page }) => {
-    await page.goto('/');
-    const tokens = await page.evaluate(() => {
-      const style = getComputedStyle(document.documentElement);
-      return {
-        radiusCard: style.getPropertyValue('--radius-card').trim(),
-        popMint: style.getPropertyValue('--pop-mint').trim(),
-        touchMin: style.getPropertyValue('--touch-min').trim(),
-        spring: style.getPropertyValue('--spring-bounce').trim(),
-        emojiGridSize: style.getPropertyValue('--emoji-grid-size').trim(),
-      };
-    });
-    expect(parseInt(tokens.radiusCard)).toBeGreaterThanOrEqual(20);
-    expect(tokens.popMint).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(tokens.touchMin).toBe('56px');
-    // Chromium supports linear(); the fallback is cubic-bezier elsewhere.
-    expect(tokens.spring).toContain('linear(');
-    expect(parseInt(tokens.emojiGridSize)).toBeGreaterThanOrEqual(44);
-  });
+const WIDTHS = [320, 342, 360, 384, 412, 430, 768, 1280];
+const ROUTES = [
+  '/',
+  '/ga/',
+  '/categories/',
+  '/ga/categories/',
+  '/smileys-emotion/',
+  '/ga/activities/',
+  '/extras-openmoji/',
+  '/animals-nature/plant-flower/',
+  '/collections/',
+  '/collections/irish-weather/',
+  '/new/',
+  '/new/emoji-15-1/',
+  '/compare/',
+  '/emoji/shamrock/',
+  '/emoji/thumbs-up/',
+  '/ga/emoji/seamrog/',
+];
 
-  test('grid tiles are rounded, borderless and springy', async ({ page }) => {
-    await page.goto('/smileys-emotion/face-smiling/');
-    const card = page.locator('.panel-card').first();
-    const styles = await card.evaluate((el) => {
-      const s = getComputedStyle(el);
-      return {
-        radius: parseFloat(s.borderRadius),
-        borderWidth: parseFloat(s.borderWidth),
-        minHeight: parseFloat(s.minHeight),
-        easing: s.transitionTimingFunction,
-      };
-    });
-    expect(styles.radius).toBeGreaterThanOrEqual(20);
-    // Flat by design: colour fields and the emoji carry the page, not outlines.
-    expect(styles.borderWidth).toBe(0);
-    expect(styles.minHeight).toBeGreaterThanOrEqual(56);
-    expect(styles.easing).toContain('linear(');
+for (const width of WIDTHS) {
+  test(`no gaps, no clipped words, no sideways scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    for (const route of ROUTES) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      const faults = await page.evaluate(() => {
+        const bad: string[] = [];
+        if (document.documentElement.scrollWidth > innerWidth) bad.push('page scrolls sideways');
+        // A grid with a hole in it covers less area than its box.
+        for (const grid of document.querySelectorAll(
+          '.m, .nm, .wall, .pn, .tiles, .cmps, .grp, .trio, .facts, .disc'
+        )) {
+          const box = grid.getBoundingClientRect();
+          if (box.width === 0) continue;
+          let filled = 0;
+          for (const child of grid.children) {
+            const r = child.getBoundingClientRect();
+            filled += r.width * r.height;
+          }
+          const gap = 1 - filled / (box.width * box.height);
+          if (gap > 0.005) bad.push(`${grid.className}: ${(gap * 100).toFixed(1)}% empty`);
+        }
+        for (const text of document.querySelectorAll<HTMLElement>(
+          'main h1, .lt, .wall b, .pn b, .s b, .n span, .blk b, .end'
+        )) {
+          if (text.clientWidth > 1 && text.scrollWidth > text.clientWidth + 1)
+            bad.push(`clipped: ${text.textContent}`);
+        }
+        return bad;
+      });
+      expect(faults, `${route} at ${width}px`).toEqual([]);
+    }
   });
+}
 
-  test('grid emoji render at ≥44px visual size', async ({ page }) => {
-    await page.goto('/smileys-emotion/face-smiling/');
-    const glyph = page.locator('.panel-card .glyph').first();
-    const size = await glyph.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(size).toBeGreaterThanOrEqual(44);
-  });
+test('a phone shows search, all nine categories and popular emoji without scrolling', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 342, height: 740 });
+  await page.goto('/');
+  const bottoms = await page.evaluate(() => ({
+    search: document.querySelector('.header-search')!.getBoundingClientRect().bottom,
+    lastCategory: document.querySelector('.wall a:last-child')!.getBoundingClientRect().bottom,
+    copyable: [...document.querySelectorAll('.m .c')].filter(
+      (el) => el.getBoundingClientRect().height && el.getBoundingClientRect().bottom <= innerHeight
+    ).length,
+  }));
+  expect(bottoms.search).toBeLessThan(130);
+  expect(bottoms.lastCategory).toBeLessThan(450);
+  expect(bottoms.copyable).toBeGreaterThanOrEqual(27);
+});
 
-  test('entrance stagger is set per tile and capped at 12', async ({ page }) => {
-    await page.goto('/smileys-emotion/face-smiling/');
-    const delays = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('.panel-card')].map((el) =>
-        el.style.getPropertyValue('--stagger-index')
-      )
-    );
-    expect(delays.length).toBeGreaterThan(12);
-    expect(delays[0]).toBe('0');
-    expect(delays[5]).toBe('5');
-    expect(delays[delays.length - 1]).toBe('12');
+test('nothing moves when recents appear', async ({ page }) => {
+  await page.setViewportSize({ width: 342, height: 740 });
+  await page.addInitScript(() => localStorage.setItem('recentEmojis', '["2618","1f525"]'));
+  await page.addInitScript(() => {
+    (window as unknown as { shift: number }).shift = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries())
+        (window as unknown as { shift: number }).shift += (
+          entry as unknown as { value: number }
+        ).value;
+    }).observe({ type: 'layout-shift', buffered: true });
   });
+  await page.goto('/');
+  await expect(page.locator('[data-testid="recents-strip"]')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(
+    0.02
+  );
 });
 
 test.describe('phone layout', () => {
@@ -75,7 +108,9 @@ test.describe('phone layout', () => {
       for (const route of ['/', '/ga/', '/emoji/shamrock/']) {
         await page.goto(route);
         const search = await page.locator('.header-search input').boundingBox();
-        expect(search!.width, route).toBeGreaterThan(width * 0.8);
+        // Home gives search the full width; elsewhere it shares the row.
+        const share = /^\/(ga\/)?$/.test(route) ? 0.7 : 0.4;
+        expect(search!.width, route).toBeGreaterThan(width * share);
 
         const overlaps = await page.evaluate(() => {
           const parts = [...document.querySelectorAll('.header-container > *')].map((el) => ({
@@ -100,17 +135,17 @@ test.describe('phone layout', () => {
   }
 });
 
-test.describe('home quick grid', () => {
+test.describe('home popular wall', () => {
   test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
   test('one tap copies, and builder mode collects instead', async ({ page }) => {
     await page.goto('/');
-    const first = page.locator('.quick-grid button').first();
+    const first = page.locator('.board .cq > .m:last-child .c').first();
     await first.click();
     await expect(page.locator('.copy-toast-region')).toContainText('Copied 😂');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('😂');
 
-    await page.getByRole('button', { name: 'Build', exact: true }).click();
+    await page.getByRole('button', { name: 'Builder', exact: true }).click();
     await first.click();
     await expect(page.locator('.builder-item')).toHaveCount(1);
   });

@@ -9,17 +9,15 @@ test.describe('whats-new pages', () => {
     await page.goto('/new/');
     const cards = page.locator('.version-card');
     expect(await cards.count()).toBeGreaterThan(10);
-    await expect(cards.first().locator('h2')).toHaveText('Emoji 15.1');
-    await expect(cards.first().locator('.version-meta')).toContainText('emojis');
-    expect(
-      await cards.first().locator('.emoji-image-wrap, img, .emoji-image-fallback').count()
-    ).toBeGreaterThan(0);
+    await expect(cards.first().locator('b')).toHaveText('Emoji 15.1');
+    await expect(cards.first().locator('small')).toHaveText('2023 · 10');
+    await expect(cards.first().locator('.q > *')).toHaveCount(4);
   });
 
   test('/new/emoji-15-1/ shows the right count and working links', async ({ page }) => {
     await page.goto('/new/emoji-15-1/');
     await expect(page.locator('h1')).toHaveText('New emoji in Emoji 15.1');
-    const links = page.locator('.panel-grid a');
+    const links = page.locator('.nm .n');
     // 10 Emoji-15.1 records in the pinned dataset.
     expect(await links.count()).toBe(10);
     const href = await links.first().getAttribute('href');
@@ -29,7 +27,7 @@ test.describe('whats-new pages', () => {
 
   test('detail page version fact links back to its version page', async ({ page }) => {
     await page.goto('/emoji/grinning-face/');
-    const versionLink = page.locator('.emoji-meta a', { hasText: 'Emoji 1.0' });
+    const versionLink = page.locator('.facts a', { hasText: 'Emoji 1.0' });
     await expect(versionLink).toHaveAttribute('href', '/new/emoji-1-0/');
     await page.goto('/new/emoji-1-0/');
     await expect(page.locator('h1')).toHaveText('New emoji in Emoji 1.0');

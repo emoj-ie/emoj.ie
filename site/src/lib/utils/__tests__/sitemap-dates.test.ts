@@ -2,7 +2,13 @@ import { describe, it, expect } from 'vitest';
 // The sitemap date logic is build tooling, but its honesty contract —
 // an unchanged page never gets a newer lastmod just because the build
 // date moved — is a regression we guard like any other.
-import { normalizeHtml, pageHash, carryDates, urlset, xmlHash } from '../../../../scripts/sitemap-dates.mjs';
+import {
+  normalizeHtml,
+  pageHash,
+  carryDates,
+  urlset,
+  xmlHash,
+} from '../../../../scripts/sitemap-dates.mjs';
 
 // Mirrors the real varying parts of prerendered output: hashed chunk
 // paths, the version-derived global name, and the per-build version stamp.

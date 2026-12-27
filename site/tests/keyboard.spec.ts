@@ -24,7 +24,7 @@ test.describe('journey A: / → type → ↓ → Enter copies', () => {
     await input.pressSequentially('shamrock');
     await expect(page.locator('.search-island .search-result').first()).toBeVisible();
     await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowUp'); // wraps back to the first result
+    await page.keyboard.press('ArrowUp'); // back to the first result
     await page.keyboard.press('Enter');
     expect(await readClipboard(page)).toBe('☘️');
     // Toast visible + aria-live region non-empty
@@ -48,9 +48,9 @@ test.describe('journey B: c on a detail page', () => {
       .toBe('🔥');
 
     // Switch copy-mode to unicode via the mode selector
-    await page.locator('.mode-toggle').click();
-    await page.locator('.mode-option', { hasText: 'Unicode' }).click();
-    await page.keyboard.press('Escape'); // ensure focus is nowhere special
+    await page.locator('.burger').click();
+    await page.locator('.mode-option', { hasText: 'U+' }).click();
+    await page.keyboard.press('Escape'); // closes the menu
     await page.locator('h1').click(); // move focus out of any input
     await page.keyboard.press('c');
     expect(await readClipboard(page)).toBe('U+1F525');
@@ -64,17 +64,15 @@ test.describe('journey C: grid keyboard navigation', () => {
       (window as Window & { __keyboardSpecMarker?: boolean }).__keyboardSpecMarker = true;
     });
     // Tab until the grid has focus (first tile is the only tile in tab order)
-    for (let i = 0; i < 15; i += 1) {
+    for (let i = 0; i < 45; i += 1) {
       await page.keyboard.press('Tab');
-      const isTile = await page.evaluate(() =>
-        document.activeElement?.classList.contains('panel-card')
-      );
+      const isTile = await page.evaluate(() => document.activeElement?.matches('.c'));
       if (isTile) break;
     }
-    const first = await page.evaluate(() => document.activeElement?.getAttribute('title'));
+    const first = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
     expect(first).toBe('grinning face');
     await page.keyboard.press('ArrowRight');
-    const second = await page.evaluate(() => document.activeElement?.getAttribute('title'));
+    const second = await page.evaluate(() => document.activeElement?.getAttribute('aria-label'));
     expect(second).toBe('grinning face with big eyes');
     await page.keyboard.press('ArrowLeft');
 
@@ -94,26 +92,26 @@ test.describe('journey C: grid keyboard navigation', () => {
 });
 
 test.describe('search keyboard highlight', () => {
-  test('ArrowDown then Enter copies the SECOND result, not the first', async ({ page }) => {
+  test('ArrowRight then Enter copies the SECOND result, not the first', async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('/');
     await page.locator('.search-island input[type="search"]').pressSequentially('book');
     const options = page.locator('.search-island .search-result');
     await expect(options.nth(1)).toBeVisible();
     const second = (await options.nth(1).locator('.search-result-emoji').textContent())?.trim();
-    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Enter');
     expect(await readClipboard(page)).toBe(second);
   });
 
-  test('ArrowDown then Shift+Enter opens the SECOND result', async ({ page }) => {
+  test('ArrowRight then Shift+Enter opens the SECOND result', async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('/');
     await page.locator('.search-island input[type="search"]').pressSequentially('book');
     const options = page.locator('.search-island .search-result');
     await expect(options.nth(1)).toBeVisible();
     const href = await options.nth(1).getAttribute('href');
-    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Shift+Enter');
     await page.waitForURL(`**${href}`);
   });
@@ -185,8 +183,8 @@ test.describe('detail page tab order (issue #19)', () => {
   test('tab reaches every control in visual order', async ({ page }) => {
     await page.goto('/emoji/grinning-face/');
     const order: string[] = [];
-    // Collect the first 15 tab stops' accessible roles/names.
-    for (let i = 0; i < 15; i += 1) {
+    // Collect the first 22 tab stops' accessible roles/names.
+    for (let i = 0; i < 22; i += 1) {
       await page.keyboard.press('Tab');
       const info = await page.evaluate(() => {
         const el = document.activeElement as HTMLElement | null;
@@ -200,10 +198,10 @@ test.describe('detail page tab order (issue #19)', () => {
       if (info) order.push(`${info.tag}:${info.label}`);
     }
     // Header controls come before page content; the copy button appears
-    // before the favorite button, which precedes the copy-format rows.
+    // before the favourite button, which precedes the page content.
     const joined = order.join(' > ');
     const copyIdx = order.findIndex((o) => o.toLowerCase().includes('copy: grinning face'));
-    const favIdx = order.findIndex((o) => o.includes('Favorite'));
+    const favIdx = order.findIndex((o) => o.includes('Favourite'));
     expect(copyIdx, joined).toBeGreaterThan(-1);
     expect(favIdx, joined).toBeGreaterThan(copyIdx);
     // Focus is always visible on the focused element (spot check one).

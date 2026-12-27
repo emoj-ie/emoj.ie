@@ -1,51 +1,35 @@
 <script lang="ts">
   /**
-   * Site footer with copyright and the CC BY-SA 4.0 attribution that the
-   * OpenMoji license requires on every page.
+   * Links to everything, plus the attribution OpenMoji's licence requires on
+   * every page.
    */
+  import { page } from '$app/state';
+  import { t, localeFromParam } from '#lib/i18n/messages';
+
   const year = new Date().getFullYear();
+  const locale = $derived(localeFromParam(page.params.lang));
+  const prefix = $derived(locale === 'ga' ? '/ga' : '');
 </script>
 
 <footer>
-  <div class="footer-links">
-    <span class="footer-attribution">
-      Emoji artwork:
-      <a class="hit-target" href="https://openmoji.org" target="_blank" rel="noopener noreferrer"
-        >OpenMoji</a
-      >
-      (<a
-        class="hit-target"
-        href="https://creativecommons.org/licenses/by-sa/4.0/"
-        target="_blank"
-        rel="noopener noreferrer">CC BY-SA 4.0</a
-      >)
-    </span>
-    <a class="hit-target" href="/about/licensing/">Licensing &amp; attribution</a>
-  </div>
-  <p>&copy; {year} emoj.ie</p>
+  <nav aria-label={locale === 'ga' ? 'Buntásc' : 'Footer'}>
+    <a href="{prefix}/categories/">{t(locale, 'categories')}</a>
+    <a href="{prefix}/new/">{t(locale, 'whatsNew')}</a>
+    <a href="{prefix}/favourites/">{t(locale, 'favourites')}</a>
+    {#if locale === 'en'}
+      <a href="/collections/">{t(locale, 'collectionsTitle')}</a>
+      <a href="/compare/">{t(locale, 'compare')}</a>
+      <a href="/about/licensing/">Licensing</a>
+    {/if}
+  </nav>
+  <p>
+    {locale === 'ga' ? 'Saothar ealaíne emoji:' : 'Emoji artwork:'}
+    <a href="https://openmoji.org" target="_blank" rel="noopener noreferrer">OpenMoji</a>,
+    <a
+      href="https://creativecommons.org/licenses/by-sa/4.0/"
+      target="_blank"
+      rel="noopener noreferrer">CC BY-SA 4.0</a
+    >
+  </p>
+  <p>© {year} emoj.ie</p>
 </footer>
-
-<style>
-  footer {
-    padding: 1.75rem var(--gutter) 2.25rem;
-    background: var(--bg-soft);
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    display: grid;
-    gap: 0.4rem;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 1.5rem;
-  }
-
-  a {
-    color: var(--text-body);
-    white-space: nowrap;
-  }
-</style>

@@ -11,7 +11,7 @@ describe('describeEmoji', () => {
       tags: ['happy', 'smile'],
     });
     expect(text).toContain('The grinning face emoji');
-    expect(text).toContain('face smiling family');
+    expect(text).toContain('one of the happy faces group');
     // "grinning face" (the annotation itself) must not be listed as a usage.
     expect(text).not.toMatch(/used for .*grinning face/);
   });
@@ -62,7 +62,7 @@ describe('describeEmoji', () => {
       tags: [],
     });
     expect(text).toContain('The cook emoji');
-    expect(text).toContain('person role family');
+    expect(text).toContain('one of the jobs group');
     expect(text).toContain('chef');
   });
 

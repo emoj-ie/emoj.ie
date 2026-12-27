@@ -12,16 +12,15 @@ import { applySkinTone } from './skin-tone-apply';
 import { getCopyMode } from '../state/copy-mode.svelte';
 import { getSkinTone } from '../state/skin-tone.svelte';
 import { addRecent } from '../state/recents.svelte';
-import { showToast } from '../state/toast.svelte';
+import { showCopied, showMessage, type CopiedEmoji } from '../state/bar.svelte';
+import { t } from '../i18n/messages';
 import { track, currentLocale, type CopySource } from '../analytics';
 
-export const COPY_BLOCKED_MESSAGE = "Couldn't copy — your browser blocked clipboard access";
+export const copyBlockedMessage = () => t(currentLocale(), 'copyBlocked');
 
-export interface CopyableEmoji {
-  emoji: string;
-  hexLower: string;
-  annotation: string;
-}
+/** Enough to copy; the rest makes the bar more useful when it is known. */
+export type CopyableEmoji = Pick<CopiedEmoji, 'emoji' | 'hexLower' | 'annotation'> &
+  Partial<CopiedEmoji>;
 
 /**
  * Synchronous-start clipboard write with execCommand fallback. Resolves
@@ -62,7 +61,7 @@ function execCommandFallback(value: string): boolean {
 
 /**
  * Copy an emoji in the active copy-mode with the active skin tone applied
- * (tone only affects the plain-emoji mode), update recents, show the toast.
+ * (tone only affects the plain-emoji mode), update recents, show the bar.
  * Everything up to the clipboard call is synchronous.
  */
 export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Promise<boolean> {
@@ -77,9 +76,12 @@ export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Pr
     if (ok) {
       track('copy', { format: mode, source, locale: currentLocale() });
       addRecent(entry.hexLower);
-      showToast(`Copied ${toned}!`);
+      showCopied(`${t(currentLocale(), 'copied')} ${value}`, value, {
+        name: entry.annotation,
+        ...entry,
+      });
     } else {
-      showToast(COPY_BLOCKED_MESSAGE);
+      showMessage(copyBlockedMessage());
     }
     return ok;
   });

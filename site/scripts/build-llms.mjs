@@ -103,6 +103,7 @@ annotations where they exist. Details: ${SITE_URL}/about/licensing/
   with its own Irish slug (shamrock → ${SITE_URL}/ga/emoji/seamrog/); find
   them via the GA sitemap ${SITE_URL}/sitemap-ga.xml or each EN page's
   hreflang alternate — do not construct /ga/ URLs from EN slugs
+- Every category and group on one page: ${SITE_URL}/categories/
 - New emoji by Unicode release: ${SITE_URL}/new/
 - Curated collections: ${SITE_URL}/collections/
 

@@ -9,9 +9,9 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
 test.describe('prefers-reduced-motion', () => {
   test('decorative animations are effectively disabled', async ({ page }) => {
-    await page.goto('/smileys-emotion/face-smiling/');
+    await page.goto('/');
     const durations = await page.evaluate(() => {
-      const card = document.querySelector('.panel-card')!;
+      const card = document.querySelector('.stage button, .wall .e')!;
       const s = getComputedStyle(card);
       return { animation: s.animationDuration, transition: s.transitionDuration };
     });
@@ -34,7 +34,7 @@ test.describe('prefers-reduced-motion', () => {
     await expect(page.locator('.copy-btn').first()).toBeVisible();
     // Copy feedback still appears (instant, non-animated).
     await page.locator('.copy-btn').first().click();
-    await expect(page.locator('.copy-btn').first()).toContainText('Copied!');
+    await expect(page.locator('.copy-btn').first()).toContainText('Copied');
   });
 
   test('focus rings survive reduced motion', async ({ page }) => {

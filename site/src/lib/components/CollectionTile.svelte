@@ -1,0 +1,9 @@
+<script lang="ts">
+  let { slug, title, glyphs }: { slug: string; title: string; glyphs: string[] } = $props();
+</script>
+
+<a class="blk col collection-card" href="/collections/{slug}/"
+  ><b>{title}</b><span class="q e" aria-hidden="true"
+    >{#each glyphs as g (g)}<span>{g}</span>{/each}</span
+  ></a
+>

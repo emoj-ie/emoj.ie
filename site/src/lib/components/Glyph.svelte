@@ -1,34 +1,11 @@
 <script lang="ts">
-  /**
-   * One decorative emoji: the visitor's own glyph when their device can be
-   * trusted to have it (see rendersNatively), OpenMoji artwork otherwise.
-   */
+  /** One decorative emoji, as text or as OpenMoji's drawing (see Tile). */
   import EmojiImage from './EmojiImage.svelte';
+  import type { Tile } from '#lib/data/tiles';
 
-  let {
-    item,
-    size = 48,
-  }: {
-    item: {
-      emoji: string;
-      native: boolean;
-      assetHex: string;
-      annotation: string;
-      useLocalAsset: boolean;
-    };
-    size?: number;
-  } = $props();
+  let { tile }: { tile: Tile } = $props();
 </script>
 
-{#if item.native}
-  <span class="glyph" style="font-size: {size}px" aria-hidden="true">{item.emoji}</span>
-{:else}
-  <EmojiImage
-    hex={item.assetHex}
-    annotation={item.annotation}
-    size={Math.round(size * 1.2)}
-    useLocal={item.useLocalAsset !== false}
-    emoji={item.emoji}
-    decorative
-  />
-{/if}
+{#if tile[4]}<EmojiImage hex={tile[1]} emoji={tile[0]} />{:else}<span class="e" aria-hidden="true"
+    >{tile[0]}</span
+  >{/if}

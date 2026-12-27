@@ -1,6 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import CompareTile from '#lib/components/CompareTile.svelte';
+  import Poster from '#lib/components/Poster.svelte';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
@@ -15,53 +16,13 @@
 
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} />
 
-<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Compare' }]} />
-
-<main id="main-content" class="page-main">
-  <header class="page-header">
-    <h1>Which emoji do I use?</h1>
-    <p class="page-intro">{description}</p>
-  </header>
-  <ul class="compare-list">
-    {#each data.comparisons as c (c.slug)}
-      <li>
-        <a href="/compare/{c.slug}/"
-          ><span class="glyph" aria-hidden="true">{c.aEmoji} {c.bEmoji}</span>{c.title}</a
-        >
-      </li>
-    {/each}
-  </ul>
+<main id="main-content" class="w-activities">
+  <Poster
+    title="Which one do I use?"
+    sub={description}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Compare' }]}
+  />
+  <div class="cmps">
+    {#each data.comparisons as c (c.slug)}<CompareTile {...c} />{/each}
+  </div>
 </main>
-
-<style>
-  .compare-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-    gap: 0.6rem;
-  }
-
-  .compare-list a {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 76px;
-    padding: 0.5rem 1.2rem;
-    border-radius: var(--radius-card);
-    background: var(--bg-soft);
-    font-weight: 600;
-    line-height: 1.25;
-    text-decoration: none;
-  }
-
-  .compare-list a:hover {
-    background: var(--bg-press);
-  }
-
-  .compare-list .glyph {
-    flex: none;
-    font-size: 2rem;
-  }
-</style>

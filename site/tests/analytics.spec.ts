@@ -68,7 +68,7 @@ test('search event re-arms after blur, copy from grid is source=grid', async ({ 
 
   await page.keyboard.press('Escape');
   // Grid copy is keyboard-first: focus the first tile, Enter copies.
-  await page.locator('.panel-grid a.panel-card').first().focus();
+  await page.locator('.nm .c').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.copy-toast-region')).toContainText('Copied');
 
@@ -81,9 +81,9 @@ test('search event re-arms after blur, copy from grid is source=grid', async ({ 
 
 test('GA pages report locale=ga', async ({ page }) => {
   await page.goto('/ga/smileys-emotion/face-smiling/');
-  await page.locator('.panel-grid a.panel-card').first().focus();
+  await page.locator('.nm .c').first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.copy-toast-region')).toContainText('Copied');
+  await expect(page.locator('.copy-toast-region')).toContainText('Cóipeáladh');
   const events = await page.evaluate(() => window.__events);
   const copy = events.filter((e) => e.name === 'copy');
   expect(copy).toHaveLength(1);

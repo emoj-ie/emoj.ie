@@ -11,20 +11,17 @@ test.describe('emoji detail page content', () => {
   test('grinning-face shows every section with real data', async ({ page }) => {
     await page.goto('/emoji/grinning-face/');
 
-    // Copy formats
-    await expect(page.locator('#copy-formats-heading')).toBeVisible();
-    const codepointRow = page.locator('.copy-row', { hasText: 'Codepoints' });
-    await expect(codepointRow.locator('.copy-row-value')).toHaveText('U+1F600');
-    const htmlRow = page.locator('.copy-row', { hasText: 'HTML entities' });
-    await expect(htmlRow.locator('.copy-row-value')).toHaveText('&#x1F600;');
-    const githubRow = page.locator('.copy-row', { hasText: 'GitHub shortcode' });
-    await expect(githubRow.locator('.copy-row-value')).toHaveText(':grinning:');
+    // Codes, each a tile that copies
+    const code = (label: string) => page.locator('.cd', { hasText: label }).locator('code');
+    await expect(code('Unicode')).toHaveText('U+1F600');
+    await expect(code('HTML')).toHaveText('&#x1F600;');
+    await expect(code('GitHub')).toHaveText(':grinning:');
 
     // Facts: real versions, not placeholders
-    await expect(page.locator('.emoji-meta')).toContainText('Added in Emoji 1.0 / Unicode 6.1');
+    await expect(page.locator('.facts')).toContainText(/Added in Unicode 6\.1\s*Emoji 1\.0/);
 
     // Also-known-as keyword tags
-    await expect(page.locator('.keyword-tags li').first()).toBeVisible();
+    await expect(page.locator('.keywords')).toBeVisible();
 
     // Meaning
     await expect(page.locator('.meaning-text').first()).toContainText('grinning face emoji');
@@ -33,17 +30,18 @@ test.describe('emoji detail page content', () => {
     await expect(page.locator('.platform-note')).toContainText('OpenMoji');
 
     // Related mini-grid, linked
-    const relatedLinks = page.locator('.related-grid a');
-    expect(await relatedLinks.count()).toBeGreaterThan(0);
-    await expect(relatedLinks.first()).toHaveAttribute('href', /^\/emoji\/.+\/$/);
+    const related = page.getByRole('region', { name: 'Related emoji' });
+    expect(await related.locator('.c').count()).toBeGreaterThan(6);
+    await expect(related.locator('.l a')).toHaveAttribute('href', '/smileys-emotion/face-smiling/');
   });
 
   test('ZWJ page (cook) lists all three codepoints and family links', async ({ page }) => {
     await page.goto('/emoji/cook/');
-    const codepointRow = page.locator('.copy-row', { hasText: 'Codepoints' });
-    await expect(codepointRow.locator('.copy-row-value')).toHaveText('U+1F9D1 U+200D U+1F373');
+    await expect(page.locator('.cd', { hasText: 'Unicode' }).locator('code')).toHaveText(
+      'U+1F9D1 U+200D U+1F373'
+    );
     // Family: the gendered cooks appear as variants/links on the page
-    await expect(page.locator('.variant-section, .related-grid').first()).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Skin tones' })).toBeVisible();
   });
 
   test('flag page meaning reads naturally', async ({ page }) => {

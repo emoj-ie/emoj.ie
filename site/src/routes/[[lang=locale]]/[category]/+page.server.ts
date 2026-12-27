@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
-import { rendersNatively } from '#lib/data/popular';
+import { CATEGORIES, CATEGORY_GLYPHS } from '#lib/data/popular';
+import { isPictureOnly, orderedSubgroups, subgroupEmoji, toTile } from '#lib/data/make-tiles';
 import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
 import { localeFromParam } from '#lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -25,38 +26,30 @@ export const load: PageServerLoad = async ({ params }) => {
     error(404, 'Category not found');
   }
 
-  // Slice data at build time: only preview emojis per subgroup reach the page.
-  const subgroups = category.subgroups.map((sg) => {
-    const nonVariant = sg.emojis.filter((e) => !e.isVariant);
+  const subgroups = orderedSubgroups(category).map((sg) => {
+    const emoji = subgroupEmoji(sg, locale);
     return {
       key: sg.key,
       name: subgroupName(locale, sg.key),
       route: `${prefix}/${category.key}/${sg.key}/`,
-      preview: nonVariant.slice(0, 4).map((e) => ({
-        annotation: e.annotation,
-        emoji: e.emoji,
-        assetHex: e.assetHex,
-        useLocalAsset: e.useLocalAsset,
-        native: rendersNatively(e),
-      })),
-      totalCount: nonVariant.length,
+      items: emoji.map((e) => toTile(e, locale)),
     };
   });
+  const totalCount = subgroups.reduce((sum, sg) => sum + sg.items.length, 0);
 
-  const totalCount = subgroups.reduce((sum, sg) => sum + sg.totalCount, 0);
-
-  // Sibling categories for the footer nav (issue #23 internal linking).
-  const siblings = model.categories
-    .filter((c) => c.key !== category.key && !c.noindex)
-    .map((c) => ({
-      name: categoryName(locale, c.key),
-      route: locale === 'ga' ? `/ga/${c.key}/` : c.route,
-    }));
+  const counts = Object.fromEntries(
+    CATEGORIES.map((key) => [
+      key,
+      model.emojiEntries.filter((e) => !e.isVariant && e.group === key).length,
+    ])
+  );
 
   return {
     locale,
     totalCount,
-    siblings,
+    counts,
+    glyph: CATEGORY_GLYPHS[category.key] ?? '',
+    pictures: isPictureOnly(category.key),
     altPath: locale === 'ga' ? category.route : `/ga/${category.key}/`,
     alternates: { en: category.route, ga: `/ga/${category.key}/` },
     category: {

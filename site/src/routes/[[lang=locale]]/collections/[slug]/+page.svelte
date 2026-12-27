@@ -3,14 +3,15 @@
   import { track } from '#lib/analytics';
 
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiGrid from '#lib/components/EmojiGrid.svelte';
+  import Names from '#lib/components/Names.svelte';
+  import Poster from '#lib/components/Poster.svelte';
+  import Rail from '#lib/components/Rail.svelte';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  // Keep the emoji out of the <title> (plain-text SERP noise) but in the h1.
+  // Keep the emoji out of the <title> (plain-text SERP noise).
   const plainTitle = $derived(data.title.replace(/\p{Extended_Pictographic}+/gu, '').trim());
   const title = $derived(`${plainTitle} — emoji collection`);
   const canonicalUrl = $derived(`${SITE_URL}/collections/${data.slug}/`);
@@ -23,20 +24,27 @@
 
 <SeoHead {title} description={data.blurb} {canonicalUrl} {jsonLd} />
 
-<Breadcrumbs
-  items={[
-    { label: 'Home', href: '/' },
-    { label: 'Collections', href: '/collections/' },
-    { label: plainTitle },
-  ]}
-/>
-
-<main id="main-content" class="page-main">
-  <header class="page-header">
-    <h1>{data.title}</h1>
-    <p class="page-intro">{data.blurb}</p>
-    <p class="page-subline">{data.gridEmojis.length} emoji · Enter copies, Shift+Enter opens</p>
-  </header>
-
-  <EmojiGrid emojis={data.gridEmojis} />
+<main id="main-content" class="split w-smileys-emotion">
+  <div class="side">
+    <div class="in">
+      <Poster
+        title={plainTitle}
+        sub={data.blurb}
+        glyph={data.items[0][0]}
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Collections', href: '/collections/' },
+          { label: plainTitle },
+        ]}
+      />
+      <Rail items={data.siblings} current="/collections/{data.slug}/" />
+    </div>
+  </div>
+  <div class="cq">
+    <Names
+      items={data.items}
+      world="smileys-emotion"
+      end={{ name: 'All collections', href: '/collections/' }}
+    />
+  </div>
 </main>

@@ -3,7 +3,7 @@
  * builder session is ephemeral by design (fresh tabs start clean).
  */
 
-import { showToast } from './toast.svelte';
+import { closeBar, showMessage } from './bar.svelte';
 
 const browser = typeof window !== 'undefined';
 
@@ -37,8 +37,6 @@ const initial = readPersisted();
 const state = $state({
   active: initial.active,
   items: initial.items as string[],
-  /** True while the header search has focus (tray hides on small screens). */
-  searchFocused: false,
 });
 
 function persist(): void {
@@ -63,6 +61,14 @@ export function isBuilderActive(): boolean {
 
 export function toggleBuilder(): void {
   state.active = !state.active;
+  // The tray and the bar share the bottom of the screen.
+  closeBar();
+  persist();
+}
+
+export function openBuilder(): void {
+  state.active = true;
+  closeBar();
   persist();
 }
 
@@ -74,7 +80,7 @@ export function closeBuilder(): void {
 /** Append an emoji; enforces the soft cap with a friendly toast. */
 export function addToBuilder(emoji: string): boolean {
   if (state.items.length >= BUILDER_MAX) {
-    showToast("That's a lot of emoji 😅 — 50 max");
+    showMessage("That's a lot of emoji 😅 — 50 max");
     return false;
   }
   state.items.push(emoji);
@@ -102,8 +108,4 @@ export function moveInBuilder(index: number, delta: -1 | 1): number {
 export function clearBuilder(): void {
   state.items = [];
   persist();
-}
-
-export function setSearchFocused(focused: boolean): void {
-  state.searchFocused = focused;
 }
