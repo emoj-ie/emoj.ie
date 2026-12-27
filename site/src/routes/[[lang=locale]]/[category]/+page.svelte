@@ -1,25 +1,15 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import Glyph from '#lib/components/Glyph.svelte';
   import { organizationSchema, categoryPageSchema } from '#lib/utils/seo';
-  import { humanize } from '#lib/utils/copy-formats';
   import { t } from '#lib/i18n/messages';
-  import { categoryNameGa, subgroupNameGa } from '#lib/i18n/taxonomy-ga';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
   const loc = $derived(data.locale);
-  const categoryTitle = $derived(
-    loc === 'ga'
-      ? (categoryNameGa(data.category.key) ?? humanize(data.category.key))
-      : humanize(data.category.key)
-  );
-  const subgroupName = (key: string) =>
-    loc === 'ga' ? (subgroupNameGa(key) ?? humanize(key)) : humanize(key);
-  const catNameOf = (key: string) =>
-    loc === 'ga' ? (categoryNameGa(key) ?? humanize(key)) : humanize(key);
+  const categoryTitle = $derived(data.category.name);
   const title = $derived(
     loc === 'ga'
       ? `${categoryTitle} — ${data.totalCount} emoji le cóipeáil | emoj.ie`
@@ -48,76 +38,74 @@
 <Breadcrumbs items={breadcrumbItems} />
 
 <main id="main-content" class="page-main">
-  <section class="panel-shell home-emoji-shell">
-    <h1 class="visually-hidden">{categoryTitle}</h1>
-    <div class="panel-grid panel-grid-balanced">
-      {#each data.subgroups as sg (sg.key)}
-        <a class="panel-card panel-card-link" href={sg.route} aria-label={subgroupName(sg.key)}>
-          <span class="panel-card-title">
-            {sg.previewEmoji ? sg.previewEmoji.emoji : ''}
-            {subgroupName(sg.key)}
-          </span>
-          <span class="panel-card-hero" aria-hidden="true">
-            {#if sg.previewEmoji}
-              <EmojiImage
-                hex={sg.previewEmoji.assetHex}
-                annotation={sg.previewEmoji.annotation}
-                size={56}
-                useLocal={sg.previewEmoji.useLocalAsset}
-                emoji={sg.previewEmoji.emoji}
-                loading="eager"
-              />
-            {/if}
-          </span>
-        </a>
-      {/each}
-    </div>
-  </section>
+  <h1>{categoryTitle}</h1>
+  <div class="subgroups">
+    {#each data.subgroups as sg (sg.key)}
+      <a class="panel-card subgroup-card" href={sg.route}>
+        <span class="subgroup-preview" aria-hidden="true">
+          {#each sg.preview as item (item.assetHex)}<Glyph {item} size={30} />{/each}
+        </span>
+        <span class="subgroup-name">{sg.name}</span>
+        <span class="subgroup-count">{sg.totalCount} emoji</span>
+      </a>
+    {/each}
+  </div>
   <nav class="sibling-nav" aria-label={loc === 'ga' ? 'Catagóirí eile' : 'More categories'}>
     <h2>{loc === 'ga' ? 'Catagóirí eile' : 'More categories'}</h2>
-    <ul>
-      {#each data.siblings as sib (sib.key)}
-        <li><a href={sib.route}>{catNameOf(sib.key)}</a></li>
+    <ul class="chips">
+      {#each data.siblings as sib (sib.route)}
+        <li><a href={sib.route}>{sib.name}</a></li>
       {/each}
     </ul>
   </nav>
 </main>
 
 <style>
-  .sibling-nav {
-    margin-top: 2rem;
+  .subgroups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
   }
 
-  .sibling-nav h2 {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin: 0 0 0.5rem;
+  @media (min-width: 720px) {
+    .subgroups {
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+    }
   }
 
-  .sibling-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .subgroup-card {
+    padding: 1.1rem 1rem 1rem;
+    justify-items: start;
+    align-content: start;
+    text-align: start;
+    background: var(--bg-soft);
+  }
+
+  .subgroup-preview {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .sibling-nav a {
-    display: inline-flex;
+    gap: 0.5rem 0.2rem;
+    height: 40px;
     align-items: center;
-    min-height: var(--touch-min, 56px);
-    padding: 0.45rem 1rem;
-    border: 2px solid var(--border-soft);
-    border-radius: 16px;
-    color: var(--text-body);
-    text-decoration: none;
-    background: var(--bg-elevated);
+    overflow: hidden;
   }
 
-  .sibling-nav a:hover,
-  .sibling-nav a:focus-visible {
-    border-color: var(--pop-mint, #3ec6a8);
+  .subgroup-name {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-strong);
+  }
+
+  .subgroup-count {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .sibling-nav {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
   }
 </style>

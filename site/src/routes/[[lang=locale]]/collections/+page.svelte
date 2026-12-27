@@ -32,7 +32,7 @@
         <span class="collection-preview" aria-hidden="true">
           {#each c.preview as p (p.annotation)}<span>{p.emoji}</span>{/each}
         </span>
-        <h2>{c.title}</h2>
+        <h2>{c.title.replace(/\p{Extended_Pictographic}\uFE0F?/gu, '').trim()}</h2>
         <p class="collection-blurb">{c.blurb}</p>
         <span class="collection-count">{c.count} emoji</span>
       </a>
@@ -43,54 +43,35 @@
 <style>
   .collection-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
   }
 
   .collection-card {
     display: grid;
-    gap: 0.45rem;
     align-content: start;
-    padding: 1.1rem 1.2rem;
-    border: var(--border-chunky, 3px) solid var(--border-soft);
-    border-radius: var(--radius-card, 20px);
-    background: var(--bg-elevated);
-    color: inherit;
+    gap: 0.4rem;
+    padding: 1.4rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-soft);
+    color: var(--text-body);
     text-decoration: none;
-    box-shadow: var(--shadow-xs);
-    transition:
-      transform 240ms var(--spring-bounce),
-      box-shadow 170ms ease,
-      border-color 170ms ease;
+    transition: transform 240ms var(--spring-bounce);
   }
 
   .collection-card:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: var(--shadow-sm);
-    border-color: var(--pop-mint, #3ec6a8);
+    transform: translateY(-3px);
   }
 
   .collection-preview {
-    font-size: 1.8rem;
-    letter-spacing: 0.2rem;
-    line-height: 1;
-  }
-
-  .collection-card h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--text-strong);
-  }
-
-  .collection-blurb {
-    margin: 0;
-    color: var(--text-body);
-    font-size: 0.92rem;
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.4rem;
+    font: 2.5rem/1.15 var(--font-emoji);
   }
 
   .collection-count {
     color: var(--text-muted);
-    font-size: 0.82rem;
+    font-size: 0.9rem;
   }
 </style>

@@ -26,7 +26,26 @@
 </footer>
 
 <style>
-  .footer-attribution a {
+  footer {
+    padding: 1.75rem var(--gutter) 2.25rem;
+    background: var(--bg-soft);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    display: grid;
+    gap: 0.4rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.5rem;
+  }
+
+  a {
+    color: var(--text-body);
     white-space: nowrap;
   }
 </style>

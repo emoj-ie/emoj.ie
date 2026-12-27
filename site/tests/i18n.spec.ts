@@ -91,7 +91,7 @@ test('GA category and subgroup pages render Irish taxonomy', async ({ page }) =>
   expect(await page.locator('html').getAttribute('lang')).toBe('ga');
   await expect(page).toHaveTitle(/Straoiseoga agus Mothúcháin/);
   await page.goto('/ga/smileys-emotion/face-smiling/');
-  await expect(page.locator('h1')).toContainText('aghaidheanna ag gáire');
+  await expect(page.locator('h1')).toContainText('Aghaidheanna ag gáire');
 });
 
 test('GA search: "grá" returns love emoji linking to /ga/ detail pages', async ({ page }) => {

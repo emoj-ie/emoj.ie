@@ -51,20 +51,25 @@
 {/if}
 
 <style>
+  .breadcrumbs {
+    padding-top: 1.1rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
   ol {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem;
+    gap: 0.1rem 0.45rem;
   }
 
   li:not(:last-child)::after {
-    content: '\203A';
-    margin-left: 0.25rem;
-    color: var(--text-muted, #999);
+    content: '/' / '';
+    margin-left: 0.45rem;
+    opacity: 0.6;
   }
 
   a {
@@ -74,11 +79,18 @@
 
   a:hover {
     text-decoration: underline;
-    text-underline-offset: 2px;
+  }
+
+  li > * {
+    display: inline-block;
+  }
+
+  li > *::first-letter {
+    text-transform: uppercase;
   }
 
   [aria-current='page'] {
+    color: var(--text-strong);
     font-weight: 600;
-    color: var(--text-strong, #333);
   }
 </style>

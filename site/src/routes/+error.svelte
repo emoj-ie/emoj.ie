@@ -39,7 +39,7 @@
 </svelte:head>
 
 <main id="main-content" class="page-main">
-  <section class="panel-shell">
+  <section>
     <div class="not-found-content">
       <span class="not-found-emoji" aria-hidden="true">{is404 ? '\u{1F407}' : '\u{1F615}'}</span>
       <h1>{is404 ? 'That page hopped away' : 'Something went wrong'}</h1>
@@ -68,53 +68,26 @@
 
 <style>
   .not-found-content {
-    text-align: center;
     display: grid;
-    gap: 0.75rem;
+    gap: 1rem;
     justify-items: center;
     padding: 2rem 0;
+    text-align: center;
   }
 
   .not-found-emoji {
-    font-size: 4rem;
-    line-height: 1;
-  }
-
-  h1 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    letter-spacing: -0.02em;
-    color: var(--text-strong);
+    font: 7rem/1.15 var(--font-emoji);
   }
 
   p {
-    color: var(--text-body);
-    max-width: 48ch;
+    max-width: 44ch;
+    font-size: 1.1rem;
   }
 
   .rescue-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.65rem 1.1rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.6rem;
-    background: var(--bg-surface, #fff);
+    padding: 1rem 1.4rem;
+    border-radius: 18px;
+    background: var(--bg-soft);
     text-decoration: none;
-    color: var(--text-strong);
-  }
-
-  .rescue-link:hover {
-    background: var(--bg-hover, #f5f5f5);
-  }
-
-  .rescue-emoji {
-    font-size: 1.3rem;
-  }
-
-  .home-link {
-    font-size: 0.9rem;
-    color: var(--text-muted, #888);
   }
 </style>

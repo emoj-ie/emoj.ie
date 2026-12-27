@@ -3,24 +3,15 @@
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
   import EmojiGrid from '#lib/components/EmojiGrid.svelte';
   import { organizationSchema } from '#lib/utils/seo';
-  import { humanize } from '#lib/utils/copy-formats';
   import { t } from '#lib/i18n/messages';
-  import { categoryNameGa, subgroupNameGa } from '#lib/i18n/taxonomy-ga';
+  import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
   const loc = $derived(data.locale);
-  const categoryTitle = $derived(
-    loc === 'ga'
-      ? (categoryNameGa(data.parentCategory.key) ?? humanize(data.parentCategory.key))
-      : humanize(data.parentCategory.key)
-  );
-  const subgroupTitle = $derived(
-    loc === 'ga'
-      ? (subgroupNameGa(data.subgroup.key) ?? humanize(data.subgroup.key))
-      : humanize(data.subgroup.key)
-  );
+  const categoryTitle = $derived(categoryName(loc, data.parentCategory.key));
+  const subgroupTitle = $derived(subgroupName(loc, data.subgroup.key));
   const title = $derived(
     loc === 'ga'
       ? `${subgroupTitle} — ${data.gridEmojis.length} emoji le cóipeáil | emoj.ie`
@@ -49,8 +40,9 @@
 <Breadcrumbs items={breadcrumbItems} />
 
 <main id="main-content" class="page-main">
-  <section class="subgroup">
-    <h1 class="visually-hidden">{subgroupTitle} Emojis</h1>
-    <EmojiGrid emojis={data.gridEmojis} />
-  </section>
+  <header class="page-header">
+    <h1>{subgroupTitle}</h1>
+    <p class="page-subline">{data.gridEmojis.length} emoji</p>
+  </header>
+  <EmojiGrid emojis={data.gridEmojis} />
 </main>

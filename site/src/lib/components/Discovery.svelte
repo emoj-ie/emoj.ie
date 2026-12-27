@@ -154,33 +154,36 @@
 <style>
   .discovery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    gap: 1rem;
-    margin: 0 0 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
   }
 
   .discovery-box {
-    min-height: 13rem;
-    padding: 1rem 1.2rem;
-    border: var(--border-chunky, 3px) solid var(--border-soft);
-    border-radius: var(--radius-card, 20px);
-    background: var(--bg-elevated);
-    box-shadow: var(--shadow-xs);
+    padding: 1.4rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-soft);
+  }
+
+  .eotd-box {
+    /* Reserves the hydrated card's height: no layout shift (issue #20). */
+    min-height: 16.5rem;
+    background: var(--sun);
+    --text-strong: var(--ink);
+    --text-body: var(--ink);
+    --text-muted: var(--ink);
+    --btn: var(--ink);
+    --btn-ink: #fff;
   }
 
   .discovery-box h2 {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    margin-bottom: 0.75rem;
   }
 
   .discovery-card {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.75rem;
     justify-items: start;
+    color: var(--text-body);
   }
 
   .surprise-card {
@@ -188,38 +191,26 @@
   }
 
   .discovery-emoji {
-    font-size: 3.2rem;
-    line-height: 1;
-    text-decoration: none;
-    min-width: var(--touch-min, 56px);
-    min-height: var(--touch-min, 56px);
     display: inline-grid;
     place-items: center;
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    font: 4rem/1.1 var(--font-emoji);
+    text-decoration: none;
   }
 
   .discovery-line {
-    margin: 0;
-    color: var(--text-body);
-  }
-
-  .discovery-waiting {
-    color: var(--text-muted);
+    font-size: 1.05rem;
   }
 
   .discovery-actions {
     display: flex;
-    align-items: center;
-    gap: 0.6rem;
     flex-wrap: wrap;
-  }
-
-  .discovery-actions .copy-btn {
-    min-height: var(--touch-min, 56px);
-    padding: 0.4rem 1rem;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
   }
 
   .discovery-more {
-    font-size: 0.88rem;
-    color: var(--brand-primary);
+    font-weight: 600;
   }
 </style>

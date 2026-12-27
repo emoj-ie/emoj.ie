@@ -4,13 +4,13 @@ import { test, expect } from '@playwright/test';
 
 test('category page title carries the browse & copy count template', async ({ page }) => {
   await page.goto('/activities/');
-  await expect(page).toHaveTitle(/activities emoji — browse & copy all \d+ \| emoj\.ie/);
+  await expect(page).toHaveTitle(/Activities emoji — browse & copy all \d+ \| emoj\.ie/);
 });
 
 test('category pages link sibling categories', async ({ page }) => {
   await page.goto('/activities/');
   const nav = page.locator('.sibling-nav');
-  await expect(nav.getByRole('link', { name: 'smileys emotion' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Smileys & emotion' })).toBeVisible();
   // Does not link itself.
   await expect(nav.getByRole('link', { name: 'activities' })).toHaveCount(0);
 });
@@ -49,7 +49,9 @@ test.describe('GEO: AI-assistant discovery surface', () => {
     const res = await request.get('/llms-full.txt');
     expect(res.status()).toBe(200);
     const text = await res.text();
-    const lines = text.split('\n').filter((l) => / \| U\+.+ \| https:\/\/emoj\.ie\/emoji\//.test(l));
+    const lines = text
+      .split('\n')
+      .filter((l) => / \| U\+.+ \| https:\/\/emoj\.ie\/emoji\//.test(l));
     expect(lines.length).toBeGreaterThan(1500);
     // Variation selectors must survive: the hexcode key drops FE0F.
     expect(text).toContain('☘️ shamrock | U+2618 U+FE0F | https://emoj.ie/emoji/shamrock/');

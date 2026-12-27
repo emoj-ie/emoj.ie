@@ -47,21 +47,3 @@
 
   <EmojiGrid emojis={data.gridEmojis} />
 </main>
-
-<style>
-  .page-header {
-    display: grid;
-    gap: 0.4rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .page-intro {
-    color: var(--text-body, #333);
-    max-width: 60ch;
-  }
-
-  .page-subline {
-    font-size: 0.85rem;
-    color: var(--text-muted, #888);
-  }
-</style>

@@ -1,7 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiImage from '#lib/components/EmojiImage.svelte';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
@@ -39,20 +38,10 @@
     <div class="compare-sides">
       {#each [data.a, data.b] as sideEntry (sideEntry.hexLower)}
         <section class="detail-section compare-side" aria-label={sideEntry.annotation}>
-          <div class="compare-hero">
-            <EmojiImage
-              hex={sideEntry.assetHex}
-              annotation={sideEntry.annotation}
-              size={72}
-              useLocal={sideEntry.useLocalAsset}
-              emoji={sideEntry.emoji}
-            />
-          </div>
+          <span class="glyph compare-hero" aria-hidden="true">{sideEntry.emoji}</span>
           <h3 class="compare-name">{sideEntry.annotation}</h3>
           <p class="meaning-text">{sideEntry.meaning}</p>
-          <a class="hit-target compare-link" href={sideEntry.detailRoute}
-            >Copy {sideEntry.emoji} &amp; full details</a
-          >
+          <a class="copy-btn compare-link" href={sideEntry.detailRoute}>Copy {sideEntry.emoji}</a>
         </section>
       {/each}
     </div>
@@ -61,34 +50,48 @@
 
 <style>
   .compare-page {
-    max-width: 44rem;
-    margin: 0 auto;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .detail-section {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .compare-difference {
+    max-width: 62ch;
+    font-size: 1.15rem;
   }
 
   .compare-sides {
     display: grid;
-    gap: var(--space-4, 1rem);
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
   }
 
-  @media (min-width: 640px) {
-    .compare-sides {
-      grid-template-columns: 1fr 1fr;
-    }
+  .compare-side {
+    justify-items: start;
+    align-content: start;
+    padding: 1.5rem;
+    border-radius: 28px;
+    background: var(--bg-soft);
   }
 
   .compare-hero {
-    display: grid;
-    place-items: center;
-    padding: var(--space-3, 0.75rem) 0;
+    font-size: 6rem;
   }
 
   .compare-name {
-    text-align: center;
-    margin: 0 0 var(--space-2, 0.5rem);
+    font-size: 1.35rem;
+  }
+
+  .compare-name::first-letter {
+    text-transform: uppercase;
   }
 
   .compare-link {
-    display: inline-block;
+    margin-top: 0.5rem;
+    text-decoration: none;
   }
 </style>

@@ -1,4 +1,5 @@
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { rendersNatively } from '#lib/data/popular';
 import { versionSlug, VERSION_YEARS } from '#lib/data/version-info';
 import { localeFromParam } from '#lib/i18n/messages';
 import { gaEntryForHex } from '#lib/i18n/ga-slugs';
@@ -30,6 +31,7 @@ export async function load({ params }: { params: { lang?: string } }) {
           assetHex: e.assetHex,
           detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
           useLocalAsset: e.useLocalAsset,
+          native: rendersNatively(e),
         };
       }),
     }));

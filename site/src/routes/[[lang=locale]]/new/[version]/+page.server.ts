@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { rendersNatively } from '#lib/data/popular';
 import { versionSlug, versionFromSlug } from '#lib/data/version-info';
 import { localeFromParam } from '#lib/i18n/messages';
 import { gaEntryForHex } from '#lib/i18n/ga-slugs';
@@ -47,6 +48,7 @@ export const load: PageServerLoad = async ({ params }) => {
         assetHex: e.assetHex,
         detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
         useLocalAsset: e.useLocalAsset,
+        native: rendersNatively(e),
       };
     }),
     bodyClass: 'page-category',

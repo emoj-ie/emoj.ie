@@ -1,5 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { rendersNatively } from '#lib/data/popular';
+import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
 import { localeFromParam } from '#lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -26,21 +28,17 @@ export const load: PageServerLoad = async ({ params }) => {
   // Slice data at build time: only preview emojis per subgroup reach the page.
   const subgroups = category.subgroups.map((sg) => {
     const nonVariant = sg.emojis.filter((e) => !e.isVariant);
-    const preview = nonVariant[0];
     return {
       key: sg.key,
-      title: sg.title,
+      name: subgroupName(locale, sg.key),
       route: `${prefix}/${category.key}/${sg.key}/`,
-      noindex: sg.noindex,
-      description: sg.description,
-      previewEmoji: preview
-        ? {
-            annotation: preview.annotation,
-            emoji: preview.emoji,
-            assetHex: preview.assetHex,
-            useLocalAsset: preview.useLocalAsset,
-          }
-        : null,
+      preview: nonVariant.slice(0, 4).map((e) => ({
+        annotation: e.annotation,
+        emoji: e.emoji,
+        assetHex: e.assetHex,
+        useLocalAsset: e.useLocalAsset,
+        native: rendersNatively(e),
+      })),
       totalCount: nonVariant.length,
     };
   });
@@ -51,7 +49,7 @@ export const load: PageServerLoad = async ({ params }) => {
   const siblings = model.categories
     .filter((c) => c.key !== category.key && !c.noindex)
     .map((c) => ({
-      key: c.key,
+      name: categoryName(locale, c.key),
       route: locale === 'ga' ? `/ga/${c.key}/` : c.route,
     }));
 
@@ -64,6 +62,7 @@ export const load: PageServerLoad = async ({ params }) => {
     category: {
       key: category.key,
       title: category.title,
+      name: categoryName(locale, category.key),
       route: locale === 'ga' ? `/ga/${category.key}/` : category.route,
       noindex: category.noindex,
       description: category.description,

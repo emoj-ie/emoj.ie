@@ -226,7 +226,7 @@
         ? `search-option-${activeIndex}`
         : undefined}
     />
-    <span class="header-search-icon" aria-hidden="true">&#x1F50D;</span>
+    <span class="icon"></span>
   </div>
 
   {#if isLoading && query.trim()}
@@ -256,20 +256,20 @@
           aria-selected={i === activeIndex}
           id="search-option-{i}"
         >
-          <span class="search-result-img">
+          {#if /^(extras|flags)/.test(String(entry.group))}
             <EmojiImage
               hex={entry.hexcode || entry.hexLower || ''}
               annotation={entry.annotation || ''}
-              size={28}
+              size={36}
               useLocal={entry.useLocalAsset !== false}
               emoji={entry.emoji}
               decorative
             />
-          </span>
-          <span class="search-result-text">
-            <span class="search-result-emoji" aria-hidden="true">{entry.emoji || ''}</span>
-            <span class="search-result-name">{entry.annotation || ''}</span>
-          </span>
+            <span class="search-result-emoji" hidden>{entry.emoji || ''}</span>
+          {:else}
+            <span class="search-result-emoji glyph" aria-hidden="true">{entry.emoji || ''}</span>
+          {/if}
+          <span class="search-result-name">{entry.annotation || ''}</span>
         </a>
       {/each}
     </div>
@@ -288,110 +288,103 @@
 
   .search-island {
     position: relative;
-    flex: 1;
+    flex: 1 1 24rem;
     min-width: 0;
-    max-width: 32rem;
+    max-width: 38rem;
+  }
+
+  @media (max-width: 719px) {
+    .search-island {
+      max-width: none;
+    }
   }
 
   .header-search {
-    display: flex;
-    align-items: center;
     position: relative;
   }
 
   .header-search input {
+    display: block;
     width: 100%;
-    min-height: var(--touch-min, 56px);
-    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.5rem;
-    font-size: 0.95rem;
-    font-family: inherit;
-    background: var(--bg-surface, #fff);
-    color: var(--text-body, #333);
-    outline: none;
-    transition: border-color 0.15s ease;
+    height: var(--touch-min);
+    padding: 0 1.1rem 0 3.1rem;
+    border: 0;
+    border-radius: 18px;
+    background: var(--field);
+    color: var(--text-strong);
+    font: 500 1.1rem var(--font-body);
+    appearance: none;
+  }
+
+  .header-search input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
   }
 
   .header-search input:focus {
-    border-color: var(--color-accent, #3b82f6);
-    box-shadow: 0 0 0 2px var(--color-accent-subtle, rgba(59, 130, 246, 0.15));
+    outline: 3px solid var(--focus);
+    outline-offset: 0;
   }
 
-  .header-search-icon {
+  .header-search .icon {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='m20 20-4.800-4.800'/%3E%3C/svg%3E");
     position: absolute;
-    right: 0.6rem;
+    left: 1.05rem;
+    top: 17px;
+    color: var(--text-strong);
     pointer-events: none;
-    font-size: 1rem;
-    line-height: 1;
   }
 
   .search-overlay {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.4rem);
     left: 0;
     right: 0;
     z-index: 100;
-    margin-top: 0.25rem;
-    background: var(--bg-surface, #fff);
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    max-height: 24rem;
+    max-height: min(26rem, 60vh);
     overflow-y: auto;
+    padding: 0.4rem;
+    border-radius: 20px;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-pop);
   }
 
   .search-loading,
   .search-empty {
-    padding: 1rem;
+    padding: 1.2rem;
     text-align: center;
-    color: var(--text-muted, #888);
-    font-size: 0.9rem;
+    color: var(--text-body);
   }
 
   .search-result {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.5rem 0.75rem;
+    gap: 0.8rem;
+    min-height: var(--touch-min);
+    padding: 0.25rem 0.8rem;
+    border-radius: 14px;
+    color: var(--text-strong);
+    font-weight: 500;
     text-decoration: none;
-    color: var(--text-body, #333);
-    transition: background-color 0.1s ease;
   }
 
   .search-result:hover,
   .search-result.active {
-    background-color: var(--bg-soft, #f5f5f5);
-    outline: 2px solid var(--pop-mint, #3ec6a8);
-    outline-offset: -2px;
-  }
-
-  .search-result-img {
-    flex-shrink: 0;
-    display: inline-grid;
-  }
-
-  .search-result-img :global(img) {
-    object-fit: contain;
-  }
-
-  .search-result-text {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-width: 0;
+    background: var(--bg-soft);
   }
 
   .search-result-emoji {
-    font-size: 1.1rem;
-    flex-shrink: 0;
+    font-size: 30px;
   }
 
   .search-result-name {
-    font-size: 0.9rem;
-    white-space: nowrap;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
-    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .search-result-name::first-letter {
+    text-transform: uppercase;
   }
 </style>

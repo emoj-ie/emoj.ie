@@ -17,7 +17,7 @@
   const sources = [
     {
       name: 'OpenMoji',
-      what: 'Every piece of emoji artwork you see on this site — the tiles, the big detail images, the skin-tone swatches.',
+      what: 'The emoji artwork we serve: flags, the newest emoji, OpenMoji’s own extras, and the OpenMoji version on every emoji page. The other emoji you see are drawn by your own device’s emoji font.',
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       sourceUrl: 'https://openmoji.org',
@@ -96,15 +96,22 @@
 
 <style>
   .about-page {
+    display: grid;
+    gap: 2rem;
     max-width: 44rem;
-    margin: 0 auto;
+  }
+
+  .about-lede {
+    font-size: 1.15rem;
   }
 
   .license-source {
-    margin-block: 1.6rem;
+    display: grid;
+    gap: 0.6rem;
   }
 
   .license-source ul {
+    margin: 0;
     padding-inline-start: 1.2rem;
   }
 </style>

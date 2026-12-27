@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { rendersNatively } from '#lib/data/popular';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
 import { COLLECTIONS } from '#lib/discovery/collections';
@@ -89,6 +90,7 @@ export const load: PageServerLoad = async ({ params }) => {
         annotation: relGa?.annotation ?? e.annotation,
         assetHex: e.assetHex,
         useLocalAsset: e.useLocalAsset,
+        native: rendersNatively(e),
         detailRoute: relGa ? `/ga/emoji/${relGa.slug}/` : e.detailRoute,
       };
     });
@@ -127,9 +129,7 @@ export const load: PageServerLoad = async ({ params }) => {
       : COMPARISONS.filter((c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug).map(
           (c) => {
             const otherSlug = c.aSlug === emoji.pageSlug ? c.bSlug : c.aSlug;
-            const other = model.emojiEntries.find(
-              (e) => !e.isVariant && e.pageSlug === otherSlug
-            );
+            const other = model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === otherSlug);
             return { slug: c.slug, title: c.title, otherEmoji: other?.emoji ?? '' };
           }
         );

@@ -126,137 +126,93 @@
 <style>
   .copy-island {
     display: grid;
-    gap: 0.25rem;
+    gap: 0.5rem;
   }
 
   .copy-main {
     display: flex;
-    gap: 0;
+    gap: 3px;
   }
 
   .copy-btn {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-right: none;
-    border-radius: 0.5rem 0 0 0.5rem;
-    background: var(--bg-surface, #fff);
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--text-body, #333);
-    transition:
-      transform 0.15s var(--spring-bounce),
-      background-color 0.15s ease,
-      border-color 0.15s ease;
-  }
-
-  .copy-btn:hover {
-    background: var(--bg-hover, #f5f5f5);
+    flex-direction: row-reverse;
+    gap: 0.7rem;
+    border-radius: 18px 6px 6px 18px;
+    font-size: 1.2rem;
   }
 
   .copy-btn.copied {
-    background: var(--bg-success, #dcfce7);
-    border-color: var(--color-success, #16a34a);
+    background: var(--bg-success);
+    color: var(--text-strong);
   }
 
   .copy-value code {
-    font-family: var(--font-mono, monospace);
-    font-size: 1rem;
+    font-size: 1.15rem;
     word-break: break-all;
-  }
-
-  .copy-hint {
-    font-size: 0.75rem;
-    color: var(--text-muted, #888);
-  }
-
-  .copy-feedback {
-    font-weight: 600;
-    color: var(--color-success, #16a34a);
-    font-size: 0.95rem;
-  }
-
-  .mode-arrow::before {
-    content: '\25BC';
-    display: inline-block;
-    font-size: 0.7em;
-    transition: transform 0.15s ease;
-  }
-
-  .mode-arrow.open::before {
-    transform: rotate(180deg);
   }
 
   .mode-toggle {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.5rem 0.6rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0 0.5rem 0.5rem 0;
-    background: var(--bg-surface, #fff);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.8rem;
-    color: var(--text-body, #333);
+    gap: 0.45rem;
+    min-height: var(--touch-min);
+    padding: 0 1.1rem;
+    border: 0;
+    border-radius: 6px 18px 18px 6px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font: 600 0.95rem var(--font-body);
     white-space: nowrap;
-  }
-
-  .mode-toggle:hover {
-    background: var(--bg-hover, #f5f5f5);
+    cursor: pointer;
   }
 
   .mode-arrow {
-    font-size: 0.6rem;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .mode-arrow.open {
+    margin-top: 4px;
+    transform: rotate(225deg);
   }
 
   .mode-selector {
     display: grid;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.5rem;
-    overflow: hidden;
-    background: var(--bg-surface, #fff);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 0.4rem;
+    border-radius: 20px;
+    background: var(--field);
   }
 
   .mode-option {
-    min-height: var(--touch-min, 56px);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border: none;
-    border-bottom: 1px solid var(--border-subtle, #eee);
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 0.85rem;
-    color: var(--text-body, #333);
+    min-height: var(--touch-min);
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--text-strong);
+    font: 600 1rem var(--font-body);
     text-align: left;
+    cursor: pointer;
   }
 
-  .mode-option:last-child {
-    border-bottom: none;
-  }
-
-  .mode-option:hover {
-    background: var(--bg-hover, #f5f5f5);
-  }
-
+  .mode-option:hover,
   .mode-option.active {
-    background: var(--bg-accent-subtle, #eff6ff);
-    font-weight: 600;
+    background: var(--bg-press);
   }
 
   .mode-option-preview {
-    font-family: var(--font-mono, monospace);
-    font-size: 0.8rem;
-    color: var(--text-muted, #888);
+    font-size: 0.9rem;
+    font-weight: 400;
     text-align: right;
+    overflow-wrap: anywhere;
   }
 </style>

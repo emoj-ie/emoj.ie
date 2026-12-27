@@ -46,61 +46,43 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border-subtle, #eee);
-    border-radius: 0.5rem;
-    background: var(--bg-surface, #fff);
+    min-height: 64px;
+    border-bottom: 1px solid var(--line);
   }
 
   .copy-row-label {
-    flex: 0 0 7rem;
-    font-size: 0.85rem;
-    color: var(--text-muted, #888);
+    flex: 0 0 clamp(6.5rem, 26%, 11rem);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.25;
   }
 
   .copy-row-value {
     flex: 1;
     min-width: 0;
-    font-family: var(--font-mono, monospace);
-    font-size: 0.9rem;
+    color: var(--text-strong);
+    font-size: 1rem;
     overflow-wrap: anywhere;
-    color: var(--text-body, #333);
   }
 
   .copy-row-btn {
-    flex-shrink: 0;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.4rem;
-    background: var(--bg-surface, #fff);
-    font-family: inherit;
-    font-size: 0.8rem;
-    color: var(--text-body, #333);
+    flex: none;
+    min-width: 5rem;
+    height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bg-soft);
+    color: var(--text-strong);
+    font: 700 0.95rem var(--font-body);
     cursor: pointer;
-    transition:
-      transform 0.15s var(--spring-bounce),
-      background-color 0.15s ease,
-      border-color 0.15s ease;
   }
 
   .copy-row-btn:hover {
-    background: var(--bg-hover, #f5f5f5);
+    background: var(--bg-press);
   }
 
   .copy-row-btn.copied {
-    background: var(--bg-success, #dcfce7);
-    border-color: var(--color-success, #16a34a);
-    color: var(--color-success, #16a34a);
-    font-weight: 600;
-  }
-
-  @media (max-width: 480px) {
-    .copy-row {
-      flex-wrap: wrap;
-    }
-
-    .copy-row-label {
-      flex-basis: 100%;
-    }
+    background: var(--bg-success);
   }
 </style>
