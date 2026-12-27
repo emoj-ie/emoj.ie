@@ -306,12 +306,6 @@
         <h2 class="faq-q">{qa.q}</h2>
         <p>{qa.a}</p>
       {/each}
-      <h2>{t(loc, 'howItLooks')}</h2>
-      <p class="platform-note">
-        {loc === 'ga'
-          ? 'Athraíonn an chuma ó ardán go hardán: feiceann tú leagan do ghléis féin anseo, agus dearadh OpenMoji thuas.'
-          : "Every platform draws its own. The big one here is your device's version; the small drawing above is OpenMoji's."}
-      </p>
     </section>
   </div>
 </main>
