@@ -16,6 +16,11 @@ export type SearchLocale = 'en' | 'ga';
 /** Well under the 50 ms after which a tap feels late, even throttled. */
 const SLICE_MS = 8;
 
+const answersFor: Partial<Record<SearchLocale, Record<string, string[]>>> = {};
+
+/** Written-down best results, once the index has loaded. */
+export const searchAnswers = (locale: SearchLocale) => answersFor[locale] ?? {};
+
 const cachedData: Partial<Record<SearchLocale, SearchEntry[]>> = {};
 const loadPromises: Partial<Record<SearchLocale, Promise<SearchEntry[]>>> = {};
 
@@ -61,7 +66,9 @@ export async function loadSearchData(locale: SearchLocale = 'en'): Promise<Searc
 
     const index = (await response.json()) as Omit<SearchIndexFile, 'rows'> & {
       rows: ServedRow[];
+      answers?: Record<string, string[]>;
     };
+    answersFor[locale] = index.answers;
     // Tokenizing thousands of rows takes long enough to make a tap feel
     // stuck on a slow phone, so it is done in slices with a breath between.
     const entries: SearchEntry[] = [];

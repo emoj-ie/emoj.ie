@@ -74,6 +74,7 @@ export const load: PageServerLoad = async ({ params }) => {
     .map((e) => toTile(e, locale));
 
   const meaningBase = {
+    emoji: emoji.emoji,
     annotation: emoji.annotation,
     group: emoji.group,
     subgroup: emoji.subgroup,
