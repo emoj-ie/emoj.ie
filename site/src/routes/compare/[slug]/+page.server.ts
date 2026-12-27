@@ -27,6 +27,7 @@ export const load: PageServerLoad = async ({ params }) => {
       group: e.group,
       detailRoute: e.detailRoute,
       meaning: describeEmoji({
+        emoji: e.emoji,
         annotation: e.annotation,
         group: e.group,
         subgroup: e.subgroup,

@@ -1,12 +1,15 @@
 /**
  * Template-generated 1–2 sentence "meaning" copy for emoji detail pages
- * (issue #12). No hand-written content: everything derives from annotation,
+ * (issue #12), for all but the emoji in data/meanings.ts. Derived from annotation,
  * keywords, group and subgroup, in the site's friendly voice. Per-group
  * variants keep awkward cases (flags, symbols, components) reading naturally.
  */
+import { MEANINGS } from '#lib/data/meanings';
 import { subgroupName } from '#lib/i18n/taxonomy';
 
 export interface MeaningInput {
+  /** Looks up the hand-written meaning, where there is one. */
+  emoji?: string;
   annotation: string;
   group: string;
   subgroup: string;
@@ -46,7 +49,12 @@ function joinNaturally(words: string[]): string {
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
 
+const bare = (s: string) => s.replace(/\uFE0F/g, '');
+const WRITTEN = new Map(Object.entries(MEANINGS).map(([emoji, text]) => [bare(emoji), text]));
+
 export function describeEmoji(input: MeaningInput): string {
+  const written = WRITTEN.get(bare(input.emoji ?? ''));
+  if (written) return written;
   const name = input.annotation;
   const family = subgroupName('en', input.subgroup)
     .toLowerCase()

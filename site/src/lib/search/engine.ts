@@ -216,7 +216,7 @@ function buildWeightedQueryTokens(_query: string, queryTokens: string[]): Map<st
   }
 
   for (const token of queryTokens) {
-    const aliases = QUERY_ALIASES[token] || [];
+    const aliases = Object.hasOwn(QUERY_ALIASES, token) ? QUERY_ALIASES[token] : [];
     for (const alias of aliases) {
       for (const aliasToken of tokenizeWords(alias)) {
         addWeight(aliasToken, 0.64);
@@ -608,14 +608,52 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
     return 0;
   }
 
-  if (index.group.startsWith('extras-')) {
+  if (index.group === 'extras-openmoji') {
+    // Pictures that cannot be copied never lead over an emoji that can.
+    score *= 0.4;
+  } else if (index.group.startsWith('extras-')) {
     score -= 8;
   }
 
   return Math.round(score);
 }
 
-export function filterAndRankEntries(entries: SearchEntry[], rawQuery: string): SearchEntry[] {
+const bareGlyph = (value: unknown) => String(value ?? '').replace(/\uFE0F/g, '');
+
+/**
+ * Emoji typed or pasted into the box, usually to find out what they mean.
+ * Each is tried as it is, then without its skin tone, then without gender,
+ * because only the plain version has a page.
+ */
+function pastedGlyphs(rawQuery: string): string[] {
+  if (!/[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(rawQuery)) return [];
+  return [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(rawQuery)].flatMap(
+    ({ segment }) => {
+      if (/^[\p{L}\p{N}\s]$/u.test(segment)) return [];
+      const plain = bareGlyph(segment).replace(/\p{Emoji_Modifier}/gu, '');
+      return [segment, plain, plain.replace(/\u200d[♀♂]/gu, '')];
+    }
+  );
+}
+
+/** The written answer for the query, or for the longest phrase inside it. */
+function answerFor(query: string, answers: Record<string, string[]>): string[] {
+  const words = query.replace(/['’]/g, '').split(/\s+/);
+  for (let size = words.length; size >= Math.min(2, words.length); size -= 1) {
+    for (let at = 0; at + size <= words.length; at += 1) {
+      const key = words.slice(at, at + size).join(' ');
+      if (Object.hasOwn(answers, key)) return answers[key];
+    }
+  }
+  return [];
+}
+
+/** `answers`: written-down best results for common words (see answers.ts). */
+export function filterAndRankEntries(
+  entries: SearchEntry[],
+  rawQuery: string,
+  answers: Record<string, string[]> = {}
+): SearchEntry[] {
   const queryContext = buildQueryContext(rawQuery);
   const { query } = queryContext;
 
@@ -637,5 +675,13 @@ export function filterAndRankEntries(entries: SearchEntry[], rawQuery: string): 
     });
   });
 
-  return scored.map((row) => row.entry);
+  const ranked = scored.map((row) => row.entry);
+  const leading = [...pastedGlyphs(rawQuery), ...answerFor(query, answers)];
+  if (!leading.length) return ranked;
+
+  const byGlyph = new Map(entries.map((entry) => [bareGlyph(entry.emoji), entry]));
+  const lead = new Set(
+    leading.map((glyph) => byGlyph.get(bareGlyph(glyph))).filter((entry) => entry !== undefined)
+  );
+  return [...lead, ...ranked.filter((entry) => !lead.has(entry))];
 }

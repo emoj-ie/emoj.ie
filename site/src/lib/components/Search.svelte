@@ -3,7 +3,7 @@
   import { t, localeFromParam as lfp } from '#lib/i18n/messages';
   import { onMount, tick } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
-  import { loadSearchData } from '#lib/search/index';
+  import { loadSearchData, searchAnswers } from '#lib/search/index';
   import EmojiImage from './EmojiImage.svelte';
   import CategoryWall from './CategoryWall.svelte';
   import Icon from './Icon.svelte';
@@ -80,7 +80,7 @@
     if (!dataLoaded) return;
 
     const started = performance.now();
-    const matched = filterAndRankEntries(searchData, query);
+    const matched = filterAndRankEntries(searchData, query, searchAnswers(uiLocale));
     // Full rows at 3, 4, 6 and 8 across.
     results = matched.slice(0, 24);
     activeIndex = results.length > 0 ? 0 : -1;

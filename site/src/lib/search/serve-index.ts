@@ -25,7 +25,10 @@ async function findRepoRoot(startDir: string): Promise<string> {
   }
 }
 
-export async function serveSearchIndex(filename: string): Promise<Response> {
+export async function serveSearchIndex(
+  filename: string,
+  answers?: Record<string, string[]>
+): Promise<Response> {
   const repoRoot = await findRepoRoot(process.cwd());
   const index: SearchIndexFile = JSON.parse(
     await fs.readFile(
@@ -43,7 +46,7 @@ export async function serveSearchIndex(filename: string): Promise<Response> {
 
   const rows = index.rows.map((row) => [...row, localAssets.has(`${row[5]}.svg`) ? 1 : 0]);
 
-  return new Response(JSON.stringify({ ...index, rows }), {
+  return new Response(JSON.stringify({ ...index, answers, rows }), {
     headers: { 'content-type': 'application/json' },
   });
 }
