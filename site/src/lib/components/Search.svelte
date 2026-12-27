@@ -184,6 +184,9 @@
       } else {
         inputEl?.blur();
       }
+    } else if (e.key.startsWith('Arrow') && (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey)) {
+      // Selecting text or jumping by word: the box's own business.
+      return;
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       moveHighlight(columns());

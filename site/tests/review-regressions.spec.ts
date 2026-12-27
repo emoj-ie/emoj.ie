@@ -135,3 +135,17 @@ test('the keyboard goes back to the emoji when the bar closes', async ({ page })
   await page.locator('.bar').getByRole('button', { name: 'Close' }).click();
   await expect(hand).toBeFocused();
 });
+
+test('text in the search box can be selected and replaced with results open', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('.header-search input');
+  await input.fill('hearts');
+  await expect(page.locator('.search-result').first()).toBeVisible();
+  await input.press('ArrowRight');
+  const active = await input.getAttribute('aria-activedescendant');
+  await input.press('Shift+ArrowLeft');
+  await input.press('Shift+ArrowLeft');
+  expect(await input.getAttribute('aria-activedescendant')).toBe(active);
+  await page.keyboard.type('d');
+  await expect(input).toHaveValue('heard');
+});
