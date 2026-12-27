@@ -158,6 +158,10 @@ test('the licensing page credits its sources and says nothing more', async ({ pa
   await page.goto('/about/licensing/');
   await expect(page.locator('main h2')).toHaveText([
     'OpenMoji',
+    'Twemoji',
+    'Fluent Emoji',
+    'Noto Emoji',
+    'EmojiTwo',
     'Unicode CLDR',
     'emoj.ie site code',
   ]);

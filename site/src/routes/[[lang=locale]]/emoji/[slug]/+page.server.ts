@@ -7,6 +7,8 @@ import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs'
 import { COLLECTIONS } from '#lib/discovery/collections';
 import { COMPARISONS } from '#lib/data/comparisons';
 import { localeFromParam } from '#lib/i18n/messages';
+import stylesByHex from '#lib/data/generated/styles.json';
+import type { StyleKey } from '#lib/data/styles';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Every base (non-variant) emoji gets an EN page, plus the GA smoke slice
@@ -154,6 +156,10 @@ export const load: PageServerLoad = async ({ params }) => {
     world: CATEGORY_GLYPHS[emoji.group] ? emoji.group : 'extra',
     native: rendersNatively(emoji),
     pictureOnly: isPictureOnly(emoji.group),
+    styles: [
+      'openmoji',
+      ...((stylesByHex as Record<string, string[]>)[emoji.hexcode] ?? []),
+    ] as StyleKey[],
     /** The name in the other language, when it differs. */
     otherName: locale === 'ga' ? emoji.annotation : (gaCounterpart?.annotation ?? ''),
     meaning,
