@@ -149,3 +149,39 @@ test('text in the search box can be selected and replaced with results open', as
   await page.keyboard.type('d');
   await expect(input).toHaveValue('heard');
 });
+
+for (const [width, height] of [
+  [342, 700],
+  [800, 700],
+  [1280, 560],
+]) {
+  test(`the copied bar never hides the last result at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.locator('.header-search input').fill('heart');
+    await page.locator('.search-result').first().click();
+    const bar = page.locator('.bar');
+    await expect(bar).toBeVisible();
+    await bar.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+    await page.locator('.search-overlay').evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    const last = (await page.locator('.search-result').last().boundingBox())!;
+    expect(last.y + last.height).toBeLessThanOrEqual((await bar.boundingBox())!.y + 1);
+  });
+}
+
+test('shortcodes are the ones apps know, in both languages', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('copyMode', 'shortcode'));
+  for (const [home, word] of [
+    ['/', 'joy'],
+    ['/ga/', 'deora'],
+  ]) {
+    const codes = page.waitForResponse('**/shortcodes.json');
+    await page.goto(home);
+    await (await codes).finished();
+    await page.locator('.m .c', { hasText: '👍' }).first().click();
+    await expect.poll(() => clipboard(page)).toBe(':+1:');
+    await page.locator('.header-search input').fill(word);
+    await page.locator('.search-result', { hasText: '😂' }).click();
+    await expect.poll(() => clipboard(page)).toBe(':joy:');
+  }
+});

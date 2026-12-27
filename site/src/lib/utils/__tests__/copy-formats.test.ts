@@ -27,8 +27,9 @@ describe('formatCopyValue', () => {
     expect(formatCopyValue('html', entry)).toBe('&#x1F600;');
   });
 
-  it('returns :slug: format for "shortcode" mode', () => {
-    expect(formatCopyValue('shortcode', entry)).toBe(':grinning-face:');
+  it('returns the real code for "shortcode" mode, never one made from the name', () => {
+    expect(formatCopyValue('shortcode', { ...entry, shortcode: 'grinning' })).toBe(':grinning:');
+    expect(formatCopyValue('shortcode', entry)).toBe('\u{1F600}');
   });
 
   it('handles compound hex codes in HTML mode', () => {
