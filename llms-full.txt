@@ -1,4 +1,4 @@
-# emoj.ie — every emoji (2223)
+# emoj.ie — every emoji (2304)
 
 Format: {emoji} {short name} | {code points of the emoji string} | {canonical url}
 
@@ -512,6 +512,8 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
  trump | U+E183 | https://emoj.ie/emoji/trump/
  horse riding | U+E184 | https://emoj.ie/emoji/horse-riding/
  barista | U+E185 | https://emoj.ie/emoji/barista/
+ man barista | U+E186 | https://emoj.ie/emoji/man-barista/
+ woman barista | U+E187 | https://emoj.ie/emoji/woman-barista/
  Greta Thunberg | U+E188 | https://emoj.ie/emoji/greta-thunberg/
  windsurfing | U+E189 | https://emoj.ie/emoji/windsurfing/
  exhausted face | U+E280 | https://emoj.ie/emoji/exhausted-face/
@@ -1179,6 +1181,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🩲 briefs | U+1FA72 | https://emoj.ie/emoji/briefs/
 🩳 shorts | U+1FA73 | https://emoj.ie/emoji/shorts/
 👙 bikini | U+1F459 | https://emoj.ie/emoji/bikini/
+👚 woman’s clothes | U+1F45A | https://emoj.ie/emoji/woman-s-clothes/
 🪭 folding hand fan | U+1FAAD | https://emoj.ie/emoji/folding-hand-fan/
 👛 purse | U+1F45B | https://emoj.ie/emoji/purse/
 👜 handbag | U+1F45C | https://emoj.ie/emoji/handbag/
@@ -1186,13 +1189,17 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🛍️ shopping bags | U+1F6CD U+FE0F | https://emoj.ie/emoji/shopping-bags/
 🎒 backpack | U+1F392 | https://emoj.ie/emoji/backpack/
 🩴 thong sandal | U+1FA74 | https://emoj.ie/emoji/thong-sandal/
+👞 man’s shoe | U+1F45E | https://emoj.ie/emoji/man-s-shoe/
 👟 running shoe | U+1F45F | https://emoj.ie/emoji/running-shoe/
 🥾 hiking boot | U+1F97E | https://emoj.ie/emoji/hiking-boot/
 🥿 flat shoe | U+1F97F | https://emoj.ie/emoji/flat-shoe/
 👠 high-heeled shoe | U+1F460 | https://emoj.ie/emoji/high-heeled-shoe/
+👡 woman’s sandal | U+1F461 | https://emoj.ie/emoji/woman-s-sandal/
 🩰 ballet shoes | U+1FA70 | https://emoj.ie/emoji/ballet-shoes/
+👢 woman’s boot | U+1F462 | https://emoj.ie/emoji/woman-s-boot/
 🪮 hair pick | U+1FAAE | https://emoj.ie/emoji/hair-pick/
 👑 crown | U+1F451 | https://emoj.ie/emoji/crown/
+👒 woman’s hat | U+1F452 | https://emoj.ie/emoji/woman-s-hat/
 🎩 top hat | U+1F3A9 | https://emoj.ie/emoji/top-hat/
 🎓️ graduation cap | U+1F393 U+FE0F | https://emoj.ie/emoji/graduation-cap/
 🧢 billed cap | U+1F9E2 | https://emoj.ie/emoji/billed-cap/
@@ -1487,11 +1494,25 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 👧 girl | U+1F467 | https://emoj.ie/emoji/girl/
 🧑 person | U+1F9D1 | https://emoj.ie/emoji/person/
 👱 person: blond hair | U+1F471 | https://emoj.ie/emoji/person-blond-hair/
+👨 man | U+1F468 | https://emoj.ie/emoji/man/
 🧔 person: beard | U+1F9D4 | https://emoj.ie/emoji/person-beard/
+🧔‍♂️ man: beard | U+1F9D4 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-beard/
+🧔‍♀️ woman: beard | U+1F9D4 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-beard/
+👨‍🦰 man: red hair | U+1F468 U+200D U+1F9B0 | https://emoj.ie/emoji/man-red-hair/
+👨‍🦱 man: curly hair | U+1F468 U+200D U+1F9B1 | https://emoj.ie/emoji/man-curly-hair/
+👨‍🦳 man: white hair | U+1F468 U+200D U+1F9B3 | https://emoj.ie/emoji/man-white-hair/
+👨‍🦲 man: bald | U+1F468 U+200D U+1F9B2 | https://emoj.ie/emoji/man-bald/
+👩 woman | U+1F469 | https://emoj.ie/emoji/woman/
+👩‍🦰 woman: red hair | U+1F469 U+200D U+1F9B0 | https://emoj.ie/emoji/woman-red-hair/
 🧑‍🦰 person: red hair | U+1F9D1 U+200D U+1F9B0 | https://emoj.ie/emoji/person-red-hair/
+👩‍🦱 woman: curly hair | U+1F469 U+200D U+1F9B1 | https://emoj.ie/emoji/woman-curly-hair/
 🧑‍🦱 person: curly hair | U+1F9D1 U+200D U+1F9B1 | https://emoj.ie/emoji/person-curly-hair/
+👩‍🦳 woman: white hair | U+1F469 U+200D U+1F9B3 | https://emoj.ie/emoji/woman-white-hair/
 🧑‍🦳 person: white hair | U+1F9D1 U+200D U+1F9B3 | https://emoj.ie/emoji/person-white-hair/
+👩‍🦲 woman: bald | U+1F469 U+200D U+1F9B2 | https://emoj.ie/emoji/woman-bald/
 🧑‍🦲 person: bald | U+1F9D1 U+200D U+1F9B2 | https://emoj.ie/emoji/person-bald/
+👱‍♀️ woman: blond hair | U+1F471 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-blond-hair/
+👱‍♂️ man: blond hair | U+1F471 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-blond-hair/
 🧓 older person | U+1F9D3 | https://emoj.ie/emoji/older-person/
 👴 old man | U+1F474 | https://emoj.ie/emoji/old-man/
 👵 old woman | U+1F475 | https://emoj.ie/emoji/old-woman/
@@ -1508,31 +1529,72 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🤦 person facepalming | U+1F926 | https://emoj.ie/emoji/person-facepalming/
 🤷 person shrugging | U+1F937 | https://emoj.ie/emoji/person-shrugging/
 🧑‍⚕️ health worker | U+1F9D1 U+200D U+2695 U+FE0F | https://emoj.ie/emoji/health-worker/
+👨‍⚕️ man health worker | U+1F468 U+200D U+2695 U+FE0F | https://emoj.ie/emoji/man-health-worker/
+👩‍⚕️ woman health worker | U+1F469 U+200D U+2695 U+FE0F | https://emoj.ie/emoji/woman-health-worker/
 🧑‍🎓 student | U+1F9D1 U+200D U+1F393 | https://emoj.ie/emoji/student/
+👨‍🎓 man student | U+1F468 U+200D U+1F393 | https://emoj.ie/emoji/man-student/
+👩‍🎓 woman student | U+1F469 U+200D U+1F393 | https://emoj.ie/emoji/woman-student/
 🧑‍🏫 teacher | U+1F9D1 U+200D U+1F3EB | https://emoj.ie/emoji/teacher/
+👨‍🏫 man teacher | U+1F468 U+200D U+1F3EB | https://emoj.ie/emoji/man-teacher/
+👩‍🏫 woman teacher | U+1F469 U+200D U+1F3EB | https://emoj.ie/emoji/woman-teacher/
 🧑‍⚖️ judge | U+1F9D1 U+200D U+2696 U+FE0F | https://emoj.ie/emoji/judge/
+👨‍⚖️ man judge | U+1F468 U+200D U+2696 U+FE0F | https://emoj.ie/emoji/man-judge/
+👩‍⚖️ woman judge | U+1F469 U+200D U+2696 U+FE0F | https://emoj.ie/emoji/woman-judge/
 🧑‍🌾 farmer | U+1F9D1 U+200D U+1F33E | https://emoj.ie/emoji/farmer/
+👨‍🌾 man farmer | U+1F468 U+200D U+1F33E | https://emoj.ie/emoji/man-farmer/
+👩‍🌾 woman farmer | U+1F469 U+200D U+1F33E | https://emoj.ie/emoji/woman-farmer/
 🧑‍🍳 cook | U+1F9D1 U+200D U+1F373 | https://emoj.ie/emoji/cook/
+👨‍🍳 man cook | U+1F468 U+200D U+1F373 | https://emoj.ie/emoji/man-cook/
+👩‍🍳 woman cook | U+1F469 U+200D U+1F373 | https://emoj.ie/emoji/woman-cook/
 🧑‍🔧 mechanic | U+1F9D1 U+200D U+1F527 | https://emoj.ie/emoji/mechanic/
+👨‍🔧 man mechanic | U+1F468 U+200D U+1F527 | https://emoj.ie/emoji/man-mechanic/
+👩‍🔧 woman mechanic | U+1F469 U+200D U+1F527 | https://emoj.ie/emoji/woman-mechanic/
 🧑‍🏭 factory worker | U+1F9D1 U+200D U+1F3ED | https://emoj.ie/emoji/factory-worker/
+👨‍🏭 man factory worker | U+1F468 U+200D U+1F3ED | https://emoj.ie/emoji/man-factory-worker/
+👩‍🏭 woman factory worker | U+1F469 U+200D U+1F3ED | https://emoj.ie/emoji/woman-factory-worker/
 🧑‍💼 office worker | U+1F9D1 U+200D U+1F4BC | https://emoj.ie/emoji/office-worker/
+👨‍💼 man office worker | U+1F468 U+200D U+1F4BC | https://emoj.ie/emoji/man-office-worker/
+👩‍💼 woman office worker | U+1F469 U+200D U+1F4BC | https://emoj.ie/emoji/woman-office-worker/
 🧑‍🔬 scientist | U+1F9D1 U+200D U+1F52C | https://emoj.ie/emoji/scientist/
+👨‍🔬 man scientist | U+1F468 U+200D U+1F52C | https://emoj.ie/emoji/man-scientist/
+👩‍🔬 woman scientist | U+1F469 U+200D U+1F52C | https://emoj.ie/emoji/woman-scientist/
 🧑‍💻 technologist | U+1F9D1 U+200D U+1F4BB | https://emoj.ie/emoji/technologist/
+👨‍💻 man technologist | U+1F468 U+200D U+1F4BB | https://emoj.ie/emoji/man-technologist/
+👩‍💻 woman technologist | U+1F469 U+200D U+1F4BB | https://emoj.ie/emoji/woman-technologist/
 🧑‍🎤 singer | U+1F9D1 U+200D U+1F3A4 | https://emoj.ie/emoji/singer/
+👨‍🎤 man singer | U+1F468 U+200D U+1F3A4 | https://emoj.ie/emoji/man-singer/
+👩‍🎤 woman singer | U+1F469 U+200D U+1F3A4 | https://emoj.ie/emoji/woman-singer/
 🧑‍🎨 artist | U+1F9D1 U+200D U+1F3A8 | https://emoj.ie/emoji/artist/
+👨‍🎨 man artist | U+1F468 U+200D U+1F3A8 | https://emoj.ie/emoji/man-artist/
+👩‍🎨 woman artist | U+1F469 U+200D U+1F3A8 | https://emoj.ie/emoji/woman-artist/
 🧑‍✈️ pilot | U+1F9D1 U+200D U+2708 U+FE0F | https://emoj.ie/emoji/pilot/
+👨‍✈️ man pilot | U+1F468 U+200D U+2708 U+FE0F | https://emoj.ie/emoji/man-pilot/
+👩‍✈️ woman pilot | U+1F469 U+200D U+2708 U+FE0F | https://emoj.ie/emoji/woman-pilot/
 🧑‍🚀 astronaut | U+1F9D1 U+200D U+1F680 | https://emoj.ie/emoji/astronaut/
+👨‍🚀 man astronaut | U+1F468 U+200D U+1F680 | https://emoj.ie/emoji/man-astronaut/
+👩‍🚀 woman astronaut | U+1F469 U+200D U+1F680 | https://emoj.ie/emoji/woman-astronaut/
 🧑‍🚒 firefighter | U+1F9D1 U+200D U+1F692 | https://emoj.ie/emoji/firefighter/
+👨‍🚒 man firefighter | U+1F468 U+200D U+1F692 | https://emoj.ie/emoji/man-firefighter/
+👩‍🚒 woman firefighter | U+1F469 U+200D U+1F692 | https://emoj.ie/emoji/woman-firefighter/
 👮 police officer | U+1F46E | https://emoj.ie/emoji/police-officer/
+👮‍♂️ man police officer | U+1F46E U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-police-officer/
+👮‍♀️ woman police officer | U+1F46E U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-police-officer/
 🕵️ detective | U+1F575 U+FE0F | https://emoj.ie/emoji/detective/
+🕵️‍♂️ man detective | U+1F575 U+FE0F U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-detective/
+🕵️‍♀️ woman detective | U+1F575 U+FE0F U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-detective/
 💂 guard | U+1F482 | https://emoj.ie/emoji/guard/
+💂‍♂️ man guard | U+1F482 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-guard/
+💂‍♀️ woman guard | U+1F482 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-guard/
 🥷 ninja | U+1F977 | https://emoj.ie/emoji/ninja/
 👷 construction worker | U+1F477 | https://emoj.ie/emoji/construction-worker/
+👷‍♂️ man construction worker | U+1F477 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-construction-worker/
+👷‍♀️ woman construction worker | U+1F477 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-construction-worker/
 🫅 person with crown | U+1FAC5 | https://emoj.ie/emoji/person-with-crown/
 🤴 prince | U+1F934 | https://emoj.ie/emoji/prince/
 👸 princess | U+1F478 | https://emoj.ie/emoji/princess/
 👳 person wearing turban | U+1F473 | https://emoj.ie/emoji/person-wearing-turban/
 👲 person with skullcap | U+1F472 | https://emoj.ie/emoji/person-with-skullcap/
+🧕 woman with headscarf | U+1F9D5 | https://emoj.ie/emoji/woman-with-headscarf/
 🤵 person in tuxedo | U+1F935 | https://emoj.ie/emoji/person-in-tuxedo/
 👰 person with veil | U+1F470 | https://emoj.ie/emoji/person-with-veil/
 🤰 pregnant woman | U+1F930 | https://emoj.ie/emoji/pregnant-woman/
@@ -1545,16 +1607,32 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🤶 Mrs. Claus | U+1F936 | https://emoj.ie/emoji/mrs-claus/
 🧑‍🎄 mx claus | U+1F9D1 U+200D U+1F384 | https://emoj.ie/emoji/mx-claus/
 🦸 superhero | U+1F9B8 | https://emoj.ie/emoji/superhero/
+🦸‍♂️ man superhero | U+1F9B8 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-superhero/
+🦸‍♀️ woman superhero | U+1F9B8 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-superhero/
 🦹 supervillain | U+1F9B9 | https://emoj.ie/emoji/supervillain/
+🦹‍♂️ man supervillain | U+1F9B9 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-supervillain/
+🦹‍♀️ woman supervillain | U+1F9B9 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-supervillain/
 🧙 mage | U+1F9D9 | https://emoj.ie/emoji/mage/
+🧙‍♂️ man mage | U+1F9D9 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-mage/
+🧙‍♀️ woman mage | U+1F9D9 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-mage/
 🧚 fairy | U+1F9DA | https://emoj.ie/emoji/fairy/
+🧚‍♂️ man fairy | U+1F9DA U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-fairy/
+🧚‍♀️ woman fairy | U+1F9DA U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-fairy/
 🧛 vampire | U+1F9DB | https://emoj.ie/emoji/vampire/
+🧛‍♂️ man vampire | U+1F9DB U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-vampire/
+🧛‍♀️ woman vampire | U+1F9DB U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-vampire/
 🧜 merperson | U+1F9DC | https://emoj.ie/emoji/merperson/
 🧜‍♂️ merman | U+1F9DC U+200D U+2642 U+FE0F | https://emoj.ie/emoji/merman/
 🧜‍♀️ mermaid | U+1F9DC U+200D U+2640 U+FE0F | https://emoj.ie/emoji/mermaid/
 🧝 elf | U+1F9DD | https://emoj.ie/emoji/elf/
+🧝‍♂️ man elf | U+1F9DD U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-elf/
+🧝‍♀️ woman elf | U+1F9DD U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-elf/
 🧞 genie | U+1F9DE | https://emoj.ie/emoji/genie/
+🧞‍♂️ man genie | U+1F9DE U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-genie/
+🧞‍♀️ woman genie | U+1F9DE U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-genie/
 🧟 zombie | U+1F9DF | https://emoj.ie/emoji/zombie/
+🧟‍♂️ man zombie | U+1F9DF U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-zombie/
+🧟‍♀️ woman zombie | U+1F9DF U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-zombie/
 🧌 troll | U+1F9CC | https://emoj.ie/emoji/troll/
 💆 person getting massage | U+1F486 | https://emoj.ie/emoji/person-getting-massage/
 💇 person getting haircut | U+1F487 | https://emoj.ie/emoji/person-getting-haircut/
@@ -1565,6 +1643,8 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧑‍🦼 person in motorized wheelchair | U+1F9D1 U+200D U+1F9BC | https://emoj.ie/emoji/person-in-motorized-wheelchair/
 🧑‍🦽 person in manual wheelchair | U+1F9D1 U+200D U+1F9BD | https://emoj.ie/emoji/person-in-manual-wheelchair/
 🏃 person running | U+1F3C3 | https://emoj.ie/emoji/person-running/
+💃 woman dancing | U+1F483 | https://emoj.ie/emoji/woman-dancing/
+🕺 man dancing | U+1F57A | https://emoj.ie/emoji/man-dancing/
 🕴️ person in suit levitating | U+1F574 U+FE0F | https://emoj.ie/emoji/person-in-suit-levitating/
 👯 people with bunny ears | U+1F46F | https://emoj.ie/emoji/people-with-bunny-ears/
 👯‍♂️ men with bunny ears | U+1F46F U+200D U+2642 U+FE0F | https://emoj.ie/emoji/men-with-bunny-ears/
@@ -1595,6 +1675,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🛌 person in bed | U+1F6CC | https://emoj.ie/emoji/person-in-bed/
 🧑‍🤝‍🧑 people holding hands | U+1F9D1 U+200D U+1F91D U+200D U+1F9D1 | https://emoj.ie/emoji/people-holding-hands/
 👭 women holding hands | U+1F46D | https://emoj.ie/emoji/women-holding-hands/
+👫 woman and man holding hands | U+1F46B | https://emoj.ie/emoji/woman-and-man-holding-hands/
 👬 men holding hands | U+1F46C | https://emoj.ie/emoji/men-holding-hands/
 💏 kiss | U+1F48F | https://emoj.ie/emoji/kiss/
 👩‍❤️‍💋‍👨 kiss: woman, man | U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468 | https://emoj.ie/emoji/kiss-woman-man/

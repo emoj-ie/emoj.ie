@@ -1,1 +1,0 @@
-var e=/\p{Diacritic}/gu,t=/[^a-z0-9\s-]/g,n=/\s+/g,r=/-+/g;function i(e=``){return String(e).trim().toLowerCase().replace(/\s+/g,`-`)}function a(i=``){return String(i).normalize(`NFKD`).replace(e,``).toLowerCase().replace(t,` `).replace(n,`-`).replace(r,`-`).replace(/^-+/,``).replace(/-+$/,``)||`emoji`}export{a as n,i as t};

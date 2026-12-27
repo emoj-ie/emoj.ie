@@ -2,7 +2,7 @@
 
 > The fastest, friendliest emoji reference: search, copy, and explore every
 > emoji. Fully static and prerendered — every URL below is a complete HTML
-> page with no client rendering required. 2223 emoji, each with
+> page with no client rendering required. 2304 emoji, each with
 > its own detail page in English and Irish (Gaeilge).
 
 Names are emoji short names derived from Unicode CLDR v49.1.0 via
@@ -19,6 +19,7 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
   with its own Irish slug (shamrock → https://emoj.ie/ga/emoji/seamrog/); find
   them via the GA sitemap https://emoj.ie/sitemap-ga.xml or each EN page's
   hreflang alternate — do not construct /ga/ URLs from EN slugs
+- Every category and group on one page: https://emoj.ie/categories/
 - New emoji by Unicode release: https://emoj.ie/new/
 - Curated collections: https://emoj.ie/collections/
 

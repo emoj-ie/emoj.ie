@@ -3,6 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- First, so the security policy it carries covers everything below. -->
+    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-25oSfoWinSsxrw/xALE6/Y2cngzBnmBM/2hM7q/0WGU=' https://plausible.io 'sha256-ec1RZm/7ZkmMGZ+M86S7/MiGQVqkzTYKpfl9WGv6lEQ='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+		<link href="/_app/immutable/entry/start.Df-Og_uy.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CIkEIPIH.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/D5-Ic4sa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B1seXeKV.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.Bq8aM4YU.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.CwRdMAbU.js" rel="modulepreload">
+		
+		<link href="/_app/immutable/assets/0.CABGQkFp.css" rel="stylesheet">
 
     <script>
       // Apply the stored theme before first paint to avoid a flash.
@@ -16,6 +28,9 @@
                 ? 'dark'
                 : 'light';
           document.documentElement.setAttribute('data-theme', resolved);
+          // Keep a row free for recently copied emoji, so it never pushes in.
+          if ((localStorage.getItem('recentEmojis') || '').length > 2)
+            document.documentElement.setAttribute('data-recents', '');
         } catch (e) {
           /* default styling applies */
         }
@@ -30,44 +45,21 @@
     <meta name="theme-color" content="#ffd42e" />
 
     <script defer data-domain="emoj.ie" src="https://plausible.io/js/script.js"></script>
-
-    <link href="/_app/immutable/entry/start.D2g0IxzT.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/Tajvzt7p.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/B-m-8Ngx.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DWcpDaY-.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BfObxM3J.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/C6Of2mZt.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BEF1ZCEm.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.11g4-lUT.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BhbTpw4Y.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CxI2X4ZL.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/FQocK6EG.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BJBNR9FG.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DaAHm9lf.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DtiF8Ihv.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DolHNK_z.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CrDM93n-.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CpBd2JGM.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CThFmVTu.js" rel="modulepreload">
-		
-		<link href="/_app/immutable/assets/EmojiImage.L9UV50Hz.css" rel="stylesheet">
-		<link href="/_app/immutable/assets/0.Drerj4HM.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_1ykpxkq = {
+					__sveltekit_12gt6ba = {
 						base: "",
-						version: "1798370495884"
+						version: "1798381553148"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.D2g0IxzT.js").then(async (kit) => {
-						kit.init(__sveltekit_1ykpxkq);
-						const app = await import("/_app/immutable/entry/app.11g4-lUT.js");
+					import("/_app/immutable/entry/start.Df-Og_uy.js").then(async (kit) => {
+						kit.init(__sveltekit_12gt6ba);
+						const app = await import("/_app/immutable/entry/app.Bq8aM4YU.js");
 						kit.start(app, element);
 					});
 
