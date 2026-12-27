@@ -620,25 +620,41 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
 
 const bareGlyph = (value: unknown) => String(value ?? '').replace(/\uFE0F/g, '');
 
+/** Pairs whose toned form is spelled out as two people or two hands. */
+const PAIRS: Record<string, string> = {
+  '🫱\u200d🫲': '🤝',
+  '👩\u200d🤝\u200d👩': '👭',
+  '👩\u200d🤝\u200d👨': '👫',
+  '👨\u200d🤝\u200d👨': '👬',
+  '🧑\u200d❤\u200d🧑': '💑',
+  '🧑\u200d❤\u200d💋\u200d🧑': '💏',
+};
+
 /**
  * Emoji typed or pasted into the box, usually to find out what they mean.
- * Each is tried as it is, then without its skin tone, then without gender,
- * because only the plain version has a page.
+ * Only plain versions have a page, so each is tried as it is, then without
+ * its skin tones, direction, gender and finally as any person.
  */
-function pastedGlyphs(rawQuery: string): string[] {
+function pastedGlyphs(rawQuery: string): string[][] {
   if (!/[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(rawQuery)) return [];
-  return [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(rawQuery)].flatMap(
-    ({ segment }) => {
-      if (/^[\p{L}\p{N}\s]$/u.test(segment)) return [];
+  return [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(rawQuery)]
+    .filter(({ segment }) => !/^[\p{L}\p{N}\s]$/u.test(segment))
+    .map(({ segment }) => {
       const plain = bareGlyph(segment).replace(/\p{Emoji_Modifier}/gu, '');
-      return [segment, plain, plain.replace(/\u200d[♀♂]/gu, '')];
-    }
-  );
+      const facing = plain.replace(/\u200d➡$/u, '');
+      const anyone = facing.replace(/\u200d[♀♂]/gu, '');
+      return [segment, plain, PAIRS[plain], facing, anyone, anyone.replace(/^[👨👩]/u, '🧑')];
+    });
 }
 
 /** The written answer for the query, or for the longest phrase inside it. */
 function answerFor(query: string, answers: Record<string, string[]>): string[] {
-  const words = query.replace(/['’]/g, '').split(/\s+/);
+  // Emoticons are all punctuation, so they are looked up before it goes.
+  if (Object.hasOwn(answers, query)) return answers[query];
+  const words = query
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
+    .trim()
+    .split(/\s+/);
   for (let size = words.length; size >= Math.min(2, words.length); size -= 1) {
     for (let at = 0; at + size <= words.length; at += 1) {
       const key = words.slice(at, at + size).join(' ');
@@ -646,6 +662,38 @@ function answerFor(query: string, answers: Record<string, string[]>): string[] {
     }
   }
   return [];
+}
+
+const glyphMaps = new WeakMap<SearchEntry[], Map<string, SearchEntry>>();
+
+function glyphMap(entries: SearchEntry[]): Map<string, SearchEntry> {
+  let map = glyphMaps.get(entries);
+  if (!map) {
+    map = new Map();
+    for (const entry of entries) {
+      const glyph = bareGlyph(entry.emoji);
+      // 🏳️ is also the name of a picture; the one that can be copied wins.
+      if (!map.has(glyph) || entry.group !== 'extras-openmoji') map.set(glyph, entry);
+    }
+    glyphMaps.set(entries, map);
+  }
+  return map;
+}
+
+/** What goes first whatever the ranking says: pasted emoji, then answers. */
+export function leadingEntries(
+  entries: SearchEntry[],
+  rawQuery: string,
+  answers: Record<string, string[]> = {}
+): SearchEntry[] {
+  const written = answerFor(normalizeSearchValue(rawQuery), answers);
+  const wanted = [...pastedGlyphs(rawQuery), ...written.map((glyph) => [glyph])];
+  if (!wanted.length) return [];
+  const byGlyph = glyphMap(entries);
+  return wanted.flatMap((forms) => {
+    const found = forms.find((glyph) => glyph && byGlyph.has(bareGlyph(glyph)));
+    return found ? [byGlyph.get(bareGlyph(found))!] : [];
+  });
 }
 
 /** `answers`: written-down best results for common words (see answers.ts). */
@@ -676,12 +724,7 @@ export function filterAndRankEntries(
   });
 
   const ranked = scored.map((row) => row.entry);
-  const leading = [...pastedGlyphs(rawQuery), ...answerFor(query, answers)];
-  if (!leading.length) return ranked;
-
-  const byGlyph = new Map(entries.map((entry) => [bareGlyph(entry.emoji), entry]));
-  const lead = new Set(
-    leading.map((glyph) => byGlyph.get(bareGlyph(glyph))).filter((entry) => entry !== undefined)
-  );
+  const lead = new Set(leadingEntries(entries, rawQuery, answers));
+  if (!lead.size) return ranked;
   return [...lead, ...ranked.filter((entry) => !lead.has(entry))];
 }

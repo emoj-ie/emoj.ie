@@ -34,3 +34,17 @@ test('a popular emoji says what people mean by it, on the page and to search eng
     /^💀 Skull emoji: .*I’m dead/
   );
 });
+
+test.describe('pasted emoji', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
+  for (const home of ['/', '/ga/']) {
+    test(`the white flag is copied, not opened, from ${home}`, async ({ page }) => {
+      await page.goto(home);
+      await page.locator('.header-search input').fill('🏳️');
+      await page.locator('.search-result').first().click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('🏳');
+      expect(new URL(page.url()).pathname).toBe(home);
+    });
+  }
+});

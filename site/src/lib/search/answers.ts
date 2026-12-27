@@ -52,6 +52,17 @@ const WRITTEN: Record<string, string> = {
   'covid|corona|coronavirus|virus': '😷 🦠 💉 🤒 🧼 🏥',
   'drunk|tipsy|hungover|hangover': '🥴 🍻 🍺 🍷 🤢',
   'hungry|yum|yummy|tasty|delicious': '😋 🤤 🍽️ 🍕 🍔',
+  // Typed the old way
+  ':)|:-)|(:': '🙂 😊 😀',
+  ':(|:-(|):': '🙁 😢 😔',
+  ':d|:-d|xd': '😄 😆 😂',
+  ';)|;-)': '😉 😜',
+  ':p|:-p': '😛 😜 😝',
+  ":'(": '😢 😭',
+  ':o|:-o': '😮 😲 😱',
+  ':/|:-/': '😕 🫤',
+  '<3': '❤️ 💕 💖',
+  '</3': '💔',
   // Hands
   'hi|hello|hey|hiya|howya': '👋 😊 🙋 🤗',
   'bye|goodbye|see you|cya': '👋 😢 🫡 ✌️',

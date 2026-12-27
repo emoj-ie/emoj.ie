@@ -1,16 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { filterAndRankEntries, type SearchEntry } from '../engine';
+import { filterAndRankEntries, leadingEntries, type SearchEntry } from '../engine';
 import { ANSWERS } from '../answers';
 import { MEANINGS } from '../../data/meanings';
 import type { SearchIndexFile } from '../build-index';
 
-const index: SearchIndexFile = JSON.parse(
-  readFileSync(resolve(__dirname, '../../data/generated/search-index.json'), 'utf8')
-);
-const entries = index.rows.map(
-  ([slug, emoji, annotation, tags, group, hexcode, subgroup]): SearchEntry => ({
+const read = (name: string) =>
+  JSON.parse(readFileSync(resolve(__dirname, '../../data/generated', name), 'utf8'));
+const toEntries = (index: SearchIndexFile) =>
+  index.rows.map(([slug, emoji, annotation, tags, group, hexcode, subgroup]): SearchEntry => ({
     slug,
     emoji,
     annotation,
@@ -19,8 +18,9 @@ const entries = index.rows.map(
     hexLower: hexcode.toLowerCase(),
     group: index.groups[group],
     subgroup: index.subgroups[subgroup],
-  })
-);
+  }));
+const entries = toEntries(read('search-index.json'));
+const irish = toEntries(read('search-index.ga.json'));
 const bare = (s: unknown) => String(s).replace(/\uFE0F/g, '');
 const known = new Set(entries.map((e) => bare(e.emoji)));
 const top = (query: string) => {
@@ -61,7 +61,27 @@ describe('written-down answers', () => {
     ['🏳️‍🌈', '🏳‍🌈'],
     ['what does 💀 mean', '💀'],
     ['happy new year everyone', '🎆'],
+    ['🫱🏻‍🫲🏽', '🤝'],
+    ['wtf?', '🤨'],
+    ['lol!!!', '😂'],
+    ["What's a good luck emoji?", '🤞'],
+    [':)', '🙂'],
+    [':-D', '😄'],
+    ['<3', '❤'],
   ])('a search for %s finds %s', (query, emoji) => expect(top(query)).toBe(emoji));
+
+  it('finds something to copy for every emoji there is, pasted in either language', () => {
+    const all: { emoji: string; group: string }[] = read('emoji.json');
+    const pasted = all.filter((e) => !e.group.startsWith('extras-') && e.group !== 'component');
+    expect(pasted.length).toBeGreaterThan(3000);
+    for (const rows of [entries, irish]) {
+      const failed = pasted.filter(({ emoji }) => {
+        const wanted = leadingEntries(rows, emoji);
+        return wanted.length !== 1 || wanted[0].group === 'extras-openmoji';
+      });
+      expect(failed.map((e) => e.emoji)).toEqual([]);
+    }
+  });
 
   it('finds each of several pasted emoji', () => {
     const found = filterAndRankEntries(entries, '🇮🇪🇫🇷').map((e) => e.emoji);
