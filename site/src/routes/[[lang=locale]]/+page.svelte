@@ -56,9 +56,9 @@
     <CategoryWall locale={data.locale} counts={data.counts} />
     <nav class="strip" aria-label={ga ? 'Tuilleadh' : 'More'}>
       <a href="{prefix}/categories/">{t(data.locale, 'allCategories')}</a>
-      {#if !ga}<a href="/collections/">{t(data.locale, 'collectionsTitle')}</a>{/if}
+      <a href="{prefix}/collections/">{t(data.locale, 'collectionsTitle')}</a>
       <a href="{prefix}/new/">{t(data.locale, 'newShort')}</a>
-      {#if !ga}<a href="/compare/">{t(data.locale, 'compare')}</a>{/if}
+      <a href="{prefix}/compare/">{t(data.locale, 'compare')}</a>
     </nav>
     <div class="cq">
       <Recents />
@@ -82,19 +82,21 @@
       />
     {/each}
   </div>
-  {#if !ga}
-    <Discovery />
-    <div class="tiles">
-      <a class="blk head" href="/collections/"
-        ><b>Collections</b><small>See all {data.totals.collections} →</small></a
-      >
-      {#each data.collections as c (c.slug)}<CollectionTile {...c} />{/each}
-    </div>
-    <div class="cmps">
-      <a class="blk head" href="/compare/"
-        ><b>Easily confused</b><small>See all {data.totals.comparisons} →</small></a
-      >
-      {#each data.comparisons as c (c.slug)}<CompareTile {...c} />{/each}
-    </div>
-  {/if}
+  {#if !ga}<Discovery />{/if}
+  <div class="tiles">
+    <a class="blk head" href="{prefix}/collections/"
+      ><b>{t(data.locale, 'collectionsTitle')}</b><small
+        >{ga ? 'Féach gach ceann' : `See all ${data.totals.collections}`} →</small
+      ></a
+    >
+    {#each data.collections as c (c.slug)}<CollectionTile {...c} />{/each}
+  </div>
+  <div class="cmps">
+    <a class="blk head" href="{prefix}/compare/"
+      ><b>{ga ? 'Cé acu is ceart?' : 'Easily confused'}</b><small
+        >{ga ? 'Féach gach ceann' : `See all ${data.totals.comparisons}`} →</small
+      ></a
+    >
+    {#each data.comparisons as c (c.slug)}<CompareTile {...c} />{/each}
+  </div>
 </main>

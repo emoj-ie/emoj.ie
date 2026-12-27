@@ -29,9 +29,9 @@ test('detail titles include the emoji character for uniqueness', async ({ page }
   await expect(page).toHaveTitle(/shamrock ☘️ emoji — copy, meaning, codes \| emoj\.ie/);
 });
 
-test('GA detail pages have no collection links (collections are EN-only)', async ({ page }) => {
+test('Irish emoji pages link to the Irish collections', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.in-lists')).toHaveCount(0);
+  await expect(page.locator('.in-lists a[href="/ga/collections/irish-weather/"]')).toHaveCount(1);
 });
 
 test.describe('GEO: AI-assistant discovery surface', () => {
@@ -140,17 +140,13 @@ test.describe('GEO: comparison pages (issue #76)', () => {
     const link = page.locator('.in-lists a[href="/compare/shamrock-vs-four-leaf-clover/"]');
     await expect(link).toHaveCount(1);
     await expect(link).toContainText('Shamrock vs four-leaf clover');
-    // GA detail pages don't link (comparisons are EN-only)…
     await page.goto('/ga/emoji/seamrog/');
-    await expect(page.locator('.in-lists .cmp')).toHaveCount(0);
-    // …and an emoji in no comparison has no section.
+    await expect(
+      page.locator('.in-lists a[href="/ga/compare/shamrock-vs-four-leaf-clover/"]')
+    ).toHaveCount(1);
+    // An emoji in no comparison has no section.
     await page.goto('/emoji/eggplant/');
     await expect(page.locator('.in-lists .cmp')).toHaveCount(0);
-  });
-
-  test('GA compare URLs 404 (EN-only editorial for now)', async ({ page }) => {
-    const res = await page.goto('/ga/compare/shamrock-vs-four-leaf-clover/');
-    expect(res!.status()).toBe(404);
   });
 });
 

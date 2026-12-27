@@ -2,6 +2,7 @@
   import Search from './Search.svelte';
   import Icon from './Icon.svelte';
   import Menu from './Menu.svelte';
+  import StylePicker from './StylePicker.svelte';
   import { page } from '$app/state';
   import { t, localeFromParam } from '#lib/i18n/messages';
   import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
@@ -15,6 +16,7 @@
     (page.data?.altPath as string | undefined) ?? (locale === 'en' ? '/ga/' : '/')
   );
   const builder = builderState();
+  let picking = $state(false);
   let menu: { open: () => void } | undefined = $state();
 </script>
 
@@ -25,14 +27,23 @@
   <Search />
   <nav class="links" aria-label={t(locale, 'menu')}>
     <a href="{prefix}/categories/">{t(locale, 'categories')}</a>
-    {#if locale === 'en'}<a href="/collections/">{t(locale, 'collectionsTitle')}</a>{/if}
+    <a class="wide" href="{prefix}/collections/">{t(locale, 'collectionsTitle')}</a>
     <a href="{prefix}/new/">{t(locale, 'whatsNew')}</a>
-    {#if locale === 'en'}<a href="/compare/">{t(locale, 'compare')}</a>{/if}
-    <a class="locale-switch" href={altHref} lang={locale === 'en' ? 'ga' : 'en'}
-      >{t(locale, 'localeSwitchLabel')}</a
+    <a class="wide" href="{prefix}/compare/">{t(locale, 'compare')}</a>
+    <a
+      class="locale-switch"
+      href={altHref}
+      data-sveltekit-reset="false"
+      lang={locale === 'en' ? 'ga' : 'en'}>{t(locale, 'localeSwitchLabel')}</a
     >
     <button class="builder-toggle" aria-pressed={builder.active} onclick={toggleBuilder}
       >{t(locale, 'builder')}</button
+    >
+    <button
+      class="style-btn"
+      aria-label={t(locale, 'emojiStyle')}
+      popovertarget="style-pop"
+      onclick={() => (picking = true)}><span class="e" aria-hidden="true">😀</span></button
     >
     <button class="theme-btn" aria-label={t(locale, 'theme')} onclick={cycleTheme}
       ><Icon name="half" /></button
@@ -46,5 +57,9 @@
     onclick={() => menu?.open()}><Icon name="menu" /></button
   >
 </header>
+
+<div id="style-pop" popover>
+  {#if picking}<StylePicker {locale} id="pop-style" />{/if}
+</div>
 
 <Menu bind:this={menu} {locale} {altHref} />

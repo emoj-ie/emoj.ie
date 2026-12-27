@@ -8,6 +8,7 @@
   import Bar from '#lib/components/Bar.svelte';
   import BuilderTray from '#lib/components/BuilderTray.svelte';
   import { cycleTheme } from '#lib/state/theme.svelte';
+  import { applyStyle } from '#lib/state/style.svelte';
   import { closeBar } from '#lib/state/bar.svelte';
   import { getPageEmoji } from '#lib/state/page-copy.svelte';
   import { copyEmoji } from '#lib/utils/copy';
@@ -24,6 +25,7 @@
   // (issue #19): move it to the main landmark on route change. SvelteKit
   // does not do this for us. Initial load keeps the browser's default.
   onMount(() => {
+    applyStyle();
     // PWA install event (#26) — typed listener; svelte:window lacks the attr.
     const onInstalled = () => track('install', {});
     window.addEventListener('appinstalled', onInstalled);
@@ -40,7 +42,8 @@
     const main = document.getElementById('main-content');
     if (main) {
       main.setAttribute('tabindex', '-1');
-      main.focus();
+      // The router has already placed the page; focus must not move it.
+      main.focus({ preventScroll: true });
     }
   });
 

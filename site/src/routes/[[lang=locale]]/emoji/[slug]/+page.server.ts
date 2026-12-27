@@ -4,8 +4,8 @@ import { CATEGORY_GLYPHS, rendersNatively } from '#lib/data/popular';
 import { isPictureOnly, toTile } from '#lib/data/make-tiles';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
-import { COLLECTIONS } from '#lib/discovery/collections';
-import { COMPARISONS } from '#lib/data/comparisons';
+import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
+import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
 import { localeFromParam } from '#lib/i18n/messages';
 import stylesByHex from '#lib/data/generated/styles.json';
 import type { StyleKey } from '#lib/data/styles';
@@ -93,31 +93,32 @@ export const load: PageServerLoad = async ({ params }) => {
       : describeEmoji(meaningBase);
 
   // Reverse collection links (issue #23): collections containing this
-  // emoji, capped at 3. Collections are EN-only, so only EN pages link.
+  // emoji, capped at 3.
   const strippedHex = emoji.hexcode.replace(/-FE0F/g, '');
-  const inCollections =
-    locale === 'ga'
-      ? []
-      : COLLECTIONS.filter((c) => c.hexcodes.some((h) => h === emoji.hexcode || h === strippedHex))
-          .slice(0, 3)
-          .map((c) => ({
-            slug: c.slug,
-            title: c.title.replace(/\s*\p{Extended_Pictographic}.*$/u, ''),
-            glyphs: c.hexcodes.slice(0, 4).map((h) => byHexcode.get(h)?.emoji ?? ''),
-          }));
+  const inCollections = COLLECTIONS.filter((c) =>
+    c.hexcodes.some((h) => h === emoji.hexcode || h === strippedHex)
+  )
+    .slice(0, 3)
+    .map((c) => ({
+      slug: c.slug,
+      title: collectionText(c, locale).title,
+      glyphs: c.hexcodes.slice(0, 4).map((h) => byHexcode.get(h)?.emoji ?? ''),
+    }));
 
   // Reverse comparison links (issue #76): "X or Y?" pages featuring this
-  // emoji. Like collections these are EN-only, so only EN pages link.
-  const inComparisons =
-    locale === 'ga'
-      ? []
-      : COMPARISONS.filter((c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug).map(
-          (c) => {
-            const glyph = (slug: string) =>
-              model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === slug)?.emoji ?? '';
-            return { slug: c.slug, title: c.title, a: glyph(c.aSlug), b: glyph(c.bSlug) };
-          }
-        );
+  // emoji.
+  const inComparisons = COMPARISONS.filter(
+    (c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug
+  ).map((c) => {
+    const glyph = (slug: string) =>
+      model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === slug)?.emoji ?? '';
+    return {
+      slug: c.slug,
+      title: comparisonText(c, locale).title,
+      a: glyph(c.aSlug),
+      b: glyph(c.bSlug),
+    };
+  });
 
   // Title disambiguation (issue #23): only the FE0F twins (e.g. 1F3F3 vs
   // 1F3F3-FE0F) share annotation AND glyph; everything else is unique once

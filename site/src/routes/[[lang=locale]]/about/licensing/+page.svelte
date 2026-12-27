@@ -3,16 +3,27 @@
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { webPageSchema } from '#lib/utils/seo';
 
-  const title = 'Licensing & Attribution | emoj.ie';
-  const description =
-    'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo and Unicode CLDR.';
-  const canonicalUrl = 'https://emoj.ie/about/licensing/';
-  const jsonLd = [webPageSchema('Licensing & Attribution', description, canonicalUrl)];
+  import { t } from '#lib/i18n/messages';
+
+  let { data } = $props();
+
+  const ga = $derived(data.locale === 'ga');
+  const heading = $derived(ga ? 'Ceadúnú agus aitheantas' : 'Licensing & attribution');
+  const title = $derived(`${ga ? heading : 'Licensing & Attribution'} | emoj.ie`);
+  const description = $derived(
+    ga
+      ? 'Cá as a dtagann na pictiúir emoji agus na sonraí ar emoj.ie, agus na ceadúnais atá orthu: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo agus Unicode CLDR.'
+      : 'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo and Unicode CLDR.'
+  );
+  const canonicalUrl = $derived(`https://emoj.ie${ga ? '/ga' : ''}/about/licensing/`);
+  const jsonLd = $derived([webPageSchema(heading, description, canonicalUrl)]);
 
   const sources = [
     {
       name: 'OpenMoji',
-      what: 'The emoji artwork on this site. Other emoji are shown in your device’s own font.',
+      what: 'The emoji artwork on this site. Other emoji are shown in your device’s own font, or in the style you pick.',
+      whatGa:
+        'Na pictiúir emoji ar an suíomh seo. Taispeántar emoji eile i gcló do ghléis féin, nó sa stíl a roghnaíonn tú.',
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       sourceUrl: 'https://openmoji.org',
@@ -21,7 +32,8 @@
     },
     {
       name: 'Twemoji',
-      what: 'The Twemoji style on emoji pages.',
+      what: 'The Twemoji style.',
+      whatGa: 'An stíl Twemoji.',
       license: 'CC BY 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       sourceUrl: 'https://github.com/jdecked/twemoji',
@@ -30,7 +42,8 @@
     },
     {
       name: 'Fluent Emoji',
-      what: 'The Fluent and Fluent flat styles on emoji pages.',
+      what: 'The Fluent and Fluent flat styles.',
+      whatGa: 'Na stíleanna Fluent agus Fluent flat.',
       license: 'MIT',
       licenseUrl: '/assets/emoji/fluent/LICENSE.txt',
       sourceUrl: 'https://github.com/microsoft/fluentui-emoji',
@@ -39,7 +52,8 @@
     },
     {
       name: 'Noto Emoji',
-      what: 'The Noto style on emoji pages.',
+      what: 'The Noto style.',
+      whatGa: 'An stíl Noto.',
       license: 'Apache 2.0',
       licenseUrl: '/assets/emoji/noto/LICENSE.txt',
       sourceUrl: 'https://github.com/googlefonts/noto-emoji',
@@ -48,7 +62,8 @@
     },
     {
       name: 'EmojiTwo',
-      what: 'The EmojiTwo style on emoji pages.',
+      what: 'The EmojiTwo style.',
+      whatGa: 'An stíl EmojiTwo.',
       license: 'CC BY 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       sourceUrl: 'https://github.com/EmojiTwo/emojitwo',
@@ -58,6 +73,7 @@
     {
       name: 'Unicode CLDR',
       what: 'Emoji names, keywords and groupings.',
+      whatGa: 'Ainmneacha, eochairfhocail agus grúpaí emoji.',
       license: 'Unicode License V3',
       licenseUrl: 'https://www.unicode.org/license.txt',
       sourceUrl: 'https://cldr.unicode.org',
@@ -67,46 +83,54 @@
     {
       name: 'emoj.ie site code',
       what: 'The code for this site.',
+      whatGa: 'Cód an tsuímh seo.',
       license: 'MIT',
       licenseUrl: 'https://github.com/emoj-ie/emoj.ie/blob/main/LICENSE',
       sourceUrl: 'https://github.com/emoj-ie/emoj.ie',
       sourceLabel: 'github.com/emoj-ie/emoj.ie',
       note: 'Covers the code only. The artwork and data keep the licenses above.',
+      noteGa:
+        'Baineann sé seo leis an gcód amháin. Tá a gceadúnais féin, thuas, ar na pictiúir agus ar na sonraí.',
     },
   ];
 </script>
 
-<SeoHead {title} {description} {canonicalUrl} {jsonLd} />
+<SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
 <main id="main-content" class="w-home">
   <Poster
-    title="Licensing & attribution"
-    crumbs={[{ label: 'Home', href: '/' }, { label: 'Licensing' }]}
+    title={heading}
+    crumbs={[
+      { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
+      { label: ga ? 'Ceadúnú' : 'Licensing' },
+    ]}
   />
   <article class="prose">
     <p class="about-lede">
-      The artwork, data and code used on emoj.ie, and the license each one carries.
+      {ga
+        ? 'Na pictiúir, na sonraí agus an cód a úsáidtear ar emoj.ie, agus an ceadúnas atá ar gach ceann.'
+        : 'The artwork, data and code used on emoj.ie, and the license each one carries.'}
     </p>
 
     {#each sources as source (source.name)}
       <section class="license-source">
         <h2>{source.name}</h2>
-        <p>{source.what}</p>
+        <p>{ga ? source.whatGa : source.what}</p>
         <ul>
           <li>
-            License:
+            {ga ? 'Ceadúnas' : 'License'}:
             <a href={source.licenseUrl} target="_blank" rel="noopener noreferrer"
               >{source.license}</a
             >
           </li>
           <li>
-            Source:
+            {ga ? 'Foinse' : 'Source'}:
             <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer"
               >{source.sourceLabel}</a
             >
           </li>
         </ul>
-        <p>{source.note}</p>
+        <p lang={ga && !source.noteGa ? 'en' : undefined}>{(ga && source.noteGa) || source.note}</p>
       </section>
     {/each}
   </article>

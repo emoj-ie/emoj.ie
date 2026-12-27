@@ -23,6 +23,9 @@
           // Keep a row free for recently copied emoji, so it never pushes in.
           if ((localStorage.getItem('recentEmojis') || '').length > 2)
             document.documentElement.setAttribute('data-recents', '');
+          // A picked emoji style: do not show the device's emoji first.
+          var style = localStorage.getItem('emojiStyle');
+          if (style) document.documentElement.setAttribute('data-style', style);
         } catch (e) {
           /* default styling applies */
         }

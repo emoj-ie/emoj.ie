@@ -5,6 +5,9 @@
  * asserts every member resolves, so a typo fails CI, not production.
  */
 
+import { COLLECTIONS_GA } from '../i18n/ga-editorial';
+import type { Locale } from '../i18n/messages';
+
 export interface Collection {
   slug: string;
   title: string;
@@ -280,3 +283,10 @@ export const COLLECTIONS: Collection[] = [
     ],
   },
 ];
+
+/** A collection's title and text in the page's language, without the emoji. */
+export function collectionText(c: Collection, locale: Locale): { title: string; blurb: string } {
+  return locale === 'ga'
+    ? COLLECTIONS_GA[c.slug]
+    : { title: c.title.replace(/\s*\p{Extended_Pictographic}.*$/u, ''), blurb: c.blurb };
+}

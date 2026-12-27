@@ -26,6 +26,9 @@ const PAGES = [
   '/collections/irish-weather/',
   '/compare/shamrock-vs-four-leaf-clover/',
   '/flags/country-flag/',
+  '/ga/collections/',
+  '/ga/compare/thumbs-up-vs-ok-hand/',
+  '/ga/about/licensing/',
   '/definitely-not-a-page/', // 404 surface
 ];
 

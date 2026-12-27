@@ -52,13 +52,38 @@ test('GA detail pages link the GA version page, not the EN one', async ({ page }
   await expect(versionLink).toHaveAttribute('href', /^\/ga\/new\//);
 });
 
-test('switcher falls back to the other home when no counterpart exists', async ({ page }) => {
-  // Collections are EN-only (#24 scope), so the switcher falls back to /ga/.
-  await page.goto('/collections/');
-  await expect(page.locator('a.locale-switch')).toHaveAttribute('href', '/ga/');
-  // A page with a real counterpart points at it.
-  await page.goto('/activities/');
-  await expect(page.locator('a.locale-switch')).toHaveAttribute('href', '/ga/activities/');
+test('switching language keeps you on the same page, everywhere', async ({ page }) => {
+  const pages = [
+    '/',
+    '/categories/',
+    '/activities/',
+    '/flags/country-flag/',
+    '/new/',
+    '/favourites/',
+    '/collections/',
+    '/collections/irish-weather/',
+    '/compare/',
+    '/compare/thumbs-up-vs-ok-hand/',
+    '/about/licensing/',
+  ];
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(page.locator('a.locale-switch')).toHaveAttribute('href', `/ga${path}`);
+    expect((await page.goto(`/ga${path}`))?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ga');
+    await expect(page.locator('a.locale-switch')).toHaveAttribute('href', path);
+  }
+});
+
+test('switching language keeps your place on the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/people-body/');
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.locator('a.locale-switch').evaluate((a: HTMLElement) => a.click());
+  await expect(page).toHaveURL('/ga/people-body/');
+  await expect(page.locator('main')).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1200);
 });
 
 test('unknown locale prefix is a 404', async ({ page }) => {
@@ -73,17 +98,16 @@ test('/ga/nonexistent/ is a 404', async ({ page }) => {
   expect(detail?.status()).toBe(404);
 });
 
-test('collections stay EN-only under /ga/ (editorial pass later)', async ({ page }) => {
-  const response = await page.goto('/ga/collections/');
-  expect(response?.status()).toBe(404);
-});
-
-test('licensing stays EN-only under /ga/ (no SPA-fallback leak)', async ({ page }) => {
-  // Served as 404.html; the client router must NOT then render the English
-  // licensing page under the /ga/ URL (its load guard 404s for lang=ga).
-  const response = await page.goto('/ga/about/licensing/');
-  expect(response?.status()).toBe(404);
-  await expect(page.locator('main')).not.toContainText(/OpenMoji|CC BY-SA/i);
+test('collections, comparisons and licensing are in Irish', async ({ page }) => {
+  await page.goto('/ga/collections/irish-weather/');
+  await expect(page.locator('h1')).toHaveText('Aimsir na hÉireann');
+  await expect(page.locator('.nm a.n').first()).toHaveAttribute('href', /^\/ga\/emoji\//);
+  await page.goto('/ga/compare/shamrock-vs-four-leaf-clover/');
+  await expect(page.locator('.compare-difference')).toContainText('duilleoga');
+  await expect(page.locator('.two a').first()).toHaveAttribute('href', '/ga/emoji/seamrog/');
+  await page.goto('/ga/about/licensing/');
+  await expect(page.locator('h1')).toHaveText('Ceadúnú agus aitheantas');
+  await expect(page.locator('main')).toContainText('CC BY-SA 4.0');
 });
 
 test('GA category and subgroup pages render Irish taxonomy', async ({ page }) => {
