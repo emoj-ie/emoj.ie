@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { COMPARISONS } from '$lib/data/comparisons';
-import { describeEmoji } from '$lib/utils/meaning';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { COMPARISONS } from '#lib/data/comparisons';
+import { describeEmoji } from '#lib/utils/meaning';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;

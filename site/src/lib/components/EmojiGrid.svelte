@@ -1,10 +1,10 @@
 <script lang="ts">
   import EmojiImage from './EmojiImage.svelte';
   import { goto } from '$app/navigation';
-  import { copyEmoji } from '$lib/utils/copy';
-  import { applySkinTone } from '$lib/utils/skin-tone-apply';
-  import { getSkinTone } from '$lib/state/skin-tone.svelte';
-  import { builderState, addToBuilder } from '$lib/state/builder.svelte';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { applySkinTone } from '#lib/utils/skin-tone-apply';
+  import { getSkinTone } from '#lib/state/skin-tone.svelte';
+  import { builderState, addToBuilder } from '#lib/state/builder.svelte';
 
   const builder = builderState();
 

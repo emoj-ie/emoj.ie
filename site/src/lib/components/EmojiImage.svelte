@@ -3,7 +3,7 @@
    * Renders an emoji SVG image with a working fallback chain:
    * local asset → CDN copy → native emoji glyph (emojiImageFallback action).
    */
-  import { emojiImageFallback } from '$lib/utils/emoji-img';
+  import { emojiImageFallback } from '#lib/utils/emoji-img';
 
   let {
     hex,

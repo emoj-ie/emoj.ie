@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { setSearchFocused } from '$lib/state/builder.svelte';
+  import { setSearchFocused } from '#lib/state/builder.svelte';
   import { page } from '$app/state';
-  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
+  import { t, localeFromParam as lfp } from '#lib/i18n/messages';
   import { tick } from 'svelte';
   import { goto } from '$app/navigation';
-  import { loadSearchData } from '$lib/search/index';
+  import { loadSearchData } from '#lib/search/index';
   import EmojiImage from './EmojiImage.svelte';
-  import { filterAndRankEntries, type SearchEntry } from '$lib/search/engine';
-  import { copyEmoji } from '$lib/utils/copy';
-  import { track, currentLocale } from '$lib/analytics';
+  import { filterAndRankEntries, type SearchEntry } from '#lib/search/engine';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { track, currentLocale } from '#lib/analytics';
 
   let query = $state('');
   let results = $state<SearchEntry[]>([]);

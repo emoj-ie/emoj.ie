@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { formatCopyValue, COPY_MODES, type CopyMode } from '$lib/utils/copy-formats';
-  import { getCopyMode, setCopyMode } from '$lib/state/copy-mode.svelte';
-  import { copyEmoji } from '$lib/utils/copy';
-  import { applySkinTone } from '$lib/utils/skin-tone-apply';
-  import { getSkinTone } from '$lib/state/skin-tone.svelte';
+  import { formatCopyValue, COPY_MODES, type CopyMode } from '#lib/utils/copy-formats';
+  import { getCopyMode, setCopyMode } from '#lib/state/copy-mode.svelte';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { applySkinTone } from '#lib/utils/skin-tone-apply';
+  import { getSkinTone } from '#lib/state/skin-tone.svelte';
   import { page } from '$app/state';
-  import { t, localeFromParam as lfp } from '$lib/i18n/messages';
+  import { t, localeFromParam as lfp } from '#lib/i18n/messages';
 
   let {
     emoji,

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import EmojiGrid from '$lib/components/EmojiGrid.svelte';
-  import { organizationSchema, webPageSchema } from '$lib/utils/seo';
-  import { versionTitle, versionIntro, VERSION_YEARS } from '$lib/data/version-info';
-  import { t } from '$lib/i18n/messages';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import EmojiGrid from '#lib/components/EmojiGrid.svelte';
+  import { organizationSchema, webPageSchema } from '#lib/utils/seo';
+  import { versionTitle, versionIntro, VERSION_YEARS } from '#lib/data/version-info';
+  import { t } from '#lib/i18n/messages';
 
   let { data } = $props();
 

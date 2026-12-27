@@ -1,24 +1,24 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import EmojiImage from '$lib/components/EmojiImage.svelte';
-  import CopyButton from '$lib/components/CopyButton.svelte';
-  import { setPageEmoji } from '$lib/state/page-copy.svelte';
-  import CopyRow from '$lib/components/CopyRow.svelte';
-  import FavoriteButton from '$lib/components/FavoriteButton.svelte';
-  import SkinTonePicker from '$lib/components/SkinTonePicker.svelte';
-  import { organizationSchema, emojiDetailSchema } from '$lib/utils/seo';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import CopyButton from '#lib/components/CopyButton.svelte';
+  import { setPageEmoji } from '#lib/state/page-copy.svelte';
+  import CopyRow from '#lib/components/CopyRow.svelte';
+  import FavoriteButton from '#lib/components/FavoriteButton.svelte';
+  import SkinTonePicker from '#lib/components/SkinTonePicker.svelte';
+  import { organizationSchema, emojiDetailSchema } from '#lib/utils/seo';
   import {
     humanize,
     formatCodepoints,
     formatCopyValue,
     wrapShortcode,
-  } from '$lib/utils/copy-formats';
-  import { detailPageTitle, detailPageTitleGa } from '$lib/utils/meaning';
-  import { buildFaq, faqSchema } from '$lib/utils/faq';
-  import { versionSlug } from '$lib/data/version-info';
-  import { t } from '$lib/i18n/messages';
-  import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
+  } from '#lib/utils/copy-formats';
+  import { detailPageTitle, detailPageTitleGa } from '#lib/utils/meaning';
+  import { buildFaq, faqSchema } from '#lib/utils/faq';
+  import { versionSlug } from '#lib/data/version-info';
+  import { t } from '#lib/i18n/messages';
+  import { categoryNameGa, subgroupNameGa } from '#lib/i18n/taxonomy-ga';
 
   let { data } = $props();
 

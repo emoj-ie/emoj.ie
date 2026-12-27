@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getToastMessage, isToastVisible } from '$lib/state/toast.svelte';
+  import { getToastMessage, isToastVisible } from '#lib/state/toast.svelte';
 </script>
 
 <!-- Always-present polite live region: screen readers hear every copy. -->

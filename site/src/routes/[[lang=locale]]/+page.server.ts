@@ -1,5 +1,5 @@
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { localeFromParam } from '$lib/i18n/messages';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { localeFromParam } from '#lib/i18n/messages';
 import type { PageServerLoad } from './$types';
 
 // Browsable categories exclude component, extras-openmoji, extras-unicode

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { COLLECTIONS } from '$lib/discovery/collections';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { COLLECTIONS } from '#lib/discovery/collections';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;

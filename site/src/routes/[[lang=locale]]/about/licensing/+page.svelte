@@ -1,6 +1,6 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import { webPageSchema, breadcrumbSchema } from '$lib/utils/seo';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import { webPageSchema, breadcrumbSchema } from '#lib/utils/seo';
 
   const title = 'Licensing & Attribution | emoj.ie';
   const description =

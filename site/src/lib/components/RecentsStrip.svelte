@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { getRecents } from '$lib/state/recents.svelte';
-  import { loadSearchData } from '$lib/search/index';
-  import type { SearchEntry } from '$lib/search/engine';
-  import { copyEmoji } from '$lib/utils/copy';
+  import { getRecents } from '#lib/state/recents.svelte';
+  import { loadSearchData } from '#lib/search/index';
+  import type { SearchEntry } from '#lib/search/engine';
+  import { copyEmoji } from '#lib/utils/copy';
 
   // Client-only strip: recents live in localStorage, so this renders
   // nothing at prerender time and hydrates quietly (issue #17).

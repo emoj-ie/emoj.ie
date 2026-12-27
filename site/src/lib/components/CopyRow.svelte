@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { writeClipboard } from '$lib/utils/copy';
-  import { track, currentLocale, type CopyFormat } from '$lib/analytics';
+  import { writeClipboard } from '#lib/utils/copy';
+  import { track, currentLocale, type CopyFormat } from '#lib/analytics';
 
   let {
     label,
