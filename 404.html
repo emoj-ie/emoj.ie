@@ -6,15 +6,15 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- First, so the security policy it carries covers everything below. -->
-    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-25oSfoWinSsxrw/xALE6/Y2cngzBnmBM/2hM7q/0WGU=' https://plausible.io 'sha256-iJUv7CUAS4TMTH7Er4MrBNAB1p6OheREb3h9S0Gs/KI='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-		<link href="/_app/immutable/entry/start.DnRNFUt6.js" rel="modulepreload">
+    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-J4CO4NdwGPm3+134TeTWefcR6PFrc9pg0jaaXCHRmPE=' https://plausible.io 'sha256-G21vj96QkufLVdoLvmn5C65retPqmWb1I8NkhdgET3I='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+		<link href="/_app/immutable/entry/start.Cey_P4X-.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/CIkEIPIH.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/DNPkMSd-.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/BWyMmm2r.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.CfISqtCO.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BORm7ppW.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CwK8-W1e.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/BQSqz3vd.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.B_ttOJlk.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.mDUeH5_c.js" rel="modulepreload">
 		
-		<link href="/_app/immutable/assets/0.Cd7bE_bV.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.DckfDWWN.css" rel="stylesheet">
 
     <script>
       // Apply the stored theme before first paint to avoid a flash.
@@ -31,6 +31,9 @@
           // Keep a row free for recently copied emoji, so it never pushes in.
           if ((localStorage.getItem('recentEmojis') || '').length > 2)
             document.documentElement.setAttribute('data-recents', '');
+          // A picked emoji style: do not show the device's emoji first.
+          var style = localStorage.getItem('emojiStyle');
+          if (style) document.documentElement.setAttribute('data-style', style);
         } catch (e) {
           /* default styling applies */
         }
@@ -50,16 +53,16 @@
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_1chvxps = {
+					__sveltekit_m1gur8 = {
 						base: "",
-						version: "1798413044499"
+						version: "1798414878918"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.DnRNFUt6.js").then(async (kit) => {
-						kit.init(__sveltekit_1chvxps);
-						const app = await import("/_app/immutable/entry/app.CfISqtCO.js");
+					import("/_app/immutable/entry/start.Cey_P4X-.js").then(async (kit) => {
+						kit.init(__sveltekit_m1gur8);
+						const app = await import("/_app/immutable/entry/app.B_ttOJlk.js");
 						kit.start(app, element);
 					});
 
