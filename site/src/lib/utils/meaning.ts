@@ -52,8 +52,64 @@ function joinNaturally(words: string[]): string {
 const bare = (s: string) => s.replace(/\uFE0F/g, '');
 const WRITTEN = new Map(Object.entries(MEANINGS).map(([emoji, text]) => [bare(emoji), text]));
 
+/** Places English puts "the" in front of. */
+const THE =
+  /^(Bahamas|British |Caribbean |Central African|Comoros|Dominican Republic|European Union|French Southern|Gambia|Isle of|Maldives|Netherlands|Palestinian |Philippines|Seychelles|United |U\.S\.)|^(?!South Georgia).* Islands$/;
+
+/** Unicode's labels for these are filing names, not what anyone says. */
+const SAID: Record<string, string> = {
+  'Congo - Kinshasa': 'the Democratic Republic of the Congo',
+  'Congo - Brazzaville': 'the Republic of the Congo',
+  'Hong Kong SAR China': 'Hong Kong',
+  'Macao SAR China': 'Macao',
+  'South Georgia & South Sandwich Islands': 'South Georgia and the South Sandwich Islands',
+  'St. Vincent & Grenadines': 'St. Vincent and the Grenadines',
+};
+
+/** The two letters a country's flag is typed as: 🇫🇷 is F and R. */
+const flagLetters = (emoji: string) =>
+  [...emoji].map((c) => String.fromCharCode(c.codePointAt(0)! - 0x1f1e6 + 65)).join('');
+
+function countPeople(list: string): string {
+  const people = list.split(', ');
+  const counted = [...new Set(people)].map((who) => {
+    const many = people.filter((p) => p === who).length;
+    if (many === 1) return `${/^a/.test(who) ? 'an' : 'a'} ${who}`;
+    return `two ${{ man: 'men', woman: 'women', child: 'children' }[who] ?? `${who}s`}`;
+  });
+  return counted.length === 1
+    ? counted[0]
+    : `${counted.slice(0, -1).join(', ')} and ${counted[counted.length - 1]}`;
+}
+
+/** Emoji that come in sets, where one sentence shape fits them all. */
+function patterned({ emoji = '', annotation, subgroup }: MeaningInput): string | undefined {
+  const glyph = bare(emoji);
+  if (/^\p{Regional_Indicator}{2}$/u.test(glyph)) {
+    const place =
+      SAID[annotation] ??
+      `${THE.test(annotation) ? 'the ' : ''}${annotation}`.replace(' & ', ' and ');
+    return `The flag of ${place}. It is typed as the letters ${flagLetters(glyph)}, which is what most Windows computers show in place of the picture.`;
+  }
+  if (subgroup === 'time' && /(o’clock|-thirty)$/.test(annotation)) {
+    return `A clock showing ${annotation.replace('-', ' ')}: a time to meet, or a reminder.`;
+  }
+  if (/^\d\u20e3$/u.test(glyph)) {
+    return `The number ${glyph[0]} in a box, like a key on a phone. Good for numbered lists and steps.`;
+  }
+  const [, set, who] = annotation.match(/^(family|kiss|couple with heart): (.+)$/) ?? [];
+  if (set === 'family') return `A family: ${countPeople(who)}.`;
+  if (set === 'kiss') return `A kiss between ${countPeople(who)}: love and romance.`;
+  if (set) return `A couple in love: ${countPeople(who)}.`;
+
+  // 👩‍🎤 means what 🧑‍🎤 means, said of a woman.
+  const base = WRITTEN.get(glyph.replace(/^[👨👩]/u, '🧑').replace(/\u200d[♀♂]/gu, ''));
+  const use = base?.match(/^[^:.]+: (.+)$/)?.[1];
+  return use && `A ${annotation}: ${use}`;
+}
+
 export function describeEmoji(input: MeaningInput): string {
-  const written = WRITTEN.get(bare(input.emoji ?? ''));
+  const written = WRITTEN.get(bare(input.emoji ?? '')) ?? patterned(input);
   if (written) return written;
   const name = input.annotation;
   const family = subgroupName('en', input.subgroup)
@@ -66,7 +122,7 @@ export function describeEmoji(input: MeaningInput): string {
     // Flag annotations are place or symbol names ("Ireland", "pirate flag").
     const isNamedFlag = !/\bflags?\b/i.test(name);
     if (isNamedFlag) {
-      return `The flag of ${name}. Copy the ${name} flag emoji to show pride, mark a location, or celebrate anything ${name} does well.`;
+      return `The flag of ${name}. Copy it to show where you are from, or who you are supporting.`;
     }
     return `The ${name} emoji. Copy it to fly a flag in your message — no pole required.`;
   }

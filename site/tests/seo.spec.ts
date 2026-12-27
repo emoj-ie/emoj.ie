@@ -153,3 +153,12 @@ test.describe('GEO: comparison pages (issue #76)', () => {
     expect(res!.status()).toBe(404);
   });
 });
+
+test('the licensing page credits its sources and says nothing more', async ({ page }) => {
+  await page.goto('/about/licensing/');
+  await expect(page.locator('main h2')).toHaveText([
+    'OpenMoji',
+    'Unicode CLDR',
+    'emoj.ie site code',
+  ]);
+});

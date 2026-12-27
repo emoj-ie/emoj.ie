@@ -72,11 +72,17 @@
       ? detailPageTitleGa(displayName, emoji.emoji, disambiguator)
       : detailPageTitle(emoji.annotation, emoji.emoji, disambiguator)
   );
-  // A search result shows this on its own, so it has to name the emoji.
-  const description = $derived(
-    data.meaning.toLowerCase().includes(displayName.toLowerCase())
+  // A search result shows this on its own, so it names the emoji, and says
+  // what else is here when the meaning is short.
+  const named = $derived(
+    data.meaning.length > 90 && data.meaning.toLowerCase().includes(displayName.toLowerCase())
       ? data.meaning
       : `${emoji.emoji} ${displayName[0].toUpperCase()}${displayName.slice(1)} emoji: ${data.meaning}`
+  );
+  const description = $derived(
+    named.length < 110 && data.locale !== 'ga'
+      ? `${named} Copy it with one tap, and see its Unicode and HTML codes.`
+      : named
   );
   const canonicalUrl = $derived(
     data.locale === 'ga' && data.alternates
@@ -300,12 +306,6 @@
         <h2 class="faq-q">{qa.q}</h2>
         <p>{qa.a}</p>
       {/each}
-      <h2>{t(loc, 'howItLooks')}</h2>
-      <p class="platform-note">
-        {loc === 'ga'
-          ? 'Athraíonn an chuma ó ardán go hardán: feiceann tú leagan do ghléis féin anseo, agus dearadh OpenMoji thuas.'
-          : "Every platform draws its own. The big one here is your device's version; the small drawing above is OpenMoji's."}
-      </p>
     </section>
   </div>
 </main>

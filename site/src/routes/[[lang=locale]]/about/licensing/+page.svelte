@@ -12,16 +12,16 @@
   const sources = [
     {
       name: 'OpenMoji',
-      what: 'The emoji artwork we serve: flags, the newest emoji, OpenMoji’s own extras, and the OpenMoji version on every emoji page. The other emoji you see are drawn by your own device’s emoji font.',
+      what: 'The emoji artwork on this site. Other emoji are shown in your device’s own font.',
       license: 'CC BY-SA 4.0',
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       sourceUrl: 'https://openmoji.org',
       sourceLabel: 'openmoji.org',
-      note: 'OpenMoji is a project of HfG Schwäbisch Gmünd. Attribution is a requirement of the license, and a pleasure besides — thank you, OpenMoji folks.',
+      note: 'All emojis designed by OpenMoji, the open-source emoji and icon project. OpenMoji is a project of HfG Schwäbisch Gmünd.',
     },
     {
       name: 'Unicode CLDR',
-      what: 'The emoji names, keywords, and groupings that power browsing and search.',
+      what: 'Emoji names, keywords and groupings.',
       license: 'Unicode License V3',
       licenseUrl: 'https://www.unicode.org/license.txt',
       sourceUrl: 'https://cldr.unicode.org',
@@ -30,12 +30,12 @@
     },
     {
       name: 'emoj.ie site code',
-      what: 'The code that builds and runs this site.',
+      what: 'The code for this site.',
       license: 'MIT',
       licenseUrl: 'https://github.com/emoj-ie/emoj.ie/blob/main/LICENSE',
       sourceUrl: 'https://github.com/emoj-ie/emoj.ie',
       sourceLabel: 'github.com/emoj-ie/emoj.ie',
-      note: 'The MIT license covers the code only — not the emoji artwork and not the Unicode data, which keep their own licenses above.',
+      note: 'Covers the code only. The artwork and data keep the licenses above.',
     },
   ];
 </script>
@@ -49,8 +49,7 @@
   />
   <article class="prose">
     <p class="about-lede">
-      emoj.ie is built on other people’s generous work. Here’s exactly what we use, where it comes
-      from, and the license each piece carries.
+      The artwork, data and code used on emoj.ie, and the license each one carries.
     </p>
 
     {#each sources as source (source.name)}
@@ -74,20 +73,5 @@
         <p>{source.note}</p>
       </section>
     {/each}
-
-    <section class="license-source">
-      <h2>What you won’t find here</h2>
-      <p>
-        The emoji artwork made by platform vendors — Apple, Samsung, WhatsApp, Google, and friends —
-        is their copyrighted work, and we don’t have a license to reproduce it. So it never appears
-        on this site or in anything we derive from it (social cards, images, merchandise). When we
-        talk about how an emoji looks on different platforms, we do it in words.
-      </p>
-      <p>
-        One more note for the curious: OpenMoji’s CC BY-SA 4.0 is a <em>ShareAlike</em> license, so anything
-        we make from OpenMoji artwork carries the same license. That’s why physical goods, if we ever
-        make any, would use differently-licensed artwork — never a quiet relicensing.
-      </p>
-    </section>
   </article>
 </main>
