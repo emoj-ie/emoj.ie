@@ -117,6 +117,16 @@
     font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.15;
+    /* Long Irish names (Gníomhaíochtaí) must break inside a phone tile. */
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  @media (max-width: 359px) {
+    .category-card {
+      font-size: 0.8rem;
+    }
   }
 
   .category-card .glyph {
