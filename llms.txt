@@ -1,9 +1,8 @@
 # emoj.ie
 
 > The fastest, friendliest emoji reference: search, copy, and explore every
-> emoji. Fully static and prerendered — every URL below is a complete HTML
-> page with no client rendering required. 2304 emoji, each with
-> its own detail page in English and Irish (Gaeilge).
+> emoji. 2304 emoji, each with its own page in English and Irish
+> (Gaeilge).
 
 Names are emoji short names derived from Unicode CLDR v49.1.0 via
 OpenMoji 15.1.0 (lightly normalized; OpenMoji's own extras included);
@@ -42,5 +41,4 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 
 - [Emoji comparisons — which one do I use?](https://emoj.ie/compare/)
 - [Sitemap index](https://emoj.ie/sitemap.xml)
-- [Search index JSON](https://emoj.ie/search-index.json) (compact; schema in the repo)
-- Every page embeds schema.org JSON-LD (WebSite, DefinedTerm, BreadcrumbList)
+- [Search index JSON](https://emoj.ie/search-index.json)
