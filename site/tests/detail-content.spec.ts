@@ -26,9 +26,6 @@ test.describe('emoji detail page content', () => {
     // Meaning
     await expect(page.locator('.meaning-text').first()).toContainText('Plain, open happiness');
 
-    // Platform note (text-only licensing rule)
-    await expect(page.locator('.platform-note')).toContainText('OpenMoji');
-
     // Related mini-grid, linked
     const related = page.getByRole('region', { name: 'Related emoji' });
     expect(await related.locator('.c').count()).toBeGreaterThan(6);

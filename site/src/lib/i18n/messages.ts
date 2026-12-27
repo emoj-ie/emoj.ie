@@ -38,7 +38,6 @@ export interface Messages {
   meaning: string;
   skinTones: string;
   variants: string;
-  howItLooks: string;
   relatedEmoji: string;
   whatsNew: string;
   emojisCount: string;
