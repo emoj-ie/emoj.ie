@@ -10,16 +10,30 @@
 
   let {
     styles,
+    tonedStyles = [],
+    tonedHex = '',
     hex,
     emoji,
     file,
     locale,
-  }: { styles: StyleKey[]; hex: string; emoji: string; file: string; locale: Locale } = $props();
+  }: {
+    styles: StyleKey[];
+    /** Styles that also draw its skin tones, and the one now chosen. */
+    tonedStyles?: StyleKey[];
+    tonedHex?: string;
+    hex: string;
+    emoji: string;
+    file: string;
+    locale: Locale;
+  } = $props();
+
+  const srcOf = (style: StyleKey) =>
+    styleSrc(style, tonedHex && tonedStyles.includes(style) ? tonedHex : hex);
 
   let copied = $state('');
 
   async function copy(style: StyleKey) {
-    if (!(await copyPicture(styleSrc(style, hex)))) return showMessage(t(locale, 'copyBlocked'));
+    if (!(await copyPicture(srcOf(style)))) return showMessage(t(locale, 'copyBlocked'));
     copied = style;
     track('copy', { format: 'picture', source: 'detail', locale });
     setTimeout(() => copied === style && (copied = ''), 1500);
@@ -30,12 +44,12 @@
   <h2>{t(locale, 'styles')}</h2>
   {#each styles as style (style)}
     <div class="st">
-      <EmojiImage {hex} {emoji} src={styleSrc(style, hex)} size={72} />
+      <EmojiImage {hex} {emoji} src={srcOf(style)} size={72} />
       <h3>{STYLES[style].name}</h3>
       <button aria-label="{t(locale, 'copy')}: {STYLES[style].name}" onclick={() => copy(style)}
         ><span aria-live="polite">{t(locale, copied === style ? 'copied' : 'copy')}</span></button
       ><a
-        href={styleSrc(style, hex)}
+        href={srcOf(style)}
         download="{file}-{style}.svg"
         aria-label="{t(locale, 'save')}: {STYLES[style].name}">{t(locale, 'save')}</a
       ><button

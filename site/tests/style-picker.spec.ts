@@ -50,12 +50,25 @@ test('a picked style reaches flags, search and the copy bar', async ({ page }) =
   await expect(page.locator('.bar .g')).toHaveCSS('background-image', picture('twemoji', '2764'));
 });
 
-test('an emoji the style lacks keeps the device’s own', async ({ page }) => {
-  await pick(page, 'fluent');
+test('skin tones are drawn in the picked style', async ({ page }) => {
+  await pick(page, 'noto');
   await page.goto('/emoji/waving-hand/');
-  const toned = page.locator('.vs .c').nth(1);
-  await expect(toned).toHaveAttribute('data-own', '');
-  await expect(toned).toHaveCSS('background-image', 'none');
+  const dark = page.locator('.vs .c').nth(5);
+  await expect(dark).toHaveCSS('background-image', picture('noto', '1F44B-1F3FF'));
+  await dark.click();
+  const toned = picture('noto', '1F44B-1F3FF');
+  await expect(page.locator('.stage .e')).toHaveCSS('background-image', toned);
+  await expect(page.locator('.bar .g')).toHaveCSS('background-image', toned);
+});
+
+test('an emoji the style lacks keeps the device’s own', async ({ page }) => {
+  // EmojiTwo has no handshake in different skin tones.
+  await pick(page, 'emojitwo');
+  await page.goto('/emoji/handshake/');
+  const mixed = page.getByRole('button', { name: 'handshake: light skin tone, dark skin tone' });
+  await mixed.scrollIntoViewIfNeeded();
+  await expect(mixed).toHaveAttribute('data-own', '');
+  await expect(mixed).toHaveCSS('background-image', 'none');
 });
 
 test('if the pictures cannot be fetched, the device’s emoji show', async ({ page }) => {

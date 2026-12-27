@@ -130,7 +130,18 @@ export const load: PageServerLoad = async ({ params }) => {
       other.hexcode.replace(/-FE0F/g, '') === strippedHex
   );
 
+  // Styles that draw this emoji in every skin tone it has.
+  const drawnIn = (hexcode: string) =>
+    (stylesByHex as Record<string, string[]>)[hexcode] ?? ([] as string[]);
+  const tones = variants.filter((v) => v.isSkinToneVariant);
+  const tonedStyles = tones.length
+    ? ['openmoji', ...drawnIn(emoji.hexcode)].filter(
+        (s) => s === 'openmoji' || tones.every((v) => drawnIn(v.hexcode).includes(s))
+      )
+    : [];
+
   return {
+    ...(tonedStyles.length ? { tonedStyles: tonedStyles as StyleKey[] } : {}),
     needsTitleDisambiguation,
     inCollections,
     // Omitted when empty: the field serializes into every page's payload,
@@ -157,10 +168,7 @@ export const load: PageServerLoad = async ({ params }) => {
     world: CATEGORY_GLYPHS[emoji.group] ? emoji.group : 'extra',
     native: rendersNatively(emoji),
     pictureOnly: isPictureOnly(emoji.group),
-    styles: [
-      'openmoji',
-      ...((stylesByHex as Record<string, string[]>)[emoji.hexcode] ?? []),
-    ] as StyleKey[],
+    styles: ['openmoji', ...drawnIn(emoji.hexcode)] as StyleKey[],
     /** The name in the other language, when it differs. */
     otherName: locale === 'ga' ? emoji.annotation : (gaCounterpart?.annotation ?? ''),
     meaning,
