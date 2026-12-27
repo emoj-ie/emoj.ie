@@ -48,3 +48,12 @@ test.describe('pasted emoji', () => {
     });
   }
 });
+
+test('a short meaning still makes a useful search description', async ({ page }) => {
+  await page.goto('/emoji/play-button/');
+  await expect(page.locator('.meaning-text').first()).toHaveText('Play.');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    '▶️ Play button emoji: Play. Copy it with one tap, and see its Unicode and HTML codes.'
+  );
+});

@@ -72,11 +72,17 @@
       ? detailPageTitleGa(displayName, emoji.emoji, disambiguator)
       : detailPageTitle(emoji.annotation, emoji.emoji, disambiguator)
   );
-  // A search result shows this on its own, so it has to name the emoji.
-  const description = $derived(
-    data.meaning.toLowerCase().includes(displayName.toLowerCase())
+  // A search result shows this on its own, so it names the emoji, and says
+  // what else is here when the meaning is short.
+  const named = $derived(
+    data.meaning.length > 90 && data.meaning.toLowerCase().includes(displayName.toLowerCase())
       ? data.meaning
       : `${emoji.emoji} ${displayName[0].toUpperCase()}${displayName.slice(1)} emoji: ${data.meaning}`
+  );
+  const description = $derived(
+    named.length < 110 && data.locale !== 'ga'
+      ? `${named} Copy it with one tap, and see its Unicode and HTML codes.`
+      : named
   );
   const canonicalUrl = $derived(
     data.locale === 'ga' && data.alternates
