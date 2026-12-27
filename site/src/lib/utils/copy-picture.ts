@@ -8,9 +8,9 @@ async function toPng(src: string): Promise<Blob> {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = SIZE;
   canvas.getContext('2d')!.drawImage(img, 0, 0, SIZE, SIZE);
-  return new Promise((done, fail) =>
-    canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error('no picture'))), 'image/png')
-  );
+  // Not toBlob: it waits up to a second for the browser to be idle first.
+  const bytes = atob(canvas.toDataURL('image/png').split(',')[1]);
+  return new Blob([Uint8Array.from(bytes, (c) => c.charCodeAt(0))], { type: 'image/png' });
 }
 
 /**

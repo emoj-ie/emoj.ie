@@ -1566,7 +1566,9 @@ p.say {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-width: 0;
-  background: var(--bg);
+  /* Light in dark mode too: some packs draw in black outline. */
+  background: #fff;
+  color: var(--ink);
 }
 
 .st img,
@@ -1619,7 +1621,7 @@ p.say {
   }
 }
 
-.facts.two {
+.facts.pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 

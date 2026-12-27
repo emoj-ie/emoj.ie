@@ -28,16 +28,15 @@
 <section class="sty" style="--n:{styles.length}" aria-label={t(locale, 'styles')}>
   <h2>{t(locale, 'styles')}</h2>
   {#each styles as style (style)}
-    {@const name = STYLES[style].name}
     <div class="st">
       <EmojiImage {hex} {emoji} src={styleSrc(style, hex)} size={72} />
-      <h3>{name}</h3>
-      <button aria-label="{t(locale, 'copy')}: {name}" onclick={() => copy(style)}
+      <h3>{STYLES[style].name}</h3>
+      <button aria-label="{t(locale, 'copy')}: {STYLES[style].name}" onclick={() => copy(style)}
         ><span aria-live="polite">{t(locale, copied === style ? 'copied' : 'copy')}</span></button
       ><a
         href={styleSrc(style, hex)}
         download="{file}-{style}.svg"
-        aria-label="{t(locale, 'save')}: {name}">{t(locale, 'save')}</a
+        aria-label="{t(locale, 'save')}: {STYLES[style].name}">{t(locale, 'save')}</a
       >
     </div>
   {/each}

@@ -42,6 +42,15 @@ test('copies the picture itself, as a PNG an app can paste', async ({ page }) =>
   expect(picture).toEqual({ width: 512, red: true, solid: true });
 });
 
+test('says so when the browser refuses the picture', async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.write = () => Promise.reject(new Error('refused'));
+  });
+  await page.goto('/emoji/red-heart/');
+  await page.getByRole('button', { name: 'Copy: Noto' }).click();
+  await expect(page.getByText("Couldn't copy").last()).toBeVisible();
+});
+
 test('saves the file under a useful name', async ({ page }) => {
   await page.goto('/emoji/red-heart/');
   const saving = page.waitForEvent('download');

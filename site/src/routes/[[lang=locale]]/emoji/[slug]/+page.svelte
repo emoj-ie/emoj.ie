@@ -281,7 +281,7 @@
       {#each codes as code, i (code.label)}<CodeTile {...code} span={codeSpan(i)} />{/each}
     </section>
 
-    <section class={['facts', { two: data.styles.length > 1 }]} aria-label={t(loc, 'facts')}>
+    <section class={['facts', { pair: data.styles.length > 1 }]} aria-label={t(loc, 'facts')}>
       {#if emoji.emojiVersion}
         <a class="blk" href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
           ><small>{t(loc, 'addedIn')}{emoji.unicode ? ` Unicode ${emoji.unicode}` : ''}</small><b
