@@ -85,9 +85,8 @@ const cldrVersion = meta?.inputs?.['cldr-annotations-full']?.version ?? '';
 const llms = `# emoj.ie
 
 > The fastest, friendliest emoji reference: search, copy, and explore every
-> emoji. Fully static and prerendered — every URL below is a complete HTML
-> page with no client rendering required. ${listed.length} emoji, each with
-> its own detail page in English and Irish (Gaeilge).
+> emoji. ${listed.length} emoji, each with its own page in English and Irish
+> (Gaeilge).
 
 Names are emoji short names derived from Unicode CLDR${cldrVersion ? ` v${cldrVersion}` : ''} via
 OpenMoji ${openmojiVersion} (lightly normalized; OpenMoji's own extras included);
@@ -116,8 +115,7 @@ ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')
 
 - [Emoji comparisons — which one do I use?](${SITE_URL}/compare/)
 - [Sitemap index](${SITE_URL}/sitemap.xml)
-- [Search index JSON](${SITE_URL}/search-index.json) (compact; schema in the repo)
-- Every page embeds schema.org JSON-LD (WebSite, DefinedTerm, BreadcrumbList)
+- [Search index JSON](${SITE_URL}/search-index.json)
 `;
 
 const lines = [];
@@ -129,7 +127,9 @@ for (const g of groups) {
   lines.push(`## ${GROUP_TITLES[g] ?? g}`);
   lines.push('');
   for (const e of listed.filter((x) => x.group === g)) {
-    lines.push(`${e.emoji} ${e.annotation} | ${codepoints(e.emoji)} | ${SITE_URL}/emoji/${e.slug}/`);
+    lines.push(
+      `${e.emoji} ${e.annotation} | ${codepoints(e.emoji)} | ${SITE_URL}/emoji/${e.slug}/`
+    );
   }
 }
 lines.push('');
