@@ -42,14 +42,16 @@ export function normalizeHtml(html) {
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
-    // Hydration scaffolding, never rendered. An EMPTY block
-    // (<!--[-1--><!--]-->, e.g. a false {#if}) is removed together with
-    // its template whitespace: the same template without the block emits
-    // neither. Every other marker is stripped in place, keeping all
-    // text-node spacing — a space between inline elements or inside
-    // <pre>, marker-adjacent or not, is visible content.
-    .replace(/\s*<!--\[-1-->\s*<!--\]-->\s*/g, '')
-    .replace(/<!--.*?-->/gs, '');
+    // Hydration scaffolding, never rendered: markers are stripped in
+    // place, keeping all text-node spacing — a space beside a marker,
+    // between inline elements or inside <pre> is visible content.
+    .replace(/<!--.*?-->/gs, '')
+    // Whitespace between section-level siblings is structural and never
+    // rendered (sections are blocks). Collapsing only these two seams
+    // keeps a false {#if} around a <section> from re-dating every page,
+    // without touching spacing anywhere visible.
+    .replace(/<\/section>\s+<\/article>/g, '</section></article>')
+    .replace(/<\/section>\s+<section\b/g, '</section><section');
 }
 
 /** @param {string} html @returns {string} */

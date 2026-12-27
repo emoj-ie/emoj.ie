@@ -19,12 +19,13 @@ describe('normalizeHtml', () => {
   });
 
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
-    // With and without the markers and their template whitespace.
-    expect(normalizeHtml(PAGE('a', '1', 'x</section> <!--[-1--><!--]--> <footer>'))).toBe(
-      normalizeHtml(PAGE('a', '1', 'x</section><footer>'))
+    // A false {#if} around a <section> leaves markers and template
+    // whitespace at the structural seam; both normalize away.
+    expect(normalizeHtml(PAGE('a', '1', 'x</section> <!--[-1--><!--]--> </article>'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section></article>'))
     );
-    expect(normalizeHtml(PAGE('a', '1', 'x</section><!--[-1--><!--]--><footer>'))).toBe(
-      normalizeHtml(PAGE('a', '1', 'x</section><footer>'))
+    expect(normalizeHtml(PAGE('a', '1', 'x</section><!--[-1--><!--]--><section id="s">'))).toBe(
+      normalizeHtml(PAGE('a', '1', 'x</section><section id="s">'))
     );
   });
 
@@ -37,13 +38,20 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(PAGE('a', '1', '<pre>a  b</pre>'))).not.toBe(
       normalizeHtml(PAGE('a', '1', '<pre>a b</pre>'))
     );
-    // A separator NEXT TO a non-empty hydration marker is still visible:
-    // only the marker goes, the space stays.
+    // A separator NEXT TO a hydration marker is still visible: only the
+    // marker goes, the space stays — including beside an EMPTY inline
+    // block (a false {#if} between inline elements).
     expect(normalizeHtml(PAGE('a', '1', '<a>Irish</a> <!--[--><a>emoji</a><!--]-->'))).not.toBe(
       normalizeHtml(PAGE('a', '1', '<a>Irish</a><!--[--><a>emoji</a><!--]-->'))
     );
+    expect(normalizeHtml(PAGE('a', '1', '<a>Irish</a> <!--[-1--><!--]--><a>emoji</a>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>Irish</a><!--[-1--><!--]--><a>emoji</a>'))
+    );
     expect(normalizeHtml(PAGE('a', '1', '<pre>a  <!--[-->b</pre>'))).not.toBe(
       normalizeHtml(PAGE('a', '1', '<pre>a <!--[-->b</pre>'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  <!--[-1--><!--]-->b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a <!--[-1--><!--]-->b</pre>'))
     );
   });
 
