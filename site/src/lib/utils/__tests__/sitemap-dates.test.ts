@@ -37,6 +37,14 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(PAGE('a', '1', '<pre>a  b</pre>'))).not.toBe(
       normalizeHtml(PAGE('a', '1', '<pre>a b</pre>'))
     );
+    // A separator NEXT TO a non-empty hydration marker is still visible:
+    // only the marker goes, the space stays.
+    expect(normalizeHtml(PAGE('a', '1', '<a>Irish</a> <!--[--><a>emoji</a><!--]-->'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<a>Irish</a><!--[--><a>emoji</a><!--]-->'))
+    );
+    expect(normalizeHtml(PAGE('a', '1', '<pre>a  <!--[-->b</pre>'))).not.toBe(
+      normalizeHtml(PAGE('a', '1', '<pre>a <!--[-->b</pre>'))
+    );
   });
 
   it('keeps real content differences', () => {

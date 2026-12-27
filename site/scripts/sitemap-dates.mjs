@@ -42,13 +42,14 @@ export function normalizeHtml(html) {
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
-    // HTML comments are hydration scaffolding (<!--[-->, <!--]-->, ...),
-    // never rendered: an {#if} that is false everywhere must not re-date
-    // every page. The marker is removed together with the template
-    // whitespace around it, since the same template without the block
-    // emits neither. Whitespace away from markers is untouched — a space
-    // between inline elements or inside <pre> is visible content.
-    .replace(/\s*<!--.*?-->\s*/gs, '');
+    // Hydration scaffolding, never rendered. An EMPTY block
+    // (<!--[-1--><!--]-->, e.g. a false {#if}) is removed together with
+    // its template whitespace: the same template without the block emits
+    // neither. Every other marker is stripped in place, keeping all
+    // text-node spacing — a space between inline elements or inside
+    // <pre>, marker-adjacent or not, is visible content.
+    .replace(/\s*<!--\[-1-->\s*<!--\]-->\s*/g, '')
+    .replace(/<!--.*?-->/gs, '');
 }
 
 /** @param {string} html @returns {string} */
