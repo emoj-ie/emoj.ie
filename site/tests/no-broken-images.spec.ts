@@ -7,22 +7,20 @@ import { test, expect, type Page } from '@playwright/test';
  * (image hidden, native emoji glyph revealed by the emojiImageFallback
  * action). A visible broken-image glyph is never acceptable.
  *
- * First-screen surfaces (home, categories, subgroups) reference only local
- * SVGs, so there every image must actually load — the fallback state is
+ * Most tiles draw the visitor's own emoji glyph (see rendersNatively), so
+ * artwork appears where device fonts can't be trusted: flags, the newest
+ * emoji, OpenMoji extras. Those surfaces reference only local SVGs, so there every image must actually load — the fallback state is
  * allowed only for CDN-sourced images (e.g. skin-tone variants), whose
  * availability this test environment cannot guarantee.
  */
 
-const CATEGORY_PAGES = [
-  '/activities/',
-  '/animals-nature/',
+const ARTWORK_PAGES = [
   '/flags/',
-  '/food-drink/',
-  '/objects/',
-  '/people-body/',
-  '/smileys-emotion/',
-  '/symbols/',
-  '/travel-places/',
+  '/flags/country-flag/',
+  '/new/',
+  '/new/emoji-15-1/',
+  '/extras-openmoji/',
+  '/emoji/grinning-face/',
 ];
 
 interface ImgReport {
@@ -86,7 +84,7 @@ function trackLocalAssetFailures(page: import('@playwright/test').Page): string[
 }
 
 test.describe('No broken emoji images', () => {
-  for (const path of ['/', ...CATEGORY_PAGES]) {
+  for (const path of ARTWORK_PAGES) {
     test(`local images all load on ${path}`, async ({ page }) => {
       const failedLocal = trackLocalAssetFailures(page);
       await page.goto(path);
@@ -110,7 +108,7 @@ test.describe('No broken emoji images', () => {
 
   test('subgroup grid images all load', async ({ page }) => {
     const failedLocal = trackLocalAssetFailures(page);
-    await page.goto('/people-body/hand-fingers-closed/');
+    await page.goto('/flags/subdivision-flag/');
     const report = await auditEmojiImages(page);
     const localBroken = report.filter((r) => r.src.startsWith('/assets/') && !r.ok);
     expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
@@ -132,7 +130,7 @@ test.describe('No broken emoji images', () => {
       }
       return route.continue();
     });
-    await page.goto('/smileys-emotion/');
+    await page.goto('/flags/country-flag/');
     await auditEmojiImages(page);
     expect(sabotaged).not.toBe('');
     expect(failedLocal).toContain(sabotaged);
@@ -141,7 +139,7 @@ test.describe('No broken emoji images', () => {
   test('detail page with skin tones never shows a broken image', async ({ page }) => {
     await page.goto('/emoji/flexed-biceps/');
     const report = await auditEmojiImages(page);
-    expect(report.length).toBeGreaterThan(1);
+    expect(report.length).toBeGreaterThan(0);
     const broken = report.filter((r) => !r.ok && !r.fallbackShown);
     expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
   });

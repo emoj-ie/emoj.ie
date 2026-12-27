@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { rendersNatively } from '#lib/data/popular';
 import { COLLECTIONS } from '#lib/discovery/collections';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -31,6 +32,7 @@ export const load: PageServerLoad = async ({ params }) => {
       assetHex: e.assetHex,
       detailRoute: e.detailRoute,
       useLocalAsset: e.useLocalAsset,
+      native: rendersNatively(e),
     }));
 
   return {

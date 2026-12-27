@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getSkinTone, setSkinTone } from '#lib/state/skin-tone.svelte';
-  import EmojiImage from './EmojiImage.svelte';
   import { writeClipboard } from '#lib/utils/copy';
   import { track, currentLocale } from '#lib/analytics';
 
@@ -14,10 +13,7 @@
     useLocalAsset?: boolean;
   }
 
-  let {
-    variants,
-    baseEmoji = '',
-  }: { variants: Variant[]; baseEmoji?: string } = $props();
+  let { variants, baseEmoji = '' }: { variants: Variant[]; baseEmoji?: string } = $props();
 
   let currentTone = $state(getSkinTone());
   let copiedHex = $state('');
@@ -43,20 +39,23 @@
 
 {#if variants.length > 0}
   <div class="skin-tone-picker">
-    <span class="skin-tone-label">Skin tones</span>
     <div class="skin-tone-grid" role="group" aria-label="Skin tone variants">
       {#if baseEmoji}
         <button
           type="button"
-          class={['skin-tone-btn', 'skin-tone-default', {
-            selected: currentTone === '',
-            copied: copiedHex === 'default',
-          }]}
+          class={[
+            'skin-tone-btn',
+            'skin-tone-default',
+            {
+              selected: currentTone === '',
+              copied: copiedHex === 'default',
+            },
+          ]}
           aria-label="Default (no skin tone)"
           title="Default (no skin tone)"
           onclick={() => handlePick('', baseEmoji, 'default')}
         >
-          <span class="skin-tone-glyph" aria-hidden="true">{baseEmoji}</span>
+          <span class="glyph" aria-hidden="true">{baseEmoji}</span>
           {#if copiedHex === 'default'}
             <span class="copied-badge">Copied!</span>
           {/if}
@@ -65,22 +64,18 @@
       {#each variants as variant (variant.hexLower)}
         <button
           type="button"
-          class={['skin-tone-btn', {
-            selected: currentTone === variant.hexLower,
-            copied: copiedHex === variant.hexLower,
-          }]}
+          class={[
+            'skin-tone-btn',
+            {
+              selected: currentTone === variant.hexLower,
+              copied: copiedHex === variant.hexLower,
+            },
+          ]}
           aria-label={variant.annotation}
           title={variant.annotation}
           onclick={() => handlePick(variant.hexLower, variant.emoji, variant.hexLower)}
         >
-          <EmojiImage
-            hex={variant.assetHex || variant.hexLower}
-            annotation={variant.annotation}
-            size={32}
-            useLocal={variant.useLocalAsset !== false}
-            emoji={variant.emoji}
-            decorative
-          />
+          <span class="glyph" aria-hidden="true">{variant.emoji}</span>
           {#if copiedHex === variant.hexLower}
             <span class="copied-badge">Copied!</span>
           {/if}
@@ -91,71 +86,44 @@
 {/if}
 
 <style>
-  .skin-tone-picker {
-    display: grid;
-    gap: 0.4rem;
-  }
-
-  .skin-tone-label {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-strong, #333);
-  }
-
   .skin-tone-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
 
   .skin-tone-btn {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border: 2px solid transparent;
-    border-radius: 0.5rem;
-    background: var(--bg-surface, #fff);
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: var(--bg-soft);
+    color: var(--text-strong);
+    font-size: 34px;
     cursor: pointer;
-    padding: 0.2rem;
-    transition: border-color 0.15s ease;
   }
 
   .skin-tone-btn:hover {
-    border-color: var(--border-hover, #bbb);
+    background: var(--bg-press);
   }
 
   .skin-tone-btn.selected {
-    border-color: var(--color-accent, #3b82f6);
-  }
-
-  .skin-tone-glyph {
-    font-size: 1.5rem;
-    line-height: 1;
-  }
-
-  .skin-tone-btn :global(.emoji-image-wrap) {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* The swatch image renders inside EmojiImage, so :global is required. */
-  .skin-tone-btn :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    box-shadow: inset 0 0 0 3px var(--btn);
   }
 
   .copied-badge {
     position: absolute;
-    bottom: -1.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.65rem;
-    white-space: nowrap;
-    color: var(--color-success, #16a34a);
-    font-weight: 600;
+    inset: auto 0 -0.4rem;
+    width: max-content;
+    margin: auto;
+    padding: 0.1rem 0.5rem;
+    border-radius: 99px;
+    background: var(--bg-success);
+    color: var(--text-strong);
+    font: 700 0.8rem var(--font-body);
   }
 </style>

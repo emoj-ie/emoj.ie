@@ -35,6 +35,7 @@ const shell = [
   // $app/manifest's `immutable` is Array<{ path }> with base-relative paths.
   ...build.map((entry) => `/${entry.path}`),
   '/site.webmanifest',
+  '/fonts/figtree.woff2',
   '/favicon.svg',
   '/favicon.ico',
   '/favicon-32x32.png',

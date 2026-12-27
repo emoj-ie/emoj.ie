@@ -18,6 +18,8 @@ const PAGES = [
   '/ga/emoji/seamrog/',
   '/collections/',
   '/collections/irish-weather/',
+  '/compare/shamrock-vs-four-leaf-clover/',
+  '/flags/country-flag/',
   '/definitely-not-a-page/', // 404 surface
 ];
 
@@ -42,14 +44,14 @@ for (const theme of ['light', 'dark'] as const) {
 }
 
 test.describe('accessibility tree semantics', () => {
-  test('grid tile exposes its name as a link with hidden image', async ({ page }) => {
+  test('grid tile exposes its name as a link with a hidden glyph', async ({ page }) => {
     await page.goto('/smileys-emotion/face-smiling/');
     const tile = page.locator('.panel-card').first();
     // The label must not promise "copy": screen-reader activation fires a
     // click, which navigates to the detail page (Enter-to-copy is a sighted
     // keyboard shortcut; success is announced via the toast live region).
     await expect(tile).toHaveAttribute('aria-label', 'grinning face');
-    await expect(tile.locator('img')).toHaveAttribute('aria-hidden', 'true');
+    await expect(tile.locator('.glyph')).toHaveAttribute('aria-hidden', 'true');
   });
 
   test('detail hero announces the emoji exactly once', async ({ page }) => {

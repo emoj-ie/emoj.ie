@@ -25,7 +25,9 @@
   <ul class="compare-list">
     {#each data.comparisons as c (c.slug)}
       <li>
-        <a class="hit-target" href="/compare/{c.slug}/">{c.aEmoji} vs {c.bEmoji} — {c.title}</a>
+        <a href="/compare/{c.slug}/"
+          ><span class="glyph" aria-hidden="true">{c.aEmoji} {c.bEmoji}</span>{c.title}</a
+        >
       </li>
     {/each}
   </ul>
@@ -34,10 +36,32 @@
 <style>
   .compare-list {
     list-style: none;
+    margin: 0;
     padding: 0;
     display: grid;
-    gap: var(--space-2, 0.5rem);
-    max-width: 44rem;
-    margin: 0 auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 0.6rem;
+  }
+
+  .compare-list a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 76px;
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-soft);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .compare-list a:hover {
+    background: var(--bg-press);
+  }
+
+  .compare-list .glyph {
+    flex: none;
+    font-size: 2rem;
   }
 </style>

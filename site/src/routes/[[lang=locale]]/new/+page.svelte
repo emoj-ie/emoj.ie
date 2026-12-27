@@ -1,7 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import Glyph from '#lib/components/Glyph.svelte';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
@@ -49,20 +49,13 @@
         <div class="version-card-head">
           <h2>Emoji {entry.version}</h2>
           <span class="version-meta">
-            {#if entry.year}{entry.year} ·
-            {/if}{entry.count}
+            {#if entry.year}{`${entry.year} · `}{/if}{entry.count}
             {t(data.locale, 'emojisCount')}
           </span>
         </div>
         <div class="version-preview" aria-hidden="true">
           {#each entry.preview as item (item.hexLower)}
-            <EmojiImage
-              hex={item.assetHex}
-              annotation={item.annotation}
-              size={32}
-              useLocal={item.useLocalAsset}
-              emoji={item.emoji}
-            />
+            <Glyph {item} size={30} />
           {/each}
         </div>
       </a>
@@ -71,36 +64,23 @@
 </main>
 
 <style>
-  .page-header {
-    display: grid;
-    gap: 0.4rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .page-intro {
-    color: var(--text-body, #333);
-    max-width: 60ch;
-  }
-
   .version-list {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
     gap: 0.75rem;
   }
 
   .version-card {
     display: grid;
-    gap: 0.5rem;
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--border-subtle, #eee);
-    border-radius: 0.6rem;
+    gap: 0.6rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: var(--radius-card);
+    background: var(--bg-soft);
     text-decoration: none;
-    color: var(--text-body, #333);
-    background: var(--bg-surface, #fff);
-    transition: background-color 0.12s ease;
   }
 
   .version-card:hover {
-    background: var(--bg-hover, #f5f5f5);
+    background: var(--bg-press);
   }
 
   .version-card-head {
@@ -110,20 +90,18 @@
     gap: 0.75rem;
   }
 
-  .version-card-head h2 {
-    font-size: 1.1rem;
-    color: var(--text-strong);
-  }
-
   .version-meta {
-    font-size: 0.85rem;
-    color: var(--text-muted, #888);
+    color: var(--text-body);
+    font-size: 0.9rem;
     white-space: nowrap;
   }
 
   .version-preview {
     display: flex;
-    gap: 0.4rem;
     flex-wrap: wrap;
+    gap: 0.5rem 0.3rem;
+    height: 40px;
+    align-items: center;
+    overflow: hidden;
   }
 </style>

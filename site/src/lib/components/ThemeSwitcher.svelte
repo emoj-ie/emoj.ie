@@ -1,69 +1,46 @@
 <script lang="ts">
   import { getTheme, setTheme } from '#lib/state/theme.svelte';
 
-  type ThemeValue = 'light' | 'dark' | 'system';
-
-  const THEMES: { value: ThemeValue; label: string; icon: string }[] = [
-    { value: 'light', label: 'Light', icon: '\u2600\uFE0F' },
-    { value: 'dark', label: 'Dark', icon: '\uD83C\uDF19' },
-    { value: 'system', label: 'System', icon: '\uD83D\uDCBB' },
-  ];
-
+  // One button, three stops. "System" follows the device setting.
+  const NEXT = { light: 'dark', dark: 'system', system: 'light' } as const;
   const current = $derived(getTheme());
-
-  function handleSwitch(value: ThemeValue) {
-    setTheme(value);
-  }
 </script>
 
-<div class="theme-switcher" role="radiogroup" aria-label="Theme preference">
-  {#each THEMES as t (t.value)}
-    <button
-      type="button"
-      role="radio"
-      aria-checked={current === t.value}
-      aria-label={t.label}
-      class={['theme-btn hit-target', { active: current === t.value }]}
-      onclick={() => handleSwitch(t.value)}
-    >
-      <span class="theme-icon" aria-hidden="true">{t.icon}</span>
-    </button>
-  {/each}
-</div>
+<button
+  type="button"
+  class="theme-btn hit-target"
+  data-mode={current}
+  aria-label="Theme: {current}. Switch to {NEXT[current]}"
+  title="Theme: {current}"
+  onclick={() => setTheme(NEXT[current])}
+>
+  <span class="icon"></span>
+</button>
 
 <style>
-  .theme-switcher {
-    display: flex;
-    gap: 0.25rem;
-    align-items: center;
-    border-radius: 0.5rem;
-    padding: 0.125rem;
+  .theme-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.200v15.600a7.800 7.800 0 0 1 0-15.600Z'/%3E%3C/svg%3E");
   }
 
-  .theme-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border: none;
-    border-radius: 0.375rem;
-    background: transparent;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background-color 0.15s ease;
-    padding: 0;
+  .theme-btn[data-mode='light'] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M5 19l1.400-1.400M17.600 6.400 19 5'/%3E%3C/svg%3E");
+  }
+
+  .theme-btn[data-mode='dark'] {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z'/%3E%3C/svg%3E");
   }
 
   .theme-btn:hover {
-    background-color: var(--bg-hover, rgba(0, 0, 0, 0.08));
-  }
-
-  .theme-btn.active {
-    background-color: var(--bg-active, rgba(0, 0, 0, 0.12));
-  }
-
-  .theme-icon {
-    line-height: 1;
+    background: var(--field);
   }
 </style>

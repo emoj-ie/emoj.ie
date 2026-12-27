@@ -61,7 +61,7 @@ test('search event re-arms after blur, copy from grid is source=grid', async ({ 
   await input.pressSequentially('cat');
   await expect(page.locator('.search-result').first()).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.locator('main').click();
+  await page.locator('h1').click(); // neutral ground: tiles fill the rest of main
   await input.click();
   await input.pressSequentially('sun');
   await expect(page.locator('.search-result').first()).toBeVisible();

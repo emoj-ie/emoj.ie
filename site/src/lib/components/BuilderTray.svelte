@@ -106,82 +106,74 @@
 <style>
   .builder-tray {
     position: fixed;
-    bottom: 1rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     z-index: 60; /* below .copy-toast-region (toast stacks above the tray) */
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    max-width: min(92vw, 44rem);
-    padding: 0.5rem 0.9rem;
+    gap: 0.5rem 1rem;
+    width: max-content;
+    max-width: min(100vw - 1.5rem, 44rem);
+    padding: 0.7rem 0.8rem;
+    border-radius: 26px;
     background: var(--bg-elevated);
-    border: var(--border-chunky, 3px) solid var(--border-soft);
-    border-radius: var(--radius-card, 20px);
-    box-shadow: var(--shadow-md, 0 8px 24px rgba(0, 0, 0, 0.18));
+    box-shadow: var(--shadow-pop);
   }
 
   .builder-empty {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    padding: 0.55rem 0.25rem;
+    padding: 0.4rem;
+    color: var(--text-body);
   }
 
   .builder-items {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.15rem;
-    max-height: 5.5rem;
+    max-height: 6.5rem;
     overflow-y: auto;
   }
 
   .builder-item {
-    font-size: 1.45rem;
-    line-height: 1;
-    padding: 0.35rem;
-    min-width: 2.4rem;
-    min-height: 2.4rem;
-    border: 2px solid transparent;
-    border-radius: var(--radius-chip, 14px);
-    background: transparent;
+    min-width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--text-strong);
+    font: 30px/1 var(--font-emoji);
     cursor: pointer;
   }
 
   .builder-item:hover,
   .builder-item:focus-visible {
-    border-color: var(--pop-coral, #ff7a6b);
     background: var(--bg-soft);
   }
 
   .builder-actions {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-  }
-
-  .builder-actions .copy-btn {
-    padding: 0.45rem 0.9rem;
+    gap: 0.25rem;
   }
 
   .builder-ghost {
-    padding: 0.45rem 0.7rem;
-    background: transparent;
-    border: 2px solid var(--border-soft);
-    border-radius: var(--radius-chip, 14px);
-    color: var(--text-body);
-    font: inherit;
-    font-size: 0.88rem;
+    min-height: var(--touch-min);
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    color: var(--text-strong);
+    font: 600 1rem var(--font-body);
     cursor: pointer;
   }
 
   .builder-ghost:hover:not(:disabled) {
-    border-color: var(--border-strong, var(--border-soft));
+    background: var(--bg-soft);
   }
 
-  .builder-ghost:disabled,
-  .builder-actions .copy-btn:disabled {
+  .builder-ghost:disabled {
     opacity: 0.5;
     cursor: default;
   }

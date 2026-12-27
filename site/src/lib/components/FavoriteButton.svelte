@@ -33,36 +33,21 @@
 
 <style>
   .favorite-btn {
-    min-height: var(--touch-min, 56px);
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
-    border: 1px solid var(--border-default, #ddd);
-    border-radius: 0.5rem;
-    background: var(--bg-surface, #fff);
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--touch-min);
+    padding: 0 1.2rem;
+    border: 0;
+    border-radius: 18px;
+    background: var(--field);
+    color: var(--text-strong);
+    font: 700 1.05rem var(--font-body);
     cursor: pointer;
-    font-size: 0.9rem;
-    transition:
-      transform 0.15s var(--spring-bounce),
-      background-color 0.15s ease,
-      border-color 0.15s ease;
-    color: var(--text-body, #333);
-    font-family: inherit;
-  }
-
-  .favorite-btn:hover {
-    background: var(--bg-hover, #f5f5f5);
-    border-color: var(--border-hover, #ccc);
-  }
-
-  .favorite-btn.active {
-    border-color: var(--color-accent, #e74c3c);
-    background: var(--bg-accent-subtle, #fef2f2);
   }
 
   .favorite-icon {
-    font-size: 1.1rem;
-    line-height: 1;
+    font: 1.2rem/1 var(--font-emoji);
   }
 </style>

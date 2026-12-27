@@ -2,23 +2,19 @@
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import Glyph from '#lib/components/Glyph.svelte';
   import CopyButton from '#lib/components/CopyButton.svelte';
   import { setPageEmoji } from '#lib/state/page-copy.svelte';
   import CopyRow from '#lib/components/CopyRow.svelte';
   import FavoriteButton from '#lib/components/FavoriteButton.svelte';
   import SkinTonePicker from '#lib/components/SkinTonePicker.svelte';
   import { organizationSchema, emojiDetailSchema } from '#lib/utils/seo';
-  import {
-    humanize,
-    formatCodepoints,
-    formatCopyValue,
-    wrapShortcode,
-  } from '#lib/utils/copy-formats';
+  import { formatCodepoints, formatCopyValue, wrapShortcode } from '#lib/utils/copy-formats';
   import { detailPageTitle, detailPageTitleGa } from '#lib/utils/meaning';
   import { buildFaq, faqSchema } from '#lib/utils/faq';
   import { versionSlug } from '#lib/data/version-info';
   import { t } from '#lib/i18n/messages';
-  import { categoryNameGa, subgroupNameGa } from '#lib/i18n/taxonomy-ga';
+  import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
 
   let { data } = $props();
 
@@ -35,18 +31,8 @@
     return () => setPageEmoji(null);
   });
   const loc = $derived(data.locale);
-  const categoryTitle = $derived(
-    loc === 'ga'
-      ? (categoryNameGa(data.breadcrumbData.categoryKey) ??
-          humanize(data.breadcrumbData.categoryKey))
-      : humanize(data.breadcrumbData.categoryKey)
-  );
-  const subgroupTitle = $derived(
-    loc === 'ga'
-      ? (subgroupNameGa(data.breadcrumbData.subgroupKey) ??
-          humanize(data.breadcrumbData.subgroupKey))
-      : humanize(data.breadcrumbData.subgroupKey)
-  );
+  const categoryTitle = $derived(categoryName(loc, data.breadcrumbData.categoryKey));
+  const subgroupTitle = $derived(subgroupName(loc, data.breadcrumbData.subgroupKey));
   // GA pages (issue #22 smoke slice): Irish name in title/h1/hero; body
   // sections stay EN until issue #24 completes the locale.
   const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
@@ -85,7 +71,8 @@
       displayName,
       emoji: emoji.emoji,
       meaning: data.meaning,
-      shortcode: emoji.shortcodes.github.length > 0 ? wrapShortcode(emoji.shortcodes.github[0]) : '',
+      shortcode:
+        emoji.shortcodes.github.length > 0 ? wrapShortcode(emoji.shortcodes.github[0]) : '',
       emojiVersion: emoji.emojiVersion || undefined,
       unicodeVersion: emoji.unicode || undefined,
     })
@@ -146,38 +133,36 @@
 
 <main id="main-content" class="page-main">
   <article class="emoji-detail">
-    <h1 class="emoji-detail-title">{displayName}</h1>
-
     <div class="emoji-hero-panel">
-      <div class="emoji-detail-hero">
+      <!-- Decorative: the labelled artwork beside it carries the name, so
+           assistive tech hears the emoji once, not twice. -->
+      <span class="detail-native-emoji" aria-hidden="true">{emoji.emoji}</span>
+
+      <div class="hero-main">
+        <h1 class="emoji-detail-title">{displayName}</h1>
+        <div class="emoji-actions">
+          <CopyButton
+            emoji={emoji.emoji}
+            hex={emoji.hexLower}
+            annotation={emoji.annotation}
+            displayLabel={displayName}
+          />
+          <FavoriteButton hex={emoji.hexLower} />
+        </div>
+      </div>
+
+      <figure class="emoji-detail-hero">
         <EmojiImage
           hex={emoji.assetHex}
           annotation={displayName}
-          size={96}
+          size={72}
           useLocal={emoji.useLocalAsset}
           loading="eager"
           fetchpriority="high"
           emoji={emoji.emoji}
         />
-      </div>
-
-      <div class="emoji-detail-art">
-        <!-- Decorative duplicate of the labelled hero image above: hidden
-             from AT so the emoji is announced once, not twice. -->
-        <span class="detail-native-emoji" aria-hidden="true">
-          {emoji.emoji}
-        </span>
-      </div>
-
-      <div class="emoji-actions">
-        <CopyButton
-          emoji={emoji.emoji}
-          hex={emoji.hexLower}
-          annotation={emoji.annotation}
-          displayLabel={displayName}
-        />
-        <FavoriteButton hex={emoji.hexLower} />
-      </div>
+        <figcaption>{loc === 'ga' ? 'Leagan OpenMoji' : 'OpenMoji version'}</figcaption>
+      </figure>
     </div>
 
     <section class="detail-section" aria-labelledby="copy-formats-heading">
@@ -281,14 +266,7 @@
           {#each data.related as item (item.assetHex)}
             <li>
               <a href={item.detailRoute} class="related-item" title={item.annotation}>
-                <EmojiImage
-                  hex={item.assetHex}
-                  annotation={item.annotation}
-                  size={40}
-                  useLocal={item.useLocalAsset}
-                  loading="lazy"
-                  emoji={item.emoji}
-                />
+                <Glyph {item} size={34} />
                 <span class="related-name">{item.annotation}</span>
               </a>
             </li>
@@ -299,9 +277,9 @@
     {#if data.inCollections.length > 0}
       <section class="detail-section" aria-labelledby="in-collections-heading">
         <h2 id="in-collections-heading">In collections</h2>
-        <ul class="collection-links">
+        <ul class="collection-links chips">
           {#each data.inCollections as c (c.slug)}
-            <li><a class="hit-target" href="/collections/{c.slug}/">{c.title}</a></li>
+            <li><a href="/collections/{c.slug}/">{c.title}</a></li>
           {/each}
         </ul>
       </section>
@@ -309,12 +287,10 @@
     {#if data.inComparisons?.length}
       <section class="detail-section" aria-labelledby="in-comparisons-heading">
         <h2 id="in-comparisons-heading">Easily confused</h2>
-        <ul class="collection-links">
+        <ul class="collection-links chips">
           {#each data.inComparisons as c (c.slug)}
             <li>
-              <a class="hit-target" href="/compare/{c.slug}/"
-                >{emoji.emoji} or {c.otherEmoji}? {c.title}</a
-              >
+              <a href="/compare/{c.slug}/">{emoji.emoji} or {c.otherEmoji}? {c.title}</a>
             </li>
           {/each}
         </ul>
@@ -324,132 +300,174 @@
 </main>
 
 <style>
-  .collection-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .emoji-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
 
-  .collection-links a {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.45rem 0.8rem;
-    border: 2px solid var(--border-soft);
-    border-radius: var(--radius-chip, 14px);
-    background: var(--bg-elevated);
-    color: var(--text-body);
-    text-decoration: none;
-  }
-
-  .collection-links a:hover {
-    border-color: var(--pop-coral, #ff7a6b);
+  .emoji-hero-panel {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-radius: 28px;
+    background: var(--bg-soft);
+    text-align: center;
   }
 
   .detail-native-emoji {
-    font-size: clamp(2.2rem, 4.5vw, 4rem);
-    line-height: 1;
+    font: 8.5rem/1.15 var(--font-emoji);
+    color: var(--text-strong);
+  }
+
+  .hero-main {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+  }
+
+  .emoji-detail-title::first-letter {
+    text-transform: uppercase;
   }
 
   .emoji-actions {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .emoji-detail-hero {
+    margin: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: stretch;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
   }
 
   .detail-section {
     display: grid;
-    gap: 0.5rem;
-  }
-
-  .detail-section h2 {
-    font-size: 1.15rem;
-    color: var(--text-strong);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
   .copy-format-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .emoji-meta {
+    margin: 0;
     display: grid;
-    gap: 0.4rem;
+    grid-template-columns: clamp(6.5rem, 26%, 11rem) minmax(0, 1fr);
+    gap: 0.6rem 0.75rem;
+  }
+
+  .emoji-meta dt {
+    color: var(--text-muted);
+  }
+
+  .emoji-meta dd {
+    margin: 0;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
   }
 
   .aka-heading {
-    font-size: 0.95rem;
-    color: var(--text-strong);
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
   }
 
   .keyword-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
   }
 
   .keyword-tags li {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border-subtle, #eee);
-    border-radius: 1rem;
-    background: var(--bg-subtle, #fafafa);
-    font-size: 0.8rem;
-    /* text-muted on the soft chip bg is ~4.2:1 — just under AA for small
-       text; body color clears it in both themes (issue #19). */
-    color: var(--text-body, #333);
+    padding: 0.3rem 0.85rem;
+    border-radius: 99px;
+    background: var(--bg-soft);
+    font-size: 0.95rem;
+  }
+
+  .faq-q {
+    margin-top: 0.4rem;
+    font-size: 1.08rem;
   }
 
   .meaning-text,
   .platform-note {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--text-body, #333);
-    max-width: 60ch;
+    max-width: 62ch;
   }
 
-  .variant-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .variant-list li span {
-    font-size: 0.9rem;
-    text-transform: capitalize;
-  }
-
+  .variant-list,
   .related-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-    gap: 0.5rem;
     list-style: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.5rem;
   }
 
+  .variant-list li,
   .related-item {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem;
-    border: 1px solid var(--border-subtle, #eee);
-    border-radius: 0.5rem;
+    gap: 0.7rem;
+    min-height: 64px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 18px;
+    background: var(--bg-soft);
+    color: var(--text-strong);
+    font-size: 0.95rem;
+    line-height: 1.2;
     text-decoration: none;
-    color: var(--text-body, #333);
-    transition: background-color 0.12s ease;
   }
 
   .related-item:hover {
-    background: var(--bg-hover, #f5f5f5);
+    background: var(--bg-press);
   }
 
   .related-name {
-    font-size: 0.8rem;
-    text-transform: capitalize;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  }
+
+  @media (min-width: 720px) {
+    .emoji-hero-panel {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 3rem;
+      padding: 2.5rem 3rem;
+      text-align: start;
+    }
+
+    .detail-native-emoji {
+      font-size: 12rem;
+    }
+
+    .emoji-actions {
+      grid-template-columns: minmax(0, 26rem) auto;
+      justify-content: start;
+      align-items: start;
+    }
+
+    .emoji-detail-hero {
+      position: absolute;
+      right: 1.5rem;
+      top: 1.25rem;
+    }
+
+    .hero-main {
+      padding-top: 2rem;
+    }
   }
 </style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import EmojiImage from './EmojiImage.svelte';
+  import Glyph from './Glyph.svelte';
   import { goto } from '$app/navigation';
   import { copyEmoji } from '#lib/utils/copy';
   import { applySkinTone } from '#lib/utils/skin-tone-apply';
@@ -15,6 +15,7 @@
     assetHex: string;
     detailRoute: string;
     useLocalAsset: boolean;
+    native: boolean;
   }
 
   let { emojis }: { emojis: EmojiItem[] } = $props();
@@ -119,33 +120,13 @@
         focusIndex = index;
       }}
     >
-      <div class="panel-card-hero">
-        <EmojiImage
-          hex={item.assetHex || item.hexLower}
-          annotation={item.annotation}
-          size={72}
-          useLocal={item.useLocalAsset !== false}
-          emoji={item.emoji}
-          decorative
-        />
-      </div>
+      <span class="panel-card-hero"><Glyph {item} /></span>
       <span class="panel-card-title">{item.annotation}</span>
     </a>
   {/each}
 </div>
 
 <style>
-  /* The wrap and img render inside EmojiImage, so :global is required. */
-  .panel-card :global(.emoji-image-wrap) {
-    display: inline-grid;
-    place-items: center;
-  }
-
-  .panel-card :global(.emoji-image-wrap img) {
-    object-fit: contain;
-    display: block;
-  }
-
   .panel-card.copy-bounce {
     animation: pop-bounce 360ms var(--spring-bounce);
   }
@@ -167,8 +148,8 @@
     place-items: center;
     font-size: 1rem;
     font-weight: 700;
-    color: #fff;
-    background: var(--pop-mint, #3ec6a8);
+    color: var(--btn-ink);
+    background: var(--btn);
     border-radius: 50%;
     pointer-events: none;
   }

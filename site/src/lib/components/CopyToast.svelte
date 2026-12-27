@@ -12,31 +12,29 @@
 <style>
   .copy-toast-region {
     position: fixed;
-    bottom: 1.25rem;
+    bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     z-index: 2000;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     pointer-events: none;
   }
 
   .copy-toast {
-    background: var(--text-strong);
-    color: var(--bg-canvas);
-    border: var(--border-chunky, 3px) solid var(--pop-mint, #3ec6a8);
-    border-radius: var(--radius-chip, 14px);
-    padding: 0.6rem 1.1rem;
-    font-weight: 600;
-    font-size: 1rem;
-    box-shadow: var(--shadow-sm);
-    animation: toast-in 240ms var(--spring-bounce, ease-out) backwards;
+    padding: 0.85rem 1.5rem;
+    border-radius: 99px;
+    background: var(--btn);
+    color: var(--btn-ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-pop);
+    animation: toast-in 240ms var(--spring-bounce) backwards;
   }
 
   @keyframes toast-in {
     from {
-      transform: translateY(8px) scale(0.95);
-    }
-    to {
-      transform: translateY(0) scale(1);
+      transform: translateY(12px) scale(0.92);
     }
   }
 </style>
