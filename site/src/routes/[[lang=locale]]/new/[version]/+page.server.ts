@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { versionSlug, versionFromSlug } from '$lib/data/version-info';
-import { localeFromParam } from '$lib/i18n/messages';
-import { gaEntryForHex } from '$lib/i18n/ga-slugs';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { versionSlug, versionFromSlug } from '#lib/data/version-info';
+import { localeFromParam } from '#lib/i18n/messages';
+import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // One page per distinct emoji version in the dataset. Explicit entries:

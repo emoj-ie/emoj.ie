@@ -6,7 +6,7 @@
   import Search from './Search.svelte';
   import ThemeSwitcher from './ThemeSwitcher.svelte';
   import { page } from '$app/state';
-  import { t, localeFromParam, type Locale } from '$lib/i18n/messages';
+  import { t, localeFromParam, type Locale } from '#lib/i18n/messages';
 
   const locale = $derived(localeFromParam(page.params.lang) as Locale);
   // Same page in the other locale when a counterpart exists, else that
@@ -14,7 +14,7 @@
   const altHref = $derived(
     (page.data?.altPath as string | undefined) ?? (locale === 'en' ? '/ga/' : '/')
   );
-  import { builderState, toggleBuilder } from '$lib/state/builder.svelte';
+  import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
 
   const builder = builderState();
 </script>

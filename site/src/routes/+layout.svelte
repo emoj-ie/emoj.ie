@@ -3,14 +3,14 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { afterNavigate, onNavigate } from '$app/navigation';
-  import Header from '$lib/components/Header.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import CopyToast from '$lib/components/CopyToast.svelte';
-  import BuilderTray from '$lib/components/BuilderTray.svelte';
-  import { cycleTheme } from '$lib/state/theme.svelte';
-  import { getPageEmoji } from '$lib/state/page-copy.svelte';
-  import { copyEmoji } from '$lib/utils/copy';
-  import { track } from '$lib/analytics';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import CopyToast from '#lib/components/CopyToast.svelte';
+  import BuilderTray from '#lib/components/BuilderTray.svelte';
+  import { cycleTheme } from '#lib/state/theme.svelte';
+  import { getPageEmoji } from '#lib/state/page-copy.svelte';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { track } from '#lib/analytics';
 
   let { children } = $props();
 

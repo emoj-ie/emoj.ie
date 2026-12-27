@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { toggleFavorite, isFavorite } from '$lib/state/favorites.svelte';
-  import { track, currentLocale } from '$lib/analytics';
+  import { toggleFavorite, isFavorite } from '#lib/state/favorites.svelte';
+  import { track, currentLocale } from '#lib/analytics';
 
   let { hex }: { hex: string } = $props();
 

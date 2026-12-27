@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { localeFromParam } from '$lib/i18n/messages';
-import { gaEntryForHex } from '$lib/i18n/ga-slugs';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { localeFromParam } from '#lib/i18n/messages';
+import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Explicit entries: subgroup pages under component/extras-* are not

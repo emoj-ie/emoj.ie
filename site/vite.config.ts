@@ -19,9 +19,6 @@ export default defineConfig({
         handleHttpError: 'fail',
         handleMissingId: 'warn',
       },
-      // Kit 3 removed the built-in $lib module in favour of #lib subpath
-      // imports; the supported alias keeps the whole codebase unchanged.
-      alias: { $lib: 'src/lib' },
     }),
   ],
   test: {

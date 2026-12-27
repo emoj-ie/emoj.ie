@@ -1,7 +1,7 @@
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { versionSlug, VERSION_YEARS } from '$lib/data/version-info';
-import { localeFromParam } from '$lib/i18n/messages';
-import { gaEntryForHex } from '$lib/i18n/ga-slugs';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { versionSlug, VERSION_YEARS } from '#lib/data/version-info';
+import { localeFromParam } from '#lib/i18n/messages';
+import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 
 export async function load({ params }: { params: { lang?: string } }) {
   const locale = localeFromParam(params.lang);

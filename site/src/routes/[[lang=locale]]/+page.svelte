@@ -1,14 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import RecentsStrip from '$lib/components/RecentsStrip.svelte';
-  import Discovery from '$lib/components/Discovery.svelte';
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import EmojiImage from '$lib/components/EmojiImage.svelte';
-  import { organizationSchema, websiteSchema } from '$lib/utils/seo';
-  import { humanize } from '$lib/utils/copy-formats';
-  import { categoryNameGa } from '$lib/i18n/taxonomy-ga';
-  import { warmUpSearchData } from '$lib/search/index';
-  import { t } from '$lib/i18n/messages';
+  import RecentsStrip from '#lib/components/RecentsStrip.svelte';
+  import Discovery from '#lib/components/Discovery.svelte';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import { organizationSchema, websiteSchema } from '#lib/utils/seo';
+  import { humanize } from '#lib/utils/copy-formats';
+  import { categoryNameGa } from '#lib/i18n/taxonomy-ga';
+  import { warmUpSearchData } from '#lib/search/index';
+  import { t } from '#lib/i18n/messages';
 
   let { data } = $props();
 

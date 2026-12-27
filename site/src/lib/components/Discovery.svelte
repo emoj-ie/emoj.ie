@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { loadSearchData } from '$lib/search/index';
-  import type { SearchEntry } from '$lib/search/engine';
-  import { pickEotd, dublinDateString, type EotdPick } from '$lib/discovery/eotd';
-  import { copyEmoji } from '$lib/utils/copy';
-  import { track, currentLocale } from '$lib/analytics';
+  import { loadSearchData } from '#lib/search/index';
+  import type { SearchEntry } from '#lib/search/engine';
+  import { pickEotd, dublinDateString, type EotdPick } from '#lib/discovery/eotd';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { track, currentLocale } from '#lib/analytics';
 
   // Both features hydrate from the search index (already SW-cached and
   // idle-warmed on home): deterministic EotD with zero extra requests,

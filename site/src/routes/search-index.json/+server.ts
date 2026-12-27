@@ -1,4 +1,4 @@
-import { serveSearchIndex } from '$lib/search/serve-index';
+import { serveSearchIndex } from '#lib/search/serve-index';
 
 export const prerender = true;
 

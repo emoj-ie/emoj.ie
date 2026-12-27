@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTheme, setTheme } from '$lib/state/theme.svelte';
+  import { getTheme, setTheme } from '#lib/state/theme.svelte';
 
   type ThemeValue = 'light' | 'dark' | 'system';
 

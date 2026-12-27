@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { loadSearchData } from '$lib/search/index';
-  import type { SearchEntry } from '$lib/search/engine';
+  import { loadSearchData } from '#lib/search/index';
+  import type { SearchEntry } from '#lib/search/engine';
 
   const is404 = $derived(page.status === 404);
 

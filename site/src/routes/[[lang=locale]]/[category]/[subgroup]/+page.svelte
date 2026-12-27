@@ -1,11 +1,11 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import EmojiGrid from '$lib/components/EmojiGrid.svelte';
-  import { organizationSchema } from '$lib/utils/seo';
-  import { humanize } from '$lib/utils/copy-formats';
-  import { t } from '$lib/i18n/messages';
-  import { categoryNameGa, subgroupNameGa } from '$lib/i18n/taxonomy-ga';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import EmojiGrid from '#lib/components/EmojiGrid.svelte';
+  import { organizationSchema } from '#lib/utils/seo';
+  import { humanize } from '#lib/utils/copy-formats';
+  import { t } from '#lib/i18n/messages';
+  import { categoryNameGa, subgroupNameGa } from '#lib/i18n/taxonomy-ga';
 
   let { data } = $props();
 

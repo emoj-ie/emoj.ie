@@ -3,7 +3,7 @@
    * Accessible breadcrumb navigation with JSON-LD BreadcrumbList schema.
    * Port of astro-site Breadcrumbs.astro (inline JSON-LD behavior kept).
    */
-  import { breadcrumbSchema } from '$lib/utils/seo';
+  import { breadcrumbSchema } from '#lib/utils/seo';
 
   interface BreadcrumbItem {
     label: string;

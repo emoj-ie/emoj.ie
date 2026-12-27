@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { getSkinTone, setSkinTone } from '$lib/state/skin-tone.svelte';
+  import { getSkinTone, setSkinTone } from '#lib/state/skin-tone.svelte';
   import EmojiImage from './EmojiImage.svelte';
-  import { writeClipboard } from '$lib/utils/copy';
-  import { track, currentLocale } from '$lib/analytics';
+  import { writeClipboard } from '#lib/utils/copy';
+  import { track, currentLocale } from '#lib/analytics';
 
   interface Variant {
     emoji: string;

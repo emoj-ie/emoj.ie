@@ -1,13 +1,13 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import EmojiImage from '$lib/components/EmojiImage.svelte';
-  import { organizationSchema, webPageSchema } from '$lib/utils/seo';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  import { t } from '$lib/i18n/messages';
+  import { t } from '#lib/i18n/messages';
 
   const ga = $derived(data.locale === 'ga');
   const title = $derived(

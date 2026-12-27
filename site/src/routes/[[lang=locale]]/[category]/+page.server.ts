@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { localeFromParam } from '$lib/i18n/messages';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { localeFromParam } from '#lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Prerender every category, including the ones not linked from the home

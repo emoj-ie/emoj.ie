@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
-import { loadEmojiModel } from '$lib/data/load-emoji';
-import { describeEmoji, describeEmojiGa } from '$lib/utils/meaning';
-import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '$lib/i18n/ga-slugs';
-import { COLLECTIONS } from '$lib/discovery/collections';
-import { COMPARISONS } from '$lib/data/comparisons';
-import { localeFromParam } from '$lib/i18n/messages';
+import { loadEmojiModel } from '#lib/data/load-emoji';
+import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
+import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
+import { COLLECTIONS } from '#lib/discovery/collections';
+import { COMPARISONS } from '#lib/data/comparisons';
+import { localeFromParam } from '#lib/i18n/messages';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Every base (non-variant) emoji gets an EN page, plus the GA smoke slice

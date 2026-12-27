@@ -1,5 +1,8 @@
 {
   "name": "emoj-ie-site",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "private": true,
   "version": "1.0.0",
   "type": "module",

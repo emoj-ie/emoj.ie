@@ -10,10 +10,10 @@
     moveInBuilder,
     clearBuilder,
     closeBuilder,
-  } from '$lib/state/builder.svelte';
-  import { writeClipboard, COPY_BLOCKED_MESSAGE } from '$lib/utils/copy';
-  import { track, bucketCount } from '$lib/analytics';
-  import { showToast } from '$lib/state/toast.svelte';
+  } from '#lib/state/builder.svelte';
+  import { writeClipboard, COPY_BLOCKED_MESSAGE } from '#lib/utils/copy';
+  import { track, bucketCount } from '#lib/analytics';
+  import { showToast } from '#lib/state/toast.svelte';
 
   const builder = builderState();
 

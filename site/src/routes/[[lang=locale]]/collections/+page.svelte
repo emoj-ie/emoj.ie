@@ -1,7 +1,7 @@
 <script lang="ts">
-  import SeoHead from '$lib/components/SeoHead.svelte';
-  import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-  import { organizationSchema, webPageSchema } from '$lib/utils/seo';
+  import SeoHead from '#lib/components/SeoHead.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
 
