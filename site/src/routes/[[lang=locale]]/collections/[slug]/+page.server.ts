@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
-import { rendersNatively } from '#lib/data/popular';
+import { toTile } from '#lib/data/make-tiles';
 import { COLLECTIONS } from '#lib/discovery/collections';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -22,24 +22,21 @@ export const load: PageServerLoad = async ({ params }) => {
   const byHex = new Map(model.emojiEntries.map((e) => [e.hexcode, e]));
   const byStripped = new Map(model.emojiEntries.map((e) => [e.hexcode.replace(/-FE0F/g, ''), e]));
 
-  const gridEmojis = collection.hexcodes
+  const items = collection.hexcodes
     .map((hex) => byHex.get(hex) ?? byStripped.get(hex))
     .filter((e): e is NonNullable<typeof e> => Boolean(e))
-    .map((e) => ({
-      annotation: e.annotation,
-      emoji: e.emoji,
-      hexLower: e.hexLower,
-      assetHex: e.assetHex,
-      detailRoute: e.detailRoute,
-      useLocalAsset: e.useLocalAsset,
-      native: rendersNatively(e),
-    }));
+    .map((e) => toTile(e, 'en'));
 
   return {
     slug: collection.slug,
     title: collection.title,
     blurb: collection.blurb,
-    gridEmojis,
+    items,
+    siblings: COLLECTIONS.map((c) => ({
+      href: `/collections/${c.slug}/`,
+      glyph: (byHex.get(c.hexcodes[0]) ?? byStripped.get(c.hexcodes[0]))?.emoji ?? '',
+      name: c.title.replace(/\s*\p{Extended_Pictographic}.*$/u, ''),
+    })),
     bodyClass: 'page-category',
   };
 };

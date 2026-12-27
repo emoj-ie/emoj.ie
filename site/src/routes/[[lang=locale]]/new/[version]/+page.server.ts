@@ -1,9 +1,8 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
-import { rendersNatively } from '#lib/data/popular';
+import { toTile } from '#lib/data/make-tiles';
 import { versionSlug, versionFromSlug } from '#lib/data/version-info';
 import { localeFromParam } from '#lib/i18n/messages';
-import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // One page per distinct emoji version in the dataset. Explicit entries:
@@ -39,18 +38,7 @@ export const load: PageServerLoad = async ({ params }) => {
     altPath: locale === 'ga' ? `/new/${slugPart}/` : `/ga/new/${slugPart}/`,
     alternates: { en: `/new/${slugPart}/`, ga: `/ga/new/${slugPart}/` },
     version,
-    gridEmojis: emojis.map((e) => {
-      const ga = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
-      return {
-        annotation: ga?.annotation ?? e.annotation,
-        emoji: e.emoji,
-        hexLower: e.hexLower,
-        assetHex: e.assetHex,
-        detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
-        useLocalAsset: e.useLocalAsset,
-        native: rendersNatively(e),
-      };
-    }),
+    items: emojis.map((e) => toTile(e, locale)),
     bodyClass: 'page-category',
   };
 };

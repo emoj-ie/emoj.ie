@@ -3,7 +3,7 @@ import type { EmojiEntry } from './types';
 /**
  * The home page's tap-to-copy grid: hand-picked everyday emoji, most
  * reached-for first. 48 fills whole rows at the common column counts
- * (6 on phones, 16 on desktop).
+ * (8 on wide phones, 16 on desktop).
  */
 export const POPULAR = [
   ...['😂', '❤️', '🤣', '👍', '😭', '🙏', '😘', '🥰', '😍', '😊', '🎉', '😁'],
@@ -18,12 +18,32 @@ export const CATEGORY_GLYPHS: Record<string, string> = {
   'people-body': '👋',
   'animals-nature': '🦊',
   'food-drink': '🍕',
-  'travel-places': '✈️',
+  'travel-places': '🚀',
   activities: '⚽',
   objects: '💡',
   symbols: '💠',
   flags: '🏁',
 };
+
+/** The nine categories, in the order every list on the site uses. */
+export const CATEGORIES = Object.keys(CATEGORY_GLYPHS);
+
+/** What each category shows on the home page: a spread, not the first 24. */
+export const PICKS: Record<string, string> = {
+  'smileys-emotion': '😀😃😄😆🤣😇😜🤪🤩🥹😢😱😤🤬🤯🥱🤢🥵🥶🫠🫡👻💀💩',
+  'people-body': '👋✌️🤝👊🙋💁💃🕺🤘🫶👶👵👨‍👩‍👧‍👦👯🏃🧘🏄🧜🧙🎅👮🧑‍🍳👁️👄',
+  'animals-nature': '🐶🐱🦊🐻🐼🦁🐮🐷🐸🐵🐔🐧🦉🦄🐝🦋🐢🐙🐬🌻🌸🌵🍁🍀',
+  'food-drink': '🍎🍌🍓🍉🥑🥕🍞🧀🍔🍟🍕🌮🍣🍜🍳🥔🍰🍫🍪🍦☕🍺🍷🥂',
+  'travel-places': '✈️🚀🚗🚌🚲🚂🚢🏠🏰🏖️⛰️🗽🎡🌍🌙☀️⭐🌈☁️🌧️⛄⚡🌊⏰',
+  activities: '⚽🏀🏈🎾🏐🏉🥊🏑⛳🎣🎯🎳🎮🎲🧩🎨🎭🎈🎁🎃🎄🏆🥇🎫',
+  objects: '💡📱💻📷🎧🎸🎤🎬📚✏️📌✂️🔑🔒💰💳✉️📦🛒👗👟💍🔨🛁',
+  symbols: '✔️❌❓❗⚠️🚫♻️☮️☯️♾️➕➡️⬅️🔁▶️⏸️🔴🟢🔵🟡🆗🆘🔟®️',
+  flags: '🇮🇪🇬🇧🏴󠁧󠁢󠁥󠁮󠁧󠁿🏴󠁧󠁢󠁳󠁣󠁴󠁿🏴󠁧󠁢󠁷󠁬󠁳󠁿🇪🇺🇫🇷🇩🇪🇪🇸🇮🇹🇵🇹🇳🇱🇵🇱🇺🇦🇺🇸🇨🇦🇧🇷🇦🇷🇦🇺🇳🇿🇮🇳🇯🇵🏳️‍🌈🏁',
+};
+
+/** One string of emoji into its graphemes. */
+export const splitEmoji = (s: string) =>
+  [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
 
 /**
  * Whether to draw an emoji with the visitor's own emoji font — what they

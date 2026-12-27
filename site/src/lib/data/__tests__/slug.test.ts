@@ -69,7 +69,7 @@ describe('buildSlugMap', () => {
       indexable: true,
       assetHex: '1F600',
       localAssetPath: '',
-      cdnAssetPath: '',
+      order: 0,
       useLocalAsset: false,
       cldrShortName: '',
       cldrKeywords: [],

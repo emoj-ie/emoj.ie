@@ -13,13 +13,13 @@ async function clipboardText(page: Page): Promise<string> {
 const GRID_PAGE = '/smileys-emotion/face-smiling/';
 
 async function enableBuilder(page: Page) {
-  await page.getByRole('button', { name: /Build/ }).click();
+  await page.getByRole('button', { name: 'Builder', exact: true }).click();
   await expect(page.getByRole('toolbar', { name: 'Emoji builder tray' })).toBeVisible();
 }
 
 test('mode off: tile Enter copies a single emoji (regression guard)', async ({ page }) => {
   await page.goto(GRID_PAGE);
-  const tile = page.locator('.panel-card').first();
+  const tile = page.locator('.nm .c').first();
   await tile.focus();
   await page.keyboard.press('Enter');
   expect((await clipboardText(page)).length).toBeGreaterThan(0);
@@ -32,11 +32,11 @@ test('mode on: add three, reorder, copy all equals reordered concatenation', asy
   const tray = page.getByRole('toolbar', { name: 'Emoji builder tray' });
 
   // Add the first three tiles by click (click appends in builder mode).
-  const tiles = page.locator('.panel-card');
+  const tiles = page.locator('.nm .c');
   const expected: string[] = [];
   for (let i = 0; i < 3; i += 1) {
     await tiles.nth(i).click();
-    expected.push((await tiles.nth(i).getAttribute('title'))!);
+    expected.push((await tiles.nth(i).textContent())!);
   }
   await expect(tray.locator('.builder-item')).toHaveCount(3);
   const items = await tray.locator('.builder-item').allTextContents();
@@ -56,7 +56,7 @@ test('remove middle via Delete; Clear empties; Close restores single-copy', asyn
   await page.goto(GRID_PAGE);
   await enableBuilder(page);
   const tray = page.getByRole('toolbar', { name: 'Emoji builder tray' });
-  const tiles = page.locator('.panel-card');
+  const tiles = page.locator('.nm .c');
   for (let i = 0; i < 3; i += 1) await tiles.nth(i).click();
   await expect(tray.locator('.builder-item')).toHaveCount(3);
   const before = await tray.locator('.builder-item').allTextContents();
@@ -86,7 +86,7 @@ test('tap a tray item to remove it', async ({ page }) => {
   await page.goto(GRID_PAGE);
   await enableBuilder(page);
   const tray = page.getByRole('toolbar', { name: 'Emoji builder tray' });
-  const tiles = page.locator('.panel-card');
+  const tiles = page.locator('.nm .c');
   await tiles.nth(0).click();
   await tiles.nth(1).click();
   await expect(tray.locator('.builder-item')).toHaveCount(2);
@@ -97,8 +97,8 @@ test('tap a tray item to remove it', async ({ page }) => {
 test('tray state survives internal navigation', async ({ page }) => {
   await page.goto(GRID_PAGE);
   await enableBuilder(page);
-  await page.locator('.panel-card').first().click();
-  await page.locator('.panel-card').nth(1).click();
+  await page.locator('.nm .c').first().click();
+  await page.locator('.nm .c').nth(1).click();
 
   // Client-side navigate home via the logo.
   await page.locator('a.logo').click();
@@ -117,8 +117,8 @@ test('fresh tab starts clean (sessionStorage, not localStorage)', async ({ brows
   const context = await browser.newContext();
   const pageA = await context.newPage();
   await pageA.goto(GRID_PAGE);
-  await pageA.getByRole('button', { name: /Build/ }).click();
-  await pageA.locator('.panel-card').first().click();
+  await pageA.getByRole('button', { name: 'Builder', exact: true }).click();
+  await pageA.locator('.nm .c').first().click();
   await expect(
     pageA.getByRole('toolbar', { name: 'Emoji builder tray' }).locator('.builder-item')
   ).toHaveCount(1);
@@ -133,12 +133,12 @@ test('fresh tab starts clean (sessionStorage, not localStorage)', async ({ brows
 test('keyboard-only journey: toggle, add, reorder, copy', async ({ page }) => {
   await page.goto(GRID_PAGE);
   // Reach the Build toggle with the keyboard and activate it.
-  await page.getByRole('button', { name: /Build/ }).focus();
+  await page.getByRole('button', { name: 'Builder', exact: true }).focus();
   await page.keyboard.press('Enter');
   const tray = page.getByRole('toolbar', { name: 'Emoji builder tray' });
   await expect(tray).toBeVisible();
 
-  const tiles = page.locator('.panel-card');
+  const tiles = page.locator('.nm .c');
   await tiles.first().focus();
   await page.keyboard.press('Enter');
   await page.keyboard.press('ArrowRight');
@@ -156,7 +156,7 @@ test('axe: zero serious/critical with the tray open', async ({ page }) => {
   const { default: AxeBuilder } = await import('@axe-core/playwright');
   await page.goto(GRID_PAGE);
   await enableBuilder(page);
-  await page.locator('.panel-card').first().click();
+  await page.locator('.nm .c').first().click();
   const results = await new AxeBuilder({ page }).analyze();
   const bad = results.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''));
   expect(bad.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);

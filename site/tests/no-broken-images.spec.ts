@@ -3,16 +3,17 @@ import { test, expect, type Page } from '@playwright/test';
 /**
  * Regression guard for issue #47: a broken category tile image on the live
  * homepage. Every emoji <img> on launch-critical surfaces must either have
- * loaded successfully or have been replaced by the intentional fallback
- * (image hidden, native emoji glyph revealed by the emojiImageFallback
- * action). A visible broken-image glyph is never acceptable.
+ * loaded successfully or have been replaced by the visitor's own glyph
+ * (EmojiImage). A visible broken-image icon is never acceptable.
  *
  * Most tiles draw the visitor's own emoji glyph (see rendersNatively), so
  * artwork appears where device fonts can't be trusted: flags, the newest
- * emoji, OpenMoji extras. Those surfaces reference only local SVGs, so there every image must actually load — the fallback state is
- * allowed only for CDN-sourced images (e.g. skin-tone variants), whose
- * availability this test environment cannot guarantee.
+ * emoji, OpenMoji extras. Every file is served from this site, so every
+ * image must actually load.
  */
+
+// The offline cache would fetch a sabotaged image behind the test's back.
+test.use({ serviceWorkers: 'block' });
 
 const ARTWORK_PAGES = [
   '/flags/',
@@ -26,7 +27,6 @@ const ARTWORK_PAGES = [
 interface ImgReport {
   src: string;
   ok: boolean;
-  fallbackShown: boolean;
 }
 
 async function auditEmojiImages(page: Page): Promise<ImgReport[]> {
@@ -50,27 +50,17 @@ async function auditEmojiImages(page: Page): Promise<ImgReport[]> {
   await page.waitForLoadState('networkidle');
 
   return page.evaluate(() =>
-    Array.from(
-      document.querySelectorAll<HTMLImageElement>('.emoji-image-wrap img, img[data-cdn-src]')
-    ).map((img) => {
-      const fallback = img.parentElement?.querySelector<HTMLElement>('.emoji-image-fallback');
-      const fallbackShown =
-        img.style.visibility === 'hidden' && !!fallback && fallback.style.opacity === '1';
-      return {
-        src: img.getAttribute('src') || '',
-        ok: img.complete && img.naturalWidth > 0,
-        fallbackShown,
-      };
-    })
+    Array.from(document.querySelectorAll<HTMLImageElement>('main img')).map((img) => ({
+      src: img.getAttribute('src') || '',
+      ok: img.complete && img.naturalWidth > 0,
+    }))
   );
 }
 
 /**
  * Watch the network for local emoji assets that fail. Reading img.src after
- * the fact is not enough: the error handler may already have SWAPPED a
- * failed local src to the CDN URL, and the element would then escape a
- * `src.startsWith('/assets/')` filter entirely. A response listener sees
- * the original local request no matter what the DOM does afterwards.
+ * the fact is not enough: a failed image has already been replaced by a
+ * glyph. A response listener sees the original request regardless.
  */
 function trackLocalAssetFailures(page: import('@playwright/test').Page): string[] {
   const failed: string[] = [];
@@ -94,12 +84,9 @@ test.describe('No broken emoji images', () => {
       const localImages = report.filter((r) => r.src.startsWith('/assets/'));
       expect(localImages.length).toBeGreaterThan(0);
 
-      const broken = report.filter((r) => !r.ok && !r.fallbackShown);
-      expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
-
       // First-screen local assets must genuinely load — fallback is not
       // good enough here, the files are supposed to exist. Checked at the
-      // network layer so a src swapped to the CDN cannot hide the miss.
+      // network layer so the glyph cannot hide the miss.
       expect(failedLocal, `local SVG requests that failed: ${failedLocal.join(', ')}`).toEqual([]);
       const localBroken = localImages.filter((r) => !r.ok);
       expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);
@@ -120,11 +107,11 @@ test.describe('No broken emoji images', () => {
   }) => {
     const failedLocal = trackLocalAssetFailures(page);
     let sabotaged = '';
-    // Deliberately 404 the first grid SVG requested: the checks above are
+    // Deliberately 404 the first SVG requested, every time: the checks above are
     // only trustworthy if this makes them scream.
     await page.route('**/assets/emoji/base/*.svg', (route) => {
       const pathname = new URL(route.request().url()).pathname;
-      if (!sabotaged) {
+      if (!sabotaged || pathname === sabotaged) {
         sabotaged = pathname;
         return route.fulfill({ status: 404, body: 'not here' });
       }
@@ -134,13 +121,15 @@ test.describe('No broken emoji images', () => {
     await auditEmojiImages(page);
     expect(sabotaged).not.toBe('');
     expect(failedLocal).toContain(sabotaged);
+    // And the visitor sees their own glyph instead of a broken image.
+    await expect(page.locator(`main .c img[src="${sabotaged}"]`)).toHaveCount(0);
   });
 
   test('detail page with skin tones never shows a broken image', async ({ page }) => {
     await page.goto('/emoji/flexed-biceps/');
     const report = await auditEmojiImages(page);
     expect(report.length).toBeGreaterThan(0);
-    const broken = report.filter((r) => !r.ok && !r.fallbackShown);
+    const broken = report.filter((r) => !r.ok);
     expect(broken, `broken images without fallback: ${JSON.stringify(broken)}`).toEqual([]);
   });
 });

@@ -9,6 +9,7 @@
 // Explicit .ts extension: this module is imported by the Node-run data
 // pipeline (type stripping resolves no extensionless specifiers).
 import { normalizeHex } from '../data/slug.ts';
+import { POPULAR } from '../data/popular.ts';
 
 /* ---------- Regex constants ---------- */
 const DIACRITIC_RE = /\p{Diacritic}/gu;
@@ -71,6 +72,13 @@ const STOPWORDS = new Set([
   'to',
   'with',
 ]);
+
+/**
+ * A nudge for the emoji people use most, so "heart" leads with ❤️ rather
+ * than with whichever name happens to start with the word. Smaller than the
+ * gap between an exact name (360) and a name that starts with it (260).
+ */
+const POPULARITY = new Map(POPULAR.map((glyph, i) => [glyph, 95 - i]));
 
 /* ---------- Interfaces ---------- */
 export interface SearchEntry {
@@ -584,6 +592,12 @@ export function scoreEntryAgainstQuery(entry: SearchEntry, queryContext: QueryCo
         return 0;
       }
     }
+  }
+
+  // Names only: a popular emoji that merely shares a keyword must not push
+  // out the ones chosen for it (concepts.ts).
+  if (primaryTokens.some((token) => index.annotationTokens.has(token))) {
+    score += POPULARITY.get(index.emoji) ?? 0;
   }
 
   if (query.length <= 3 && score < 72 && hexCandidates.length === 0 && emojiChars.length === 0) {

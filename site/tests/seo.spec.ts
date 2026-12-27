@@ -9,15 +9,15 @@ test('category page title carries the browse & copy count template', async ({ pa
 
 test('category pages link sibling categories', async ({ page }) => {
   await page.goto('/activities/');
-  const nav = page.locator('.sibling-nav');
-  await expect(nav.getByRole('link', { name: 'Smileys & emotion' })).toBeVisible();
+  const nav = page.locator('.side .mini');
+  await expect(nav.getByRole('link', { name: /Smileys/ })).toBeVisible();
   // Does not link itself.
-  await expect(nav.getByRole('link', { name: 'activities' })).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: /Activities/ })).toHaveCount(0);
 });
 
 test('detail pages link back to collections that contain them (cap 3)', async ({ page }) => {
   await page.goto('/emoji/party-popper/');
-  const links = page.locator('.collection-links a');
+  const links = page.locator('.in-lists .collection-card');
   await expect(links.first()).toBeVisible();
   expect(await links.count()).toBeLessThanOrEqual(3);
   const href = await links.first().getAttribute('href');
@@ -31,7 +31,7 @@ test('detail titles include the emoji character for uniqueness', async ({ page }
 
 test('GA detail pages have no collection links (collections are EN-only)', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.collection-links')).toHaveCount(0);
+  await expect(page.locator('.in-lists')).toHaveCount(0);
 });
 
 test.describe('GEO: AI-assistant discovery surface', () => {
@@ -118,7 +118,7 @@ test.describe('GEO: per-emoji FAQ (issue #76)', () => {
 test.describe('GEO: comparison pages (issue #76)', () => {
   test('compare index lists every pair and links work', async ({ page }) => {
     await page.goto('/compare/');
-    const links = page.locator('.compare-list a');
+    const links = page.locator('.cmps a');
     expect(await links.count()).toBeGreaterThanOrEqual(12);
     await expect(page).toHaveTitle(/Emoji comparisons/);
   });
@@ -129,31 +129,23 @@ test.describe('GEO: comparison pages (issue #76)', () => {
     await page.goto('/compare/shamrock-vs-four-leaf-clover/');
     await expect(page.locator('h1')).toContainText('Shamrock vs four-leaf clover');
     await expect(page.locator('.compare-difference')).toContainText('three');
-    const sides = page.locator('.compare-side');
+    const sides = page.locator('.two a');
     await expect(sides).toHaveCount(2);
-    await expect(sides.first().locator('.compare-link')).toHaveAttribute(
-      'href',
-      '/emoji/shamrock/'
-    );
-    await expect(sides.nth(1).locator('.compare-link')).toHaveAttribute(
-      'href',
-      '/emoji/four-leaf-clover/'
-    );
+    await expect(sides.first()).toHaveAttribute('href', '/emoji/shamrock/');
+    await expect(sides.nth(1)).toHaveAttribute('href', '/emoji/four-leaf-clover/');
   });
 
   test('detail pages link to the comparisons they appear in', async ({ page }) => {
     await page.goto('/emoji/shamrock/');
-    const section = page.locator('section[aria-labelledby="in-comparisons-heading"]');
-    await expect(section.getByRole('heading', { name: 'Easily confused' })).toBeVisible();
-    const link = section.locator('a[href="/compare/shamrock-vs-four-leaf-clover/"]');
+    const link = page.locator('.in-lists a[href="/compare/shamrock-vs-four-leaf-clover/"]');
     await expect(link).toHaveCount(1);
-    await expect(link).toContainText('☘️ or 🍀?');
+    await expect(link).toContainText('Shamrock vs four-leaf clover');
     // GA detail pages don't link (comparisons are EN-only)…
     await page.goto('/ga/emoji/seamrog/');
-    await expect(page.locator('section[aria-labelledby="in-comparisons-heading"]')).toHaveCount(0);
+    await expect(page.locator('.in-lists .cmp')).toHaveCount(0);
     // …and an emoji in no comparison has no section.
     await page.goto('/emoji/eggplant/');
-    await expect(page.locator('section[aria-labelledby="in-comparisons-heading"]')).toHaveCount(0);
+    await expect(page.locator('.in-lists .cmp')).toHaveCount(0);
   });
 
   test('GA compare URLs 404 (EN-only editorial for now)', async ({ page }) => {

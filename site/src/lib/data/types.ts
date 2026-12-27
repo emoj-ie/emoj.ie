@@ -17,7 +17,6 @@ export interface EmojiEntry {
   indexable: boolean;
   assetHex: string;
   localAssetPath: string;
-  cdnAssetPath: string;
   useLocalAsset: boolean;
   cldrShortName: string;
   cldrKeywords: string[];
@@ -32,6 +31,8 @@ export interface EmojiEntry {
   related?: string[];
   /** Hexcodes (upper) of this base emoji's skin-tone variants. */
   skintoneVariants?: string[];
+  /** Position in Unicode's emoji order; extras sort last. */
+  order: number;
 }
 
 export interface Subgroup {

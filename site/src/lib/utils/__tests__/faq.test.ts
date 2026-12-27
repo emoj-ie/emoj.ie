@@ -17,7 +17,7 @@ describe('buildFaq', () => {
     expect(faq[0].q).toBe('What does the shamrock emoji mean?');
     expect(faq[0].a).toBe(base.meaning);
     expect(faq[1].a).toContain('☘️');
-    expect(faq[1].a).toContain('Emoji row');
+    expect(faq[1].a).toContain('Tap Copy');
     expect(faq[1].a).toContain('On GitHub, type :shamrock:');
     // 453 emoji have diverging Slack/Discord aliases — never claim them here.
     expect(faq[1].a).not.toMatch(/Slack|Discord/);
@@ -32,7 +32,12 @@ describe('buildFaq', () => {
   });
 
   it('omits the version Q/A when no version exists (extras)', () => {
-    const faq = buildFaq({ locale: 'en', ...base, emojiVersion: undefined, unicodeVersion: undefined });
+    const faq = buildFaq({
+      locale: 'en',
+      ...base,
+      emojiVersion: undefined,
+      unicodeVersion: undefined,
+    });
     expect(faq).toHaveLength(2);
   });
 
@@ -60,7 +65,7 @@ describe('buildFaq', () => {
     });
     expect(ga[1].a).toContain('Ar GitHub, clóscríobh :ireland:');
     expect(ga[1].a).not.toMatch(/Slack|Discord/);
-    expect(ga[1].a).toContain('ró Emoji');
+    expect(ga[1].a).toContain('Tapáil Cóipeáil');
   });
 });
 

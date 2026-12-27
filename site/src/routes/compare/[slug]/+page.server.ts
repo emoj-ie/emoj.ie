@@ -24,9 +24,8 @@ export const load: PageServerLoad = async ({ params }) => {
       annotation: e.annotation,
       emoji: e.emoji,
       hexLower: e.hexLower,
-      assetHex: e.assetHex,
+      group: e.group,
       detailRoute: e.detailRoute,
-      useLocalAsset: e.useLocalAsset,
       meaning: describeEmoji({
         annotation: e.annotation,
         group: e.group,

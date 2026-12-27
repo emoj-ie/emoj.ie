@@ -5,9 +5,10 @@
   import { afterNavigate, onNavigate } from '$app/navigation';
   import Header from '#lib/components/Header.svelte';
   import Footer from '#lib/components/Footer.svelte';
-  import CopyToast from '#lib/components/CopyToast.svelte';
+  import Bar from '#lib/components/Bar.svelte';
   import BuilderTray from '#lib/components/BuilderTray.svelte';
   import { cycleTheme } from '#lib/state/theme.svelte';
+  import { closeBar } from '#lib/state/bar.svelte';
   import { getPageEmoji } from '#lib/state/page-copy.svelte';
   import { copyEmoji } from '#lib/utils/copy';
   import { track } from '#lib/analytics';
@@ -31,6 +32,7 @@
 
   afterNavigate((navigation) => {
     if (navigation.type === 'enter') return;
+    closeBar();
     // The server hook sets <html lang> only at render time; the language
     // switcher navigates client-side, so screen readers would keep the old
     // pronunciation rules without this (issue #22 review).
@@ -88,5 +90,5 @@
   {@render children()}
   <Footer />
   <BuilderTray />
-  <CopyToast />
+  <Bar />
 </div>

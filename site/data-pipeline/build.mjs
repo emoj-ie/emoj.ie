@@ -41,7 +41,7 @@ function charToHexKey(symbol) {
   // unpadded key ('a9') silently loses CLDR enrichment for every emoji
   // below U+1000 (©, ®, the keycaps) in both the EN and GA maps.
   const codepoints = Array.from(String(symbol), (c) =>
-    c.codePointAt(0).toString(16).padStart(4, '0'),
+    c.codePointAt(0).toString(16).padStart(4, '0')
   );
   return stripFe0f(normalizeHex(codepoints.join('-')));
 }
@@ -90,11 +90,17 @@ function isSkinToneVariant(e) {
 const isRightFacingVariant = (e) => /\bfacing right\b/i.test(String(e.annotation || ''));
 const isGenderVariant = (e) => /^(man|woman)\b/i.test(String(e.annotation || ''));
 
+/**
+ * The neutral form a gendered or right-facing emoji belongs to, if there is
+ * one. Only a genuine base counts: another gendered form or a skin-tone
+ * variant does not, or 💃 and 🕺 each become a variant of the other and both
+ * vanish from the site.
+ */
 function chooseBaseCandidate(candidates) {
-  if (candidates.length === 0) return null;
-  const nonVariant = candidates.find((c) => !isLikelyVariantAnnotation(c.annotation));
-  if (nonVariant) return nonVariant;
-  return [...candidates].sort((a, b) => a.hexLower.length - b.hexLower.length)[0];
+  return (
+    candidates.find((c) => !isLikelyVariantAnnotation(c.annotation) && !isSkinToneVariant(c.raw)) ??
+    null
+  );
 }
 
 function toShortcodeList(value) {
@@ -282,7 +288,7 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     }
   }
 
-  // ---- variant classification (ported verbatim from the previous loader) ----
+  // ---- variant classification ----
   for (const item of working) {
     const e = item.raw;
     item.isSkinTone = isSkinToneVariant(e);
@@ -304,8 +310,9 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     if (!baseHex) baseHex = item.hexLower;
 
     item.baseHex = baseHex;
-    item.isVariant =
-      baseHex !== item.hexLower || item.isSkinTone || item.isRightFacing || item.isGender;
+    // Without a base of its own to sit under, an emoji is a base: 👨, 👒 and 💃
+    // are what people came for, not variants of something else.
+    item.isVariant = baseHex !== item.hexLower || item.isSkinTone;
   }
 
   // ---- page slugs (non-variants only; collisions get -{hexlower}) ----

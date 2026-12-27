@@ -18,7 +18,7 @@ test.describe('Category page', () => {
     await page.goto('/smileys-emotion/');
     await expect(page.locator('h1')).toContainText(/smileys/i);
     // Should have at least one subgroup link
-    const subgroupLinks = page.locator('a.panel-card');
+    const subgroupLinks = page.locator('.m .l a');
     await expect(subgroupLinks.first()).toBeVisible();
   });
 });
@@ -26,7 +26,7 @@ test.describe('Category page', () => {
 test.describe('Subgroup page', () => {
   test('loads and shows emoji cards', async ({ page }) => {
     await page.goto('/smileys-emotion/face-smiling/');
-    await expect(page.locator('h1')).toContainText(/face smiling/i);
+    await expect(page.locator('h1')).toContainText(/happy faces/i);
   });
 });
 

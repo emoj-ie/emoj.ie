@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CategoryWall from '#lib/components/CategoryWall.svelte';
+  import Poster from '#lib/components/Poster.svelte';
   import { page } from '$app/state';
   import { loadSearchData } from '#lib/search/index';
   import type { SearchEntry } from '#lib/search/engine';
@@ -27,10 +29,6 @@
         // Rescue is best-effort; the search box is still right there.
       });
   });
-
-  function focusSearch() {
-    document.querySelector<HTMLInputElement>('.search-island input[type="search"]')?.focus();
-  }
 </script>
 
 <svelte:head>
@@ -38,56 +36,18 @@
   <meta name="robots" content="noindex" />
 </svelte:head>
 
-<main id="main-content" class="page-main">
-  <section>
-    <div class="not-found-content">
-      <span class="not-found-emoji" aria-hidden="true">{is404 ? '\u{1F407}' : '\u{1F615}'}</span>
-      <h1>{is404 ? 'That page hopped away' : 'Something went wrong'}</h1>
-      <p>
-        {#if is404}
-          It may have moved, or it never existed — but every emoji is one search away.
-        {:else}
-          {page.error?.message ?? 'An unexpected error occurred.'}
-        {/if}
-      </p>
-
-      {#if rescued}
-        <a href={String(rescued.detailRoute)} class="rescue-link">
-          Were you looking for <span class="rescue-emoji">{rescued.emoji}</span>
-          <strong>{rescued.annotation}</strong>?
-        </a>
-      {/if}
-
-      {#if is404}
-        <button type="button" class="copy-btn" onclick={focusSearch}>Try searching</button>
-      {/if}
-      <a href="/" class="home-link">or go back home</a>
-    </div>
-  </section>
+<main id="main-content" class="w-home">
+  <Poster
+    title={is404 ? 'That page hopped away' : 'Something went wrong'}
+    sub={is404
+      ? 'It may have moved, or never existed. Every emoji is one search away.'
+      : (page.error?.message ?? 'An unexpected error occurred.')}
+    glyph={is404 ? '🐇' : '😕'}
+  />
+  {#if rescued}
+    <a href={String(rescued.detailRoute)} class="blk rescue-link">
+      <small>Were you looking for</small><b>{rescued.emoji} {rescued.annotation}?</b>
+    </a>
+  {/if}
+  <CategoryWall locale="en" />
 </main>
-
-<style>
-  .not-found-content {
-    display: grid;
-    gap: 1rem;
-    justify-items: center;
-    padding: 2rem 0;
-    text-align: center;
-  }
-
-  .not-found-emoji {
-    font: 7rem/1.15 var(--font-emoji);
-  }
-
-  p {
-    max-width: 44ch;
-    font-size: 1.1rem;
-  }
-
-  .rescue-link {
-    padding: 1rem 1.4rem;
-    border-radius: 18px;
-    background: var(--bg-soft);
-    text-decoration: none;
-  }
-</style>

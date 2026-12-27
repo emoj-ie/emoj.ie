@@ -5,15 +5,15 @@ import { test, expect } from '@playwright/test';
  * hreflang, and the EN ⇄ GA switcher.
  */
 
-test('/ga/ renders with lang="ga", GA strings, and the smoke shelf', async ({ page }) => {
+test('/ga/ renders with lang="ga", and GA strings', async ({ page }) => {
   await page.goto('/ga/');
   expect(await page.locator('html').getAttribute('lang')).toBe('ga');
   await expect(page.locator('.header-search input')).toHaveAttribute(
     'placeholder',
-    'Cuardaigh emojis...'
+    'Cuardaigh emoji'
   );
   // Category cards link into the GA tree.
-  await expect(page.locator('.panel-card').first()).toHaveAttribute('href', /^\/ga\//);
+  await expect(page.locator('.wall a').first()).toHaveAttribute('href', /^\/ga\//);
 });
 
 test('GA emoji page serves the Irish name at the CLDR slug', async ({ page }) => {
@@ -40,7 +40,7 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
 
 test('GA detail pages carry GA accessible names on the hero and copy control', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.emoji-detail-hero img')).toHaveAttribute('alt', 'seamróg');
+  await expect(page.locator('.facts img')).toHaveAttribute('alt', 'Íoslódáil SVG');
   await expect(page.locator('.emoji-actions .copy-btn').first()).toHaveAccessibleName(
     /Cóipeáil: seamróg/
   );
@@ -48,7 +48,7 @@ test('GA detail pages carry GA accessible names on the hero and copy control', a
 
 test('GA detail pages link the GA version page, not the EN one', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  const versionLink = page.locator('.emoji-meta a[href*="/new/"]').first();
+  const versionLink = page.locator('.facts a[href*="/new/"]').first();
   await expect(versionLink).toHaveAttribute('href', /^\/ga\/new\//);
 });
 
@@ -109,8 +109,8 @@ test('GA search: "grá" returns love emoji linking to /ga/ detail pages', async 
 test('GA detail page shows Irish meaning and keyword chips', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
   await expect(page.locator('.meaning-text').first()).toContainText('seamróg');
-  await expect(page.locator('#facts-heading')).toHaveText('Fíricí');
-  await expect(page.locator('.keyword-tags li').first()).toBeVisible();
+  await expect(page.locator('.facts')).toHaveAccessibleName('Fíricí');
+  await expect(page.locator('.keywords')).toBeVisible();
 });
 
 test('hreflang pairs present on counterpart pages', async ({ page }) => {

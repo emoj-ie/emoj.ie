@@ -1,8 +1,7 @@
 import { loadEmojiModel } from '#lib/data/load-emoji';
-import { rendersNatively } from '#lib/data/popular';
+import { toTile } from '#lib/data/make-tiles';
 import { versionSlug, VERSION_YEARS } from '#lib/data/version-info';
 import { localeFromParam } from '#lib/i18n/messages';
-import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 
 export async function load({ params }: { params: { lang?: string } }) {
   const locale = localeFromParam(params.lang);
@@ -22,18 +21,7 @@ export async function load({ params }: { params: { lang?: string } }) {
       slug: versionSlug(version),
       year: VERSION_YEARS[version] ?? null,
       count: entries.length,
-      preview: entries.slice(0, 8).map((e) => {
-        const ga = locale === 'ga' ? gaEntryForHex(e.hexcode) : null;
-        return {
-          annotation: ga?.annotation ?? e.annotation,
-          emoji: e.emoji,
-          hexLower: e.hexLower,
-          assetHex: e.assetHex,
-          detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
-          useLocalAsset: e.useLocalAsset,
-          native: rendersNatively(e),
-        };
-      }),
+      preview: entries.slice(0, 4).map((e) => toTile(e, locale)),
     }));
 
   return {

@@ -1,4 +1,3 @@
-import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { COMPARISONS } from '#lib/data/comparisons';
 import type { PageServerLoad } from './$types';
@@ -12,8 +11,9 @@ export const load: PageServerLoad = async () => {
     comparisons: COMPARISONS.map((c) => ({
       slug: c.slug,
       title: c.title,
-      aEmoji: bySlug.get(c.aSlug)?.emoji ?? '',
-      bEmoji: bySlug.get(c.bSlug)?.emoji ?? '',
+      a: bySlug.get(c.aSlug)?.emoji ?? '',
+      b: bySlug.get(c.bSlug)?.emoji ?? '',
+      world: bySlug.get(c.aSlug)?.group ?? 'home',
     })),
     bodyClass: 'page-category',
   };

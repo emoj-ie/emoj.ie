@@ -63,9 +63,6 @@ describe('loadEmojiModel', () => {
     const grinning = model.emojiEntries.find((e) => e.hexLower === '1f600');
     expect(grinning).toBeDefined();
     expect(grinning!.localAssetPath).toBe('/assets/emoji/base/1F600.svg');
-    expect(grinning!.cdnAssetPath).toBe(
-      'https://cdn.jsdelivr.net/npm/openmoji@15.1.0/color/svg/1F600.svg'
-    );
   });
 
   it('has categories with subgroups', async () => {

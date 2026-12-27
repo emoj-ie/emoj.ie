@@ -1,7 +1,9 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import Glyph from '#lib/components/Glyph.svelte';
+  import CategoryWall from '#lib/components/CategoryWall.svelte';
+  import Mosaic from '#lib/components/Mosaic.svelte';
+  import Poster from '#lib/components/Poster.svelte';
+  import Rail from '#lib/components/Rail.svelte';
   import { organizationSchema, categoryPageSchema } from '#lib/utils/seo';
   import { t } from '#lib/i18n/messages';
 
@@ -19,10 +21,11 @@
 
   const breadcrumbItems = $derived([
     { label: t(loc, 'breadcrumbHome'), href: loc === 'ga' ? '/ga/' : '/' },
+    { label: t(loc, 'categories'), href: `${loc === 'ga' ? '/ga' : ''}/categories/` },
     { label: categoryTitle },
   ]);
+  const world = $derived(data.glyph ? data.category.key : 'extra');
 
-  // Breadcrumb JSON-LD is rendered by the Breadcrumbs component
   const jsonLd = $derived([organizationSchema(), categoryPageSchema(data.category)]);
 </script>
 
@@ -35,77 +38,42 @@
   {jsonLd}
 />
 
-<Breadcrumbs items={breadcrumbItems} />
-
-<main id="main-content" class="page-main">
-  <h1>{categoryTitle}</h1>
-  <div class="subgroups">
-    {#each data.subgroups as sg (sg.key)}
-      <a class="panel-card subgroup-card" href={sg.route}>
-        <span class="subgroup-preview" aria-hidden="true">
-          {#each sg.preview as item (item.assetHex)}<Glyph {item} size={30} />{/each}
-        </span>
-        <span class="subgroup-name">{sg.name}</span>
-        <span class="subgroup-count">{sg.totalCount} emoji</span>
-      </a>
-    {/each}
+<main id="main-content" class="split w-{world}">
+  <div class="side">
+    <div class="in">
+      <Poster
+        title={categoryTitle}
+        sub={data.pictures
+          ? `${data.totalCount} ${t(loc, 'pictures')}`
+          : `${data.totalCount} emoji`}
+        glyph={data.glyph}
+        crumbs={breadcrumbItems}
+      />
+      <Rail
+        items={data.subgroups.map((sg) => ({
+          href: `#${sg.key}`,
+          glyph: sg.items[0][0],
+          picture: sg.items[0][4] ? sg.items[0][1] : '',
+          name: sg.name,
+          count: sg.items.length,
+        }))}
+      />
+      <CategoryWall locale={loc} except={data.category.key} class="mini" />
+    </div>
   </div>
-  <nav class="sibling-nav" aria-label={loc === 'ga' ? 'Catagóirí eile' : 'More categories'}>
-    <h2>{loc === 'ga' ? 'Catagóirí eile' : 'More categories'}</h2>
-    <ul class="chips">
-      {#each data.siblings as sib (sib.route)}
-        <li><a href={sib.route}>{sib.name}</a></li>
-      {/each}
-    </ul>
-  </nav>
+  <div class="cq">
+    {#each data.subgroups as sg (sg.key)}
+      <Mosaic
+        id={sg.key}
+        name={sg.name}
+        sub="{sg.items.length} emoji →"
+        href={sg.route}
+        items={sg.items}
+        {world}
+        deco={sg.items[0][4] ? '' : sg.items[0][0]}
+        pictures={data.pictures}
+      />
+    {/each}
+    <CategoryWall locale={loc} counts={data.counts} except={data.category.key} class="pn" />
+  </div>
 </main>
-
-<style>
-  .subgroups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 0.75rem;
-  }
-
-  @media (min-width: 720px) {
-    .subgroups {
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 1rem;
-    }
-  }
-
-  .subgroup-card {
-    padding: 1.1rem 1rem 1rem;
-    justify-items: start;
-    align-content: start;
-    text-align: start;
-    background: var(--bg-soft);
-  }
-
-  .subgroup-preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.2rem;
-    height: 40px;
-    align-items: center;
-    overflow: hidden;
-  }
-
-  .subgroup-name {
-    margin-top: 0.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--text-strong);
-  }
-
-  .subgroup-count {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-  }
-
-  .sibling-nav {
-    display: grid;
-    gap: 0.9rem;
-    margin-top: 1.5rem;
-  }
-</style>

@@ -21,10 +21,18 @@ export function toneModifierFrom(stored: string): string {
   return '';
 }
 
+/**
+ * Whether a skin tone means anything here. Families with children take none:
+ * toned family sequences are not in Unicode and fall apart into three people.
+ */
+export function canTone(emoji: string): boolean {
+  return /\p{Emoji_Modifier_Base}/u.test(emoji) && !/\u200D[👦👧🧒]/u.test(emoji);
+}
+
 /** Apply a tone modifier (hexLower like "1f3fd") to an emoji string. */
 export function applySkinTone(emoji: string, toneHex: string): string {
   const tone = toneModifierFrom(toneHex);
-  if (!tone || !emoji) return emoji;
+  if (!tone || !canTone(emoji)) return emoji;
   const toneChar = String.fromCodePoint(parseInt(tone, 16));
   let out = '';
   let justToned = false;

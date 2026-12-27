@@ -1,13 +1,22 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import CodeTile from '#lib/components/CodeTile.svelte';
+  import CollectionTile from '#lib/components/CollectionTile.svelte';
+  import CompareTile from '#lib/components/CompareTile.svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
-  import Glyph from '#lib/components/Glyph.svelte';
-  import CopyButton from '#lib/components/CopyButton.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+  import Mosaic from '#lib/components/Mosaic.svelte';
+  import Variants from '#lib/components/Variants.svelte';
   import { setPageEmoji } from '#lib/state/page-copy.svelte';
-  import CopyRow from '#lib/components/CopyRow.svelte';
-  import FavoriteButton from '#lib/components/FavoriteButton.svelte';
-  import SkinTonePicker from '#lib/components/SkinTonePicker.svelte';
+  import { addToBuilder, openBuilder } from '#lib/state/builder.svelte';
+  import { isFavorite, toggleFavorite } from '#lib/state/favorites.svelte';
+  import { getSkinTone } from '#lib/state/skin-tone.svelte';
+  import { track, currentLocale } from '#lib/analytics';
+  import { pictureSrc } from '#lib/data/tiles';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { applySkinTone } from '#lib/utils/skin-tone-apply';
+  import { titleSize } from '#lib/utils/title-size';
   import { organizationSchema, emojiDetailSchema } from '#lib/utils/seo';
   import { formatCodepoints, formatCopyValue, wrapShortcode } from '#lib/utils/copy-formats';
   import { detailPageTitle, detailPageTitleGa } from '#lib/utils/meaning';
@@ -22,20 +31,41 @@
   const emoji = $derived(data.emoji);
 
   // Global `c` shortcut copies this page's emoji (issue #17).
+  const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
+  const copyable = $derived({
+    emoji: emoji.emoji,
+    hexLower: emoji.hexLower,
+    annotation: emoji.annotation,
+    name: displayName,
+    picture: !data.native,
+    world: data.world,
+  });
   $effect(() => {
-    setPageEmoji({
-      emoji: emoji.emoji,
-      hexLower: emoji.hexLower,
-      annotation: emoji.annotation,
-    });
+    setPageEmoji(data.pictureOnly ? null : copyable);
     return () => setPageEmoji(null);
   });
+  const toned = $derived(applySkinTone(emoji.emoji, getSkinTone()));
+  let copied = $state(false);
+
+  function copyIt() {
+    copyEmoji(copyable, 'detail').then((ok) => {
+      copied = ok;
+      setTimeout(() => (copied = false), 1500);
+    });
+  }
+
+  function toggleHeart() {
+    toggleFavorite(emoji.hexLower);
+    if (isFavorite(emoji.hexLower)) track('favorite', { locale: currentLocale() });
+  }
+
+  function addIt() {
+    openBuilder();
+    addToBuilder(toned);
+  }
   const loc = $derived(data.locale);
   const categoryTitle = $derived(categoryName(loc, data.breadcrumbData.categoryKey));
   const subgroupTitle = $derived(subgroupName(loc, data.breadcrumbData.subgroupKey));
-  // GA pages (issue #22 smoke slice): Irish name in title/h1/hero; body
-  // sections stay EN until issue #24 completes the locale.
-  const displayName = $derived(data.gaData?.annotation ?? emoji.annotation);
   const disambiguator = $derived(data.needsTitleDisambiguation ? emoji.hexcode : '');
   const title = $derived(
     data.locale === 'ga'
@@ -84,23 +114,35 @@
     faqSchema(faq),
   ]);
 
-  const codepoints = $derived(formatCodepoints(emoji.hexcode));
-  const htmlEntities = $derived(formatCopyValue('html', emoji));
-
-  const shortcodeRows = $derived.by(() => {
-    const rows: { label: string; value: string }[] = [];
-    const sets: [string, string[]][] = [
+  /** GitHub, Slack and Discord usually agree; say each code once. */
+  const codes = $derived.by(() => {
+    const rows: { label: string; value: string; format: 'unicode' | 'html' | 'shortcode' }[] = [
+      { label: 'Unicode', value: formatCodepoints(emoji.hexcode), format: 'unicode' },
+      { label: 'HTML', value: formatCopyValue('html', emoji), format: 'html' },
+    ];
+    for (const [label, list] of [
       ['GitHub', emoji.shortcodes.github],
       ['Slack', emoji.shortcodes.slack],
       ['Discord', emoji.shortcodes.discord],
-    ];
-    for (const [label, codes] of sets) {
-      if (codes.length > 0) {
-        rows.push({ label: `${label} shortcode`, value: wrapShortcode(codes[0]) });
-      }
+    ] as const) {
+      if (!list.length) continue;
+      const value = wrapShortcode(list[0]);
+      const same = rows.find((r) => r.value === value);
+      if (same) same.label += `, ${label}`;
+      else rows.push({ label, value, format: 'shortcode' });
     }
     return rows;
   });
+  // Three across, and the wide ones close the rows.
+  const spare = $derived((3 - (codes.length % 3)) % 3);
+  const codeSpan = (i: number) => ((i === 0 && spare >= 1) || (i === 2 && spare === 2) ? 2 : 1);
+
+  const alsoIn = $derived((data.inComparisons?.length ?? 0) * 2 + data.inCollections.length);
+  const keywords = $derived(
+    (loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords).filter(
+      (k) => k !== displayName
+    )
+  );
 </script>
 
 <SeoHead
@@ -115,359 +157,150 @@
   alternates={data.alternates}
 />
 
-<svelte:head>
-  {#if emoji.useLocalAsset}
-    <!-- The hero SVG is the LCP element on throttled runs: start its
-         request at parse time so the service-worker round-trip doesn't
-         push LCP past the 1800ms budget (issue #19 verification). -->
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/emoji/base/{emoji.assetHex.toUpperCase()}.svg"
-      fetchpriority="high"
-    />
-  {/if}
-</svelte:head>
-
-<Breadcrumbs items={breadcrumbItems} />
-
-<main id="main-content" class="page-main">
-  <article class="emoji-detail">
-    <div class="emoji-hero-panel">
-      <!-- Decorative: the labelled artwork beside it carries the name, so
-           assistive tech hears the emoji once, not twice. -->
-      <span class="detail-native-emoji" aria-hidden="true">{emoji.emoji}</span>
-
-      <div class="hero-main">
-        <h1 class="emoji-detail-title">{displayName}</h1>
-        <div class="emoji-actions">
-          <CopyButton
-            emoji={emoji.emoji}
+<main id="main-content" class="split emo w-{data.world}">
+  <div class="side">
+    <div class="in">
+      <div class="stage">
+        <!-- The labelled Copy button below does the same thing, so assistive
+             tech hears the emoji once. -->
+        {#if data.native}
+          <button class="e" tabindex="-1" aria-hidden="true" onclick={copyIt}>{toned}</button>
+        {:else}
+          <EmojiImage
             hex={emoji.hexLower}
-            annotation={emoji.annotation}
-            displayLabel={displayName}
+            emoji={emoji.emoji}
+            alt={displayName}
+            size={200}
+            loading="eager"
           />
-          <FavoriteButton hex={emoji.hexLower} />
-        </div>
+        {/if}
       </div>
-
-      <figure class="emoji-detail-hero">
-        <EmojiImage
-          hex={emoji.assetHex}
-          annotation={displayName}
-          size={72}
-          useLocal={emoji.useLocalAsset}
-          loading="eager"
-          fetchpriority="high"
-          emoji={emoji.emoji}
-        />
-        <figcaption>{loc === 'ga' ? 'Leagan OpenMoji' : 'OpenMoji version'}</figcaption>
-      </figure>
+      <div class="name">
+        <Breadcrumbs items={breadcrumbItems} />
+        <h1 class="emoji-detail-title" style={titleSize(displayName)}>{displayName}</h1>
+        {#if data.otherName && data.otherName !== displayName}
+          <p lang={loc === 'ga' ? 'en' : 'ga'}>{data.otherName}</p>
+        {/if}
+      </div>
+      <div class="act emoji-actions">
+        {#if data.pictureOnly}
+          <a class="cp copy-btn" href={pictureSrc(emoji.hexLower)} download="{emoji.pageSlug}.svg"
+            >{loc === 'ga' ? 'Íoslódáil' : 'Save picture'}</a
+          >
+        {:else}
+          <button class="cp copy-btn" aria-label="{t(loc, 'copy')}: {displayName}" onclick={copyIt}
+            >{copied ? t(loc, 'copied') : t(loc, 'copy')}{#if data.native}&nbsp;<span
+                class="e"
+                aria-hidden="true">{toned}</span
+              >{/if}</button
+          >
+        {/if}
+        <button
+          class="favorite-btn"
+          aria-label={t(loc, 'favourite')}
+          aria-pressed={isFavorite(emoji.hexLower)}
+          onclick={toggleHeart}><Icon name="heart" /></button
+        >
+        {#if !data.pictureOnly}
+          <button aria-label={t(loc, 'addToBuilder')} onclick={addIt}><Icon name="plus" /></button>
+        {/if}
+      </div>
     </div>
+  </div>
 
-    <section class="detail-section" aria-labelledby="copy-formats-heading">
-      <h2 id="copy-formats-heading">{t(loc, 'copySection')} {displayName}</h2>
-      <div class="copy-format-list">
-        <CopyRow label="Emoji" value={emoji.emoji} format="emoji" />
-        <CopyRow label="Codepoints" value={codepoints} format="unicode" />
-        <CopyRow label="HTML entities" value={htmlEntities} format="html" />
-        {#each shortcodeRows as row (row.label)}
-          <CopyRow label={row.label} value={row.value} format="shortcode" />
-        {/each}
-      </div>
-    </section>
-
-    <section class="detail-section" aria-labelledby="facts-heading">
-      <h2 id="facts-heading">{t(loc, 'facts')}</h2>
-      <dl class="emoji-meta">
-        {#if emoji.emojiVersion || emoji.unicode}
-          <dt>{t(loc, 'version')}</dt>
-          <dd>
-            {t(loc, 'addedIn')}
-            {#if emoji.emojiVersion}
-              <a
-                class="hit-target"
-                href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
-                >Emoji {emoji.emojiVersion}</a
-              >{#if emoji.unicode}&nbsp;/ Unicode {emoji.unicode}{/if}
-            {:else}
-              Unicode {emoji.unicode}
-            {/if}
-          </dd>
-        {/if}
-        <dt>{t(loc, 'category')}</dt>
-        <dd><a class="hit-target" href={data.breadcrumbData.categoryRoute}>{categoryTitle}</a></dd>
-        <dt>{t(loc, 'subgroup')}</dt>
-        <dd><a class="hit-target" href={data.breadcrumbData.subgroupRoute}>{subgroupTitle}</a></dd>
-        {#if emoji.cldrShortName}
-          <dt>{t(loc, 'cldrName')}</dt>
-          <dd>{emoji.cldrShortName}</dd>
-        {/if}
-        <dt>{t(loc, 'hexCode')}</dt>
-        <dd>{emoji.hexLower}</dd>
-      </dl>
-      {#if (loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords).length > 0}
-        <h3 class="aka-heading">{t(loc, 'alsoKnownAs')}</h3>
-        <ul class="keyword-tags" aria-label={t(loc, 'keywords')}>
-          {#each loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords as keyword (keyword)}
-            <li>{keyword}</li>
-          {/each}
-        </ul>
-      {/if}
-    </section>
-
-    <section class="detail-section" aria-labelledby="meaning-heading">
-      <h2 id="meaning-heading">{t(loc, 'meaning')}</h2>
-      {#each faq as qa (qa.q)}
-        <h3 class="faq-q">{qa.q}</h3>
-        <p class="meaning-text">{qa.a}</p>
-      {/each}
+  <div class="cq">
+    <section class="say">
+      <h2 class="faq-q">{faq[0].q}</h2>
+      <p class="meaning-text">{faq[0].a}</p>
     </section>
 
     {#if data.skinToneVariants.length > 0}
-      <section class="detail-section variant-section" aria-labelledby="skin-tones-heading">
-        <h2 id="skin-tones-heading">{t(loc, 'skinTones')}</h2>
-        <SkinTonePicker variants={data.skinToneVariants} baseEmoji={emoji.emoji} />
-      </section>
+      <Variants
+        name={t(loc, 'skinTones')}
+        items={[
+          {
+            emoji: emoji.emoji,
+            hexLower: emoji.hexLower,
+            annotation: loc === 'ga' ? 'Gan dath' : 'Default (no skin tone)',
+          },
+          ...data.skinToneVariants,
+        ]}
+        world={data.world}
+        tones
+      />
     {/if}
-
     {#if data.otherVariants.length > 0}
-      <section class="detail-section variant-section" aria-labelledby="variants-heading">
-        <h2 id="variants-heading">{t(loc, 'variants')}</h2>
-        <ul class="variant-list">
-          {#each data.otherVariants as variant (variant.assetHex)}
-            <li>
-              <EmojiImage
-                hex={variant.assetHex}
-                annotation={variant.annotation}
-                size={36}
-                useLocal={variant.useLocalAsset}
-                emoji={variant.emoji}
-              />
-              <span>{variant.annotation}</span>
-            </li>
-          {/each}
-        </ul>
-      </section>
+      <Variants name={t(loc, 'variants')} items={data.otherVariants} world={data.world} />
     {/if}
 
-    <section class="detail-section" aria-labelledby="platforms-heading">
-      <h2 id="platforms-heading">{t(loc, 'howItLooks')}</h2>
-      <p class="platform-note">
-        Appearance varies by platform: what you see here is OpenMoji's design plus your device's own
-        rendering.
-      </p>
-    </section>
+    {#if alsoIn > 0}
+      <div class="tiles also in-lists" style="--last:{1 + ((3 - (alsoIn % 3)) % 3)}">
+        {#each data.inComparisons ?? [] as c (c.slug)}<CompareTile
+            {...c}
+            world={data.world}
+          />{/each}
+        {#each data.inCollections as c (c.slug)}<CollectionTile {...c} />{/each}
+      </div>
+    {/if}
 
     {#if data.related.length > 0}
-      <section class="detail-section" aria-labelledby="related-heading">
-        <h2 id="related-heading">{t(loc, 'relatedEmoji')}</h2>
-        <ul class="related-grid">
-          {#each data.related as item (item.assetHex)}
-            <li>
-              <a href={item.detailRoute} class="related-item" title={item.annotation}>
-                <Glyph {item} size={34} />
-                <span class="related-name">{item.annotation}</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </section>
+      <Mosaic
+        name={t(loc, 'relatedEmoji')}
+        sub="{subgroupTitle} →"
+        href={data.breadcrumbData.subgroupRoute}
+        items={data.related}
+        world={data.world}
+        source="detail"
+        pictures={data.pictureOnly}
+      />
     {/if}
-    {#if data.inCollections.length > 0}
-      <section class="detail-section" aria-labelledby="in-collections-heading">
-        <h2 id="in-collections-heading">In collections</h2>
-        <ul class="collection-links chips">
-          {#each data.inCollections as c (c.slug)}
-            <li><a href="/collections/{c.slug}/">{c.title}</a></li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-    {#if data.inComparisons?.length}
-      <section class="detail-section" aria-labelledby="in-comparisons-heading">
-        <h2 id="in-comparisons-heading">Easily confused</h2>
-        <ul class="collection-links chips">
-          {#each data.inComparisons as c (c.slug)}
-            <li>
-              <a href="/compare/{c.slug}/">{emoji.emoji} or {c.otherEmoji}? {c.title}</a>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
-  </article>
+
+    <section class="trio" aria-label={loc === 'ga' ? 'Cóid' : 'Codes'}>
+      {#each codes as code, i (code.label)}<CodeTile {...code} span={codeSpan(i)} />{/each}
+    </section>
+
+    <section class="facts" aria-label={t(loc, 'facts')}>
+      {#if emoji.emojiVersion}
+        <a class="blk" href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
+          ><small>{t(loc, 'addedIn')}{emoji.unicode ? ` Unicode ${emoji.unicode}` : ''}</small><b
+            >Emoji {emoji.emojiVersion}</b
+          ></a
+        >
+      {:else}
+        <div class="blk">
+          <small>{t(loc, 'addedIn')}</small><b
+            >{data.pictureOnly ? 'OpenMoji' : `Unicode ${emoji.unicode ?? ''}`}</b
+          >
+        </div>
+      {/if}
+      <a class="blk" href={data.breadcrumbData.subgroupRoute}
+        ><small>{t(loc, 'subgroup')}</small><b>{subgroupTitle}</b></a
+      >
+      <a class="blk" href={pictureSrc(emoji.hexLower)} download="{emoji.pageSlug}.svg"
+        ><small>{loc === 'ga' ? 'Leagan OpenMoji' : 'OpenMoji version'}</small><EmojiImage
+          hex={emoji.hexLower}
+          emoji={emoji.emoji}
+          alt={loc === 'ga' ? 'Íoslódáil SVG' : 'Download SVG'}
+          size={72}
+        /></a
+      >
+    </section>
+
+    <section class="more-info">
+      {#if keywords.length > 0}
+        <h2>{t(loc, 'alsoKnownAs')}</h2>
+        <p class="keywords">{keywords.join(', ')}</p>
+      {/if}
+      {#each faq.slice(1) as qa (qa.q)}
+        <h2 class="faq-q">{qa.q}</h2>
+        <p>{qa.a}</p>
+      {/each}
+      <h2>{t(loc, 'howItLooks')}</h2>
+      <p class="platform-note">
+        {loc === 'ga'
+          ? 'Athraíonn an chuma ó ardán go hardán: feiceann tú leagan do ghléis féin anseo, agus dearadh OpenMoji thuas.'
+          : "Every platform draws its own. The big one here is your device's version; the small drawing above is OpenMoji's."}
+      </p>
+    </section>
+  </div>
 </main>
-
-<style>
-  .emoji-detail {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
-  }
-
-  .emoji-hero-panel {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 1.1rem;
-    padding: 1.75rem 1.25rem 1.25rem;
-    border-radius: 28px;
-    background: var(--bg-soft);
-    text-align: center;
-  }
-
-  .detail-native-emoji {
-    font: 8.5rem/1.15 var(--font-emoji);
-    color: var(--text-strong);
-  }
-
-  .hero-main {
-    display: grid;
-    gap: 1.25rem;
-    width: 100%;
-  }
-
-  .emoji-detail-title::first-letter {
-    text-transform: uppercase;
-  }
-
-  .emoji-actions {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .emoji-detail-hero {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-
-  .detail-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-
-  .copy-format-list {
-    border-top: 1px solid var(--line);
-  }
-
-  .emoji-meta {
-    margin: 0;
-    display: grid;
-    grid-template-columns: clamp(6.5rem, 26%, 11rem) minmax(0, 1fr);
-    gap: 0.6rem 0.75rem;
-  }
-
-  .emoji-meta dt {
-    color: var(--text-muted);
-  }
-
-  .emoji-meta dd {
-    margin: 0;
-    color: var(--text-strong);
-    overflow-wrap: anywhere;
-  }
-
-  .aka-heading {
-    margin-top: 0.75rem;
-    font-size: 1.05rem;
-  }
-
-  .keyword-tags {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .keyword-tags li {
-    padding: 0.3rem 0.85rem;
-    border-radius: 99px;
-    background: var(--bg-soft);
-    font-size: 0.95rem;
-  }
-
-  .faq-q {
-    margin-top: 0.4rem;
-    font-size: 1.08rem;
-  }
-
-  .meaning-text,
-  .platform-note {
-    max-width: 62ch;
-  }
-
-  .variant-list,
-  .related-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-    gap: 0.5rem;
-  }
-
-  .variant-list li,
-  .related-item {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    min-height: 64px;
-    padding: 0.4rem 0.8rem;
-    border-radius: 18px;
-    background: var(--bg-soft);
-    color: var(--text-strong);
-    font-size: 0.95rem;
-    line-height: 1.2;
-    text-decoration: none;
-  }
-
-  .related-item:hover {
-    background: var(--bg-press);
-  }
-
-  .related-name {
-    min-width: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  @media (min-width: 720px) {
-    .emoji-hero-panel {
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      column-gap: 3rem;
-      padding: 2.5rem 3rem;
-      text-align: start;
-    }
-
-    .detail-native-emoji {
-      font-size: 12rem;
-    }
-
-    .emoji-actions {
-      grid-template-columns: minmax(0, 26rem) auto;
-      justify-content: start;
-      align-items: start;
-    }
-
-    .emoji-detail-hero {
-      position: absolute;
-      right: 1.5rem;
-      top: 1.25rem;
-    }
-
-    .hero-main {
-      padding-top: 2rem;
-    }
-  }
-</style>

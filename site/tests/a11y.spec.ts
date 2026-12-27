@@ -10,10 +10,16 @@ import AxeBuilder from '@axe-core/playwright';
 
 const PAGES = [
   '/',
+  '/categories/',
+  '/favourites/',
   '/smileys-emotion/',
   '/smileys-emotion/face-smiling/',
   '/emoji/grinning-face/',
+  '/emoji/thumbs-up/',
+  '/extras-openmoji/',
   '/new/',
+  '/compare/',
+  '/about/licensing/',
   '/ga/',
   '/ga/emoji/seamrog/',
   '/collections/',
@@ -43,24 +49,38 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+test('the open menu has zero serious/critical violations and gives focus back', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 342, height: 740 });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.locator('.burger').click();
+  await expect(page.locator('dialog')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).include('dialog').analyze();
+  expect(
+    violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? '')).map((v) => v.id)
+  ).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog')).toBeHidden();
+  await expect(page.locator('.burger')).toBeFocused();
+});
+
 test.describe('accessibility tree semantics', () => {
-  test('grid tile exposes its name as a link with a hidden glyph', async ({ page }) => {
+  test('grid tile is a button that carries the emoji name', async ({ page }) => {
     await page.goto('/smileys-emotion/face-smiling/');
-    const tile = page.locator('.panel-card').first();
-    // The label must not promise "copy": screen-reader activation fires a
-    // click, which navigates to the detail page (Enter-to-copy is a sighted
-    // keyboard shortcut; success is announced via the toast live region).
-    await expect(tile).toHaveAttribute('aria-label', 'grinning face');
-    await expect(tile.locator('.glyph')).toHaveAttribute('aria-hidden', 'true');
+    // One tile, two plain controls: the emoji copies, its name opens the page.
+    await expect(page.locator('.nm .c').first()).toHaveAccessibleName('grinning face');
+    await expect(page.locator('.nm .c').first()).toHaveRole('button');
+    await expect(page.locator('.nm .n').first()).toHaveRole('link');
   });
 
-  test('detail hero announces the emoji exactly once', async ({ page }) => {
+  test('the big emoji is not announced on top of the Copy button', async ({ page }) => {
     await page.goto('/emoji/grinning-face/');
-    // The artwork image carries the accessible name…
-    await expect(page.locator('.emoji-detail-hero img[alt="grinning face"]')).toHaveCount(1);
-    // …and the native-glyph duplicate is hidden from AT, so the name is
-    // announced once, not twice.
-    await expect(page.locator('.detail-native-emoji')).toHaveAttribute('aria-hidden', 'true');
+    const big = page.locator('.stage button');
+    await expect(big).toHaveAttribute('aria-hidden', 'true');
+    await expect(big).toHaveAttribute('tabindex', '-1');
+    await expect(page.locator('.copy-btn')).toHaveAccessibleName('Copy: grinning face');
   });
 
   test('exactly one copy-feedback live region exists', async ({ page }) => {
@@ -73,7 +93,7 @@ test.describe('accessibility tree semantics', () => {
     const input = page.locator('.search-island input[type="search"]');
     await input.click();
     await input.pressSequentially('cat');
-    await expect(page.locator('.search-island .sr-only[aria-live="polite"]')).toContainText(
+    await expect(page.locator('.search-island .sr[aria-live="polite"]')).toContainText(
       /Results: \d+/
     );
   });
@@ -87,7 +107,7 @@ test.describe('accessibility tree semantics', () => {
     // the query, not fire "No results" for an empty field.
     await page.keyboard.press('Escape');
     await page.waitForTimeout(400);
-    await expect(page.locator('.search-island .sr-only[aria-live="polite"]')).toHaveText('');
+    await expect(page.locator('.search-island .sr[aria-live="polite"]')).toHaveText('');
   });
 
   test('clearing the query silences the live region (after the settle)', async ({ page }) => {
@@ -95,7 +115,7 @@ test.describe('accessibility tree semantics', () => {
     const input = page.locator('.search-island input[type="search"]');
     await input.click();
     await input.pressSequentially('cat');
-    const region = page.locator('.search-island .sr-only[aria-live="polite"]');
+    const region = page.locator('.search-island .sr[aria-live="polite"]');
     await expect(region).toContainText(/Results: \d+/);
     await page.keyboard.press('Escape');
     await expect(region).toHaveText('');
@@ -111,7 +131,7 @@ test.describe('accessibility tree semantics', () => {
       .poll(async () => {
         await page.goto('/');
         await page.waitForLoadState('networkidle');
-        const first = page.locator('.panel-card').first();
+        const first = page.locator('.wall a').first();
         const href = await first.getAttribute('href');
         await first.click();
         await page.waitForURL(`**${href}`);

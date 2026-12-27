@@ -1,7 +1,9 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiGrid from '#lib/components/EmojiGrid.svelte';
+  import Mosaic from '#lib/components/Mosaic.svelte';
+  import Names from '#lib/components/Names.svelte';
+  import Poster from '#lib/components/Poster.svelte';
+  import Rail from '#lib/components/Rail.svelte';
   import { organizationSchema } from '#lib/utils/seo';
   import { t } from '#lib/i18n/messages';
   import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
@@ -14,13 +16,14 @@
   const subgroupTitle = $derived(subgroupName(loc, data.subgroup.key));
   const title = $derived(
     loc === 'ga'
-      ? `${subgroupTitle} — ${data.gridEmojis.length} emoji le cóipeáil | emoj.ie`
-      : `${subgroupTitle} emoji — copy all ${data.gridEmojis.length} | emoj.ie`
+      ? `${subgroupTitle} — ${data.items.length} emoji le cóipeáil | emoj.ie`
+      : `${subgroupTitle} emoji — copy all ${data.items.length} | emoj.ie`
   );
   const canonicalUrl = $derived(`${SITE_URL}${data.subgroup.route}`);
 
   const breadcrumbItems = $derived([
     { label: t(loc, 'breadcrumbHome'), href: loc === 'ga' ? '/ga/' : '/' },
+    { label: t(loc, 'categories'), href: `${loc === 'ga' ? '/ga' : ''}/categories/` },
     { label: categoryTitle, href: data.parentCategory.route },
     { label: subgroupTitle },
   ]);
@@ -37,12 +40,35 @@
   {jsonLd}
 />
 
-<Breadcrumbs items={breadcrumbItems} />
-
-<main id="main-content" class="page-main">
-  <header class="page-header">
-    <h1>{subgroupTitle}</h1>
-    <p class="page-subline">{data.gridEmojis.length} emoji</p>
-  </header>
-  <EmojiGrid emojis={data.gridEmojis} />
+<main id="main-content" class="split w-{data.world}">
+  <div class="side">
+    <div class="in">
+      <Poster
+        title={subgroupTitle}
+        sub="{data.items.length} emoji"
+        glyph={data.items[0][4] ? '' : data.items[0][0]}
+        crumbs={breadcrumbItems}
+      />
+      <Rail items={data.siblings} current={data.subgroup.route} />
+    </div>
+  </div>
+  <div class="cq">
+    <Names
+      items={data.items}
+      world={data.world}
+      pictures={data.pictures}
+      end={{ name: categoryTitle, href: data.parentCategory.route }}
+    />
+    {#each data.next as sg (sg.href)}
+      <Mosaic
+        name={sg.name}
+        sub="{sg.count} emoji →"
+        href={sg.href}
+        items={sg.items}
+        world={data.world}
+        deco={sg.items[0][4] ? '' : sg.items[0][0]}
+        pictures={data.pictures}
+      />
+    {/each}
+  </div>
 </main>

@@ -6649,6 +6649,29 @@
    "teacht aniar"
   ]
  },
+ "1F9B8-200D-2640-FE0F": {
+  "slug": "ban-sarlaoch",
+  "annotation": "ban-sárlaoch",
+  "keywords": [
+   "banlaoch",
+   "bean",
+   "laoch",
+   "maith",
+   "sárchumhacht",
+   "sárlaoch"
+  ]
+ },
+ "1F9B8-200D-2642-FE0F": {
+  "slug": "fear-sarlaoch",
+  "annotation": "fear-sárlaoch",
+  "keywords": [
+   "fear",
+   "laoch",
+   "maith",
+   "sárchumhacht",
+   "sárlaoch"
+  ]
+ },
  "1F9B9": {
   "slug": "sarbhithiunach",
   "annotation": "sárbhithiúnach",
@@ -6665,6 +6688,32 @@
    "sárbhithiúnach",
    "sárchumhacht",
    "slítheánta"
+  ]
+ },
+ "1F9B9-200D-2640-FE0F": {
+  "slug": "ban-drochdhuine",
+  "annotation": "ban-drochdhuine",
+  "keywords": [
+   "bean",
+   "bithiúnach",
+   "coirpeach",
+   "dona",
+   "drochdhuine",
+   "olc",
+   "sárchumhacht"
+  ]
+ },
+ "1F9B9-200D-2642-FE0F": {
+  "slug": "fear-dhrochdhuine",
+  "annotation": "fear-dhrochdhuine",
+  "keywords": [
+   "bithiúnach",
+   "coirpeach",
+   "dona",
+   "drochdhuine",
+   "fear",
+   "olc",
+   "sárchumhacht"
   ]
  },
  "1F9BA": {
@@ -7261,6 +7310,46 @@
    "meigeall"
   ]
  },
+ "1F9D4-200D-2640-FE0F": {
+  "slug": "bean-feasog",
+  "annotation": "bean: feasóg",
+  "keywords": [
+   "bean",
+   "feasóg",
+   "féasógach",
+   "leicinn"
+  ]
+ },
+ "1F9D4-200D-2642-FE0F": {
+  "slug": "fear-feasog",
+  "annotation": "fear: feasóg",
+  "keywords": [
+   "fear",
+   "feasóg",
+   "féasógach",
+   "leicinn"
+  ]
+ },
+ "1F9D5": {
+  "slug": "bean-le-caifirin",
+  "annotation": "bean le caifirín",
+  "keywords": [
+   "bandána",
+   "bean le caifirín",
+   "bean le cumhdach cinn",
+   "buadán",
+   "cafarr",
+   "caifirín",
+   "caille chloiginn",
+   "cídeog",
+   "cochall",
+   "cumhdach cinn",
+   "hijab",
+   "mantilla",
+   "scairf",
+   "tichel"
+  ]
+ },
  "1F9D6": {
   "slug": "duine-i-seomra-gaile",
   "annotation": "duine i seomra gaile",
@@ -7325,6 +7414,44 @@
    "duine draíochta"
   ]
  },
+ "1F9D9-200D-2640-FE0F": {
+  "slug": "bean-dhraiochta",
+  "annotation": "bean dhraíochta",
+  "keywords": [
+   "asarlaí",
+   "asarlaíocht",
+   "bandraoi",
+   "bean",
+   "cailleach",
+   "draíocht",
+   "draíodóir",
+   "draoi",
+   "fantaisíocht",
+   "gair",
+   "geis",
+   "imir",
+   "saoi"
+  ]
+ },
+ "1F9D9-200D-2642-FE0F": {
+  "slug": "fear-draiochta",
+  "annotation": "fear draíochta",
+  "keywords": [
+   "asarlaí",
+   "asarlaíocht",
+   "bandraoi",
+   "cailleach",
+   "draíocht",
+   "draíodóir",
+   "draoi",
+   "fantaisíocht",
+   "fear",
+   "gair",
+   "geis",
+   "imir",
+   "saoi"
+  ]
+ },
  "1F9DA": {
   "slug": "siog",
   "annotation": "síog",
@@ -7336,6 +7463,39 @@
    "síbhean",
    "sióg",
    "síog",
+   "síogaí",
+   "síscéal"
+  ]
+ },
+ "1F9DA-200D-2640-FE0F": {
+  "slug": "siog-bhaineann",
+  "annotation": "sióg bhaineann",
+  "keywords": [
+   "bean",
+   "duine",
+   "eití",
+   "fantaisíocht",
+   "miotas",
+   "scéal",
+   "sióg",
+   "síogaí",
+   "síscéal",
+   "Titania"
+  ]
+ },
+ "1F9DA-200D-2642-FE0F": {
+  "slug": "siog-fhireann",
+  "annotation": "sióg fhireann",
+  "keywords": [
+   "duine",
+   "eití",
+   "fantaisíocht",
+   "fear",
+   "miotas",
+   "Oberon",
+   "Puck",
+   "scéal",
+   "sióg",
    "síogaí",
    "síscéal"
   ]
@@ -7354,6 +7514,36 @@
    "starrfhiacla",
    "súigh",
    "súmaire",
+   "vaimpír"
+  ]
+ },
+ "1F9DB-200D-2640-FE0F": {
+  "slug": "vaimpir-bhaineann",
+  "annotation": "vaimpír bhaineann",
+  "keywords": [
+   "bean",
+   "fiacla",
+   "fuil",
+   "neamh-mharbh",
+   "Oíche Shamhna",
+   "osnádúrtha",
+   "scanrúil",
+   "starrfhiacla",
+   "vaimpír"
+  ]
+ },
+ "1F9DB-200D-2642-FE0F": {
+  "slug": "vaimpir-fhireann",
+  "annotation": "vaimpír fhireann",
+  "keywords": [
+   "fear",
+   "fiacla",
+   "fuil",
+   "neamh-mharbh",
+   "Oíche Shamhna",
+   "osnádúrtha",
+   "scanrúil",
+   "starrfhiacla",
    "vaimpír"
   ]
  },
@@ -7418,6 +7608,36 @@
    "síogaí"
   ]
  },
+ "1F9DD-200D-2640-FE0F": {
+  "slug": "siofra-baineann",
+  "annotation": "síofra baineann",
+  "keywords": [
+   "béaloideas",
+   "bean",
+   "draíocht",
+   "draíochtúil",
+   "fantaisíocht",
+   "miotas",
+   "ortha",
+   "síofra",
+   "síofraí"
+  ]
+ },
+ "1F9DD-200D-2642-FE0F": {
+  "slug": "siofra-fireann",
+  "annotation": "síofra fireann",
+  "keywords": [
+   "béaloideas",
+   "draíocht",
+   "draíochtúil",
+   "fantaisíocht",
+   "fear",
+   "miotas",
+   "ortha",
+   "síofra",
+   "síofraí"
+  ]
+ },
  "1F9DE": {
   "slug": "ginid",
   "annotation": "ginid",
@@ -7434,6 +7654,34 @@
    "sióg"
   ]
  },
+ "1F9DE-200D-2640-FE0F": {
+  "slug": "ginid-bhaineann",
+  "annotation": "ginid bhaineann",
+  "keywords": [
+   "achainí",
+   "bean",
+   "cuimil",
+   "fantaisíocht",
+   "ginid",
+   "ginid bhaineann",
+   "lampa",
+   "miotas"
+  ]
+ },
+ "1F9DE-200D-2642-FE0F": {
+  "slug": "ginid-fhireann",
+  "annotation": "ginid fhireann",
+  "keywords": [
+   "achainí",
+   "cuimil",
+   "fantaisíocht",
+   "fear",
+   "ginid",
+   "ginid fhireann",
+   "lampa",
+   "miotas"
+  ]
+ },
  "1F9DF": {
   "slug": "zombai",
   "annotation": "zombaí",
@@ -7445,6 +7693,34 @@
    "neamhshaolta",
    "scanrúil",
    "uaigneach",
+   "zombaí"
+  ]
+ },
+ "1F9DF-200D-2640-FE0F": {
+  "slug": "zombai-baineann",
+  "annotation": "zombaí baineann",
+  "keywords": [
+   "apacailipsis",
+   "bean",
+   "marbh",
+   "neamh-mharbh",
+   "Oíche Shamhna",
+   "scanrúil",
+   "uafás",
+   "zombaí"
+  ]
+ },
+ "1F9DF-200D-2642-FE0F": {
+  "slug": "zombai-fireann",
+  "annotation": "zombaí fireann",
+  "keywords": [
+   "apacailipsis",
+   "fear",
+   "marbh",
+   "neamh-mharbh",
+   "Oíche Shamhna",
+   "scanrúil",
+   "uafás",
    "zombaí"
   ]
  },
@@ -8997,6 +9273,23 @@
    "maith thú"
   ]
  },
+ "1F45A": {
+  "slug": "eadai-mna",
+  "annotation": "éadaí mná",
+  "keywords": [
+   "ban",
+   "bean",
+   "blús",
+   "cába",
+   "éadaí",
+   "éadaigh",
+   "gléasta",
+   "gúna",
+   "léine",
+   "mná",
+   "siopadóireacht"
+  ]
+ },
  "1F45B": {
   "slug": "sparan",
   "annotation": "sparán",
@@ -9033,6 +9326,15 @@
    "tiachóg"
   ]
  },
+ "1F45E": {
+  "slug": "brog-fir",
+  "annotation": "bróg fir",
+  "keywords": [
+   "bróg",
+   "bróg fir",
+   "éadaí"
+  ]
+ },
  "1F45F": {
   "slug": "brog-reatha",
   "annotation": "bróg reatha",
@@ -9048,6 +9350,18 @@
   "keywords": [
    "páiste",
    "teaghlach"
+  ]
+ },
+ "1F46B": {
+  "slug": "fear-agus-bean-le-cheile",
+  "annotation": "fear agus bean le chéile",
+  "keywords": [
+   "bean",
+   "fear",
+   "fear agus bean",
+   "fear agus bean le chéile",
+   "i ngrá",
+   "lámha le chéile"
   ]
  },
  "1F46C": {
@@ -9095,6 +9409,42 @@
    "póilíní",
    "stoptha",
    "tarraingthe i leataobh"
+  ]
+ },
+ "1F46E-200D-2640-FE0F": {
+  "slug": "bangharda",
+  "annotation": "bangharda",
+  "keywords": [
+   "baineann",
+   "bangharda",
+   "bean",
+   "dlí",
+   "druid i leataobh",
+   "forghairm",
+   "gabh",
+   "garda",
+   "garda faoi cheilt",
+   "gardaí",
+   "oifigeach",
+   "póilín",
+   "tarraingt isteach"
+  ]
+ },
+ "1F46E-200D-2642-FE0F": {
+  "slug": "garda",
+  "annotation": "garda",
+  "keywords": [
+   "dlí",
+   "faoi cheilt",
+   "fear",
+   "forghairm",
+   "gabh",
+   "gabháil",
+   "garda",
+   "gardaí",
+   "i leataobh",
+   "oifigeach",
+   "tarraing"
   ]
  },
  "1F46F": {
@@ -9733,6 +10083,20 @@
   "keywords": [
    "coinneal",
    "solas"
+  ]
+ },
+ "1F57A": {
+  "slug": "fear-ag-damhsa",
+  "annotation": "fear ag damhsa",
+  "keywords": [
+   "bean",
+   "damhsa",
+   "damhsóir",
+   "fear ag damhsa",
+   "flamenco",
+   "rince",
+   "salsa",
+   "tango"
   ]
  },
  "1F58A": {
@@ -13036,6 +13400,15 @@
    "rí"
   ]
  },
+ "1F452": {
+  "slug": "hata-mna",
+  "annotation": "hata mná",
+  "keywords": [
+   "éadaí",
+   "hata",
+   "hata mná"
+  ]
+ },
  "1F453": {
   "slug": "speaclai",
   "annotation": "spéaclaí",
@@ -13135,6 +13508,27 @@
    "stilletto"
   ]
  },
+ "1F461": {
+  "slug": "cuaran-mna",
+  "annotation": "cuarán mná",
+  "keywords": [
+   "bean",
+   "bróg",
+   "cuarán",
+   "éadaí",
+   "mná"
+  ]
+ },
+ "1F462": {
+  "slug": "buataisi-mna",
+  "annotation": "buataisí mná",
+  "keywords": [
+   "bróg",
+   "buatais",
+   "buataisí mná",
+   "éadaí"
+  ]
+ },
  "1F463": {
   "slug": "loirg-choise",
   "annotation": "loirg choise",
@@ -13193,6 +13587,183 @@
    "óg",
    "stoidiaca",
    "trilseáin"
+  ]
+ },
+ "1F468": {
+  "slug": "fear",
+  "annotation": "fear",
+  "keywords": [
+   "buachaill",
+   "cara",
+   "fear",
+   "stócach"
+  ]
+ },
+ "1F468-200D-1F3A4": {
+  "slug": "amhranai-fireann",
+  "annotation": "amhránaí fireann",
+  "keywords": [
+   "aisteoir",
+   "amhránaí",
+   "amhránaí fireann",
+   "boc mór",
+   "fear",
+   "réalt",
+   "roc",
+   "siamóir",
+   "siamsóir"
+  ]
+ },
+ "1F468-200D-1F3A8": {
+  "slug": "ealaiontoir-fearann",
+  "annotation": "ealaíontóir fearann",
+  "keywords": [
+   "ealaíontóir",
+   "fear",
+   "fearann",
+   "pailéad"
+  ]
+ },
+ "1F468-200D-1F3EB": {
+  "slug": "muinteoir-fireann",
+  "annotation": "múinteoir fireann",
+  "keywords": [
+   "fear",
+   "léachtóir",
+   "múinteoir",
+   "ollamh",
+   "teagascóir"
+  ]
+ },
+ "1F468-200D-1F3ED": {
+  "slug": "oibri-monarchan-fireann",
+  "annotation": "oibrí monarchan fireann",
+  "keywords": [
+   "cóimeáil",
+   "fear",
+   "monarcha",
+   "oibrí",
+   "oibrí monarchan fireann",
+   "tionscal",
+   "tionsclaíoch"
+  ]
+ },
+ "1F468-200D-1F4BB": {
+  "slug": "teicneolai-fireann",
+  "annotation": "teicneolaí fireann",
+  "keywords": [
+   "bogearraí",
+   "códóir",
+   "cruthaitheoir",
+   "fear",
+   "forbróir",
+   "ríomhaire",
+   "teicneolaí",
+   "teicneolaí fireann"
+  ]
+ },
+ "1F468-200D-1F4BC": {
+  "slug": "oibri-oifige-fireann",
+  "annotation": "oibrí oifige fireann",
+  "keywords": [
+   "ailtire",
+   "bainisteoir",
+   "bóna bán",
+   "fear",
+   "gnó",
+   "oibrí",
+   "oifig"
+  ]
+ },
+ "1F468-200D-1F9B0": {
+  "slug": "fear-gruaig-rua",
+  "annotation": "fear: gruaig rua",
+  "keywords": [
+   "buachaill",
+   "cara",
+   "fear",
+   "gruaig rua",
+   "stócach"
+  ]
+ },
+ "1F468-200D-1F9B1": {
+  "slug": "fear-gruaig-chatach",
+  "annotation": "fear: gruaig chatach",
+  "keywords": [
+   "buachaill",
+   "cara",
+   "fear",
+   "gruaig chatach",
+   "stócach"
+  ]
+ },
+ "1F468-200D-1F9B2": {
+  "slug": "fear-maol",
+  "annotation": "fear: maol",
+  "keywords": [
+   "buachaill",
+   "cara",
+   "fear",
+   "maol",
+   "stócach"
+  ]
+ },
+ "1F468-200D-1F9B3": {
+  "slug": "fear-gruaig-bhan",
+  "annotation": "fear: gruaig bhán",
+  "keywords": [
+   "buachaill",
+   "cara",
+   "fear",
+   "gruaig bhán",
+   "stócach"
+  ]
+ },
+ "1F468-200D-1F33E": {
+  "slug": "feirmeoir-fireann",
+  "annotation": "feirmeoir fireann",
+  "keywords": [
+   "fear",
+   "feirmeoir",
+   "feirmeoir fireann",
+   "garraíodóir",
+   "rainseoir"
+  ]
+ },
+ "1F468-200D-1F52C": {
+  "slug": "eolai-fireann",
+  "annotation": "eolaí fireann",
+  "keywords": [
+   "bitheolaí",
+   "ceimiceoir",
+   "eolaí",
+   "eolaí fireann",
+   "fear",
+   "fiscieoir",
+   "fisiceoir",
+   "innealtoir",
+   "innealtóir",
+   "matamaiticeoir"
+  ]
+ },
+ "1F468-200D-1F373": {
+  "slug": "cocaire-fireann",
+  "annotation": "cócaire fireann",
+  "keywords": [
+   "chef",
+   "cócaire",
+   "cócaire fireann",
+   "fear"
+  ]
+ },
+ "1F468-200D-1F393": {
+  "slug": "scolaire-fir",
+  "annotation": "scoláire fir",
+  "keywords": [
+   "céimí",
+   "fear",
+   "mac léinn",
+   "scoláire fir"
   ]
  },
  "1F468-200D-1F466": {
@@ -13353,10 +13924,82 @@
    "teaghlach"
   ]
  },
+ "1F468-200D-1F527": {
+  "slug": "meicneoir-fireann",
+  "annotation": "meicneoir fireann",
+  "keywords": [
+   "ceardaí",
+   "fear",
+   "leictreoir",
+   "meicneoir",
+   "meicneoir fireann",
+   "pluiméir"
+  ]
+ },
+ "1F468-200D-1F680": {
+  "slug": "spasaire-fireann",
+  "annotation": "spásaire fireann",
+  "keywords": [
+   "fear",
+   "fearann",
+   "roicéad",
+   "spáis",
+   "spás",
+   "spásaire",
+   "spásaire fireann"
+  ]
+ },
+ "1F468-200D-1F692": {
+  "slug": "fear-muchta-doitean",
+  "annotation": "fear múchta dóiteán",
+  "keywords": [
+   "fear",
+   "fear comhraic dóiteáin",
+   "fear múchta dóiteán",
+   "fearann",
+   "inneall dóiteáin",
+   "múchta dóiteán"
+  ]
+ },
  "1F468-200D-1FAA9": {
   "slug": "dj-man",
   "annotation": "dj man",
   "keywords": []
+ },
+ "1F468-200D-2695-FE0F": {
+  "slug": "oibri-slainte-fireann",
+  "annotation": "oibrí sláinte fireann",
+  "keywords": [
+   "altra",
+   "cúram sláinte",
+   "dochtúir",
+   "fear",
+   "lia",
+   "oibrí sláinte fireann",
+   "teiripeoir"
+  ]
+ },
+ "1F468-200D-2696-FE0F": {
+  "slug": "breitheamh-fireann",
+  "annotation": "breitheamh fireann",
+  "keywords": [
+   "breitheamh",
+   "breitheamh fireann",
+   "ceartas",
+   "fear",
+   "meá"
+  ]
+ },
+ "1F468-200D-2708-FE0F": {
+  "slug": "piolota-fireann",
+  "annotation": "píolóta fireann",
+  "keywords": [
+   "eitleán",
+   "fear",
+   "fearann",
+   "píolóta",
+   "píolóta fireann"
+  ]
  },
  "1F468-200D-2764-FE0F-200D-1F48B-200D-1F468": {
   "slug": "pog-fear-fear",
@@ -13381,6 +14024,172 @@
    "lanúin le croí",
    "lánúin le croí",
    "póg"
+  ]
+ },
+ "1F469": {
+  "slug": "bean",
+  "annotation": "bean",
+  "keywords": [
+   "bean",
+   "bruinneall",
+   "fionn"
+  ]
+ },
+ "1F469-200D-1F3A4": {
+  "slug": "amhranai-baineann",
+  "annotation": "amhránaí baineann",
+  "keywords": [
+   "aisteoir",
+   "amhránaí",
+   "bean",
+   "rac",
+   "réalta",
+   "siamsóir"
+  ]
+ },
+ "1F469-200D-1F3A8": {
+  "slug": "ealaiontoir-baineann",
+  "annotation": "ealaíontóir baineann",
+  "keywords": [
+   "baineann",
+   "bean",
+   "ealaíontóir",
+   "pailéad"
+  ]
+ },
+ "1F469-200D-1F3EB": {
+  "slug": "muinteoir-baineann",
+  "annotation": "múinteoir baineann",
+  "keywords": [
+   "bean",
+   "léachtóir",
+   "múinteoir",
+   "ollamh",
+   "teagascóir"
+  ]
+ },
+ "1F469-200D-1F3ED": {
+  "slug": "oibri-monarchan-baineann",
+  "annotation": "oibrí monarchan baineann",
+  "keywords": [
+   "bean",
+   "cóimeáil",
+   "monarcha",
+   "oibrí",
+   "oibrí monarchan baineann",
+   "tionsclaíoch"
+  ]
+ },
+ "1F469-200D-1F4BB": {
+  "slug": "teicneolai-baineann",
+  "annotation": "teicneolaí baineann",
+  "keywords": [
+   "aireagóir",
+   "bean",
+   "bogearraí",
+   "códóir",
+   "forbróir",
+   "ríomhaire",
+   "teicneolaí",
+   "teicneolaí baineann"
+  ]
+ },
+ "1F469-200D-1F4BC": {
+  "slug": "oibri-oifige-baineann",
+  "annotation": "oibrí oifige baineann",
+  "keywords": [
+   "ailtire",
+   "bainisteoir",
+   "bean",
+   "bóna bán",
+   "gnó",
+   "oibrí oifige baineann",
+   "oifig"
+  ]
+ },
+ "1F469-200D-1F9B0": {
+  "slug": "bean-gruaig-rua",
+  "annotation": "bean: gruaig rua",
+  "keywords": [
+   "bean",
+   "bruinneall",
+   "fionn",
+   "gruaig rua"
+  ]
+ },
+ "1F469-200D-1F9B1": {
+  "slug": "bean-gruaig-chatach",
+  "annotation": "bean: gruaig chatach",
+  "keywords": [
+   "bean",
+   "bruinneall",
+   "fionn",
+   "gruaig chatach"
+  ]
+ },
+ "1F469-200D-1F9B2": {
+  "slug": "bean-maol",
+  "annotation": "bean: maol",
+  "keywords": [
+   "bean",
+   "bruinneall",
+   "fionn",
+   "maol"
+  ]
+ },
+ "1F469-200D-1F9B3": {
+  "slug": "bean-gruaig-bhan",
+  "annotation": "bean: gruaig bhán",
+  "keywords": [
+   "bean",
+   "bruinneall",
+   "fionn",
+   "gruaig bhán"
+  ]
+ },
+ "1F469-200D-1F33E": {
+  "slug": "feirmeoir-baineann",
+  "annotation": "feirmeoir baineann",
+  "keywords": [
+   "bean",
+   "feirmeoir",
+   "feirmeoir baineann",
+   "garraíodóir",
+   "rainseoir"
+  ]
+ },
+ "1F469-200D-1F52C": {
+  "slug": "eolai-baineann",
+  "annotation": "eolaí baineann",
+  "keywords": [
+   "bean",
+   "bitheolaí",
+   "ceimiceoir",
+   "eolaí",
+   "eolaí baineann",
+   "fisiceoir",
+   "innealtóir",
+   "matamaiticeoir"
+  ]
+ },
+ "1F469-200D-1F373": {
+  "slug": "cocaire-baineann",
+  "annotation": "cócaire baineann",
+  "keywords": [
+   "bean",
+   "chef",
+   "cócaire",
+   "cócaire baineann"
+  ]
+ },
+ "1F469-200D-1F393": {
+  "slug": "scolaire-baineann",
+  "annotation": "scoláire baineann",
+  "keywords": [
+   "bean",
+   "céimí",
+   "mac léinn",
+   "scoláire baineann"
   ]
  },
  "1F469-200D-1F466": {
@@ -13485,10 +14294,80 @@
    "teaghlach"
   ]
  },
+ "1F469-200D-1F527": {
+  "slug": "meicneoir-baineann",
+  "annotation": "meicneoir baineann",
+  "keywords": [
+   "bean",
+   "ceardaí",
+   "leictreoir",
+   "meicneoir",
+   "meicneoir baineann",
+   "pluiméir"
+  ]
+ },
+ "1F469-200D-1F680": {
+  "slug": "spasaire-baineann",
+  "annotation": "spásaire baineann",
+  "keywords": [
+   "bean",
+   "fearann",
+   "roicéad",
+   "spáis",
+   "spás",
+   "spásaire",
+   "spásaire baineann"
+  ]
+ },
+ "1F469-200D-1F692": {
+  "slug": "bean-mhuchta-doitean",
+  "annotation": "bean mhúchta dóiteán",
+  "keywords": [
+   "bean",
+   "comhraiceoir tine",
+   "dóiteán",
+   "inneall dóiteáin"
+  ]
+ },
  "1F469-200D-1FAA9": {
   "slug": "dj-woman",
   "annotation": "dj woman",
   "keywords": []
+ },
+ "1F469-200D-2695-FE0F": {
+  "slug": "oibri-slainte-baineann",
+  "annotation": "oibrí sláinte baineann",
+  "keywords": [
+   "altra",
+   "banaltra",
+   "bean",
+   "cúram sláinte",
+   "dochtúir",
+   "lia",
+   "oibrí sláinte baineann",
+   "teiripeoir"
+  ]
+ },
+ "1F469-200D-2696-FE0F": {
+  "slug": "breitheamh-baineann",
+  "annotation": "breitheamh baineann",
+  "keywords": [
+   "bean",
+   "breitheamh",
+   "cóir",
+   "dlí",
+   "meá"
+  ]
+ },
+ "1F469-200D-2708-FE0F": {
+  "slug": "piolota-baineann",
+  "annotation": "píolóta baineann",
+  "keywords": [
+   "baineann",
+   "bean",
+   "eitleán",
+   "píolóta"
+  ]
  },
  "1F469-200D-2764-FE0F-200D-1F48B-200D-1F468": {
   "slug": "pog-bean-fear",
@@ -13568,6 +14447,27 @@
    "gruaig"
   ]
  },
+ "1F471-200D-2640-FE0F": {
+  "slug": "bean-gruaig-fhionn",
+  "annotation": "bean: gruaig fhionn",
+  "keywords": [
+   "bean",
+   "bean le gruaig fhionn",
+   "bean: gruaig fhionn",
+   "duine",
+   "fionn"
+  ]
+ },
+ "1F471-200D-2642-FE0F": {
+  "slug": "fear-gruaig-fhionn",
+  "annotation": "fear: gruaig fhionn",
+  "keywords": [
+   "fear",
+   "fionn",
+   "gruaig",
+   "gruaig fhionn"
+  ]
+ },
  "1F472": {
   "slug": "fear-le-gua-pi-mao-air",
   "annotation": "fear le gua pi mao air",
@@ -13642,6 +14542,39 @@
    "tógálaí"
   ]
  },
+ "1F477-200D-2640-FE0F": {
+  "slug": "togalai-baineann",
+  "annotation": "tógálaí baineann",
+  "keywords": [
+   "athchóirigh",
+   "atóg",
+   "bean",
+   "clogad oibre",
+   "cóirigh",
+   "deisigh",
+   "fear",
+   "foirgníocht",
+   "oibrí",
+   "oibrigh",
+   "tóg"
+  ]
+ },
+ "1F477-200D-2642-FE0F": {
+  "slug": "togalai-fireann",
+  "annotation": "tógálaí fireann",
+  "keywords": [
+   "athchóirigh",
+   "atóg",
+   "clogad oibre",
+   "cóirigh",
+   "deisigh",
+   "fear",
+   "foirgníocht",
+   "oibrí",
+   "oibrigh",
+   "tóg"
+  ]
+ },
  "1F478": {
   "slug": "banphrionsa",
   "annotation": "banphrionsa",
@@ -13703,6 +14636,43 @@
    "garda an rí",
    "londain",
    "saighdiúir"
+  ]
+ },
+ "1F482-200D-2640-FE0F": {
+  "slug": "bangharda-oifigeach",
+  "annotation": "bangharda oifigeach",
+  "keywords": [
+   "baineann",
+   "bangharda oifigeach",
+   "bean",
+   "cloigead",
+   "garda",
+   "Londain",
+   "Pálás Buckingham"
+  ]
+ },
+ "1F482-200D-2642-FE0F": {
+  "slug": "garda-oifigeach",
+  "annotation": "garda oifigeach",
+  "keywords": [
+   "buckingham",
+   "clogad",
+   "fear",
+   "garda",
+   "londain",
+   "pálás"
+  ]
+ },
+ "1F483": {
+  "slug": "bean-ag-damhsa",
+  "annotation": "bean ag damhsa",
+  "keywords": [
+   "bean ag damhsa",
+   "damhsa",
+   "damhsóir",
+   "flamenco",
+   "salsa",
+   "tangó"
   ]
  },
  "1F484": {
@@ -14547,6 +15517,29 @@
   "annotation": "bleachtaire",
   "keywords": [
    "bleachtaire",
+   "lorgaire",
+   "spiaire"
+  ]
+ },
+ "1F575-FE0F-200D-2640-FE0F": {
+  "slug": "bleachtaire-baineann",
+  "annotation": "bleachtaire baineann",
+  "keywords": [
+   "baineann",
+   "bean",
+   "bleachtaire",
+   "lorgaire",
+   "spiaire"
+  ]
+ },
+ "1F575-FE0F-200D-2642-FE0F": {
+  "slug": "bleachtaire-fireann",
+  "annotation": "bleachtaire fireann",
+  "keywords": [
+   "bleachtaire",
+   "bleachtaire fireann",
+   "fear",
+   "fearann",
    "lorgaire",
    "spiaire"
   ]
@@ -20737,6 +21730,16 @@
  "E185": {
   "slug": "barista",
   "annotation": "barista",
+  "keywords": []
+ },
+ "E186": {
+  "slug": "man-barista",
+  "annotation": "man barista",
+  "keywords": []
+ },
+ "E187": {
+  "slug": "woman-barista",
+  "annotation": "woman barista",
   "keywords": []
  },
  "E188": {

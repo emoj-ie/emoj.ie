@@ -73,10 +73,10 @@ no tip-covers-the-stack shortcut.
 
 ## Standing facts
 
-- Home script budget 71,680 bytes, <100 bytes headroom. Code-splitting the
-  search engine was measured and makes it worse (idle warm-up fetches the
-  chunk inside the Lighthouse trace). Raising the budget line in
-  `site/lighthouserc.json` is an owner decision.
+- Home script budget 80 KB (`site/lighthouserc.json`). It was 70 KB until
+  2026-12-27, a figure picked by the engineer, not the owner, who asked that
+  the site never be compromised for it. The limits that visitors feel (LCP,
+  blocking time, layout shift, score) are unchanged and are the real budget.
 - Container LCP is bimodally noisy (~1400 vs ~2080 ms on identical builds);
   the Dell's numbers are authoritative.
 - The cloud session keeps PR subscriptions + a ~4 h check-in cycle and

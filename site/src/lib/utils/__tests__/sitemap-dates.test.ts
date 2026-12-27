@@ -2,7 +2,13 @@ import { describe, it, expect } from 'vitest';
 // The sitemap date logic is build tooling, but its honesty contract —
 // an unchanged page never gets a newer lastmod just because the build
 // date moved — is a regression we guard like any other.
-import { normalizeHtml, pageHash, carryDates, urlset, xmlHash } from '../../../../scripts/sitemap-dates.mjs';
+import {
+  normalizeHtml,
+  pageHash,
+  carryDates,
+  urlset,
+  xmlHash,
+} from '../../../../scripts/sitemap-dates.mjs';
 
 // Mirrors the real varying parts of prerendered output: hashed chunk
 // paths, the version-derived global name, and the per-build version stamp.
@@ -16,6 +22,13 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(PAGE('Tajvzt7p', '1798315466363', 'hi'))).toBe(
       normalizeHtml(PAGE('Zq9x1AbC', '1798999999999', 'hi'))
     );
+  });
+
+  it('ignores the per-build script hash in the security policy, not the policy', () => {
+    const page = (hash: string, img = "'self'") =>
+      `<meta content="script-src 'self' 'sha256-${hash}='; img-src ${img}">`;
+    expect(normalizeHtml(page('aB3+/x'))).toBe(normalizeHtml(page('Zz9k')));
+    expect(normalizeHtml(page('Zz9k', "'none'"))).not.toBe(normalizeHtml(page('Zz9k')));
   });
 
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {

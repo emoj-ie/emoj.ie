@@ -10,58 +10,36 @@ test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 test.describe('emoji of the day', () => {
   test('renders a pick with copy and detail link after hydration', async ({ page }) => {
     await page.goto('/');
-    const box = page.locator('.eotd-box');
+    const box = page.locator('.day');
     await expect(box.locator('.discovery-emoji')).toBeVisible();
-    await expect(box.locator('.discovery-line')).not.toHaveText(/warming up/);
-    const detail = box.locator('a.discovery-more');
+    await expect(box.locator('p')).not.toHaveText(/every morning/);
+    const detail = box.getByRole('link', { name: 'About it' });
     await expect(detail).toHaveAttribute('href', /^\/emoji\/.+\/$/);
-    await box.locator('button.copy-btn').click();
+    await box.getByRole('button', { name: 'Copy' }).click();
     expect((await clipboardText(page)).length).toBeGreaterThan(0);
   });
 
   test('same pick across reloads (deterministic for the day)', async ({ page }) => {
     await page.goto('/');
-    const first = await page.locator('.eotd-box .discovery-emoji span').textContent();
+    const first = await page.locator('.day .discovery-emoji').textContent();
     await page.reload();
-    await expect(page.locator('.eotd-box .discovery-emoji')).toBeVisible();
-    const second = await page.locator('.eotd-box .discovery-emoji span').textContent();
+    await expect(page.locator('.day .discovery-emoji')).toBeVisible();
+    const second = await page.locator('.day .discovery-emoji').textContent();
     expect(second).toBe(first);
   });
 });
 
 test.describe('surprise me', () => {
-  test('click yields a card with working copy; Again! changes the emoji', async ({ page }) => {
+  test('one tap copies a random emoji; another tap changes it', async ({ page }) => {
     await page.goto('/');
-    const box = page.locator('.surprise-box');
-    await box.getByRole('button', { name: 'Surprise me' }).click();
-    await expect(box.locator('.discovery-emoji')).toBeVisible();
-    const first = await box.locator('.discovery-emoji span').textContent();
-
-    await box.getByRole('button', { name: 'Copy', exact: true }).click();
-    expect(await clipboardText(page)).toBe(first);
-
-    // Allow one retry for the uniform-pick collision.
-    await box.getByRole('button', { name: 'Again!' }).click();
-    let second = await box.locator('.discovery-emoji span').textContent();
-    if (second === first) {
-      await box.getByRole('button', { name: 'Again!' }).click();
-      second = await box.locator('.discovery-emoji span').textContent();
-    }
-    expect(second).not.toBe(first);
-  });
-});
-
-test.describe('surprise me under reduced motion', () => {
-  test.use({ contextOptions: { reducedMotion: 'reduce' } });
-
-  test('card appears with no bounce animation', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('.surprise-box').getByRole('button', { name: 'Surprise me' }).click();
-    const card = page.locator('.surprise-box .surprise-card');
-    await expect(card).toBeVisible();
-    const duration = await card.evaluate((el) => getComputedStyle(el).animationDuration);
-    // The global reduced-motion rule collapses all animation.
-    expect(parseFloat(duration)).toBeLessThanOrEqual(0.01);
+    const tile = page.locator('.sur');
+    await expect(tile).toBeEnabled();
+    await tile.click();
+    const first = await tile.locator('.e').textContent();
+    expect(first).not.toBe('🎲');
+    await expect.poll(() => clipboardText(page)).toBe(first);
+    await tile.click();
+    await expect(tile.locator('.e')).not.toHaveText(first!);
   });
 });
 
@@ -76,7 +54,7 @@ test.describe('collections', () => {
 
   test('collection page tiles copy on Enter', async ({ page }) => {
     await page.goto('/collections/party-time/');
-    const tile = page.locator('.panel-grid a.panel-card').first();
+    const tile = page.locator('.nm .c').first();
     await tile.focus();
     await page.keyboard.press('Enter');
     expect((await clipboardText(page)).length).toBeGreaterThan(0);
@@ -99,9 +77,7 @@ test.describe('collections', () => {
     ]) {
       const response = await page.goto(`/collections/${slug}/`);
       expect(response?.status(), slug).toBe(200);
-      expect(await page.locator('.panel-grid a.panel-card').count(), slug).toBeGreaterThanOrEqual(
-        12
-      );
+      expect(await page.locator('.nm .c').count(), slug).toBeGreaterThanOrEqual(12);
     }
   });
 });

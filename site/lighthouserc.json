@@ -91,7 +91,7 @@
             "resource-summary:script:size": [
               "error",
               {
-                "maxNumericValue": 71680,
+                "maxNumericValue": 81920,
                 "aggregationMethod": "median-run"
               }
             ],

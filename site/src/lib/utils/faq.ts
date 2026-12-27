@@ -23,8 +23,8 @@ export interface FaqInput {
   meaning: string;
   /** Wrapped GITHUB shortcode, e.g. ":shamrock:", or '' when none exists.
    * Named as GitHub's alone in the answer: for 453 emoji the Slack/Discord
-   * aliases differ (🇮🇪 is :ireland: / :flag-ie: / :flag_ie:) — the Copy
-   * section's per-platform rows carry those. */
+   * aliases differ (🇮🇪 is :ireland: / :flag-ie: / :flag_ie:) — the code
+   * tiles carry those. */
   shortcode?: string;
   emojiVersion?: string;
   unicodeVersion?: string;
@@ -39,7 +39,7 @@ export function buildFaq(input: FaqInput): FaqItem[] {
     items.push({
       q: `Conas ${displayName} a chóipeáil?`,
       a:
-        `Úsáid an ró Emoji sa rannán Cóipeáil chun ${emoji} a chur ar an ngearrthaisce.` +
+        `Tapáil Cóipeáil ag barr an leathanaigh chun ${emoji} a chur ar an ngearrthaisce.` +
         (shortcode ? ` Ar GitHub, clóscríobh ${shortcode}.` : ''),
     });
     if (emojiVersion || unicodeVersion) {
@@ -57,7 +57,7 @@ export function buildFaq(input: FaqInput): FaqItem[] {
   items.push({
     q: `How do you copy the ${displayName} emoji?`,
     a:
-      `Use the Emoji row in the Copy section to put ${emoji} on your clipboard.` +
+      `Tap Copy at the top of this page to put ${emoji} on your clipboard.` +
       (shortcode ? ` On GitHub, type ${shortcode}.` : ''),
   });
   if (emojiVersion || unicodeVersion) {

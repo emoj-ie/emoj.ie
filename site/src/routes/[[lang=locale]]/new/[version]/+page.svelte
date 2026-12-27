@@ -1,7 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import EmojiGrid from '#lib/components/EmojiGrid.svelte';
+  import Names from '#lib/components/Names.svelte';
+  import Poster from '#lib/components/Poster.svelte';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
   import { versionTitle, versionIntro, VERSION_YEARS } from '#lib/data/version-info';
   import { t } from '#lib/i18n/messages';
@@ -15,8 +15,8 @@
   );
   const intro = $derived(
     ga
-      ? `Tháinig ${data.gridEmojis.length} emoji nua in Emoji ${data.version}. Gach ceann réidh le cóipeáil.`
-      : versionIntro(data.version, data.gridEmojis.length)
+      ? `Tháinig ${data.items.length} emoji nua in Emoji ${data.version}. Gach ceann réidh le cóipeáil.`
+      : versionIntro(data.version, data.items.length)
   );
   const description = $derived(intro);
   const canonicalUrl = $derived(
@@ -28,22 +28,22 @@
 
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
-<Breadcrumbs
-  items={[
-    { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
-    { label: t(data.locale, 'whatsNew'), href: ga ? '/ga/new/' : '/new/' },
-    { label: `Emoji ${data.version}` },
-  ]}
-/>
-
-<main id="main-content" class="page-main">
-  <header class="page-header">
-    <h1>{ga ? `Emoji nua in Emoji ${data.version}` : `New emoji in Emoji ${data.version}`}</h1>
-    <p class="page-intro">{intro}</p>
-    {#if year}
-      <p class="page-subline">{data.gridEmojis.length} {t(data.locale, 'emojisCount')} · {year}</p>
-    {/if}
-  </header>
-
-  <EmojiGrid emojis={data.gridEmojis} />
+<main id="main-content" class="w-food-drink">
+  <Poster
+    title={ga ? `Emoji nua in Emoji ${data.version}` : `New emoji in Emoji ${data.version}`}
+    sub={year ? `${data.items.length} emoji · ${year}` : `${data.items.length} emoji`}
+    crumbs={[
+      { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
+      { label: t(data.locale, 'whatsNew'), href: ga ? '/ga/new/' : '/new/' },
+      { label: `Emoji ${data.version}` },
+    ]}
+  />
+  <div class="cq">
+    <Names
+      items={data.items}
+      world="food-drink"
+      end={{ name: t(data.locale, 'whatsNew'), href: ga ? '/ga/new/' : '/new/' }}
+    />
+  </div>
+  <p class="say">{intro}</p>
 </main>

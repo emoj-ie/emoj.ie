@@ -1,18 +1,13 @@
 <script lang="ts">
+  import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
-  import { webPageSchema, breadcrumbSchema } from '#lib/utils/seo';
+  import { webPageSchema } from '#lib/utils/seo';
 
   const title = 'Licensing & Attribution | emoj.ie';
   const description =
     'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji (CC BY-SA 4.0), Unicode CLDR, and MIT-licensed site code.';
   const canonicalUrl = 'https://emoj.ie/about/licensing/';
-  const jsonLd = [
-    webPageSchema('Licensing & Attribution', description, canonicalUrl),
-    breadcrumbSchema([
-      { name: 'Home', url: 'https://emoj.ie/' },
-      { name: 'Licensing & Attribution', url: canonicalUrl },
-    ]),
-  ];
+  const jsonLd = [webPageSchema('Licensing & Attribution', description, canonicalUrl)];
 
   const sources = [
     {
@@ -47,9 +42,12 @@
 
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} />
 
-<main id="main-content" class="page-main">
-  <article class="about-page">
-    <h1>Licensing &amp; attribution</h1>
+<main id="main-content" class="w-home">
+  <Poster
+    title="Licensing & attribution"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Licensing' }]}
+  />
+  <article class="prose">
     <p class="about-lede">
       emoj.ie is built on other people’s generous work. Here’s exactly what we use, where it comes
       from, and the license each piece carries.
@@ -93,25 +91,3 @@
     </section>
   </article>
 </main>
-
-<style>
-  .about-page {
-    display: grid;
-    gap: 2rem;
-    max-width: 44rem;
-  }
-
-  .about-lede {
-    font-size: 1.15rem;
-  }
-
-  .license-source {
-    display: grid;
-    gap: 0.6rem;
-  }
-
-  .license-source ul {
-    margin: 0;
-    padding-inline-start: 1.2rem;
-  }
-</style>

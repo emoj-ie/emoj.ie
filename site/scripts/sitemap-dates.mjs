@@ -42,6 +42,9 @@ export function normalizeHtml(html) {
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
+    // The security policy lists a hash of the start-up script, which
+    // holds the version stamp above, so it changes with every build.
+    .replace(/'sha256-[A-Za-z0-9+/=]+'/g, "'sha256-'")
     // Hydration scaffolding, never rendered: markers are stripped in
     // place, keeping all text-node spacing — a space beside a marker,
     // between inline elements or inside <pre> is visible content.
