@@ -6,6 +6,7 @@
   import CompareTile from '#lib/components/CompareTile.svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import Styles from '#lib/components/Styles.svelte';
   import Mosaic from '#lib/components/Mosaic.svelte';
   import Variants from '#lib/components/Variants.svelte';
   import { setPageEmoji } from '#lib/state/page-copy.svelte';
@@ -244,6 +245,16 @@
       <Variants name={t(loc, 'variants')} items={data.otherVariants} world={data.world} />
     {/if}
 
+    {#if data.styles.length > 1}
+      <Styles
+        styles={data.styles}
+        hex={emoji.hexLower}
+        emoji={emoji.emoji}
+        file={emoji.pageSlug}
+        locale={loc}
+      />
+    {/if}
+
     {#if alsoIn > 0}
       <div class="tiles also in-lists" style="--last:{1 + ((3 - (alsoIn % 3)) % 3)}">
         {#each data.inComparisons ?? [] as c (c.slug)}<CompareTile
@@ -270,7 +281,7 @@
       {#each codes as code, i (code.label)}<CodeTile {...code} span={codeSpan(i)} />{/each}
     </section>
 
-    <section class="facts" aria-label={t(loc, 'facts')}>
+    <section class={['facts', { two: data.styles.length > 1 }]} aria-label={t(loc, 'facts')}>
       {#if emoji.emojiVersion}
         <a class="blk" href="{loc === 'ga' ? '/ga' : ''}/new/{versionSlug(emoji.emojiVersion)}/"
           ><small>{t(loc, 'addedIn')}{emoji.unicode ? ` Unicode ${emoji.unicode}` : ''}</small><b
@@ -287,14 +298,16 @@
       <a class="blk" href={data.breadcrumbData.subgroupRoute}
         ><small>{t(loc, 'subgroup')}</small><b>{subgroupTitle}</b></a
       >
-      <a class="blk" href={pictureSrc(emoji.hexLower)} download="{emoji.pageSlug}.svg"
-        ><small>{loc === 'ga' ? 'Leagan OpenMoji' : 'OpenMoji version'}</small><EmojiImage
-          hex={emoji.hexLower}
-          emoji={emoji.emoji}
-          alt={loc === 'ga' ? 'Íoslódáil SVG' : 'Download SVG'}
-          size={72}
-        /></a
-      >
+      {#if data.styles.length === 1}
+        <a class="blk" href={pictureSrc(emoji.hexLower)} download="{emoji.pageSlug}.svg"
+          ><small>{loc === 'ga' ? 'Leagan OpenMoji' : 'OpenMoji version'}</small><EmojiImage
+            hex={emoji.hexLower}
+            emoji={emoji.emoji}
+            alt={loc === 'ga' ? 'Íoslódáil SVG' : 'Download SVG'}
+            size={72}
+          /></a
+        >
+      {/if}
     </section>
 
     <section class="more-info">

@@ -1,0 +1,44 @@
+<script lang="ts">
+  /** One emoji as each free pack draws it: copy the picture, or save the file. */
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import { STYLES, styleSrc, type StyleKey } from '#lib/data/styles';
+  import { t, type Locale } from '#lib/i18n/messages';
+  import { showMessage } from '#lib/state/bar.svelte';
+  import { track } from '#lib/analytics';
+  import { copyPicture } from '#lib/utils/copy-picture';
+
+  let {
+    styles,
+    hex,
+    emoji,
+    file,
+    locale,
+  }: { styles: StyleKey[]; hex: string; emoji: string; file: string; locale: Locale } = $props();
+
+  let copied = $state('');
+
+  async function copy(style: StyleKey) {
+    if (!(await copyPicture(styleSrc(style, hex)))) return showMessage(t(locale, 'copyBlocked'));
+    copied = style;
+    track('copy', { format: 'picture', source: 'detail', locale });
+    setTimeout(() => copied === style && (copied = ''), 1500);
+  }
+</script>
+
+<section class="sty" style="--n:{styles.length}" aria-label={t(locale, 'styles')}>
+  <h2>{t(locale, 'styles')}</h2>
+  {#each styles as style (style)}
+    {@const name = STYLES[style].name}
+    <div class="st">
+      <EmojiImage {hex} {emoji} src={styleSrc(style, hex)} size={72} />
+      <h3>{name}</h3>
+      <button aria-label="{t(locale, 'copy')}: {name}" onclick={() => copy(style)}
+        ><span aria-live="polite">{t(locale, copied === style ? 'copied' : 'copy')}</span></button
+      ><a
+        href={styleSrc(style, hex)}
+        download="{file}-{style}.svg"
+        aria-label="{t(locale, 'save')}: {name}">{t(locale, 'save')}</a
+      >
+    </div>
+  {/each}
+</section>

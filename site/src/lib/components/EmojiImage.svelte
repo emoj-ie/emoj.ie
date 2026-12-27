@@ -8,12 +8,15 @@
   let {
     hex,
     emoji,
+    src = pictureSrc(hex),
     alt = '',
     size = 44,
     loading = 'lazy',
   }: {
     hex: string;
     emoji: string;
+    /** Another pack's drawing, in place of OpenMoji's. */
+    src?: string;
     /** Leave empty where the name is already given by the control or text. */
     alt?: string;
     size?: number;
@@ -29,23 +32,15 @@
    * the prerendered page and be refused by our own security policy.
    */
   function watch(img: HTMLImageElement) {
-    const fail = () => (failed = hex);
+    const fail = () => (failed = src);
     if (img.complete && img.naturalWidth === 0) fail();
     img.addEventListener('error', fail);
     return () => img.removeEventListener('error', fail);
   }
 </script>
 
-{#if failed === hex}
+{#if failed === src}
   <span class="e" aria-hidden={alt ? undefined : 'true'}>{emoji}</span>
 {:else}
-  <img
-    src={pictureSrc(hex)}
-    {alt}
-    width={size}
-    height={size}
-    {loading}
-    decoding="async"
-    {@attach watch}
-  />
+  <img {src} {alt} width={size} height={size} {loading} decoding="async" {@attach watch} />
 {/if}

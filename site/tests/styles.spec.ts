@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test';
+
+/** Every free pack's drawing of an emoji, on its own page. */
+
+test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
+test('shows every pack that draws the emoji, and all of them load', async ({ page }) => {
+  await page.goto('/emoji/red-heart/');
+  const styles = page.getByRole('region', { name: 'Styles' });
+  await expect(styles.locator('h3')).toHaveText([
+    'OpenMoji',
+    'Twemoji',
+    'Fluent',
+    'Fluent flat',
+    'Noto',
+    'EmojiTwo',
+  ]);
+  await styles.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      styles
+        .locator('img')
+        .evaluateAll((all) => all.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length)
+    )
+    .toBe(6);
+});
+
+test('copies the picture itself, as a PNG an app can paste', async ({ page }) => {
+  await page.goto('/emoji/red-heart/');
+  const copy = page.getByRole('button', { name: 'Copy: Fluent', exact: true });
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  const picture = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    const bitmap = await createImageBitmap(await item.getType('image/png'));
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const pen = canvas.getContext('2d')!;
+    pen.drawImage(bitmap, 0, 0);
+    const [r, g, b, a] = pen.getImageData(256, 256, 1, 1).data;
+    return { width: bitmap.width, red: r > g && r > b, solid: a === 255 };
+  });
+  expect(picture).toEqual({ width: 512, red: true, solid: true });
+});
+
+test('saves the file under a useful name', async ({ page }) => {
+  await page.goto('/emoji/red-heart/');
+  const saving = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Save: Noto' }).click();
+  expect((await saving).suggestedFilename()).toBe('red-heart-noto.svg');
+});
+
+test('lists only the packs that have it: no Noto or Fluent flags', async ({ page }) => {
+  await page.goto('/emoji/ireland/');
+  await expect(page.getByRole('region', { name: 'Styles' }).locator('h3')).toHaveText([
+    'OpenMoji',
+    'Twemoji',
+    'EmojiTwo',
+  ]);
+});
+
+test('is in Irish on Irish pages', async ({ page }) => {
+  await page.goto('/ga/emoji/seamrog/');
+  await expect(page.getByRole('region', { name: 'Stíleanna' }).locator('.st')).toHaveCount(6);
+});
+
+test('nothing is loaded until it is needed, and never on the home page', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (r) => asked.push(new URL(r.url()).pathname));
+  await page.goto('/');
+  await page.waitForLoadState('load');
+  expect(asked.filter((p) => /\/emoji\/(twemoji|fluent|noto|emojitwo)/.test(p))).toEqual([]);
+});
+
+test('every pack is credited, and its licence is served with it', async ({ page, request }) => {
+  await page.goto('/about/licensing/');
+  for (const name of ['OpenMoji', 'Twemoji', 'Fluent Emoji', 'Noto Emoji', 'EmojiTwo'])
+    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+  for (const dir of ['twemoji', 'fluent', 'fluent-flat', 'noto', 'emojitwo'])
+    expect((await request.get(`/assets/emoji/${dir}/LICENSE.txt`)).status(), dir).toBe(200);
+});

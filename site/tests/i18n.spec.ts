@@ -40,7 +40,7 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
 
 test('GA detail pages carry GA accessible names on the hero and copy control', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.facts img')).toHaveAttribute('alt', 'Íoslódáil SVG');
+  await expect(page.locator('.st a').first()).toHaveAccessibleName('Sábháil: OpenMoji');
   await expect(page.locator('.emoji-actions .copy-btn').first()).toHaveAccessibleName(
     /Cóipeáil: seamróg/
   );

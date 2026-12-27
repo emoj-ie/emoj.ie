@@ -38,6 +38,8 @@ export interface Messages {
   meaning: string;
   skinTones: string;
   variants: string;
+  styles: string;
+  save: string;
   relatedEmoji: string;
   whatsNew: string;
   emojisCount: string;
@@ -104,6 +106,8 @@ const messages = {
     meaning: 'Meaning',
     skinTones: 'Skin tones',
     variants: 'Variants',
+    styles: 'Styles',
+    save: 'Save',
     relatedEmoji: 'Related emoji',
     whatsNew: "What's new",
     emojisCount: 'emoji',
@@ -168,6 +172,8 @@ const messages = {
     meaning: 'Brí',
     skinTones: 'Leaganacha datha craicinn',
     variants: 'Leaganacha',
+    styles: 'Stíleanna',
+    save: 'Sábháil',
     relatedEmoji: 'Emojis gaolmhara',
     whatsNew: 'Nuacht',
     emojisCount: 'emoji',

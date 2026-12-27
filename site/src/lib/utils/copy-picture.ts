@@ -1,0 +1,27 @@
+/** Pictures are pasted as PNG: no messaging app accepts an SVG. */
+const SIZE = 512;
+
+async function toPng(src: string): Promise<Blob> {
+  const img = new Image(SIZE, SIZE);
+  img.src = src;
+  await img.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = SIZE;
+  canvas.getContext('2d')!.drawImage(img, 0, 0, SIZE, SIZE);
+  return new Promise((done, fail) =>
+    canvas.toBlob((blob) => (blob ? done(blob) : fail(new Error('no picture'))), 'image/png')
+  );
+}
+
+/**
+ * Safari only allows this while the tap is being handled, so the clipboard is
+ * given the promise of a picture rather than waiting for the picture.
+ */
+export async function copyPicture(src: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': toPng(src) })]);
+    return true;
+  } catch {
+    return false;
+  }
+}

@@ -5,7 +5,7 @@
 
   const title = 'Licensing & Attribution | emoj.ie';
   const description =
-    'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji (CC BY-SA 4.0), Unicode CLDR, and MIT-licensed site code.';
+    'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo and Unicode CLDR.';
   const canonicalUrl = 'https://emoj.ie/about/licensing/';
   const jsonLd = [webPageSchema('Licensing & Attribution', description, canonicalUrl)];
 
@@ -18,6 +18,42 @@
       sourceUrl: 'https://openmoji.org',
       sourceLabel: 'openmoji.org',
       note: 'All emojis designed by OpenMoji, the open-source emoji and icon project. OpenMoji is a project of HfG Schwäbisch Gmünd.',
+    },
+    {
+      name: 'Twemoji',
+      what: 'The Twemoji style on emoji pages.',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      sourceUrl: 'https://github.com/jdecked/twemoji',
+      sourceLabel: 'github.com/jdecked/twemoji',
+      note: 'Copyright Twitter, Inc and other contributors.',
+    },
+    {
+      name: 'Fluent Emoji',
+      what: 'The Fluent and Fluent flat styles on emoji pages.',
+      license: 'MIT',
+      licenseUrl: '/assets/emoji/fluent/LICENSE.txt',
+      sourceUrl: 'https://github.com/microsoft/fluentui-emoji',
+      sourceLabel: 'github.com/microsoft/fluentui-emoji',
+      note: 'Copyright Microsoft Corporation.',
+    },
+    {
+      name: 'Noto Emoji',
+      what: 'The Noto style on emoji pages.',
+      license: 'Apache 2.0',
+      licenseUrl: '/assets/emoji/noto/LICENSE.txt',
+      sourceUrl: 'https://github.com/googlefonts/noto-emoji',
+      sourceLabel: 'github.com/googlefonts/noto-emoji',
+      note: 'Copyright Google LLC.',
+    },
+    {
+      name: 'EmojiTwo',
+      what: 'The EmojiTwo style on emoji pages.',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      sourceUrl: 'https://github.com/EmojiTwo/emojitwo',
+      sourceLabel: 'github.com/EmojiTwo/emojitwo',
+      note: 'Based on EmojiOne 2.',
     },
     {
       name: 'Unicode CLDR',
