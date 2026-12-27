@@ -16,11 +16,9 @@
     <a href="{prefix}/categories/">{t(locale, 'categories')}</a>
     <a href="{prefix}/new/">{t(locale, 'whatsNew')}</a>
     <a href="{prefix}/favourites/">{t(locale, 'favourites')}</a>
-    {#if locale === 'en'}
-      <a href="/collections/">{t(locale, 'collectionsTitle')}</a>
-      <a href="/compare/">{t(locale, 'compare')}</a>
-      <a href="/about/licensing/">Licensing</a>
-    {/if}
+    <a href="{prefix}/collections/">{t(locale, 'collectionsTitle')}</a>
+    <a href="{prefix}/compare/">{t(locale, 'compare')}</a>
+    <a href="{prefix}/about/licensing/">{locale === 'ga' ? 'Ceadúnú' : 'Licensing'}</a>
   </nav>
   <p>
     {locale === 'ga' ? 'Saothar ealaíne emoji:' : 'Emoji artwork:'}

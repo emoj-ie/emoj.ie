@@ -1,14 +1,13 @@
-import { error } from '@sveltejs/kit';
+import { localeFromParam } from '#lib/i18n/messages';
 import type { PageServerLoad } from './$types';
 
 export const prerender = true;
 
 export const load: PageServerLoad = ({ params }) => {
-  // The licensing page is EN-only; without this guard the 404.html SPA
-  // fallback lets the client router render the English page under
-  // /ga/about/licensing/ even though it is never prerendered.
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge');
-  }
-  return {};
+  const locale = localeFromParam(params.lang);
+  return {
+    locale,
+    altPath: locale === 'ga' ? '/about/licensing/' : '/ga/about/licensing/',
+    alternates: { en: '/about/licensing/', ga: '/ga/about/licensing/' },
+  };
 };

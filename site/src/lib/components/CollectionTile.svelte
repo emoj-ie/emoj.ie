@@ -1,8 +1,12 @@
 <script lang="ts">
+  import { page } from '$app/state';
+
   let { slug, title, glyphs }: { slug: string; title: string; glyphs: string[] } = $props();
 </script>
 
-<a class="blk col collection-card" href="/collections/{slug}/"
+<a
+  class="blk col collection-card"
+  href="{page.params.lang === 'ga' ? '/ga' : ''}/collections/{slug}/"
   ><b>{title}</b><span class="q e" aria-hidden="true"
     >{#each glyphs as g (g)}<span>{g}</span>{/each}</span
   ></a

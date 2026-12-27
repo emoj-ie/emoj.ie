@@ -1,6 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
   import Icon from './Icon.svelte';
+  import StylePicker from './StylePicker.svelte';
   import { t, type Locale } from '#lib/i18n/messages';
   import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
   import { getTheme, setTheme } from '#lib/state/theme.svelte';
@@ -23,15 +24,13 @@
   const close = () => dialog?.close();
   afterNavigate(close);
 
-  const links = $derived([
-    ['categories', '/categories/', '🗂️', 'people-body', true],
-    ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion', false],
-    ['whatsNew', '/new/', '✨', 'food-drink', true],
-    ['compare', '/compare/', '⚖️', 'activities', false],
-    ['favourites', '/favourites/', '💛', 'travel-places', true],
-  ] as const);
-  // Collections and comparisons are only written in English so far.
-  const shown = $derived(links.filter((l) => l[4] || locale === 'en'));
+  const links = [
+    ['categories', '/categories/', '🗂️', 'people-body'],
+    ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion'],
+    ['whatsNew', '/new/', '✨', 'food-drink'],
+    ['compare', '/compare/', '⚖️', 'activities'],
+    ['favourites', '/favourites/', '💛', 'travel-places'],
+  ] as const;
 
   const THEMES = [
     ['light', 'themeLight'],
@@ -60,7 +59,7 @@
       <button aria-label={t(locale, 'close')} onclick={close}><Icon name="close" /></button>
     </div>
     <nav class="mg" aria-label={t(locale, 'menu')}>
-      {#each shown as [label, href, glyph, world] (href)}
+      {#each links as [label, href, glyph, world] (href)}
         <a class="blk w-{world}" href="{prefix}{href}"
           ><b>{t(locale, label)}</b><span class="e" aria-hidden="true">{glyph}</span></a
         >
@@ -77,11 +76,17 @@
     <div class="set">
       <h2 id="set-lang">{t(locale, 'language')}</h2>
       <div class="seg" role="group" aria-labelledby="set-lang">
-        <a href={locale === 'en' ? undefined : altHref} aria-current={locale === 'en'} lang="en"
-          >English</a
+        <a
+          href={locale === 'en' ? undefined : altHref}
+          data-sveltekit-reset="false"
+          aria-current={locale === 'en'}
+          lang="en">English</a
         >
-        <a href={locale === 'ga' ? undefined : altHref} aria-current={locale === 'ga'} lang="ga"
-          >Gaeilge</a
+        <a
+          href={locale === 'ga' ? undefined : altHref}
+          data-sveltekit-reset="false"
+          aria-current={locale === 'ga'}
+          lang="ga">Gaeilge</a
         >
       </div>
       <h2 id="set-theme">{t(locale, 'theme')}</h2>
@@ -92,6 +97,7 @@
           >
         {/each}
       </div>
+      <StylePicker {locale} id="set-style" />
       <h2 id="set-tone">{t(locale, 'skinTone')}</h2>
       <div class="seg" role="group" aria-labelledby="set-tone">
         {#each TONES as tone, i (tone)}
@@ -115,6 +121,6 @@
         {/each}
       </div>
     </div>
-    <a class="mf" href="/about/licensing/">{t(locale, 'licensing')}</a>
+    <a class="mf" href="{prefix}/about/licensing/">{t(locale, 'licensing')}</a>
   {/if}
 </dialog>

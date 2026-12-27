@@ -6,15 +6,16 @@
   import Names from '#lib/components/Names.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
+  import { t } from '#lib/i18n/messages';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
 
   const SITE_URL = 'https://emoj.ie';
-  // Keep the emoji out of the <title> (plain-text SERP noise).
-  const plainTitle = $derived(data.title.replace(/\p{Extended_Pictographic}+/gu, '').trim());
-  const title = $derived(`${plainTitle} — emoji collection`);
-  const canonicalUrl = $derived(`${SITE_URL}/collections/${data.slug}/`);
+  const ga = $derived(data.locale === 'ga');
+  const prefix = $derived(ga ? '/ga' : '');
+  const title = $derived(`${data.title} — ${ga ? 'bailiúchán emoji' : 'emoji collection'}`);
+  const canonicalUrl = $derived(`${SITE_URL}${prefix}/collections/${data.slug}/`);
   const jsonLd = $derived([organizationSchema(), webPageSchema(title, data.blurb, canonicalUrl)]);
 
   onMount(() => {
@@ -22,29 +23,32 @@
   });
 </script>
 
-<SeoHead {title} description={data.blurb} {canonicalUrl} {jsonLd} />
+<SeoHead {title} description={data.blurb} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
 <main id="main-content" class="split w-smileys-emotion">
   <div class="side">
     <div class="in">
       <Poster
-        title={plainTitle}
+        title={data.title}
         sub={data.blurb}
         glyph={data.items[0][0]}
         crumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Collections', href: '/collections/' },
-          { label: plainTitle },
+          { label: t(data.locale, 'breadcrumbHome'), href: `${prefix}/` },
+          { label: t(data.locale, 'collectionsTitle'), href: `${prefix}/collections/` },
+          { label: data.title },
         ]}
       />
-      <Rail items={data.siblings} current="/collections/{data.slug}/" />
+      <Rail items={data.siblings} current="{prefix}/collections/{data.slug}/" />
     </div>
   </div>
   <div class="cq">
     <Names
       items={data.items}
       world="smileys-emotion"
-      end={{ name: 'All collections', href: '/collections/' }}
+      end={{
+        name: ga ? 'Gach bailiúchán' : 'All collections',
+        href: `${prefix}/collections/`,
+      }}
     />
   </div>
 </main>

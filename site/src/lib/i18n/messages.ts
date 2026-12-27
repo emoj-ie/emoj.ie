@@ -40,6 +40,10 @@ export interface Messages {
   variants: string;
   styles: string;
   save: string;
+  emojiStyle: string;
+  device: string;
+  useEverywhere: string;
+  inUse: string;
   relatedEmoji: string;
   whatsNew: string;
   emojisCount: string;
@@ -108,6 +112,10 @@ const messages = {
     variants: 'Variants',
     styles: 'Styles',
     save: 'Save',
+    emojiStyle: 'Emoji style',
+    device: 'My device',
+    useEverywhere: 'Use everywhere',
+    inUse: 'In use',
     relatedEmoji: 'Related emoji',
     whatsNew: "What's new",
     emojisCount: 'emoji',
@@ -174,6 +182,10 @@ const messages = {
     variants: 'Leaganacha',
     styles: 'Stíleanna',
     save: 'Sábháil',
+    emojiStyle: 'Stíl emoji',
+    device: 'Mo ghléas',
+    useEverywhere: 'Úsáid i ngach áit',
+    inUse: 'In úsáid',
     relatedEmoji: 'Emojis gaolmhara',
     whatsNew: 'Nuacht',
     emojisCount: 'emoji',

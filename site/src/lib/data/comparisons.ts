@@ -6,8 +6,11 @@
  * first, then how usage differs in practice.
  *
  * Slugs must exist in the generated dataset; a unit test enforces it.
- * EN-only until the fluent-Irish review (GA parity tracked in #76).
+ * The Irish text is in i18n/ga-editorial.ts.
  */
+
+import { COMPARISONS_GA } from '../i18n/ga-editorial';
+import type { Locale } from '../i18n/messages';
 
 export interface Comparison {
   /** URL slug: /compare/{slug}/ */
@@ -134,3 +137,9 @@ export const COMPARISONS: Comparison[] = [
       '👏 is applause — congratulations, well done (and, typed between words, 👏 emphatic 👏 delivery 👏). 🙌 lifts both hands skyward in triumph or praise: “yes!”, “hallelujah”, “we did it”. Clap for someone else’s win; raise both hands when it’s a shared one.',
   },
 ];
+
+/** A comparison's title and text in the page's language. */
+export const comparisonText = (
+  c: Comparison,
+  locale: Locale
+): { title: string; difference: string } => (locale === 'ga' ? COMPARISONS_GA[c.slug] : c);

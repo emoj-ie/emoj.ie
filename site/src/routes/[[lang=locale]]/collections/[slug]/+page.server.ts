@@ -1,18 +1,17 @@
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { toTile } from '#lib/data/make-tiles';
-import { COLLECTIONS } from '#lib/discovery/collections';
+import { localeFromParam } from '#lib/i18n/messages';
+import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 export const prerender = true;
 
-export const entries: EntryGenerator = async () => COLLECTIONS.map((c) => ({ slug: c.slug }));
+export const entries: EntryGenerator = async () =>
+  COLLECTIONS.flatMap((c) => [{ slug: c.slug }, { lang: 'ga', slug: c.slug }]);
 
 export const load: PageServerLoad = async ({ params }) => {
-  // GA pages for this route arrive with issue #24.
-  if (params.lang) {
-    error(404, 'Not available as Gaeilge yet');
-  }
+  const locale = localeFromParam(params.lang);
   const collection = COLLECTIONS.find((c) => c.slug === params.slug);
   if (!collection) {
     error(404, 'Unknown collection');
@@ -25,18 +24,24 @@ export const load: PageServerLoad = async ({ params }) => {
   const items = collection.hexcodes
     .map((hex) => byHex.get(hex) ?? byStripped.get(hex))
     .filter((e): e is NonNullable<typeof e> => Boolean(e))
-    .map((e) => toTile(e, 'en'));
+    .map((e) => toTile(e, locale));
 
   return {
     slug: collection.slug,
-    title: collection.title,
-    blurb: collection.blurb,
+    ...collectionText(collection, locale),
     items,
     siblings: COLLECTIONS.map((c) => ({
-      href: `/collections/${c.slug}/`,
+      href: `${locale === 'ga' ? '/ga' : ''}/collections/${c.slug}/`,
       glyph: (byHex.get(c.hexcodes[0]) ?? byStripped.get(c.hexcodes[0]))?.emoji ?? '',
-      name: c.title.replace(/\s*\p{Extended_Pictographic}.*$/u, ''),
+      name: collectionText(c, locale).title,
     })),
+    locale,
+    altPath:
+      locale === 'ga' ? `/collections/${collection.slug}/` : `/ga/collections/${collection.slug}/`,
+    alternates: {
+      en: `/collections/${collection.slug}/`,
+      ga: `/ga/collections/${collection.slug}/`,
+    },
     bodyClass: 'page-category',
   };
 };
