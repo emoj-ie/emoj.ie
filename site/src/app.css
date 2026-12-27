@@ -386,13 +386,20 @@ img {
   top: 100%;
   left: 0;
   right: 0;
-  max-height: calc(100dvh - 68px);
+  max-height: calc(100dvh - 68px - var(--dock, 0px));
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--bg);
   color: var(--fg);
   box-shadow: 0 100vh 0 100vh rgb(0 0 0 / 0.55);
   clip-path: inset(0 0 -100vh);
+}
+
+/* Home's header is two rows tall. */
+@media (max-width: 999px) {
+  .page-home .search-overlay {
+    max-height: calc(100dvh - 128px - var(--dock, 0px));
+  }
 }
 
 .results {
@@ -624,20 +631,36 @@ img {
 }
 
 .lt {
-  display: block;
+  /* A long title takes both lines: the count then has no room under it and
+     wraps into a second column, out of sight. */
+  display: flex;
+  flex-flow: column wrap;
+  justify-content: center;
+  align-content: flex-start;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   font-size: 1.125rem;
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 
+.lt.long {
+  font-size: 1rem;
+
+  small {
+    margin-top: 0;
+  }
+}
+
 .lt small {
-  display: block;
   margin-top: 3px;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .l i {
@@ -852,20 +875,26 @@ img {
 .n {
   display: grid;
   place-items: center;
-  padding: 0 6px 5px;
+  padding: 0 6px 3px;
   font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.1;
   text-align: center;
   text-wrap: balance;
 }
 
+.n.long {
+  padding-inline: 3px;
+  font-size: 0.6875rem;
+  text-wrap: wrap;
+}
+
 .n span {
   display: -webkit-box;
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
 .n:hover span {
@@ -1616,7 +1645,7 @@ p.say {
 /* ---------- footer ---------- */
 
 footer {
-  padding: 20px var(--g) 84px;
+  padding: 20px var(--g) calc(20px + max(64px, var(--dock, 0px)));
   border-top: 1px solid #35342e;
   background: var(--ink);
   color: #cfccc0;
@@ -1752,6 +1781,19 @@ footer p a {
 
 .tones button:active {
   background: var(--sun);
+}
+
+/* What the open tray covers, given back to whatever scrolls beneath it. */
+@media (max-width: 599px) {
+  body:has(.tray) {
+    --dock: 136px;
+  }
+}
+
+.builder-note {
+  padding: 8px var(--g) 0;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .builder-empty {

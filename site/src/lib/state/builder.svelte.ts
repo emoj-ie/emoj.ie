@@ -3,6 +3,8 @@
  * builder session is ephemeral by design (fresh tabs start clean).
  */
 
+import { currentLocale } from '../analytics';
+import { t } from '../i18n/messages';
 import { closeBar, showMessage } from './bar.svelte';
 
 const browser = typeof window !== 'undefined';
@@ -74,16 +76,18 @@ export function openBuilder(): void {
 
 export function closeBuilder(): void {
   state.active = false;
+  closeBar();
   persist();
 }
 
 /** Append an emoji; enforces the soft cap with a friendly toast. */
 export function addToBuilder(emoji: string): boolean {
   if (state.items.length >= BUILDER_MAX) {
-    showMessage("That's a lot of emoji 😅 — 50 max");
+    showMessage(t(currentLocale(), 'builderFull'));
     return false;
   }
   state.items.push(emoji);
+  closeBar();
   persist();
   return true;
 }
@@ -91,6 +95,7 @@ export function addToBuilder(emoji: string): boolean {
 export function removeFromBuilder(index: number): void {
   if (index < 0 || index >= state.items.length) return;
   state.items.splice(index, 1);
+  closeBar();
   persist();
 }
 
@@ -107,5 +112,6 @@ export function moveInBuilder(index: number, delta: -1 | 1): number {
 
 export function clearBuilder(): void {
   state.items = [];
+  closeBar();
   persist();
 }

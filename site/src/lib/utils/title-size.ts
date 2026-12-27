@@ -4,7 +4,7 @@
  */
 export function titleSize(title: string, beside = false): string {
   const longest = Math.max(...title.split(/\s+/).map((w) => w.length));
-  const byWord = (beside ? 26 : 31) / longest;
+  const byWord = (beside ? 24.5 : 27.5) / longest;
   const byLength = title.length > 40 ? 1.75 : title.length > 22 ? 2.25 : 3.25;
   return `--h:${Math.max(1.5, Math.min(byWord, byLength)).toFixed(2)}rem`;
 }

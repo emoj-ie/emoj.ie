@@ -24,6 +24,13 @@ describe('normalizeHtml', () => {
     );
   });
 
+  it('ignores the per-build script hash in the security policy, not the policy', () => {
+    const page = (hash: string, img = "'self'") =>
+      `<meta content="script-src 'self' 'sha256-${hash}='; img-src ${img}">`;
+    expect(normalizeHtml(page('aB3+/x'))).toBe(normalizeHtml(page('Zz9k')));
+    expect(normalizeHtml(page('Zz9k', "'none'"))).not.toBe(normalizeHtml(page('Zz9k')));
+  });
+
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
     // A false {#if} around a <section> leaves markers and template
     // whitespace at the structural seam; both normalize away.

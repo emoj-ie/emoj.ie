@@ -1,7 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Poster from '#lib/components/Poster.svelte';
-  import { copyEmoji } from '#lib/utils/copy';
+  import { tapEmoji } from '#lib/utils/tap';
   import { organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
@@ -25,7 +25,7 @@
           class="e"
           aria-label="Copy {side.annotation}"
           onclick={() =>
-            copyEmoji({ ...side, href: side.detailRoute, world: data.a.group }, 'detail')}
+            tapEmoji({ ...side, href: side.detailRoute, world: data.a.group }, 'detail')}
           >{side.emoji}</button
         >
         <a href={side.detailRoute}><b>{side.annotation}</b></a>

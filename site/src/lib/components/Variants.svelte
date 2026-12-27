@@ -5,13 +5,10 @@
    */
   import { fitStyle } from '#lib/data/fit';
   import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
-  import { showCopied, showMessage } from '#lib/state/bar.svelte';
   import { setSkinTone, getSkinTone } from '#lib/state/skin-tone.svelte';
-  import { copyBlockedMessage, writeClipboard } from '#lib/utils/copy';
-  import { toneModifierFrom } from '#lib/utils/skin-tone-apply';
+  import { copyEmoji } from '#lib/utils/copy';
+  import { applySkinTone, toneModifierFrom } from '#lib/utils/skin-tone-apply';
   import { rove } from '#lib/utils/rove';
-  import { track, currentLocale } from '#lib/analytics';
-  import { t } from '#lib/i18n/messages';
 
   interface Variant {
     emoji: string;
@@ -26,24 +23,13 @@
     tones = false,
   }: { items: Variant[]; name: string; world: string; tones?: boolean } = $props();
 
-  const fit = $derived(fitStyle(items.length, false));
+  const fit = $derived(fitStyle(items.length, false, name));
 
   function pick(v: Variant) {
     if (tones) setSkinTone(toneModifierFrom(v.hexLower));
-    if (isBuilderActive()) {
-      addToBuilder(v.emoji);
-      return;
-    }
-    // Synchronous start, as everywhere (Safari).
-    writeClipboard(v.emoji).then((ok) => {
-      if (!ok) return showMessage(copyBlockedMessage());
-      track('copy', { format: 'emoji', source: 'detail', locale: currentLocale() });
-      showCopied(`${t(currentLocale(), 'copied')} ${v.emoji}`, v.emoji, {
-        ...v,
-        name: v.annotation,
-        world,
-      });
-    });
+    // Couples can mix two tones, so a tone version is never re-toned.
+    if (isBuilderActive()) addToBuilder(tones ? v.emoji : applySkinTone(v.emoji, getSkinTone()));
+    else copyEmoji({ ...v, name: v.annotation, world, exact: tones }, 'detail');
   }
 </script>
 

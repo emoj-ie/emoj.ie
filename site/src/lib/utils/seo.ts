@@ -114,7 +114,7 @@ export function categoryPageSchema(category: CategoryInput): Record<string, any>
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${category.title} Emojis`,
+    name: `${category.title} emoji`,
     description: category.description,
     url: `${SITE_URL}${category.route}`,
     isPartOf: {

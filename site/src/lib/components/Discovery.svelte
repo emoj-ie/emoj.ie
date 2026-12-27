@@ -3,6 +3,7 @@
   import type { SearchEntry } from '#lib/search/engine';
   import { pickEotd, dublinDateString, type EotdPick } from '#lib/discovery/eotd';
   import { copyEmoji } from '#lib/utils/copy';
+  import { tapEmoji } from '#lib/utils/tap';
   import { track, currentLocale } from '#lib/analytics';
 
   // Both features hydrate from the search index (already SW-cached and
@@ -61,7 +62,7 @@
     let next = surprise;
     while (next === surprise) next = surprisePool[Math.floor(Math.random() * surprisePool.length)];
     surprise = next;
-    copyEmoji(toCopyable(next!), 'discovery');
+    tapEmoji(toCopyable(next!), 'discovery');
   }
 </script>
 

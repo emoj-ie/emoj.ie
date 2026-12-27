@@ -60,7 +60,9 @@
             />{:else}{tile[0]}{/if}</button
         >
       {/if}
-      <a class="n" href={tileHref(tile, ga)}><span>{tile[2]}</span></a>
+      <a class={['n', { long: tile[2].length > 36 }]} href={tileHref(tile, ga)}
+        ><span>{tile[2]}</span></a
+      >
     </div>
   {/each}
   <a class="end" href={end.href}>{end.name}<Icon name="arrow" /></a>

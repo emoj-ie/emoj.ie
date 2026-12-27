@@ -24,6 +24,14 @@ const ROUTES = [
   '/emoji/shamrock/',
   '/emoji/thumbs-up/',
   '/ga/emoji/seamrog/',
+  '/emoji/japanese-congratulations-button/',
+  '/emoji/ireland/',
+  '/ga/people-body/',
+  '/ga/flags/flag/',
+  '/ga/smileys-emotion/face-smiling/',
+  '/flags/',
+  '/extras-unicode/',
+  '/component/',
 ];
 
 for (const width of WIDTHS) {
@@ -50,10 +58,26 @@ for (const width of WIDTHS) {
           if (gap > 0.005) bad.push(`${grid.className}: ${(gap * 100).toFixed(1)}% empty`);
         }
         for (const text of document.querySelectorAll<HTMLElement>(
-          'main h1, .lt, .wall b, .pn b, .s b, .n span, .blk b, .end'
+          'main h1, .wall b, .pn b, .s b, .n span, .blk b, .end'
         )) {
           if (text.clientWidth > 1 && text.scrollWidth > text.clientWidth + 1)
             bad.push(`clipped: ${text.textContent}`);
+        }
+        // Two-line headings once lost the top of one line and the foot of the other.
+        for (const words of document.querySelectorAll<HTMLElement>('.lt')) {
+          const box = words.parentElement!.getBoundingClientRect();
+          const r = document.createRange();
+          r.selectNodeContents(words.firstChild!);
+          const t = r.getBoundingClientRect();
+          if (
+            box.height &&
+            (t.top < box.top - 1.5 ||
+              t.bottom > box.bottom + 1.5 ||
+              t.right > words.getBoundingClientRect().right + 1)
+          )
+            bad.push(
+              `cut off: ${words.textContent} ${Math.round(t.height)}/${Math.round(box.height)}`
+            );
         }
         return bad;
       });

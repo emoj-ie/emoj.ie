@@ -14,9 +14,13 @@
   import { writeClipboard, copyBlockedMessage } from '#lib/utils/copy';
   import { track, bucketCount } from '#lib/analytics';
   import { getBar, showMessage } from '#lib/state/bar.svelte';
+  import { page } from '$app/state';
+  import { returnFocus } from '#lib/utils/tap';
+  import { t, localeFromParam } from '#lib/i18n/messages';
   import Icon from './Icon.svelte';
 
   const builder = builderState();
+  const locale = $derived(localeFromParam(page.params.lang));
 
   let trayEl = $state<HTMLElement | null>(null);
   let done = $state(false);
@@ -36,7 +40,7 @@
     written.then((ok) => {
       // KPI only on a confirmed copy (#26/#69).
       if (ok) track('builder-copy', { count: bucketCount(count) });
-      showMessage(ok ? `Copied ${count} emoji` : copyBlockedMessage());
+      showMessage(ok ? `${t(locale, 'copied')} ${count} emoji` : copyBlockedMessage());
       // The button itself says so too: the bar is hidden while building.
       done = ok;
       setTimeout(() => (done = false), 1500);
@@ -45,7 +49,25 @@
 
   function focusItem(index: number) {
     const buttons = trayEl?.querySelectorAll<HTMLButtonElement>('.builder-item');
-    buttons?.[Math.max(0, Math.min(index, (buttons?.length ?? 1) - 1))]?.focus();
+    // Nothing left to stand on: the way out is the one button still in use.
+    if (!buttons?.length) trayEl?.querySelector<HTMLElement>('.shut')?.focus();
+    else buttons[Math.max(0, Math.min(index, buttons.length - 1))].focus();
+  }
+
+  /** The control just used may go away or switch off; do not strand focus. */
+  function remove(index: number) {
+    removeFromBuilder(index);
+    requestAnimationFrame(() => focusItem(index));
+  }
+
+  function clear() {
+    clearBuilder();
+    requestAnimationFrame(() => focusItem(0));
+  }
+
+  function close() {
+    closeBuilder();
+    returnFocus();
   }
 
   function onItemKeydown(event: KeyboardEvent, index: number) {
@@ -61,24 +83,23 @@
       }
     } else if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault();
-      removeFromBuilder(index);
-      requestAnimationFrame(() => focusItem(index));
+      remove(index);
     }
   }
 </script>
 
 {#if builder.active}
-  <div class="tray" role="toolbar" aria-label="Emoji builder tray" bind:this={trayEl}>
+  <div class="tray" role="toolbar" aria-label={t(locale, 'builderTray')} bind:this={trayEl}>
     {#if builder.items.length === 0}
-      <p class="builder-empty">{getBar().message || 'Tap emoji to add them here'}</p>
+      <p class="builder-empty">{getBar().message || t(locale, 'builderEmpty')}</p>
     {:else}
+      {#if getBar().message}<p class="builder-note">{getBar().message}</p>{/if}
       <div class="builder-items">
         {#each builder.items as item, i (i)}
           <button
             class="builder-item e"
-            aria-label="{item} — position {i + 1} of {builder.items
-              .length}. Tap to remove, Shift+arrows to reorder"
-            onclick={() => removeFromBuilder(i)}
+            aria-label="{item} {i + 1}/{builder.items.length}. {t(locale, 'builderItem')}"
+            onclick={() => remove(i)}
             onkeydown={(e) => onItemKeydown(e, i)}>{item}</button
           >
         {/each}
@@ -86,15 +107,17 @@
     {/if}
     <div class="builder-actions">
       <button class="go" disabled={builder.items.length === 0} onclick={copyAll}
-        >{done ? 'Copied' : 'Copy all'}</button
+        >{t(locale, done ? 'copied' : 'copyAll')}</button
       >
       <button
         disabled={builder.items.length === 0}
-        aria-label="Undo"
+        aria-label={t(locale, 'undo')}
         onclick={() => removeFromBuilder(builder.items.length - 1)}><Icon name="undo" /></button
       >
-      <button disabled={builder.items.length === 0} onclick={clearBuilder}>Clear</button>
-      <button aria-label="Close" onclick={closeBuilder}><Icon name="close" /></button>
+      <button disabled={builder.items.length === 0} onclick={clear}>{t(locale, 'clear')}</button>
+      <button class="shut" aria-label={t(locale, 'close')} onclick={close}
+        ><Icon name="close" /></button
+      >
     </div>
   </div>
 {/if}

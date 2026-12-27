@@ -68,6 +68,14 @@ export interface Messages {
   favourite: string;
   copyBlocked: string;
   licensing: string;
+  builderFull: string;
+  builderTray: string;
+  builderEmpty: string;
+  copyAll: string;
+  undo: string;
+  clear: string;
+  builderItem: string;
+  pictures: string;
 }
 
 const messages = {
@@ -127,6 +135,14 @@ const messages = {
     favourite: 'Favourite',
     copyBlocked: "Couldn't copy. Your browser blocked it",
     licensing: 'Licensing & attribution',
+    builderFull: "That's a lot of emoji 😅 50 is the most",
+    builderTray: 'Emoji builder tray',
+    builderEmpty: 'Tap emoji to add them here',
+    copyAll: 'Copy all',
+    undo: 'Undo',
+    clear: 'Clear',
+    builderItem: 'Tap to remove, Shift+arrows to reorder',
+    pictures: 'OpenMoji pictures to look at and download',
   },
   ga: {
     searchPlaceholder: 'Cuardaigh emoji',
@@ -184,6 +200,14 @@ const messages = {
     favourite: 'Cuir le ceanáin',
     copyBlocked: 'Níorbh fhéidir cóipeáil. Chuir do bhrabhsálaí bac air',
     licensing: 'Ceadúnú',
+    builderFull: 'Sin an-chuid emoji 😅 50 ar a mhéad',
+    builderTray: 'Tráidire an tógálaí emoji',
+    builderEmpty: 'Tapáil emoji chun iad a chur anseo',
+    copyAll: 'Cóipeáil uile',
+    undo: 'Cealaigh',
+    clear: 'Glan',
+    builderItem: 'Tapáil chun é a bhaint, Shift+saigheada chun é a bhogadh',
+    pictures: 'pictiúr OpenMoji le breathnú orthu agus le híoslódáil',
   },
 } satisfies Record<Locale, Messages>;
 

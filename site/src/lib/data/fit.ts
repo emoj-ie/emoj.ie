@@ -18,12 +18,12 @@ export interface Fit {
   gap?: number;
 }
 
-export function fit(count: number, columns: number, allowArrow = true): Fit {
+export function fit(count: number, columns: number, allowArrow = true, narrowest = 2): Fit {
   const w = LABEL_WIDTH[columns];
   let best: Fit = { w, h: 1, arrow: false, gap: leftover(count + w, columns) };
   let bestCost = Infinity;
   for (const h of [1, 2]) {
-    for (let w = 2; w <= columns; w += 1) {
+    for (let w = narrowest; w <= columns; w += 1) {
       for (const arrow of allowArrow ? [true, false] : [false]) {
         const rest = count + (arrow ? 1 : 0);
         if ((w * h + rest) % columns !== 0) continue;
@@ -37,12 +37,20 @@ export function fit(count: number, columns: number, allowArrow = true): Fit {
       }
     }
   }
+  // Closing the row matters more than a roomy heading.
+  if (bestCost === Infinity && narrowest > 2) return fit(count, columns, allowArrow);
   return best;
 }
 
 /** The custom properties and arrow classes app.css turns into a layout. */
-export function fitStyle(count: number, allowArrow = true): { style: string; arrow: string } {
-  const fits = COLUMNS.map((c) => fit(count, c, allowArrow));
+export function fitStyle(
+  count: number,
+  allowArrow = true,
+  name = ''
+): { style: string; arrow: string } {
+  // A long word is cut off in a tile two cells wide.
+  const narrowest = /\S{8}/.test(name) ? 3 : 2;
+  const fits = COLUMNS.map((c) => fit(count, c, allowArrow, narrowest));
   return {
     style: fits
       .map((f, i) => `--l${i}:span ${f.h}/span ${f.w}${f.gap ? `;--e${i}:span ${1 + f.gap}` : ''}`)

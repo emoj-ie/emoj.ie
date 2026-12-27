@@ -129,7 +129,7 @@ export const SUBGROUP_NAMES_GA: Record<string, string> = {
   keycap: 'eochairchaipíní',
   'other-symbol': 'siombailí eile',
   // flags
-  flag: 'bratacha',
+  flag: 'bratacha eile',
   'country-flag': 'bratacha tíortha',
   'subdivision-flag': 'bratacha foranna',
 };

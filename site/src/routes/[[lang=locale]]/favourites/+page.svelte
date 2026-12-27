@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import CategoryWall from '#lib/components/CategoryWall.svelte';
   import Mosaic from '#lib/components/Mosaic.svelte';
@@ -15,14 +14,22 @@
   // Favourites live on this device only, so the list is filled in here.
   let items = $state.raw<Tile[] | null>(null);
 
-  onMount(async () => {
-    const byHex = new Map((await loadSearchData(data.locale)).map((e) => [String(e.hexLower), e]));
-    items = getFavorites().flatMap((hex): Tile[] => {
-      const e = byHex.get(hex);
-      if (!e) return [];
-      const picture = /^(extras|flags)/.test(String(e.group)) ? 1 : 0;
-      return [[String(e.emoji), hex, String(e.annotation), String(e.slug), picture]];
-    });
+  // Again when the language changes: the page is the same component.
+  $effect(() => {
+    const wanted = data.locale;
+    loadSearchData(wanted)
+      .then((entries) => {
+        if (wanted !== data.locale) return;
+        const byHex = new Map(entries.map((e) => [String(e.hexLower), e]));
+        items = getFavorites().flatMap((hex): Tile[] => {
+          const e = byHex.get(hex);
+          if (!e) return [];
+          const group = String(e.group);
+          const picture = group === 'extras-openmoji' ? 2 : /^(extras|flags)/.test(group) ? 1 : 0;
+          return [[String(e.emoji), hex, String(e.annotation), String(e.slug), picture]];
+        });
+      })
+      .catch(() => (items ??= []));
   });
 </script>
 

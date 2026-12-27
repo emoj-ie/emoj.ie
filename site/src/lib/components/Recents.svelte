@@ -11,14 +11,16 @@
   import { COLUMNS } from '#lib/data/fit';
   import { copyEmoji } from '#lib/utils/copy';
   import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
+  import { getSkinTone } from '#lib/state/skin-tone.svelte';
+  import { applySkinTone } from '#lib/utils/skin-tone-apply';
   import { t, localeFromParam } from '#lib/i18n/messages';
+  import { glyphFromHex } from '#lib/utils/glyph';
   import { rove } from '#lib/utils/rove';
 
   const locale = $derived(localeFromParam(page.params.lang));
   let recents = $state.raw<string[]>([]);
-  let names = $state.raw(new Map<string, { name: string; href: string }>());
+  let names = $state.raw(new Map<string, { emoji: string; name: string; href: string }>());
 
-  const JOINS = new Set([0x200d, 0x20e3]);
   const LABEL = 2;
   const spans = $derived(
     COLUMNS.map((c, i) => `--l${i}:span 1/span ${c - Math.min(recents.length, c - LABEL)}`).join(
@@ -28,26 +30,23 @@
   const hidden = (index: number) =>
     COLUMNS.map((c, i) => (index >= c - LABEL ? `x${i}` : '')).join(' ');
 
-  /** Stored keys drop the variation selector; without it ☘️ prints as ☘. */
-  const glyph = (hex: string) =>
-    hex
-      .split('-')
-      .map((part) => parseInt(part, 16))
-      .map(
-        (cp) =>
-          String.fromCodePoint(cp) + (cp > 0xa0 && cp < 0x3300 && !JOINS.has(cp) ? '\ufe0f' : '')
-      )
-      .join('');
+  const glyph = (hex: string) => names.get(hex)?.emoji ?? glyphFromHex(hex);
 
   onMount(() => {
     recents = getRecents().slice(0, COLUMNS[3] - LABEL);
+  });
+
+  // Again when the language changes: the page is the same component.
+  $effect(() => {
+    const wanted = locale;
     if (!recents.length) return;
-    loadSearchData(locale)
+    loadSearchData(wanted)
       .then((entries) => {
+        if (wanted !== locale) return;
         names = new Map(
           entries.map((e) => [
             String(e.hexLower),
-            { name: String(e.annotation), href: String(e.detailRoute) },
+            { emoji: String(e.emoji), name: String(e.annotation), href: String(e.detailRoute) },
           ])
         );
       })
@@ -59,10 +58,18 @@
   function tap(hexLower: string) {
     const emoji = glyph(hexLower);
     const known = names.get(hexLower);
-    if (isBuilderActive()) addToBuilder(emoji);
+    if (isBuilderActive())
+      addToBuilder(applySkinTone(emoji, /1f3f[b-f]/.test(hexLower) ? '' : getSkinTone()));
     else
       copyEmoji(
-        { emoji, hexLower, annotation: known?.name ?? emoji, href: known?.href, world: 'home' },
+        {
+          emoji,
+          hexLower,
+          annotation: known?.name ?? emoji,
+          href: known?.href,
+          world: 'home',
+          exact: /1f3f[b-f]/.test(hexLower),
+        },
         'recents'
       );
   }

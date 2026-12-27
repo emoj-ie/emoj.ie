@@ -73,7 +73,16 @@ export const load: PageServerLoad = async ({ params }) => {
       key: sg.key,
       route: `${prefix}/${category.key}/${sg.key}/`,
       noindex: sg.noindex,
-      description: sg.description,
+      description: `${subgroupName(locale, sg.key)}: ${items.length} emoji ${
+        locale === 'ga' ? 'le cóipeáil le tapáil amháin' : 'to copy with one tap'
+      }.${
+        isPictureOnly(category.key)
+          ? ''
+          : ` ${items
+              .slice(0, 6)
+              .map((tile) => tile[0])
+              .join(' ')}`
+      }`,
     },
     parentCategory: {
       key: category.key,

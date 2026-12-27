@@ -66,7 +66,7 @@ function execCommandFallback(value: string): boolean {
  */
 export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Promise<boolean> {
   const mode = getCopyMode();
-  const toned = applySkinTone(entry.emoji, getSkinTone());
+  const toned = entry.exact ? entry.emoji : applySkinTone(entry.emoji, getSkinTone());
   const value = mode === 'emoji' ? toned : formatCopyValue(mode, { ...entry, emoji: toned });
   // The write STARTS synchronously in the gesture (Safari rule); everything
   // below observes its outcome. The KPI emits exactly once per CONFIRMED

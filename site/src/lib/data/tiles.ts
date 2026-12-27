@@ -11,8 +11,9 @@ export type Tile = [
   /** Name in the page's language. */
   name: string,
   slug?: string | 0,
-  /** 1: draw OpenMoji's picture, because the device may lack this emoji. */
-  picture?: 0 | 1,
+  /** 1: draw OpenMoji's picture, because the device may lack this emoji.
+   * 2: there is only the picture, so it opens and is never copied. */
+  picture?: 0 | 1 | 2,
   /** English name when the page's language is not English. */
   english?: string | 0,
 ];

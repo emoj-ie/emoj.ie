@@ -54,11 +54,14 @@ export const load: PageServerLoad = async ({ params }) => {
     alternates: { en: category.route, ga: `/ga/${category.key}/` },
     category: {
       key: category.key,
-      title: category.title,
+      title: categoryName(locale, category.key),
       name: categoryName(locale, category.key),
       route: locale === 'ga' ? `/ga/${category.key}/` : category.route,
       noindex: category.noindex,
-      description: category.description,
+      description:
+        locale === 'ga'
+          ? `${categoryName(locale, category.key)}: ${totalCount} emoji le cóipeáil, i ${subgroups.length} ngrúpa.`
+          : category.description,
     },
     subgroups,
     bodyClass: 'page-group',

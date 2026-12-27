@@ -44,7 +44,7 @@
       <Poster
         title={categoryTitle}
         sub={data.pictures
-          ? `${data.totalCount} OpenMoji pictures to look at and download`
+          ? `${data.totalCount} ${t(loc, 'pictures')}`
           : `${data.totalCount} emoji`}
         glyph={data.glyph}
         crumbs={breadcrumbItems}

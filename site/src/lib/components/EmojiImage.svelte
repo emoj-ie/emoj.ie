@@ -20,7 +20,8 @@
     loading?: 'lazy' | 'eager';
   } = $props();
 
-  let failed = $state(false);
+  /** The picture that failed: another emoji on the same page gets its own try. */
+  let failed = $state('');
 
   /**
    * Also catches images that failed before the page came to life. Attached
@@ -28,14 +29,14 @@
    * the prerendered page and be refused by our own security policy.
    */
   function watch(img: HTMLImageElement) {
-    const fail = () => (failed = true);
+    const fail = () => (failed = hex);
     if (img.complete && img.naturalWidth === 0) fail();
     img.addEventListener('error', fail);
     return () => img.removeEventListener('error', fail);
   }
 </script>
 
-{#if failed}
+{#if failed === hex}
   <span class="e" aria-hidden={alt ? undefined : 'true'}>{emoji}</span>
 {:else}
   <img

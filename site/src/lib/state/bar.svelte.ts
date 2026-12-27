@@ -14,6 +14,8 @@ export interface CopiedEmoji {
   href?: string;
   picture?: boolean;
   world?: string;
+  /** Chosen with its tone already on: leave it as it is. */
+  exact?: boolean;
 }
 
 interface Bar {

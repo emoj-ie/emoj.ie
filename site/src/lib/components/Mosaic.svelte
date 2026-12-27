@@ -39,7 +39,7 @@
   } = $props();
 
   const ga = $derived(page.params.lang === 'ga');
-  const fit = $derived(fitStyle(items.length, !!href));
+  const fit = $derived(fitStyle(items.length, !!href, name));
 
   function onkeydown(event: KeyboardEvent, tile: Tile) {
     if (event.key !== 'Enter' || !event.shiftKey) return;
@@ -57,13 +57,13 @@
 >
   <h2 class="l">
     <svelte:element this={href ? 'a' : 'span'} href={href || undefined}
-      ><span class="lt"
+      ><span class={['lt', { long: /^.{21}|\S{12}/.test(name) }]}
         >{name}{#if sub}<small>{sub}</small>{/if}</span
       >{#if deco}<i class="e" aria-hidden="true">{deco}</i>{/if}</svelte:element
     >
   </h2>
   {#each items as tile (tile[1])}
-    {#if pictures}
+    {#if pictures || tile[4] === 2}
       <a class="c" href={tileHref(tile, ga)} aria-label={tile[2]}
         ><EmojiImage hex={tile[1]} emoji={tile[0]} /></a
       >

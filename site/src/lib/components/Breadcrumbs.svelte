@@ -31,7 +31,7 @@
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <ol>
-    {#each items as item, index (item.label)}
+    {#each items as item, index (index)}
       <li>
         {#if index === items.length - 1}
           <span aria-current="page">{item.label}</span>
