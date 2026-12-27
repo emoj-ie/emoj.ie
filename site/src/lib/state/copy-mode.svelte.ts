@@ -6,6 +6,7 @@
 
 import type { CopyMode } from '../utils/copy-formats';
 import { COPY_MODES } from '../utils/copy-formats';
+import { loadShortcodes } from './shortcodes';
 
 const STORAGE_KEY = 'copyMode';
 
@@ -31,6 +32,7 @@ function saveToStorage(mode: CopyMode): void {
 }
 
 let copyMode = $state<CopyMode>(loadFromStorage());
+if (copyMode === 'shortcode') loadShortcodes();
 
 export function getCopyMode(): CopyMode {
   return copyMode;
@@ -38,5 +40,6 @@ export function getCopyMode(): CopyMode {
 
 export function setCopyMode(mode: CopyMode): void {
   copyMode = mode;
+  if (mode === 'shortcode') loadShortcodes();
   saveToStorage(mode);
 }

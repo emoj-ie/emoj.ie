@@ -1,4 +1,4 @@
-import { slugify, normalizeHex } from '../data/slug';
+import { normalizeHex } from '../data/slug';
 
 export const COPY_MODES = ['emoji', 'unicode', 'html', 'shortcode'] as const;
 export type CopyMode = (typeof COPY_MODES)[number];
@@ -8,7 +8,8 @@ interface CopyEntry {
   hexLower?: string;
   hexcode?: string;
   annotation?: string;
-  slug?: string;
+  /** Without colons, as in "joy". */
+  shortcode?: string;
 }
 
 export function formatCopyValue(mode: string, entry: CopyEntry): string {
@@ -19,8 +20,10 @@ export function formatCopyValue(mode: string, entry: CopyEntry): string {
     return formatCodepoints(hexLower);
   }
 
-  if (safeMode === 'shortcode') {
-    return `:${slugify(entry.annotation || hexLower)}:`;
+  // No app would know an invented code, so without a real one the emoji
+  // itself is the useful thing to copy.
+  if (safeMode === 'shortcode' && entry.shortcode) {
+    return wrapShortcode(entry.shortcode);
   }
 
   if (safeMode === 'html') {

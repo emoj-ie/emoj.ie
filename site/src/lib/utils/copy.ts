@@ -10,6 +10,7 @@
 import { formatCopyValue } from './copy-formats';
 import { applySkinTone } from './skin-tone-apply';
 import { getCopyMode } from '../state/copy-mode.svelte';
+import { loadShortcodes, shortcodeFor } from '../state/shortcodes';
 import { getSkinTone } from '../state/skin-tone.svelte';
 import { addRecent } from '../state/recents.svelte';
 import { showCopied, showMessage, type CopiedEmoji } from '../state/bar.svelte';
@@ -67,7 +68,15 @@ function execCommandFallback(value: string): boolean {
 export function copyEmoji(entry: CopyableEmoji, source: CopySource = 'grid'): Promise<boolean> {
   const mode = getCopyMode();
   const toned = entry.exact ? entry.emoji : applySkinTone(entry.emoji, getSkinTone());
-  const value = mode === 'emoji' ? toned : formatCopyValue(mode, { ...entry, emoji: toned });
+  const value =
+    mode === 'emoji'
+      ? toned
+      : formatCopyValue(mode, {
+          ...entry,
+          emoji: toned,
+          shortcode: mode === 'shortcode' ? shortcodeFor(entry.hexLower) : '',
+        });
+  if (mode === 'shortcode') loadShortcodes();
   // The write STARTS synchronously in the gesture (Safari rule); everything
   // below observes its outcome. The KPI emits exactly once per CONFIRMED
   // copy (#26/#69) — never for a write the browser refused.
