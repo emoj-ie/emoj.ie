@@ -18,6 +18,7 @@ export interface FaqInput {
   locale: 'en' | 'ga';
   /** Locale-facing name (GA name on /ga/ pages). */
   displayName: string;
+  /** Left empty where the device may lack it and would print an empty box. */
   emoji: string;
   /** The page's meaning copy, already locale-appropriate. */
   meaning: string;
@@ -39,7 +40,7 @@ export function buildFaq(input: FaqInput): FaqItem[] {
     items.push({
       q: `Conas ${displayName} a chóipeáil?`,
       a:
-        `Tapáil Cóipeáil ag barr an leathanaigh chun ${emoji} a chur ar an ngearrthaisce.` +
+        `Tapáil Cóipeáil ag barr an leathanaigh chun ${emoji || 'an emoji'} a chur ar an ngearrthaisce.` +
         (shortcode ? ` Ar GitHub, clóscríobh ${shortcode}.` : ''),
     });
     if (emojiVersion || unicodeVersion) {
@@ -57,7 +58,7 @@ export function buildFaq(input: FaqInput): FaqItem[] {
   items.push({
     q: `How do you copy the ${displayName} emoji?`,
     a:
-      `Tap Copy at the top of this page to put ${emoji} on your clipboard.` +
+      `Tap Copy at the top of this page to put ${emoji || 'the emoji'} on your clipboard.` +
       (shortcode ? ` On GitHub, type ${shortcode}.` : ''),
   });
   if (emojiVersion || unicodeVersion) {

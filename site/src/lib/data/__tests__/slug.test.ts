@@ -99,6 +99,24 @@ describe('buildSlugMap', () => {
     expect(map.get('2639')).toBe('frowning-2639');
   });
 
+  it('keeps a published address, and gives a new emoji the plain name only if it is free', () => {
+    const entries = [
+      makeEntry({ hexLower: '1f600', slug: 'harp' }),
+      makeEntry({ hexLower: '1fa89', slug: 'harp' }),
+      makeEntry({ hexLower: 'e005', slug: 'orca', group: 'extras-openmoji' }),
+      makeEntry({ hexLower: '1facd', slug: 'orca' }),
+    ];
+    const first = buildSlugMap(entries, { '1F600': 'harp', E005: 'orca' });
+    expect(Object.fromEntries(first)).toEqual({
+      '1f600': 'harp',
+      '1fa89': 'harp-1fa89',
+      e005: 'orca-e005',
+      '1facd': 'orca',
+    });
+    const published = Object.fromEntries([...first].map(([hex, s]) => [hex.toUpperCase(), s]));
+    expect(buildSlugMap(entries, published)).toEqual(first);
+  });
+
   it('only includes non-variant entries', () => {
     const entries = [
       makeEntry({ hexLower: '1f600', slug: 'grinning-face', isVariant: false }),

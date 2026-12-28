@@ -25,6 +25,7 @@ export const VERSION_YEARS: Readonly<Record<string, number>> = {
   '15.1': 2023,
   '16.0': 2024,
   '17.0': 2025,
+  '18.0': 2026,
 };
 
 /** "15.1" → "emoji-15-1"; versions always carry a minor ("14.0" not "14"). */

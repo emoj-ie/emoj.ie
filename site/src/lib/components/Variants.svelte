@@ -3,6 +3,7 @@
    * Versions of one emoji (skin tones, genders). They have no pages of their
    * own, so each one only copies; picking a tone also makes it the default.
    */
+  import EmojiImage from './EmojiImage.svelte';
   import { fitStyle } from '#lib/data/fit';
   import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
   import { setSkinTone, getSkinTone } from '#lib/state/skin-tone.svelte';
@@ -14,6 +15,8 @@
     emoji: string;
     hexLower: string;
     annotation: string;
+    /** Draw it, because the device may lack it. */
+    picture?: boolean;
   }
 
   let {
@@ -40,7 +43,8 @@
     <button
       class={['c', { on: tones && v.emoji === chosen }]}
       aria-label={v.annotation}
-      onclick={() => pick(v)}>{v.emoji}</button
+      onclick={() => pick(v)}
+      >{#if v.picture}<EmojiImage hex={v.hexLower} emoji={v.emoji} />{:else}{v.emoji}{/if}</button
     >
   {/each}
 </section>

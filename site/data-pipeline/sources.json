@@ -1,7 +1,15 @@
 {
-  "pinnedAt": "2026-12-25",
+  "pinnedAt": "2026-12-28",
   "sources": {
     "openmoji": {
+      "version": "17.0.0",
+      "url": "https://registry.npmjs.org/openmoji/-/openmoji-17.0.0.tgz",
+      "sha256": "55ee7d13485dec86e9f38c1f3a645a13382d33ff97c0cd845ee824b0aef45e68",
+      "file": "openmoji-17.0.0.tgz",
+      "extract": ["package/data/openmoji.json"],
+      "license": "CC-BY-SA-4.0"
+    },
+    "openmoji-first": {
       "version": "15.1.0",
       "url": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/15.1.0/data/openmoji.json",
       "sha256": "04d3915370f10f7e9094747bc1be0402973eeb5f2486df727630e494519dd218",
@@ -39,7 +47,8 @@
         "package/en/data.json",
         "package/en/shortcodes/github.json",
         "package/en/shortcodes/iamcal.json",
-        "package/en/shortcodes/joypixels.json"
+        "package/en/shortcodes/joypixels.json",
+        "package/meta/groups.json"
       ],
       "license": "MIT"
     },

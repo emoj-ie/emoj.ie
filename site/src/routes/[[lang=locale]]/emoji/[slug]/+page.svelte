@@ -113,7 +113,7 @@
     buildFaq({
       locale: loc,
       displayName,
-      emoji: emoji.emoji,
+      emoji: data.native ? emoji.emoji : '',
       meaning: data.meaning,
       shortcode:
         emoji.shortcodes.github.length > 0 ? wrapShortcode(emoji.shortcodes.github[0]) : '',
@@ -235,6 +235,7 @@
           {
             emoji: emoji.emoji,
             hexLower: emoji.hexLower,
+            picture: !data.native,
             annotation: loc === 'ga' ? 'Gan dath' : 'Default (no skin tone)',
           },
           ...data.skinToneVariants,

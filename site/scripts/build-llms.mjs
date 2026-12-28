@@ -80,7 +80,7 @@ const GROUP_TITLES = {
   'extras-unicode': 'Unicode extras',
 };
 
-const openmojiVersion = meta?.inputs?.openmoji?.version ?? '15.1.0';
+const openmojiVersion = meta?.inputs?.openmoji?.version ?? '17.0.0';
 const cldrVersion = meta?.inputs?.['cldr-annotations-full']?.version ?? '';
 
 const llms = `# emoj.ie

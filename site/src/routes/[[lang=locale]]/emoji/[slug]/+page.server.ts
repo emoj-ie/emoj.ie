@@ -64,6 +64,8 @@ export const load: PageServerLoad = async ({ params }) => {
     emoji: v.emoji,
     hexLower: v.hexLower,
     annotation: v.annotation,
+    // The device may lack it, as it does some couples of two skin tones.
+    ...(rendersNatively(v) ? {} : { picture: true }),
   });
   const skinToneVariants = variants.filter((v) => v.isSkinToneVariant).map(slim);
   const otherVariants = variants.filter((v) => !v.isSkinToneVariant).map(slim);
@@ -134,15 +136,14 @@ export const load: PageServerLoad = async ({ params }) => {
   // Styles that draw this emoji in every skin tone it has.
   const drawnIn = (hexcode: string) =>
     (stylesByHex as Record<string, string[]>)[hexcode] ?? ([] as string[]);
+  const hasOpenMoji = (hexcode: string) => !!byHexcode.get(hexcode)?.useLocalAsset;
   const stylesOf = (hexcode: string) =>
-    (Object.keys(STYLES) as StyleKey[]).filter(
-      (style) => style === 'openmoji' || drawnIn(hexcode).includes(style)
+    (Object.keys(STYLES) as StyleKey[]).filter((style) =>
+      style === 'openmoji' ? hasOpenMoji(hexcode) : drawnIn(hexcode).includes(style)
     );
   const tones = variants.filter((v) => v.isSkinToneVariant);
   const tonedStyles = tones.length
-    ? stylesOf(emoji.hexcode).filter(
-        (s) => s === 'openmoji' || tones.every((v) => drawnIn(v.hexcode).includes(s))
-      )
+    ? stylesOf(emoji.hexcode).filter((s) => tones.every((v) => stylesOf(v.hexcode).includes(s)))
     : [];
 
   const combinations = combinationsWith(emoji.emoji);

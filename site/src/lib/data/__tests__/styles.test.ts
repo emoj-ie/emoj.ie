@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import drawn from '../generated/styles.json';
 import { STYLES, styleSrc, type StyleKey } from '../styles';
+import emoji from '../generated/emoji.json';
+import { pictureSrc } from '../tiles';
 
 const assets = resolve(__dirname, '../../../../../assets/emoji');
 
@@ -19,10 +21,19 @@ describe('emoji styles', () => {
     expect(files.length).toBe(offered.length);
   });
 
-  it('has every skin tone in the style the site is built with', () => {
+  it('has a picture of every emoji and skin tone the site is built with', () => {
     const toned = Object.keys(drawn).filter((hex) => /1F3F[B-F]/.test(hex));
     expect(toned.length).toBeGreaterThan(1800);
-    expect(toned.filter((hex) => !existsSync(resolve(assets, 'base', `${hex}.svg`)))).toEqual([]);
+    const missing = [...toned, ...emoji.filter((e) => !e.isVariant).map((e) => e.hexcode)].filter(
+      (hex) => !existsSync(resolve(assets, '../..', `.${pictureSrc(hex)}`))
+    );
+    expect(missing).toEqual([]);
+  });
+
+  it('uses our picture only while OpenMoji has none', () => {
+    const ours = emoji.filter((e) => pictureSrc(e.hexcode).includes('/emojie/'));
+    expect(ours.length).toBeGreaterThan(0);
+    expect(ours.filter((e) => existsSync(resolve(assets, 'base', `${e.hexcode}.svg`)))).toEqual([]);
   });
 
   it('draws every emoji on a page in the emoj.ie style', () => {
