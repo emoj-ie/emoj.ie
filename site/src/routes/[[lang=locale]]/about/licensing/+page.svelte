@@ -21,11 +21,14 @@
   const sources = [
     {
       name: 'emoj.ie',
-      what: 'The emoj.ie style.',
-      whatGa: 'An stíl emoj.ie.',
-      license: '© emoj.ie, all rights reserved',
-      licenseGa: '© emoj.ie, gach ceart ar cosaint',
+      what: 'The emoj.ie style. © 2026 emoj.ie, all rights reserved.',
+      whatGa: 'An stíl emoj.ie. © 2026 emoj.ie, gach ceart ar cosaint.',
+      license: 'emoj.ie Emoji Licence',
+      licenseGa: 'Ceadúnas Emoji emoj.ie',
       licenseUrl: '/assets/emoji/emojie/LICENSE.txt',
+      note: 'Free for personal use, such as messages, posts and school work. Selling them, business use, logos and sharing the set need written permission.',
+      noteGa:
+        'Saor in aisce le haghaidh úsáid phearsanta, mar shampla teachtaireachtaí, postálacha agus obair scoile. Tá cead i scríbhinn de dhíth chun iad a dhíol, le haghaidh úsáid ghnó, i lógónna agus chun an tacar a roinnt.',
     },
     {
       name: 'OpenMoji',

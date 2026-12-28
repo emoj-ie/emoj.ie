@@ -38,10 +38,11 @@ Nothing builds or deploys on GitHub-hosted runners — the hosted-job budget is 
 
 ## 📜 Licensing
 
-Three licenses apply to this repository and the published site — they are not interchangeable:
+Several licenses apply to this repository and the published site — they are not interchangeable:
 
 - **Emoji artwork — [OpenMoji](https://openmoji.org), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).** Attribution is a license requirement: every page of the site credits OpenMoji and links the license in the footer, and `/about/licensing/` carries the full notices. ShareAlike means anything derived from this artwork (images, cards, merchandise) carries CC BY-SA 4.0 too.
-- **emoj.ie emoji style — `assets/emoji/emojie/`, © emoj.ie, all rights reserved.** The MIT license does not cover it.
+- **emoj.ie emoji style — `assets/emoji/emojie/`, © 2026 emoj.ie, all rights reserved, under the [emoj.ie Emoji Licence](assets/emoji/emojie/LICENSE.txt).** Free for personal, non-commercial use; anything else needs written permission. The MIT license does not cover it.
+- **Other emoji styles** — each folder in `assets/emoji/` carries its own `LICENSE.txt`.
 - **Emoji names, keywords and groupings — [Unicode CLDR](https://cldr.unicode.org), [Unicode License V3](https://www.unicode.org/license.txt).**
 - **Site code — MIT** (see [`LICENSE`](LICENSE)). The MIT license covers the code only, never the artwork or data above.
 

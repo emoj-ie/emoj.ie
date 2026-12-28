@@ -73,7 +73,13 @@ function folder(...where) {
 }
 
 const STYLES = {
-  emojie: () => folder('emojie'),
+  emojie: () => {
+    const draw = folder('emojie');
+    // Saved files leave the site, so each one says whose it is.
+    const notice =
+      '<!-- © 2026 emoj.ie, all rights reserved. Licence: https://emoj.ie/about/licensing/ -->';
+    return (emoji) => draw(emoji)?.replace(/<svg[^>]*>/, (open) => open + notice);
+  },
   twemoji: () => iconify('twemoji'),
   fluent: () => iconify('fluent-emoji', 'fluent-emoji-flat'),
   'fluent-flat': () => iconify('fluent-emoji-flat'),

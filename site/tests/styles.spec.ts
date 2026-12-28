@@ -90,6 +90,14 @@ test('every pack is credited, and its licence is served with it', async ({ page,
     expect((await request.get(`/assets/emoji/${dir}/LICENSE.txt`)).status(), dir).toBe(200);
 });
 
+test('our own pictures carry their licence, on the site and in the file', async ({ request }) => {
+  const licence = await (await request.get('/assets/emoji/emojie/LICENSE.txt')).text();
+  expect(licence).toContain('emoj.ie Emoji Licence');
+  expect(licence).toContain('personal,\n   non-commercial use');
+  const file = await (await request.get('/assets/emoji/emojie/1F98A.svg')).text();
+  expect(file).toContain('© 2026 emoj.ie, all rights reserved');
+});
+
 test('the styles follow the chosen skin tone', async ({ page }) => {
   await page.goto('/emoji/waving-hand/');
   const noto = page.locator('.st').filter({ hasText: 'Noto' });
