@@ -1,0 +1,45 @@
+emoj.ie Emoji Licence, version 1.0
+Copyright © 2026 emoj.ie. All rights reserved, except as set out below.
+https://emoj.ie/about/licensing/
+
+1. What this covers
+   Every picture in the emoj.ie emoji style ("the emoji"), in any format,
+   size or colour. It does not cover the other emoji styles on emoj.ie, which
+   have their own licences, or the code of the site.
+
+2. What you may do, free of charge
+   You may copy, save, resize and share individual emoji for personal,
+   non-commercial use. For example: in messages, posts and profiles, in
+   school and college work, and in things you make for yourself, friends or
+   family. You do not have to credit emoj.ie.
+
+3. What needs written permission first
+   a. Selling the emoji, or anything that shows them, such as clothing,
+      stickers, prints or digital downloads.
+   b. Using them in advertising, or in the product, app, game, website or
+      packaging of a business or other organisation.
+   c. Using them in a logo, brand or trade mark.
+   d. Sharing the set, or a large part of it, as files, a font, a sticker
+      pack, a keyboard or a library, or offering it for download elsewhere.
+   e. Publishing changed versions as an emoji set, or as your own work.
+   f. Using them to train or build a system that generates images.
+
+4. What you may never do
+   Claim that you made the emoji, or that emoj.ie supports or approves of
+   you or your work.
+
+5. Flags, signs and symbols
+   This licence claims no rights in the flags, signs, symbols and characters
+   that some emoji show, only in the pictures of them.
+
+6. Your legal rights
+   Nothing here limits what the law lets you do without permission.
+
+7. Ending
+   Your permission ends if you break these terms.
+
+8. No warranty
+   The emoji are provided "as is", without warranty of any kind. As far as
+   the law allows, emoj.ie is not liable for any loss from using them.
+
+To ask for permission: https://github.com/emoj-ie/emoj.ie/issues
