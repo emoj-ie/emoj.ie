@@ -1,4 +1,4 @@
-# emoj.ie — every emoji (2304)
+# emoj.ie — every emoji (2329)
 
 Format: {emoji} {short name} | {code points of the emoji string} | {canonical url}
 
@@ -192,6 +192,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🐳 spouting whale | U+1F433 | https://emoj.ie/emoji/spouting-whale/
 🐋 whale | U+1F40B | https://emoj.ie/emoji/whale/
 🐬 dolphin | U+1F42C | https://emoj.ie/emoji/dolphin/
+🫍 orca | U+1FACD | https://emoj.ie/emoji/orca/
 🦭 seal | U+1F9AD | https://emoj.ie/emoji/seal/
 🐟️ fish | U+1F41F U+FE0F | https://emoj.ie/emoji/fish/
 🐠 tropical fish | U+1F420 | https://emoj.ie/emoji/tropical-fish/
@@ -203,6 +204,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🪼 jellyfish | U+1FABC | https://emoj.ie/emoji/jellyfish/
 🐌 snail | U+1F40C | https://emoj.ie/emoji/snail/
 🦋 butterfly | U+1F98B | https://emoj.ie/emoji/butterfly/
+🫌 monarch butterfly | U+1FACC | https://emoj.ie/emoji/monarch-butterfly/
 🐛 bug | U+1F41B | https://emoj.ie/emoji/bug/
 🐜 ant | U+1F41C | https://emoj.ie/emoji/ant/
 🐝 honeybee | U+1F41D | https://emoj.ie/emoji/honeybee/
@@ -245,6 +247,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🪹 empty nest | U+1FAB9 | https://emoj.ie/emoji/empty-nest/
 🪺 nest with eggs | U+1FABA | https://emoj.ie/emoji/nest-with-eggs/
 🍄 mushroom | U+1F344 | https://emoj.ie/emoji/mushroom/
+🪾 leafless tree | U+1FABE | https://emoj.ie/emoji/leafless-tree/
 
 ## OpenMoji extras
 
@@ -253,7 +256,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
  poppy | U+E002 | https://emoj.ie/emoji/poppy/
  doe | U+E003 | https://emoj.ie/emoji/doe/
  spouting-orca | U+E004 | https://emoj.ie/emoji/spouting-orca/
- orca | U+E005 | https://emoj.ie/emoji/orca/
+ orca | U+E005 | https://emoj.ie/emoji/orca-e005/
  narwhal | U+E006 | https://emoj.ie/emoji/narwhal/
  beluga | U+E007 | https://emoj.ie/emoji/beluga/
  porpoise | U+E008 | https://emoj.ie/emoji/porpoise/
@@ -365,7 +368,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
  volcano ashes | U+E09A | https://emoj.ie/emoji/volcano-ashes/
  tsunami | U+E09B | https://emoj.ie/emoji/tsunami/
  earthquake | U+E09C | https://emoj.ie/emoji/earthquake/
- landslide | U+E09D | https://emoj.ie/emoji/landslide/
+ landslide | U+E09D | https://emoj.ie/emoji/landslide-e09d/
  avalanche | U+E09E | https://emoj.ie/emoji/avalanche/
  flood | U+E09F | https://emoj.ie/emoji/flood/
  north | U+E0A0 | https://emoj.ie/emoji/north/
@@ -811,6 +814,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🇨🇳 China | U+1F1E8 U+1F1F3 | https://emoj.ie/emoji/china/
 🇨🇴 Colombia | U+1F1E8 U+1F1F4 | https://emoj.ie/emoji/colombia/
 🇨🇵 Clipperton Island | U+1F1E8 U+1F1F5 | https://emoj.ie/emoji/clipperton-island/
+🇨🇶 Sark | U+1F1E8 U+1F1F6 | https://emoj.ie/emoji/sark/
 🇨🇷 Costa Rica | U+1F1E8 U+1F1F7 | https://emoj.ie/emoji/costa-rica/
 🇨🇺 Cuba | U+1F1E8 U+1F1FA | https://emoj.ie/emoji/cuba/
 🇨🇻 Cape Verde | U+1F1E8 U+1F1FB | https://emoj.ie/emoji/cape-verde/
@@ -1024,6 +1028,11 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 
 ## Food & drink
 
+🦀 crab | U+1F980 | https://emoj.ie/emoji/crab/
+🦞 lobster | U+1F99E | https://emoj.ie/emoji/lobster/
+🦐 shrimp | U+1F990 | https://emoj.ie/emoji/shrimp/
+🦑 squid | U+1F991 | https://emoj.ie/emoji/squid/
+🦪 oyster | U+1F9AA | https://emoj.ie/emoji/oyster/
 🍇 grapes | U+1F347 | https://emoj.ie/emoji/grapes/
 🍈 melon | U+1F348 | https://emoj.ie/emoji/melon/
 🍉 watermelon | U+1F349 | https://emoj.ie/emoji/watermelon/
@@ -1052,6 +1061,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🌶️ hot pepper | U+1F336 U+FE0F | https://emoj.ie/emoji/hot-pepper/
 🫑 bell pepper | U+1FAD1 | https://emoj.ie/emoji/bell-pepper/
 🥒 cucumber | U+1F952 | https://emoj.ie/emoji/cucumber/
+🫝 pickle | U+1FADD | https://emoj.ie/emoji/pickle/
 🥬 leafy green | U+1F96C | https://emoj.ie/emoji/leafy-green/
 🥦 broccoli | U+1F966 | https://emoj.ie/emoji/broccoli/
 🧄 garlic | U+1F9C4 | https://emoj.ie/emoji/garlic/
@@ -1062,6 +1072,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🫚 ginger root | U+1FADA | https://emoj.ie/emoji/ginger-root/
 🫛 pea pod | U+1FADB | https://emoj.ie/emoji/pea-pod/
 🍄‍🟫 brown mushroom | U+1F344 U+200D U+1F7EB | https://emoj.ie/emoji/brown-mushroom/
+🫜 root vegetable | U+1FADC | https://emoj.ie/emoji/root-vegetable/
 🍞 bread | U+1F35E | https://emoj.ie/emoji/bread/
 🥐 croissant | U+1F950 | https://emoj.ie/emoji/croissant/
 🥖 baguette bread | U+1F956 | https://emoj.ie/emoji/baguette-bread/
@@ -1113,11 +1124,6 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🥟 dumpling | U+1F95F | https://emoj.ie/emoji/dumpling/
 🥠 fortune cookie | U+1F960 | https://emoj.ie/emoji/fortune-cookie/
 🥡 takeout box | U+1F961 | https://emoj.ie/emoji/takeout-box/
-🦀 crab | U+1F980 | https://emoj.ie/emoji/crab/
-🦞 lobster | U+1F99E | https://emoj.ie/emoji/lobster/
-🦐 shrimp | U+1F990 | https://emoj.ie/emoji/shrimp/
-🦑 squid | U+1F991 | https://emoj.ie/emoji/squid/
-🦪 oyster | U+1F9AA | https://emoj.ie/emoji/oyster/
 🍦 soft ice cream | U+1F366 | https://emoj.ie/emoji/soft-ice-cream/
 🍧 shaved ice | U+1F367 | https://emoj.ie/emoji/shaved-ice/
 🍨 ice cream | U+1F368 | https://emoj.ie/emoji/ice-cream/
@@ -1228,16 +1234,18 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🎧️ headphone | U+1F3A7 U+FE0F | https://emoj.ie/emoji/headphone/
 📻️ radio | U+1F4FB U+FE0F | https://emoj.ie/emoji/radio/
 🎷 saxophone | U+1F3B7 | https://emoj.ie/emoji/saxophone/
+🎺 trumpet | U+1F3BA | https://emoj.ie/emoji/trumpet/
+🪊 trombone | U+1FA8A | https://emoj.ie/emoji/trombone/
 🪗 accordion | U+1FA97 | https://emoj.ie/emoji/accordion/
 🎸 guitar | U+1F3B8 | https://emoj.ie/emoji/guitar/
 🎹 musical keyboard | U+1F3B9 | https://emoj.ie/emoji/musical-keyboard/
-🎺 trumpet | U+1F3BA | https://emoj.ie/emoji/trumpet/
 🎻 violin | U+1F3BB | https://emoj.ie/emoji/violin/
 🪕 banjo | U+1FA95 | https://emoj.ie/emoji/banjo/
 🥁 drum | U+1F941 | https://emoj.ie/emoji/drum/
 🪘 long drum | U+1FA98 | https://emoj.ie/emoji/long-drum/
 🪇 maracas | U+1FA87 | https://emoj.ie/emoji/maracas/
 🪈 flute | U+1FA88 | https://emoj.ie/emoji/flute/
+🪉 harp | U+1FA89 | https://emoj.ie/emoji/harp/
 📱 mobile phone | U+1F4F1 | https://emoj.ie/emoji/mobile-phone/
 📲 mobile phone with arrow | U+1F4F2 | https://emoj.ie/emoji/mobile-phone-with-arrow/
 ☎️ telephone | U+260E U+FE0F | https://emoj.ie/emoji/telephone/
@@ -1291,8 +1299,9 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 📑 bookmark tabs | U+1F4D1 | https://emoj.ie/emoji/bookmark-tabs/
 🔖 bookmark | U+1F516 | https://emoj.ie/emoji/bookmark/
 🏷️ label | U+1F3F7 U+FE0F | https://emoj.ie/emoji/label/
-💰️ money bag | U+1F4B0 U+FE0F | https://emoj.ie/emoji/money-bag/
 🪙 coin | U+1FA99 | https://emoj.ie/emoji/coin/
+💰️ money bag | U+1F4B0 U+FE0F | https://emoj.ie/emoji/money-bag/
+🪎 treasure chest | U+1FA8E | https://emoj.ie/emoji/treasure-chest/
 💴 yen banknote | U+1F4B4 | https://emoj.ie/emoji/yen-banknote/
 💵 dollar banknote | U+1F4B5 | https://emoj.ie/emoji/dollar-banknote/
 💶 euro banknote | U+1F4B6 | https://emoj.ie/emoji/euro-banknote/
@@ -1321,6 +1330,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🖌️ paintbrush | U+1F58C U+FE0F | https://emoj.ie/emoji/paintbrush/
 🖍️ crayon | U+1F58D U+FE0F | https://emoj.ie/emoji/crayon/
 📝 memo | U+1F4DD | https://emoj.ie/emoji/memo/
+🪌 eraser | U+1FA8C | https://emoj.ie/emoji/eraser/
 💼 briefcase | U+1F4BC | https://emoj.ie/emoji/briefcase/
 📁 file folder | U+1F4C1 | https://emoj.ie/emoji/file-folder/
 📂 open file folder | U+1F4C2 | https://emoj.ie/emoji/open-file-folder/
@@ -1350,6 +1360,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🔐 locked with key | U+1F510 | https://emoj.ie/emoji/locked-with-key/
 🔑 key | U+1F511 | https://emoj.ie/emoji/key/
 🗝️ old key | U+1F5DD U+FE0F | https://emoj.ie/emoji/old-key/
+🪍 net with handle | U+1FA8D | https://emoj.ie/emoji/net-with-handle/
 🔨 hammer | U+1F528 | https://emoj.ie/emoji/hammer/
 🪓 axe | U+1FA93 | https://emoj.ie/emoji/axe-1fa93/
 ⛏️ pick | U+26CF U+FE0F | https://emoj.ie/emoji/pick/
@@ -1376,6 +1387,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧰 toolbox | U+1F9F0 | https://emoj.ie/emoji/toolbox/
 🧲 magnet | U+1F9F2 | https://emoj.ie/emoji/magnet/
 🪜 ladder | U+1FA9C | https://emoj.ie/emoji/ladder/
+🪏 shovel | U+1FA8F | https://emoj.ie/emoji/shovel/
 ⚗️ alembic | U+2697 U+FE0F | https://emoj.ie/emoji/alembic/
 🧪 test tube | U+1F9EA | https://emoj.ie/emoji/test-tube/
 🧫 petri dish | U+1F9EB | https://emoj.ie/emoji/petri-dish/
@@ -1456,6 +1468,8 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🫵 index pointing at the viewer | U+1FAF5 | https://emoj.ie/emoji/index-pointing-at-the-viewer/
 👍️ thumbs up | U+1F44D U+FE0F | https://emoj.ie/emoji/thumbs-up/
 👎️ thumbs down | U+1F44E U+FE0F | https://emoj.ie/emoji/thumbs-down/
+🫹 leftwards thumb sign | U+1FAF9 | https://emoj.ie/emoji/leftwards-thumb-sign/
+🫺 rightwards thumb sign | U+1FAFA | https://emoj.ie/emoji/rightwards-thumb-sign/
 ✊️ raised fist | U+270A U+FE0F | https://emoj.ie/emoji/raised-fist/
 👊 oncoming fist | U+1F44A | https://emoj.ie/emoji/oncoming-fist/
 🤛 left-facing fist | U+1F91B | https://emoj.ie/emoji/left-facing-fist/
@@ -1605,7 +1619,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 👼 baby angel | U+1F47C | https://emoj.ie/emoji/baby-angel/
 🎅 Santa Claus | U+1F385 | https://emoj.ie/emoji/santa-claus/
 🤶 Mrs. Claus | U+1F936 | https://emoj.ie/emoji/mrs-claus/
-🧑‍🎄 mx claus | U+1F9D1 U+200D U+1F384 | https://emoj.ie/emoji/mx-claus/
+🧑‍🎄 Mx Claus | U+1F9D1 U+200D U+1F384 | https://emoj.ie/emoji/mx-claus/
 🦸 superhero | U+1F9B8 | https://emoj.ie/emoji/superhero/
 🦸‍♂️ man superhero | U+1F9B8 U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-superhero/
 🦸‍♀️ woman superhero | U+1F9B8 U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-superhero/
@@ -1634,6 +1648,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧟‍♂️ man zombie | U+1F9DF U+200D U+2642 U+FE0F | https://emoj.ie/emoji/man-zombie/
 🧟‍♀️ woman zombie | U+1F9DF U+200D U+2640 U+FE0F | https://emoj.ie/emoji/woman-zombie/
 🧌 troll | U+1F9CC | https://emoj.ie/emoji/troll/
+🫈 hairy creature | U+1FAC8 | https://emoj.ie/emoji/hairy-creature/
 💆 person getting massage | U+1F486 | https://emoj.ie/emoji/person-getting-massage/
 💇 person getting haircut | U+1F487 | https://emoj.ie/emoji/person-getting-haircut/
 🚶 person walking | U+1F6B6 | https://emoj.ie/emoji/person-walking/
@@ -1643,6 +1658,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧑‍🦼 person in motorized wheelchair | U+1F9D1 U+200D U+1F9BC | https://emoj.ie/emoji/person-in-motorized-wheelchair/
 🧑‍🦽 person in manual wheelchair | U+1F9D1 U+200D U+1F9BD | https://emoj.ie/emoji/person-in-manual-wheelchair/
 🏃 person running | U+1F3C3 | https://emoj.ie/emoji/person-running/
+🧑‍🩰 ballet dancer | U+1F9D1 U+200D U+1FA70 | https://emoj.ie/emoji/ballet-dancer/
 💃 woman dancing | U+1F483 | https://emoj.ie/emoji/woman-dancing/
 🕺 man dancing | U+1F57A | https://emoj.ie/emoji/man-dancing/
 🕴️ person in suit levitating | U+1F574 U+FE0F | https://emoj.ie/emoji/person-in-suit-levitating/
@@ -1720,6 +1736,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧑‍🧒 family: adult, child | U+1F9D1 U+200D U+1F9D2 | https://emoj.ie/emoji/family-adult-child/
 🧑‍🧒‍🧒 family: adult, child, child | U+1F9D1 U+200D U+1F9D2 U+200D U+1F9D2 | https://emoj.ie/emoji/family-adult-child-child/
 👣 footprints | U+1F463 | https://emoj.ie/emoji/footprints/
+🫆 fingerprint | U+1FAC6 | https://emoj.ie/emoji/fingerprint/
 
 ## Smileys & emotion
 
@@ -1734,6 +1751,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🙂 slightly smiling face | U+1F642 | https://emoj.ie/emoji/slightly-smiling-face/
 🙃 upside-down face | U+1F643 | https://emoj.ie/emoji/upside-down-face/
 🫠 melting face | U+1FAE0 | https://emoj.ie/emoji/melting-face/
+🫫 cracking face | U+1FAEB | https://emoj.ie/emoji/cracking-face/
 😉 winking face | U+1F609 | https://emoj.ie/emoji/winking-face/
 😊 smiling face with smiling eyes | U+1F60A | https://emoj.ie/emoji/smiling-face-with-smiling-eyes/
 😇 smiling face with halo | U+1F607 | https://emoj.ie/emoji/smiling-face-with-halo/
@@ -1780,6 +1798,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 😪 sleepy face | U+1F62A | https://emoj.ie/emoji/sleepy-face/
 🤤 drooling face | U+1F924 | https://emoj.ie/emoji/drooling-face/
 😴 sleeping face | U+1F634 | https://emoj.ie/emoji/sleeping-face/
+🫩 face with bags under eyes | U+1FAE9 | https://emoj.ie/emoji/face-with-bags-under-eyes/
 😷 face with medical mask | U+1F637 | https://emoj.ie/emoji/face-with-medical-mask/
 🤒 face with thermometer | U+1F912 | https://emoj.ie/emoji/face-with-thermometer/
 🤕 face with head-bandage | U+1F915 | https://emoj.ie/emoji/face-with-head-bandage/
@@ -1807,6 +1826,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 😯 hushed face | U+1F62F | https://emoj.ie/emoji/hushed-face/
 😲 astonished face | U+1F632 | https://emoj.ie/emoji/astonished-face/
 😳 flushed face | U+1F633 | https://emoj.ie/emoji/flushed-face/
+🫪 distorted face | U+1FAEA | https://emoj.ie/emoji/distorted-face/
 🥺 pleading face | U+1F97A | https://emoj.ie/emoji/pleading-face/
 🥹 face holding back tears | U+1F979 | https://emoj.ie/emoji/face-holding-back-tears/
 😦 frowning face with open mouth | U+1F626 | https://emoj.ie/emoji/frowning-face-with-open-mouth/
@@ -1880,6 +1900,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 💋 kiss mark | U+1F48B | https://emoj.ie/emoji/kiss-mark/
 💯 hundred points | U+1F4AF | https://emoj.ie/emoji/hundred-points/
 💢 anger symbol | U+1F4A2 | https://emoj.ie/emoji/anger-symbol/
+🫯 fight cloud | U+1FAEF | https://emoj.ie/emoji/fight-cloud/
 💥 collision | U+1F4A5 | https://emoj.ie/emoji/collision/
 💫 dizzy | U+1F4AB | https://emoj.ie/emoji/dizzy/
 💦 sweat droplets | U+1F4A6 | https://emoj.ie/emoji/sweat-droplets/
@@ -2031,6 +2052,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 ©️ copyright | U+00A9 U+FE0F | https://emoj.ie/emoji/copyright/
 ®️ registered | U+00AE U+FE0F | https://emoj.ie/emoji/registered/
 ™️ trade mark | U+2122 U+FE0F | https://emoj.ie/emoji/trade-mark/
+🫟 splatter | U+1FADF | https://emoj.ie/emoji/splatter/
 #️⃣ keycap: # | U+0023 U+FE0F U+20E3 | https://emoj.ie/emoji/keycap-0023-fe0f-20e3/
 *️⃣ keycap: * | U+002A U+FE0F U+20E3 | https://emoj.ie/emoji/keycap-002a-fe0f-20e3/
 0️⃣ keycap: 0 | U+0030 U+FE0F U+20E3 | https://emoj.ie/emoji/keycap-0/
@@ -2129,6 +2151,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🧭 compass | U+1F9ED | https://emoj.ie/emoji/compass/
 🏔️ snow-capped mountain | U+1F3D4 U+FE0F | https://emoj.ie/emoji/snow-capped-mountain/
 ⛰️ mountain | U+26F0 U+FE0F | https://emoj.ie/emoji/mountain/
+🛘 landslide | U+1F6D8 | https://emoj.ie/emoji/landslide/
 🌋 volcano | U+1F30B | https://emoj.ie/emoji/volcano/
 🗻 mount fuji | U+1F5FB | https://emoj.ie/emoji/mount-fuji/
 🏕️ camping | U+1F3D5 U+FE0F | https://emoj.ie/emoji/camping/
@@ -2236,6 +2259,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 🚦 vertical traffic light | U+1F6A6 | https://emoj.ie/emoji/vertical-traffic-light/
 🛑 stop sign | U+1F6D1 | https://emoj.ie/emoji/stop-sign/
 🚧 construction | U+1F6A7 | https://emoj.ie/emoji/construction/
+🛙 lighthouse | U+1F6D9 | https://emoj.ie/emoji/lighthouse/
 ⚓️ anchor | U+2693 U+FE0F | https://emoj.ie/emoji/anchor/
 🛟 ring buoy | U+1F6DF | https://emoj.ie/emoji/ring-buoy/
 ⛵️ sailboat | U+26F5 U+FE0F | https://emoj.ie/emoji/sailboat/
@@ -2335,6 +2359,7 @@ Format: {emoji} {short name} | {code points of the emoji string} | {canonical ur
 ☃️ snowman | U+2603 U+FE0F | https://emoj.ie/emoji/snowman/
 ⛄️ snowman without snow | U+26C4 U+FE0F | https://emoj.ie/emoji/snowman-without-snow/
 ☄️ comet | U+2604 U+FE0F | https://emoj.ie/emoji/comet/
+🪋 meteor | U+1FA8B | https://emoj.ie/emoji/meteor/
 🔥 fire | U+1F525 | https://emoj.ie/emoji/fire/
 💧 droplet | U+1F4A7 | https://emoj.ie/emoji/droplet/
 🌊 water wave | U+1F30A | https://emoj.ie/emoji/water-wave/

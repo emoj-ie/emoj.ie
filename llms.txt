@@ -1,11 +1,11 @@
 # emoj.ie
 
 > The fastest, friendliest emoji reference: search, copy, and explore every
-> emoji. 2304 emoji, each with its own page in English and Irish
+> emoji. 2329 emoji, each with its own page in English and Irish
 > (Gaeilge).
 
 Names are emoji short names derived from Unicode CLDR v49.1.0 via
-OpenMoji 15.1.0 (lightly normalized; OpenMoji's own extras included);
+OpenMoji 17.0.0 (lightly normalized; OpenMoji's own extras included);
 artwork comes in seven styles: emoj.ie, OpenMoji, Twemoji, Fluent,
 Fluent flat, Noto and EmojiTwo. Irish pages use official CLDR ga
 annotations where they exist. Details: https://emoj.ie/about/licensing/
