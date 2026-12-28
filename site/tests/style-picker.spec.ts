@@ -85,8 +85,8 @@ test('a style can be picked from an emoji page and from the header', async ({ pa
   await use.click();
   await expect(use).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.stage .e')).toHaveCSS('background-image', picture('fluent', '2764'));
-  // The six samples still show their own style.
-  await expect(page.locator('.st img').nth(1)).toHaveAttribute('src', picture('twemoji', '2764'));
+  // The samples still show their own style.
+  await expect(page.locator('.st img').nth(2)).toHaveAttribute('src', picture('twemoji', '2764'));
   await page.locator('.style-btn').click();
   await page.locator('#style-pop').getByRole('button', { name: 'EmojiTwo' }).click();
   await expect(page.locator('.stage .e')).toHaveCSS(

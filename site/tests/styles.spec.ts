@@ -8,6 +8,7 @@ test('shows every pack that draws the emoji, and all of them load', async ({ pag
   await page.goto('/emoji/red-heart/');
   const styles = page.getByRole('region', { name: 'Styles' });
   await expect(styles.locator('h3')).toHaveText([
+    'emoj.ie',
     'OpenMoji',
     'Twemoji',
     'Fluent',
@@ -22,7 +23,7 @@ test('shows every pack that draws the emoji, and all of them load', async ({ pag
         .locator('img')
         .evaluateAll((all) => all.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length)
     )
-    .toBe(6);
+    .toBe(7);
 });
 
 test('copies the picture itself, as a PNG an app can paste', async ({ page }) => {
@@ -61,6 +62,7 @@ test('saves the file under a useful name', async ({ page }) => {
 test('lists only the packs that have it: no Noto or Fluent flags', async ({ page }) => {
   await page.goto('/emoji/ireland/');
   await expect(page.getByRole('region', { name: 'Styles' }).locator('h3')).toHaveText([
+    'emoj.ie',
     'OpenMoji',
     'Twemoji',
     'EmojiTwo',
@@ -69,7 +71,7 @@ test('lists only the packs that have it: no Noto or Fluent flags', async ({ page
 
 test('is in Irish on Irish pages', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.getByRole('region', { name: 'Stíleanna' }).locator('.st')).toHaveCount(6);
+  await expect(page.getByRole('region', { name: 'Stíleanna' }).locator('.st')).toHaveCount(7);
 });
 
 test('nothing is loaded until it is needed, and never on the home page', async ({ page }) => {
@@ -77,14 +79,14 @@ test('nothing is loaded until it is needed, and never on the home page', async (
   page.on('request', (r) => asked.push(new URL(r.url()).pathname));
   await page.goto('/');
   await page.waitForLoadState('load');
-  expect(asked.filter((p) => /\/emoji\/(twemoji|fluent|noto|emojitwo)/.test(p))).toEqual([]);
+  expect(asked.filter((p) => /\/emoji\/(emojie|twemoji|fluent|noto|emojitwo)/.test(p))).toEqual([]);
 });
 
 test('every pack is credited, and its licence is served with it', async ({ page, request }) => {
   await page.goto('/about/licensing/');
-  for (const name of ['OpenMoji', 'Twemoji', 'Fluent Emoji', 'Noto Emoji', 'EmojiTwo'])
+  for (const name of ['emoj.ie', 'OpenMoji', 'Twemoji', 'Fluent Emoji', 'Noto Emoji', 'EmojiTwo'])
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-  for (const dir of ['twemoji', 'fluent', 'fluent-flat', 'noto', 'emojitwo'])
+  for (const dir of ['emojie', 'twemoji', 'fluent', 'fluent-flat', 'noto', 'emojitwo'])
     expect((await request.get(`/assets/emoji/${dir}/LICENSE.txt`)).status(), dir).toBe(200);
 });
 

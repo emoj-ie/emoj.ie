@@ -19,13 +19,20 @@ describe('emoji styles', () => {
     expect(files.length).toBe(offered.length);
   });
 
-  it('has every skin tone in our own style', () => {
+  it('has every skin tone in the style the site is built with', () => {
     const toned = Object.keys(drawn).filter((hex) => /1F3F[B-F]/.test(hex));
     expect(toned.length).toBeGreaterThan(1800);
     expect(toned.filter((hex) => !existsSync(resolve(assets, 'base', `${hex}.svg`)))).toEqual([]);
   });
 
-  it('draws every emoji in at least one more style than our own', () => {
+  it('draws every emoji on a page in the emoj.ie style', () => {
+    const lacking = Object.entries(drawn as Record<string, string[]>)
+      .filter(([hex, styles]) => !/1F3F[B-F]/.test(hex) && !styles.includes('emojie'))
+      .map(([hex]) => hex);
+    expect(lacking).toEqual([]);
+  });
+
+  it('draws every emoji in at least one more style than OpenMoji', () => {
     expect(Object.keys(drawn).length).toBeGreaterThan(1800);
   });
 });

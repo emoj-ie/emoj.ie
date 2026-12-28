@@ -159,6 +159,7 @@ test.describe('GEO: comparison pages (issue #76)', () => {
 test('the licensing page credits its sources and says nothing more', async ({ page }) => {
   await page.goto('/about/licensing/');
   await expect(page.locator('main h2')).toHaveText([
+    'emoj.ie',
     'OpenMoji',
     'Twemoji',
     'Fluent Emoji',
