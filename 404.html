@@ -6,13 +6,13 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- First, so the security policy it carries covers everything below. -->
-    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-J4CO4NdwGPm3+134TeTWefcR6PFrc9pg0jaaXCHRmPE=' https://plausible.io 'sha256-GEJUnp41uGXct7GwDVeHDDFC2crFSf0sgbBPY9YEIk0='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-		<link href="/_app/immutable/entry/start.BXCQNzJO.js" rel="modulepreload">
+    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-cdk6tE1IDqrtm+ps5CGoYCYvuMREfNtuYl36IyMZSQ0=' https://plausible.io 'sha256-wVKGoe1FwLpeBUrnKEIc8ZDFWmB+ZWaa72d2vzK+kpo='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+		<link href="/_app/immutable/entry/start.CLtAtmov.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/CIkEIPIH.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/9Eq9U3dF.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/WTmlZ_3K.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.Dn7UgNwr.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BMcZi0V_.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DWZq5VDG.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Cg577cFY.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.BUs3rj13.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.Dm_fkECK.js" rel="modulepreload">
 		
 		<link href="/_app/immutable/assets/shared.HJJ_lXLy.css" rel="stylesheet">
 		<link href="/_app/immutable/assets/0.CdJgR_GK.css" rel="stylesheet">
@@ -39,6 +39,17 @@
           /* default styling applies */
         }
       })();
+      // `/` goes to the search box. Here so that it works from the first moment,
+      // before the rest of the page's script has loaded.
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+          return;
+        var box = document.querySelector('.search-island input[type="search"]');
+        if (!box) return;
+        e.preventDefault();
+        box.focus();
+      });
     </script>
 
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
@@ -54,16 +65,16 @@
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_fvkncv = {
+					__sveltekit_1iy83rp = {
 						base: "",
-						version: "1798455847828"
+						version: "1798459528734"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.BXCQNzJO.js").then(async (kit) => {
-						kit.init(__sveltekit_fvkncv);
-						const app = await import("/_app/immutable/entry/app.Dn7UgNwr.js");
+					import("/_app/immutable/entry/start.CLtAtmov.js").then(async (kit) => {
+						kit.init(__sveltekit_1iy83rp);
+						const app = await import("/_app/immutable/entry/app.BUs3rj13.js");
 						kit.start(app, element);
 					});
 

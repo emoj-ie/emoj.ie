@@ -23,10 +23,13 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 - New emoji by Unicode release: https://emoj.ie/new/
 - Curated collections (birthday, Christmas, wedding, St Patrick's Day and
   more): https://emoj.ie/collections/
+- Emoji by colour (red, orange, yellow, green, blue, purple, pink, brown,
+  black, white): https://emoj.ie/emoji-by-colour/{colour}/
 
 ## Key pages
 
 - [All emoji, one line each](https://emoj.ie/llms-full.txt): name, character, codepoints, URL
+- [The same list in Irish](https://emoj.ie/llms-full-ga.txt)
 - [Activities](https://emoj.ie/activities/)
 - [Animals & nature](https://emoj.ie/animals-nature/)
 - [OpenMoji extras](https://emoj.ie/extras-openmoji/)
@@ -39,6 +42,7 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 - [Symbols](https://emoj.ie/symbols/)
 - [Travel & places](https://emoj.ie/travel-places/)
 
+- [Emoji by colour](https://emoj.ie/emoji-by-colour/)
 - [What each heart emoji means](https://emoj.ie/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](https://emoj.ie/compare/)
 - [How to type emoji on any device](https://emoj.ie/how-to-type-emoji/)

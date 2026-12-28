@@ -1,0 +1,2308 @@
+# emoj.ie: gach emoji (2304)
+
+Formáid: {emoji} {ainm} | {códphointí} | {url}
+
+🎃 Seán na gealaí | U+1F383 | https://emoj.ie/ga/emoji/sean-na-gealai/
+🎄 crann Nollag | U+1F384 | https://emoj.ie/ga/emoji/crann-nollag/
+🎆 tine ealaíne | U+1F386 | https://emoj.ie/ga/emoji/tine-ealaine/
+🎇 spréachaire | U+1F387 | https://emoj.ie/ga/emoji/spreachaire/
+🧨 pléascóg thine | U+1F9E8 | https://emoj.ie/ga/emoji/pleascog-thine/
+✨️ drithlí | U+2728 U+FE0F | https://emoj.ie/ga/emoji/drithli/
+🎈 balún | U+1F388 | https://emoj.ie/ga/emoji/balun/
+🎉 pléiscín cóisire | U+1F389 | https://emoj.ie/ga/emoji/pleiscin-coisire/
+🎊 meall coinfití | U+1F38A | https://emoj.ie/ga/emoji/meall-coinfiti/
+🎋 crann tanabata | U+1F38B | https://emoj.ie/ga/emoji/crann-tanabata/
+🎍 maisiúchán péine | U+1F38D | https://emoj.ie/ga/emoji/maisiuchan-peine/
+🎎 babóga Seapánacha | U+1F38E | https://emoj.ie/ga/emoji/baboga-seapanacha/
+🎏 sraoilleán éisc | U+1F38F | https://emoj.ie/ga/emoji/sraoillean-eisc/
+🎐 clingíní gaoithe | U+1F390 | https://emoj.ie/ga/emoji/clingini-gaoithe/
+🎑 deasghnáth amhairc ar an ngealach | U+1F391 | https://emoj.ie/ga/emoji/deasghnath-amhairc-ar-an-ngealach/
+🧧 clúdach litreach dearg | U+1F9E7 | https://emoj.ie/ga/emoji/cludach-litreach-dearg/
+🎀 ribín | U+1F380 | https://emoj.ie/ga/emoji/ribin/
+🎁 bronntanas | U+1F381 | https://emoj.ie/ga/emoji/bronntanas/
+🎗️ ribín cuimhneacháin | U+1F397 U+FE0F | https://emoj.ie/ga/emoji/ribin-cuimhneachain/
+🎟️ ticéid cead isteach | U+1F39F U+FE0F | https://emoj.ie/ga/emoji/ticeid-cead-isteach/
+🎫 ticéad | U+1F3AB | https://emoj.ie/ga/emoji/ticead/
+🎖️ bonn míleata | U+1F396 U+FE0F | https://emoj.ie/ga/emoji/bonn-mileata/
+🏆️ corn | U+1F3C6 U+FE0F | https://emoj.ie/ga/emoji/corn/
+🏅 bonn spóirt | U+1F3C5 | https://emoj.ie/ga/emoji/bonn-spoirt/
+🥇 bonn óir | U+1F947 | https://emoj.ie/ga/emoji/bonn-oir/
+🥈 bonn airgid | U+1F948 | https://emoj.ie/ga/emoji/bonn-airgid/
+🥉 bonn cré-umha | U+1F949 | https://emoj.ie/ga/emoji/bonn-cre-umha/
+⚽️ liathróid sacair | U+26BD U+FE0F | https://emoj.ie/ga/emoji/liathroid-sacair/
+⚾️ daorchluiche | U+26BE U+FE0F | https://emoj.ie/ga/emoji/daorchluiche/
+🥎 bogliathróid | U+1F94E | https://emoj.ie/ga/emoji/bogliathroid/
+🏀 cispheil | U+1F3C0 | https://emoj.ie/ga/emoji/cispheil/
+🏐 eitpheil | U+1F3D0 | https://emoj.ie/ga/emoji/eitpheil/
+🏈 peil Mheiriceánach | U+1F3C8 | https://emoj.ie/ga/emoji/peil-mheiriceanach/
+🏉 rugbaí | U+1F3C9 | https://emoj.ie/ga/emoji/rugbai/
+🎾 leadóg | U+1F3BE | https://emoj.ie/ga/emoji/leadog/
+🥏 diosca eitilte | U+1F94F | https://emoj.ie/ga/emoji/diosca-eitilte/
+🎳 babhláil | U+1F3B3 | https://emoj.ie/ga/emoji/babhlail/
+🏏 cruicéad | U+1F3CF | https://emoj.ie/ga/emoji/cruicead/
+🏑 haca | U+1F3D1 | https://emoj.ie/ga/emoji/haca/
+🏒 haca oighir | U+1F3D2 | https://emoj.ie/ga/emoji/haca-oighir/
+🥍 crosógaíocht | U+1F94D | https://emoj.ie/ga/emoji/crosogaiocht/
+🏓 ping pang | U+1F3D3 | https://emoj.ie/ga/emoji/ping-pang/
+🏸 badmantan | U+1F3F8 | https://emoj.ie/ga/emoji/badmantan/
+🥊 lámhainn dornálaíochta | U+1F94A | https://emoj.ie/ga/emoji/lamhainn-dornalaiochta/
+🥋 culaith ealaíne troda | U+1F94B | https://emoj.ie/ga/emoji/culaith-ealaine-troda/
+🥅 cúl | U+1F945 | https://emoj.ie/ga/emoji/cul/
+⛳️ brat i bpoll | U+26F3 U+FE0F | https://emoj.ie/ga/emoji/brat-i-bpoll/
+⛸️ scátáil oighir | U+26F8 U+FE0F | https://emoj.ie/ga/emoji/scatail-oighir/
+🎣 slat iascaireachta | U+1F3A3 | https://emoj.ie/ga/emoji/slat-iascaireachta/
+🤿 masc tumadóireachta | U+1F93F | https://emoj.ie/ga/emoji/masc-tumadoireachta/
+🎽 léine reatha | U+1F3BD | https://emoj.ie/ga/emoji/leine-reatha/
+🎿 scíonna | U+1F3BF | https://emoj.ie/ga/emoji/scionna/
+🛷 sleamhnán | U+1F6F7 | https://emoj.ie/ga/emoji/sleamhnan/
+🥌 cloch churlála | U+1F94C | https://emoj.ie/ga/emoji/cloch-churlala/
+🎯 buille díreach | U+1F3AF | https://emoj.ie/ga/emoji/buille-direach/
+🪀 yó-yó | U+1FA80 | https://emoj.ie/ga/emoji/yo-yo/
+🪁 eitleog | U+1FA81 | https://emoj.ie/ga/emoji/eitleog/
+🔫 piostal | U+1F52B | https://emoj.ie/ga/emoji/piostal/
+🎱 liathróid 8 púil | U+1F3B1 | https://emoj.ie/ga/emoji/liathroid-8-puil/
+🔮 cruinneog chriostail | U+1F52E | https://emoj.ie/ga/emoji/cruinneog-chriostail/
+🪄 slat draíochta | U+1FA84 | https://emoj.ie/ga/emoji/slat-draiochta/
+🎮️ cluiche ríomhaire | U+1F3AE U+FE0F | https://emoj.ie/ga/emoji/cluiche-riomhaire/
+🕹️ luamhán stiúrtha | U+1F579 U+FE0F | https://emoj.ie/ga/emoji/luamhan-stiurtha/
+🎰 meaisín sliotáin | U+1F3B0 | https://emoj.ie/ga/emoji/meaisin-sliotain/
+🎲 dísle | U+1F3B2 | https://emoj.ie/ga/emoji/disle/
+🧩 mír mearaí | U+1F9E9 | https://emoj.ie/ga/emoji/mir-mearai/
+🧸 béirín | U+1F9F8 | https://emoj.ie/ga/emoji/beirin/
+🪅 piñata | U+1FA85 | https://emoj.ie/ga/emoji/pinata/
+🪩 liathróid scátháin | U+1FAA9 | https://emoj.ie/ga/emoji/liathroid-scathain/
+🪆 bábóga Rúiseacha | U+1FA86 | https://emoj.ie/ga/emoji/baboga-ruiseacha/
+♠️ dath spéireata | U+2660 U+FE0F | https://emoj.ie/ga/emoji/dath-speireata/
+♥️ dath hairt | U+2665 U+FE0F | https://emoj.ie/ga/emoji/dath-hairt/
+♦️ dath muileata | U+2666 U+FE0F | https://emoj.ie/ga/emoji/dath-muileata/
+♣️ dath truif | U+2663 U+FE0F | https://emoj.ie/ga/emoji/dath-truif/
+♟️ fichillín | U+265F U+FE0F | https://emoj.ie/ga/emoji/fichillin/
+🃏 fear na gcrúb | U+1F0CF | https://emoj.ie/ga/emoji/fear-na-gcrub/
+🀄️ Dragan rua mah-jongg | U+1F004 U+FE0F | https://emoj.ie/ga/emoji/dragan-rua-mah-jongg/
+🎴 cártaí imeartha bláthanna | U+1F3B4 | https://emoj.ie/ga/emoji/cartai-imeartha-blathanna/
+🎭️ na taibhealaíona | U+1F3AD U+FE0F | https://emoj.ie/ga/emoji/na-taibhealaiona/
+🖼️ pictiúr i bhfráma | U+1F5BC U+FE0F | https://emoj.ie/ga/emoji/pictiur-i-bhframa/
+🎨 pailéad dathanna | U+1F3A8 | https://emoj.ie/ga/emoji/pailead-dathanna/
+🧵 snáth | U+1F9F5 | https://emoj.ie/ga/emoji/snath/
+🪡 snáthaid fuála | U+1FAA1 | https://emoj.ie/ga/emoji/snathaid-fuala/
+🧶 abhras | U+1F9F6 | https://emoj.ie/ga/emoji/abhras/
+🪢 snaidhm | U+1FAA2 | https://emoj.ie/ga/emoji/snaidhm/
+🐵 aghaidh moncaí | U+1F435 | https://emoj.ie/ga/emoji/aghaidh-moncai/
+🐒 moncaí | U+1F412 | https://emoj.ie/ga/emoji/moncai/
+🦍 goraille | U+1F98D | https://emoj.ie/ga/emoji/goraille/
+🦧 órang-útan | U+1F9A7 | https://emoj.ie/ga/emoji/orang-utan/
+🐶 aghaidh madra | U+1F436 | https://emoj.ie/ga/emoji/aghaidh-madra/
+🐕️ madra | U+1F415 U+FE0F | https://emoj.ie/ga/emoji/madra/
+🦮 madra treorach | U+1F9AE | https://emoj.ie/ga/emoji/madra-treorach/
+🐕‍🦺 mardra seirbhíse | U+1F415 U+200D U+1F9BA | https://emoj.ie/ga/emoji/mardra-seirbhise/
+🐩 púdal | U+1F429 | https://emoj.ie/ga/emoji/pudal/
+🐺 aghaidh mic tíre | U+1F43A | https://emoj.ie/ga/emoji/aghaidh-mic-tire/
+🦊 aghaidh sionnaigh | U+1F98A | https://emoj.ie/ga/emoji/aghaidh-sionnaigh/
+🦝 racún | U+1F99D | https://emoj.ie/ga/emoji/racun/
+🐱 aghaidh cait | U+1F431 | https://emoj.ie/ga/emoji/aghaidh-cait/
+🐈️ cat | U+1F408 U+FE0F | https://emoj.ie/ga/emoji/cat/
+🐈‍⬛ cat dubh | U+1F408 U+200D U+2B1B | https://emoj.ie/ga/emoji/cat-dubh/
+🦁 aghaidh leoin | U+1F981 | https://emoj.ie/ga/emoji/aghaidh-leoin/
+🐯 aghaidh tíogair | U+1F42F | https://emoj.ie/ga/emoji/aghaidh-tiogair/
+🐅 tíogar | U+1F405 | https://emoj.ie/ga/emoji/tiogar/
+🐆 liopard | U+1F406 | https://emoj.ie/ga/emoji/liopard/
+🐴 aghaidh capaill | U+1F434 | https://emoj.ie/ga/emoji/aghaidh-capaill/
+🫎 mús | U+1FACE | https://emoj.ie/ga/emoji/mus/
+🫏 asal | U+1FACF | https://emoj.ie/ga/emoji/asal/
+🐎 capall | U+1F40E | https://emoj.ie/ga/emoji/capall/
+🦄 aghaidh aonbheannaigh | U+1F984 | https://emoj.ie/ga/emoji/aghaidh-aonbheannaigh/
+🦓 séabra | U+1F993 | https://emoj.ie/ga/emoji/seabra/
+🦌 fia | U+1F98C | https://emoj.ie/ga/emoji/fia/
+🦬 bíosún | U+1F9AC | https://emoj.ie/ga/emoji/biosun/
+🐮 aghaidh bó | U+1F42E | https://emoj.ie/ga/emoji/aghaidh-bo/
+🐂 damh | U+1F402 | https://emoj.ie/ga/emoji/damh/
+🐃 buabhall uisce | U+1F403 | https://emoj.ie/ga/emoji/buabhall-uisce/
+🐄 bó | U+1F404 | https://emoj.ie/ga/emoji/bo/
+🐷 aghaidh muice | U+1F437 | https://emoj.ie/ga/emoji/aghaidh-muice/
+🐖 muc | U+1F416 | https://emoj.ie/ga/emoji/muc/
+🐗 torc | U+1F417 | https://emoj.ie/ga/emoji/torc/
+🐽 srón muice | U+1F43D | https://emoj.ie/ga/emoji/sron-muice/
+🐏 reithe | U+1F40F | https://emoj.ie/ga/emoji/reithe/
+🐑 caora | U+1F411 | https://emoj.ie/ga/emoji/caora/
+🐐 gabhar | U+1F410 | https://emoj.ie/ga/emoji/gabhar/
+🐪 camall | U+1F42A | https://emoj.ie/ga/emoji/camall/
+🐫 camall le dhá dhronn | U+1F42B | https://emoj.ie/ga/emoji/camall-le-dha-dhronn/
+🦙 láma | U+1F999 | https://emoj.ie/ga/emoji/lama/
+🦒 sioráf | U+1F992 | https://emoj.ie/ga/emoji/sioraf/
+🐘 eilifint | U+1F418 | https://emoj.ie/ga/emoji/eilifint/
+🦣 mamat | U+1F9A3 | https://emoj.ie/ga/emoji/mamat/
+🦏 srónbheannach | U+1F98F | https://emoj.ie/ga/emoji/sronbheannach/
+🦛 dobhareach | U+1F99B | https://emoj.ie/ga/emoji/dobhareach/
+🐭 aghaidh luiche | U+1F42D | https://emoj.ie/ga/emoji/aghaidh-luiche/
+🐁 luch | U+1F401 | https://emoj.ie/ga/emoji/luch/
+🐀 francach | U+1F400 | https://emoj.ie/ga/emoji/francach/
+🐹 aghaidh hamstair | U+1F439 | https://emoj.ie/ga/emoji/aghaidh-hamstair/
+🐰 aghaidh coinín | U+1F430 | https://emoj.ie/ga/emoji/aghaidh-coinin/
+🐇 coinín | U+1F407 | https://emoj.ie/ga/emoji/coinin/
+🐿️ iora talún | U+1F43F U+FE0F | https://emoj.ie/ga/emoji/iora-talun/
+🦫 béabhar | U+1F9AB | https://emoj.ie/ga/emoji/beabhar/
+🦔 gráinneog | U+1F994 | https://emoj.ie/ga/emoji/grainneog/
+🦇 ialtóg | U+1F987 | https://emoj.ie/ga/emoji/ialtog/
+🐻 aghaidh béair | U+1F43B | https://emoj.ie/ga/emoji/aghaidh-beair/
+🐻‍❄️ béar bán | U+1F43B U+200D U+2744 U+FE0F | https://emoj.ie/ga/emoji/bear-ban/
+🐨 cóála | U+1F428 | https://emoj.ie/ga/emoji/coala/
+🐼 aghaidh panda | U+1F43C | https://emoj.ie/ga/emoji/aghaidh-panda/
+🦥 spadán | U+1F9A5 | https://emoj.ie/ga/emoji/spadan/
+🦦 madra uisce | U+1F9A6 | https://emoj.ie/ga/emoji/madra-uisce/
+🦨 scúnc | U+1F9A8 | https://emoj.ie/ga/emoji/scunc/
+🦘 cangarú | U+1F998 | https://emoj.ie/ga/emoji/cangaru/
+🦡 broc | U+1F9A1 | https://emoj.ie/ga/emoji/broc/
+🐾 lorg lapaí | U+1F43E | https://emoj.ie/ga/emoji/lorg-lapai/
+🦃 turcaí | U+1F983 | https://emoj.ie/ga/emoji/turcai/
+🐔 sicín | U+1F414 | https://emoj.ie/ga/emoji/sicin/
+🐓 coileach | U+1F413 | https://emoj.ie/ga/emoji/coileach/
+🐣 éan ag teacht as an ubh | U+1F423 | https://emoj.ie/ga/emoji/ean-ag-teacht-as-an-ubh/
+🐤 gearrshicín | U+1F424 | https://emoj.ie/ga/emoji/gearrshicin/
+🐥 gearrshicín éadain | U+1F425 | https://emoj.ie/ga/emoji/gearrshicin-eadain/
+🐦️ éan | U+1F426 U+FE0F | https://emoj.ie/ga/emoji/ean/
+🐧 piongain | U+1F427 | https://emoj.ie/ga/emoji/piongain/
+🕊️ colm | U+1F54A U+FE0F | https://emoj.ie/ga/emoji/colm/
+🦅 iolar | U+1F985 | https://emoj.ie/ga/emoji/iolar/
+🦆 lacha | U+1F986 | https://emoj.ie/ga/emoji/lacha/
+🦢 eala | U+1F9A2 | https://emoj.ie/ga/emoji/eala/
+🦉 ulchabhán | U+1F989 | https://emoj.ie/ga/emoji/ulchabhan/
+🦤 dódó | U+1F9A4 | https://emoj.ie/ga/emoji/dodo/
+🪶 cleite | U+1FAB6 | https://emoj.ie/ga/emoji/cleite/
+🦩 lasairéan | U+1F9A9 | https://emoj.ie/ga/emoji/lasairean/
+🦚 péacóg | U+1F99A | https://emoj.ie/ga/emoji/peacog/
+🦜 pearóid | U+1F99C | https://emoj.ie/ga/emoji/pearoid/
+🪽 sciathán | U+1FABD | https://emoj.ie/ga/emoji/sciathan/
+🐦‍⬛ lon dubh | U+1F426 U+200D U+2B1B | https://emoj.ie/ga/emoji/lon-dubh/
+🪿 gé | U+1FABF | https://emoj.ie/ga/emoji/ge/
+🐦‍🔥 feinics | U+1F426 U+200D U+1F525 | https://emoj.ie/ga/emoji/feinics/
+🐸 aghaidh froig | U+1F438 | https://emoj.ie/ga/emoji/aghaidh-froig/
+🐊 crogall | U+1F40A | https://emoj.ie/ga/emoji/crogall/
+🐢 turtar | U+1F422 | https://emoj.ie/ga/emoji/turtar/
+🦎 earc luachra | U+1F98E | https://emoj.ie/ga/emoji/earc-luachra/
+🐍 nathair | U+1F40D | https://emoj.ie/ga/emoji/nathair/
+🐲 aghaidh dragain | U+1F432 | https://emoj.ie/ga/emoji/aghaidh-dragain/
+🐉 dragan | U+1F409 | https://emoj.ie/ga/emoji/dragan/
+🦕 sárapód | U+1F995 | https://emoj.ie/ga/emoji/sarapod/
+🦖 T-Rex | U+1F996 | https://emoj.ie/ga/emoji/t-rex/
+🐳 míol mór ag séideadh | U+1F433 | https://emoj.ie/ga/emoji/miol-mor-ag-seideadh/
+🐋 míol mór | U+1F40B | https://emoj.ie/ga/emoji/miol-mor/
+🐬 deilf | U+1F42C | https://emoj.ie/ga/emoji/deilf/
+🦭 rón | U+1F9AD | https://emoj.ie/ga/emoji/ron/
+🐟️ iasc | U+1F41F U+FE0F | https://emoj.ie/ga/emoji/iasc/
+🐠 iasc teochreasa | U+1F420 | https://emoj.ie/ga/emoji/iasc-teochreasa/
+🐡 iasc torcánach | U+1F421 | https://emoj.ie/ga/emoji/iasc-torcanach/
+🦈 siorc | U+1F988 | https://emoj.ie/ga/emoji/siorc/
+🐙 ochtapas | U+1F419 | https://emoj.ie/ga/emoji/ochtapas/
+🐚 sliogán | U+1F41A | https://emoj.ie/ga/emoji/sliogan/
+🪸 coiréal | U+1FAB8 | https://emoj.ie/ga/emoji/coireal/
+🪼 smugairle róin | U+1FABC | https://emoj.ie/ga/emoji/smugairle-roin/
+🐌 seilide | U+1F40C | https://emoj.ie/ga/emoji/seilide/
+🦋 féileacán | U+1F98B | https://emoj.ie/ga/emoji/feileacan/
+🐛 míol | U+1F41B | https://emoj.ie/ga/emoji/miol/
+🐜 seangán | U+1F41C | https://emoj.ie/ga/emoji/seangan/
+🐝 beach mheala | U+1F41D | https://emoj.ie/ga/emoji/beach-mheala/
+🪲 ciaróg | U+1FAB2 | https://emoj.ie/ga/emoji/ciarog/
+🐞 bóín | U+1F41E | https://emoj.ie/ga/emoji/boin/
+🦗 criogar | U+1F997 | https://emoj.ie/ga/emoji/criogar/
+🪳 blatóg choiteann | U+1FAB3 | https://emoj.ie/ga/emoji/blatog-choiteann/
+🕷️ damhán alla | U+1F577 U+FE0F | https://emoj.ie/ga/emoji/damhan-alla/
+🕸️ líon damháin alla | U+1F578 U+FE0F | https://emoj.ie/ga/emoji/lion-damhain-alla/
+🦂 scairp | U+1F982 | https://emoj.ie/ga/emoji/scairp/
+🦟 muiscít | U+1F99F | https://emoj.ie/ga/emoji/muiscit/
+🪰 cuileog | U+1FAB0 | https://emoj.ie/ga/emoji/cuileog/
+🪱 péist | U+1FAB1 | https://emoj.ie/ga/emoji/peist/
+🦠 miocrób | U+1F9A0 | https://emoj.ie/ga/emoji/miocrob/
+💐 crobhaing bláthanna | U+1F490 | https://emoj.ie/ga/emoji/crobhaing-blathanna/
+🌸 bláth silíní | U+1F338 | https://emoj.ie/ga/emoji/blath-silini/
+💮 bláth bán | U+1F4AE | https://emoj.ie/ga/emoji/blath-ban/
+🪷 loiteog | U+1FAB7 | https://emoj.ie/ga/emoji/loiteog/
+🏵️ róiséad | U+1F3F5 U+FE0F | https://emoj.ie/ga/emoji/roisead/
+🌹 rós | U+1F339 | https://emoj.ie/ga/emoji/ros/
+🥀 bláth sleabhctha | U+1F940 | https://emoj.ie/ga/emoji/blath-sleabhctha/
+🌺 roiseog | U+1F33A | https://emoj.ie/ga/emoji/roiseog/
+🌻 lus na gréine | U+1F33B | https://emoj.ie/ga/emoji/lus-na-greine/
+🌼 bláthú | U+1F33C | https://emoj.ie/ga/emoji/blathu/
+🌷 tiúilip | U+1F337 | https://emoj.ie/ga/emoji/tiuilip/
+🪻 hiasaint | U+1FABB | https://emoj.ie/ga/emoji/hiasaint/
+🌱 síolphlanda | U+1F331 | https://emoj.ie/ga/emoji/siolphlanda/
+🪴 planda pota | U+1FAB4 | https://emoj.ie/ga/emoji/planda-pota/
+🌲 crann síorghlas | U+1F332 | https://emoj.ie/ga/emoji/crann-siorghlas/
+🌳 crann duillsilteach | U+1F333 | https://emoj.ie/ga/emoji/crann-duillsilteach/
+🌴 pailm | U+1F334 | https://emoj.ie/ga/emoji/pailm/
+🌵 cachtas | U+1F335 | https://emoj.ie/ga/emoji/cachtas/
+🌾 punann ríse | U+1F33E | https://emoj.ie/ga/emoji/punann-rise/
+🌿 luibh | U+1F33F | https://emoj.ie/ga/emoji/luibh/
+☘️ seamróg | U+2618 U+FE0F | https://emoj.ie/ga/emoji/seamrog/
+🍀 seamair Mhuire | U+1F340 | https://emoj.ie/ga/emoji/seamair-mhuire/
+🍁 duilleog mhailpe | U+1F341 | https://emoj.ie/ga/emoji/duilleog-mhailpe/
+🍂 duilleog thite | U+1F342 | https://emoj.ie/ga/emoji/duilleog-thite/
+🍃 duilleog ag séideadh sa ghaoth | U+1F343 | https://emoj.ie/ga/emoji/duilleog-ag-seideadh-sa-ghaoth/
+🪹 nead fholamh | U+1FAB9 | https://emoj.ie/ga/emoji/nead-fholamh/
+🪺 nead le huibheacha | U+1FABA | https://emoj.ie/ga/emoji/nead-le-huibheacha/
+🍄 beacán | U+1F344 | https://emoj.ie/ga/emoji/beacan/
+ goldfish | U+E000 | https://emoj.ie/ga/emoji/goldfish/
+ donkey | U+E001 | https://emoj.ie/ga/emoji/donkey-e001/
+ poppy | U+E002 | https://emoj.ie/ga/emoji/poppy/
+ doe | U+E003 | https://emoj.ie/ga/emoji/doe/
+ spouting-orca | U+E004 | https://emoj.ie/ga/emoji/spouting-orca/
+ orca | U+E005 | https://emoj.ie/ga/emoji/orca/
+ narwhal | U+E006 | https://emoj.ie/ga/emoji/narwhal/
+ beluga | U+E007 | https://emoj.ie/ga/emoji/beluga/
+ porpoise | U+E008 | https://emoj.ie/ga/emoji/porpoise/
+ pigeon | U+E009 | https://emoj.ie/ga/emoji/pigeon/
+ macaw | U+E010 | https://emoj.ie/ga/emoji/macaw/
+ microbe | U+E011 | https://emoj.ie/ga/emoji/microbe-e011/
+ Twitter | U+E040 | https://emoj.ie/ga/emoji/twitter/
+ pinterest | U+E041 | https://emoj.ie/ga/emoji/pinterest/
+ facebook | U+E042 | https://emoj.ie/ga/emoji/facebook/
+ instagram | U+E043 | https://emoj.ie/ga/emoji/instagram/
+ youtube | U+E044 | https://emoj.ie/ga/emoji/youtube/
+ github | U+E045 | https://emoj.ie/ga/emoji/github/
+ linkedin | U+E046 | https://emoj.ie/ga/emoji/linkedin/
+ android | U+E047 | https://emoj.ie/ga/emoji/android/
+ musicbrainz | U+E048 | https://emoj.ie/ga/emoji/musicbrainz/
+ openfoodfact | U+E049 | https://emoj.ie/ga/emoji/openfoodfact/
+ openstreetmap | U+E04A | https://emoj.ie/ga/emoji/openstreetmap/
+ wikidata | U+E04B | https://emoj.ie/ga/emoji/wikidata/
+ dotnet | U+E04C | https://emoj.ie/ga/emoji/dotnet/
+ golang | U+E04D | https://emoj.ie/ga/emoji/golang/
+ kotlin | U+E04E | https://emoj.ie/ga/emoji/kotlin/
+ ruby | U+E04F | https://emoj.ie/ga/emoji/ruby/
+ Firefox | U+E050 | https://emoj.ie/ga/emoji/firefox/
+ Safari | U+E051 | https://emoj.ie/ga/emoji/safari/
+ Opera | U+E052 | https://emoj.ie/ga/emoji/opera/
+ Chromium | U+E053 | https://emoj.ie/ga/emoji/chromium/
+ Chrome | U+E054 | https://emoj.ie/ga/emoji/chrome/
+ Netscape Navigator | U+E055 | https://emoj.ie/ga/emoji/netscape-navigator/
+ Internet Explorer | U+E056 | https://emoj.ie/ga/emoji/internet-explorer/
+ Edge | U+E057 | https://emoj.ie/ga/emoji/edge/
+ iNaturalist | U+E058 | https://emoj.ie/ga/emoji/inaturalist/
+ gitlab | U+E059 | https://emoj.ie/ga/emoji/gitlab/
+ mastodon | U+E05A | https://emoj.ie/ga/emoji/mastodon/
+ peertube | U+E05B | https://emoj.ie/ga/emoji/peertube/
+ pixelfed | U+E05C | https://emoj.ie/ga/emoji/pixelfed/
+ signal | U+E05D | https://emoj.ie/ga/emoji/signal/
+ element | U+E05E | https://emoj.ie/ga/emoji/element/
+ jellyfin | U+E05F | https://emoj.ie/ga/emoji/jellyfin/
+ reddit | U+E060 | https://emoj.ie/ga/emoji/reddit/
+ discord | U+E061 | https://emoj.ie/ga/emoji/discord/
+ c | U+E062 | https://emoj.ie/ga/emoji/c/
+ cplusplus | U+E063 | https://emoj.ie/ga/emoji/cplusplus/
+ csharp | U+E064 | https://emoj.ie/ga/emoji/csharp/
+ chrome canary | U+E065 | https://emoj.ie/ga/emoji/chrome-canary/
+ firefox developer | U+E066 | https://emoj.ie/ga/emoji/firefox-developer/
+ firefox nightly | U+E067 | https://emoj.ie/ga/emoji/firefox-nightly/
+ javascript | U+E068 | https://emoj.ie/ga/emoji/javascript/
+ typescript | U+E069 | https://emoj.ie/ga/emoji/typescript/
+ webassembly | U+E06A | https://emoj.ie/ga/emoji/webassembly/
+ svg | U+E06B | https://emoj.ie/ga/emoji/svg/
+ markdown | U+E06C | https://emoj.ie/ga/emoji/markdown/
+ winrar | U+E06D | https://emoj.ie/ga/emoji/winrar/
+ ubuntu | U+E0FF | https://emoj.ie/ga/emoji/ubuntu/
+ windows | U+F000 | https://emoj.ie/ga/emoji/windows/
+ artstation | U+F77A | https://emoj.ie/ga/emoji/artstation/
+ apple | U+F8FF | https://emoj.ie/ga/emoji/apple/
+ iceberg | U+E2C0 | https://emoj.ie/ga/emoji/iceberg/
+ floating ice | U+E2C1 | https://emoj.ie/ga/emoji/floating-ice/
+ floating ice broken | U+E2C2 | https://emoj.ie/ga/emoji/floating-ice-broken/
+ polar research station | U+E2C3 | https://emoj.ie/ga/emoji/polar-research-station/
+ ice core sample | U+E2C4 | https://emoj.ie/ga/emoji/ice-core-sample/
+ ice shelf | U+E2C6 | https://emoj.ie/ga/emoji/ice-shelf/
+ ice shelf melting | U+E2C7 | https://emoj.ie/ga/emoji/ice-shelf-melting/
+ polar explorer | U+E2C8 | https://emoj.ie/ga/emoji/polar-explorer/
+ polar explorer man | U+E2C9 | https://emoj.ie/ga/emoji/polar-explorer-man/
+ polar explorer woman | U+E2CA | https://emoj.ie/ga/emoji/polar-explorer-woman/
+ oil spill | U+E2CB | https://emoj.ie/ga/emoji/oil-spill/
+ exhaust gases factory | U+E2CC | https://emoj.ie/ga/emoji/exhaust-gases-factory/
+ solar energy | U+E2CD | https://emoj.ie/ga/emoji/solar-energy/
+ meat consumption | U+E2CE | https://emoj.ie/ga/emoji/meat-consumption/
+ exhaust gases car | U+E2CF | https://emoj.ie/ga/emoji/exhaust-gases-car/
+ sea level rise | U+E2D0 | https://emoj.ie/ga/emoji/sea-level-rise/
+ wind energy | U+E2D1 | https://emoj.ie/ga/emoji/wind-energy/
+ reusable bag | U+E2D2 | https://emoj.ie/ga/emoji/reusable-bag/
+ radioactive waste | U+E2D3 | https://emoj.ie/ga/emoji/radioactive-waste/
+ nuclear power plant | U+E2D4 | https://emoj.ie/ga/emoji/nuclear-power-plant/
+ nuclear power plant ruin | U+E2D5 | https://emoj.ie/ga/emoji/nuclear-power-plant-ruin/
+ geiger counter | U+E2D6 | https://emoj.ie/ga/emoji/geiger-counter/
+ nuclear worker man | U+E2D7 | https://emoj.ie/ga/emoji/nuclear-worker-man/
+ nuclear worker woman | U+E2D8 | https://emoj.ie/ga/emoji/nuclear-worker-woman/
+ nuclear protection | U+E2D9 | https://emoj.ie/ga/emoji/nuclear-protection/
+ atom bomb | U+E2DA | https://emoj.ie/ga/emoji/atom-bomb/
+ assembly point | U+E080 | https://emoj.ie/ga/emoji/assembly-point/
+ assembly group | U+E081 | https://emoj.ie/ga/emoji/assembly-group/
+ authority instruction | U+E082 | https://emoj.ie/ga/emoji/authority-instruction/
+ help others | U+E083 | https://emoj.ie/ga/emoji/help-others/
+ drop cover hold | U+E084 | https://emoj.ie/ga/emoji/drop-cover-hold/
+ evacuate | U+E085 | https://emoj.ie/ga/emoji/evacuate/
+ evacuate vertical | U+E086 | https://emoj.ie/ga/emoji/evacuate-vertical/
+ evacuate downstairs | U+E087 | https://emoj.ie/ga/emoji/evacuate-downstairs/
+ evacuate to shelter | U+E088 | https://emoj.ie/ga/emoji/evacuate-to-shelter/
+ structural fire | U+E089 | https://emoj.ie/ga/emoji/structural-fire/
+ wild fire | U+E08A | https://emoj.ie/ga/emoji/wild-fire/
+ evacuate fire | U+E08B | https://emoj.ie/ga/emoji/evacuate-fire/
+ warning tsunami | U+E08C | https://emoj.ie/ga/emoji/warning-tsunami/
+ warning volcano | U+E08D | https://emoj.ie/ga/emoji/warning-volcano/
+ warning fire | U+E08E | https://emoj.ie/ga/emoji/warning-fire/
+ authority | U+E08F | https://emoj.ie/ga/emoji/authority/
+ first aid | U+E090 | https://emoj.ie/ga/emoji/first-aid/
+ flagged point | U+E091 | https://emoj.ie/ga/emoji/flagged-point/
+ flagged building | U+E092 | https://emoj.ie/ga/emoji/flagged-building/
+ authority building | U+E093 | https://emoj.ie/ga/emoji/authority-building/
+ signpost | U+E094 | https://emoj.ie/ga/emoji/signpost/
+ mobile info | U+E095 | https://emoj.ie/ga/emoji/mobile-info/
+ mobile message | U+E096 | https://emoj.ie/ga/emoji/mobile-message/
+ charge plug | U+E097 | https://emoj.ie/ga/emoji/charge-plug/
+ shelter | U+E098 | https://emoj.ie/ga/emoji/shelter/
+ volcano eruption | U+E099 | https://emoj.ie/ga/emoji/volcano-eruption/
+ volcano ashes | U+E09A | https://emoj.ie/ga/emoji/volcano-ashes/
+ tsunami | U+E09B | https://emoj.ie/ga/emoji/tsunami/
+ earthquake | U+E09C | https://emoj.ie/ga/emoji/earthquake/
+ landslide | U+E09D | https://emoj.ie/ga/emoji/landslide/
+ avalanche | U+E09E | https://emoj.ie/ga/emoji/avalanche/
+ flood | U+E09F | https://emoj.ie/ga/emoji/flood/
+ north | U+E0A0 | https://emoj.ie/ga/emoji/north/
+ transmission | U+E0A1 | https://emoj.ie/ga/emoji/transmission/
+ sos stencil | U+E0A2 | https://emoj.ie/ga/emoji/sos-stencil/
+ ok stencil | U+E0A3 | https://emoj.ie/ga/emoji/ok-stencil/
+ no stencil | U+E0A4 | https://emoj.ie/ga/emoji/no-stencil/
+ warning strip | U+E0A5 | https://emoj.ie/ga/emoji/warning-strip/
+ warning strip right | U+E0A6 | https://emoj.ie/ga/emoji/warning-strip-right/
+ arrow turn right | U+E0A7 | https://emoj.ie/ga/emoji/arrow-turn-right/
+ emergency exit door | U+E0A8 | https://emoj.ie/ga/emoji/emergency-exit-door/
+ location indicator red | U+E0A9 | https://emoj.ie/ga/emoji/location-indicator-red/
+ electric plug red | U+E0AA | https://emoj.ie/ga/emoji/electric-plug-red/
+ timer | U+E0AB | https://emoj.ie/ga/emoji/timer/
+ person with medical mask | U+E0AC | https://emoj.ie/ga/emoji/person-with-medical-mask/
+ person sneezing into elbow | U+E0AD | https://emoj.ie/ga/emoji/person-sneezing-into-elbow/
+ disinfect surface | U+E0AE | https://emoj.ie/ga/emoji/disinfect-surface/
+ quarantine | U+E0AF | https://emoj.ie/ga/emoji/quarantine/
+ social distancing | U+E0B0 | https://emoj.ie/ga/emoji/social-distancing/
+ sanitizer spray | U+E0B1 | https://emoj.ie/ga/emoji/sanitizer-spray/
+ wash hands | U+E0B2 | https://emoj.ie/ga/emoji/wash-hands/
+ temperature taking | U+E0B3 | https://emoj.ie/ga/emoji/temperature-taking/
+ medical gloves | U+E0B4 | https://emoj.ie/ga/emoji/medical-gloves/
+🇦🇶💎 true south (antarctica) flag | U+1F1E6 U+1F1F6 U+1F48E | https://emoj.ie/ga/emoji/true-south-antarctica-flag/
+🏳🟦🟩🟨 berber flag | U+1F3F3 U+1F7E6 U+1F7E9 U+1F7E8 | https://emoj.ie/ga/emoji/berber-flag/
+🏳️ bratach bhán | U+1F3F3 U+FE0F | https://emoj.ie/ga/emoji/bratach-bhan-1f3f3-fe0f/
+🏳️‍📌‍⚙️ nail and gear flag | U+1F3F3 U+FE0F U+200D U+1F4CC U+200D U+2699 U+FE0F | https://emoj.ie/ga/emoji/nail-and-gear-flag/
+🏳️‍🟥 red flag | U+1F3F3 U+FE0F U+200D U+1F7E5 | https://emoj.ie/ga/emoji/red-flag/
+🏳️‍🟦 blue flag | U+1F3F3 U+FE0F U+200D U+1F7E6 | https://emoj.ie/ga/emoji/blue-flag/
+🏳️‍🟦‍🌌 united federation of planets flag (star trek) | U+1F3F3 U+FE0F U+200D U+1F7E6 U+200D U+1F30C | https://emoj.ie/ga/emoji/united-federation-of-planets-flag-star-trek/
+🏳️‍🟧 orange flag | U+1F3F3 U+FE0F U+200D U+1F7E7 | https://emoj.ie/ga/emoji/orange-flag/
+🏳️‍🟨 yellow flag | U+1F3F3 U+FE0F U+200D U+1F7E8 | https://emoj.ie/ga/emoji/yellow-flag/
+🏳️‍🟩 green flag | U+1F3F3 U+FE0F U+200D U+1F7E9 | https://emoj.ie/ga/emoji/green-flag/
+🏳️‍🟩‍⭐‍🟩 esperanto flag | U+1F3F3 U+FE0F U+200D U+1F7E9 U+200D U+2B50 U+200D U+1F7E9 | https://emoj.ie/ga/emoji/esperanto-flag/
+🏳️‍🟪 purple flag | U+1F3F3 U+FE0F U+200D U+1F7EA | https://emoj.ie/ga/emoji/purple-flag/
+🏳️‍🟫 brown flag | U+1F3F3 U+FE0F U+200D U+1F7EB | https://emoj.ie/ga/emoji/brown-flag/
+🏴️‍🅰️ red and black flag | U+1F3F4 U+FE0F U+200D U+1F170 U+FE0F | https://emoj.ie/ga/emoji/red-and-black-flag/
+⚑️‍🟥 deep red flag | U+2691 U+FE0F U+200D U+1F7E5 | https://emoj.ie/ga/emoji/deep-red-flag/
+⚑️‍🟦 deep blue flag | U+2691 U+FE0F U+200D U+1F7E6 | https://emoj.ie/ga/emoji/deep-blue-flag/
+⚑️‍🟧 deep orange flag | U+2691 U+FE0F U+200D U+1F7E7 | https://emoj.ie/ga/emoji/deep-orange-flag/
+⚑️‍🟨 deep yellow flag | U+2691 U+FE0F U+200D U+1F7E8 | https://emoj.ie/ga/emoji/deep-yellow-flag/
+⚑️‍🟩 deep green flag | U+2691 U+FE0F U+200D U+1F7E9 | https://emoj.ie/ga/emoji/deep-green-flag/
+⚑️‍🟩‍★️ browncoat flag | U+2691 U+FE0F U+200D U+1F7E9 U+200D U+2605 U+FE0F | https://emoj.ie/ga/emoji/browncoat-flag/
+⚑️‍🟪 deep purple flag | U+2691 U+FE0F U+200D U+1F7EA | https://emoj.ie/ga/emoji/deep-purple-flag/
+⚑️‍🟫 deep brown flag | U+2691 U+FE0F U+200D U+1F7EB | https://emoj.ie/ga/emoji/deep-brown-flag/
+ half orange fruit | U+E0C0 | https://emoj.ie/ga/emoji/half-orange-fruit/
+ maultasche | U+E0C1 | https://emoj.ie/ga/emoji/maultasche/
+ lentils with spaetzle | U+E0C2 | https://emoj.ie/ga/emoji/lentils-with-spaetzle/
+ pretzel | U+E0C3 | https://emoj.ie/ga/emoji/pretzel-e0c3/
+ pomegranate | U+E0C4 | https://emoj.ie/ga/emoji/pomegranate/
+ latte macchiato | U+E0C5 | https://emoj.ie/ga/emoji/latte-macchiato/
+ roasted coffee bean | U+E0C6 | https://emoj.ie/ga/emoji/roasted-coffee-bean/
+ cake | U+E0C7 | https://emoj.ie/ga/emoji/cake/
+ champignon brown | U+E0C8 | https://emoj.ie/ga/emoji/champignon-brown/
+ champignon white | U+E0C9 | https://emoj.ie/ga/emoji/champignon-white/
+ boule bread | U+E0CA | https://emoj.ie/ga/emoji/boule-bread/
+ glass bottle | U+E0CB | https://emoj.ie/ga/emoji/glass-bottle/
+ plastic bottle | U+E0CC | https://emoj.ie/ga/emoji/plastic-bottle/
+ gardener man | U+E340 | https://emoj.ie/ga/emoji/gardener-man/
+ gardener woman | U+E341 | https://emoj.ie/ga/emoji/gardener-woman/
+ gardening gloves | U+E342 | https://emoj.ie/ga/emoji/gardening-gloves/
+ lawn mower | U+E343 | https://emoj.ie/ga/emoji/lawn-mower/
+ wheelbarrow | U+E344 | https://emoj.ie/ga/emoji/wheelbarrow/
+ spade | U+E345 | https://emoj.ie/ga/emoji/spade/
+ trowel | U+E346 | https://emoj.ie/ga/emoji/trowel/
+ axe | U+E347 | https://emoj.ie/ga/emoji/axe-e347/
+ saw | U+E348 | https://emoj.ie/ga/emoji/saw/
+ female doctor | U+E300 | https://emoj.ie/ga/emoji/female-doctor/
+ male doctor | U+E301 | https://emoj.ie/ga/emoji/male-doctor/
+ female nurse | U+E302 | https://emoj.ie/ga/emoji/female-nurse/
+ male nurse | U+E303 | https://emoj.ie/ga/emoji/male-nurse/
+ pills | U+E305 | https://emoj.ie/ga/emoji/pills/
+ plaster | U+E306 | https://emoj.ie/ga/emoji/plaster/
+ medication | U+E307 | https://emoj.ie/ga/emoji/medication/
+ ecg waves | U+E308 | https://emoj.ie/ga/emoji/ecg-waves/
+ first aid bag | U+E309 | https://emoj.ie/ga/emoji/first-aid-bag/
+ patient file | U+E30A | https://emoj.ie/ga/emoji/patient-file/
+ patient clipboard | U+E30B | https://emoj.ie/ga/emoji/patient-clipboard/
+ saline drip | U+E30C | https://emoj.ie/ga/emoji/saline-drip/
+ blood transfusion | U+E30D | https://emoj.ie/ga/emoji/blood-transfusion/
+ swab pliers | U+E30E | https://emoj.ie/ga/emoji/swab-pliers/
+ hot-water bottle | U+E30F | https://emoj.ie/ga/emoji/hot-water-bottle/
+ liver | U+E312 | https://emoj.ie/ga/emoji/liver/
+ stomach | U+E313 | https://emoj.ie/ga/emoji/stomach/
+ large intestine | U+E314 | https://emoj.ie/ga/emoji/large-intestine/
+ intestine | U+E315 | https://emoj.ie/ga/emoji/intestine/
+ kidney | U+E316 | https://emoj.ie/ga/emoji/kidney/
+ forceps | U+E318 | https://emoj.ie/ga/emoji/forceps/
+ brain | U+E319 | https://emoj.ie/ga/emoji/brain-e319/
+ bed linen | U+E31A | https://emoj.ie/ga/emoji/bed-linen/
+ bandage change | U+E31B | https://emoj.ie/ga/emoji/bandage-change/
+ eye pain | U+E31C | https://emoj.ie/ga/emoji/eye-pain/
+ headache | U+E31D | https://emoj.ie/ga/emoji/headache/
+ earache | U+E31E | https://emoj.ie/ga/emoji/earache/
+ fracture leg | U+E31F | https://emoj.ie/ga/emoji/fracture-leg/
+ knee pain | U+E320 | https://emoj.ie/ga/emoji/knee-pain/
+ backache | U+E321 | https://emoj.ie/ga/emoji/backache/
+ joint pain | U+E322 | https://emoj.ie/ga/emoji/joint-pain/
+ clinical thermometer | U+E324 | https://emoj.ie/ga/emoji/clinical-thermometer/
+ bandage scissors | U+E325 | https://emoj.ie/ga/emoji/bandage-scissors/
+ crutches | U+E326 | https://emoj.ie/ga/emoji/crutches/
+ wheel chair | U+E327 | https://emoj.ie/ga/emoji/wheel-chair/
+ stretcher | U+E328 | https://emoj.ie/ga/emoji/stretcher/
+ ct scan | U+E329 | https://emoj.ie/ga/emoji/ct-scan/
+ scales | U+E32B | https://emoj.ie/ga/emoji/scales/
+ tap | U+E100 | https://emoj.ie/ga/emoji/tap/
+ double tap | U+E101 | https://emoj.ie/ga/emoji/double-tap/
+ three finger operation | U+E102 | https://emoj.ie/ga/emoji/three-finger-operation/
+ move | U+E103 | https://emoj.ie/ga/emoji/move/
+ scroll | U+E104 | https://emoj.ie/ga/emoji/scroll-e104/
+ swipe | U+E105 | https://emoj.ie/ga/emoji/swipe/
+ scroll horizontal | U+E106 | https://emoj.ie/ga/emoji/scroll-horizontal/
+ page move | U+E107 | https://emoj.ie/ga/emoji/page-move/
+ swipe left | U+E108 | https://emoj.ie/ga/emoji/swipe-left/
+ swipe up | U+E109 | https://emoj.ie/ga/emoji/swipe-up/
+ swipe right | U+E10A | https://emoj.ie/ga/emoji/swipe-right/
+ swipe down | U+E10B | https://emoj.ie/ga/emoji/swipe-down/
+ finger pushing button | U+E10C | https://emoj.ie/ga/emoji/finger-pushing-button/
+ exit | U+E10D | https://emoj.ie/ga/emoji/exit/
+ first aid kit | U+E140 | https://emoj.ie/ga/emoji/first-aid-kit/
+ armchair | U+E141 | https://emoj.ie/ga/emoji/armchair/
+ picture | U+E142 | https://emoj.ie/ga/emoji/picture/
+ lighter | U+E143 | https://emoj.ie/ga/emoji/lighter/
+ outlet | U+E144 | https://emoj.ie/ga/emoji/outlet/
+ guy fawkes mask | U+E145 | https://emoj.ie/ga/emoji/guy-fawkes-mask/
+ spätzlepresse | U+E146 | https://emoj.ie/ga/emoji/spatzlepresse/
+ european name badge | U+E147 | https://emoj.ie/ga/emoji/european-name-badge/
+ kehrwoche | U+E148 | https://emoj.ie/ga/emoji/kehrwoche/
+ tardis | U+E149 | https://emoj.ie/ga/emoji/tardis/
+ motorbike helmet | U+E14A | https://emoj.ie/ga/emoji/motorbike-helmet/
+ espresso machine | U+E150 | https://emoj.ie/ga/emoji/espresso-machine/
+ french press | U+E151 | https://emoj.ie/ga/emoji/french-press/
+ moka pot | U+E152 | https://emoj.ie/ga/emoji/moka-pot/
+ milk jug | U+E153 | https://emoj.ie/ga/emoji/milk-jug/
+ electric coffee percolator | U+E154 | https://emoj.ie/ga/emoji/electric-coffee-percolator/
+ drip coffee maker | U+E155 | https://emoj.ie/ga/emoji/drip-coffee-maker/
+ coffee grinder | U+E156 | https://emoj.ie/ga/emoji/coffee-grinder/
+ horse jumping hurdle | U+E157 | https://emoj.ie/ga/emoji/horse-jumping-hurdle/
+👨‍🪩 dj man | U+1F468 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj-man/
+👩‍🪩 dj woman | U+1F469 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj-woman/
+🧑‍🪩 dj | U+1F9D1 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj/
+ drunk person | U+E181 | https://emoj.ie/ga/emoji/drunk-person/
+ person with dog | U+E182 | https://emoj.ie/ga/emoji/person-with-dog/
+ trump | U+E183 | https://emoj.ie/ga/emoji/trump/
+ horse riding | U+E184 | https://emoj.ie/ga/emoji/horse-riding/
+ barista | U+E185 | https://emoj.ie/ga/emoji/barista/
+ man barista | U+E186 | https://emoj.ie/ga/emoji/man-barista/
+ woman barista | U+E187 | https://emoj.ie/ga/emoji/woman-barista/
+ Greta Thunberg | U+E188 | https://emoj.ie/ga/emoji/greta-thunberg/
+ windsurfing | U+E189 | https://emoj.ie/ga/emoji/windsurfing/
+ exhausted face | U+E280 | https://emoj.ie/ga/emoji/exhausted-face/
+ incredulous face | U+E281 | https://emoj.ie/ga/emoji/incredulous-face/
+ dejected face | U+E282 | https://emoj.ie/ga/emoji/dejected-face/
+ annoyed face with tongue | U+E283 | https://emoj.ie/ga/emoji/annoyed-face-with-tongue/
+🯆‍👗 stick figure with dress and arms raised | U+1FBC6 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-and-arms-raised/
+🯇‍👗 stick figure with dress leaning left | U+1FBC7 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-left/
+🯈‍👗 stick figure with dress leaning right | U+1FBC8 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-right/
+⬡️‍🌈 rainbow hexagon | U+2B21 U+FE0F U+200D U+1F308 | https://emoj.ie/ga/emoji/rainbow-hexagon/
+⬡️‍🟥 red hexagon | U+2B21 U+FE0F U+200D U+1F7E5 | https://emoj.ie/ga/emoji/red-hexagon/
+⬡️‍🟦 blue hexagon | U+2B21 U+FE0F U+200D U+1F7E6 | https://emoj.ie/ga/emoji/blue-hexagon/
+⬡️‍🟧 orange hexagon | U+2B21 U+FE0F U+200D U+1F7E7 | https://emoj.ie/ga/emoji/orange-hexagon/
+⬡️‍🟨 yellow hexagon | U+2B21 U+FE0F U+200D U+1F7E8 | https://emoj.ie/ga/emoji/yellow-hexagon/
+⬡️‍🟩 green hexagon | U+2B21 U+FE0F U+200D U+1F7E9 | https://emoj.ie/ga/emoji/green-hexagon/
+⬡️‍🟪 purple hexagon | U+2B21 U+FE0F U+200D U+1F7EA | https://emoj.ie/ga/emoji/purple-hexagon/
+⬡️‍🟫 brown hexagon | U+2B21 U+FE0F U+200D U+1F7EB | https://emoj.ie/ga/emoji/brown-hexagon/
+ no handshaking | U+E380 | https://emoj.ie/ga/emoji/no-handshaking/
+ web syndication | U+E381 | https://emoj.ie/ga/emoji/web-syndication/
+◉️‍🔴 red eye | U+25C9 U+FE0F U+200D U+1F534 | https://emoj.ie/ga/emoji/red-eye/
+◉️‍🔴‍▮️ HAL 9000 | U+25C9 U+FE0F U+200D U+1F534 U+200D U+25AE U+FE0F | https://emoj.ie/ga/emoji/hal-9000/
+ wireframes | U+E1C0 | https://emoj.ie/ga/emoji/wireframes/
+ code editor | U+E1C1 | https://emoj.ie/ga/emoji/code-editor/
+ autonomous car | U+E1C2 | https://emoj.ie/ga/emoji/autonomous-car/
+ switch | U+E1C3 | https://emoj.ie/ga/emoji/switch/
+ surveillance | U+E1C4 | https://emoj.ie/ga/emoji/surveillance/
+ augmented reality | U+E1C6 | https://emoj.ie/ga/emoji/augmented-reality/
+ led | U+E1C7 | https://emoj.ie/ga/emoji/led/
+ motor | U+E1C8 | https://emoj.ie/ga/emoji/motor/
+ raspberry pi | U+E1C9 | https://emoj.ie/ga/emoji/raspberry-pi/
+ virtual reality | U+E1CA | https://emoj.ie/ga/emoji/virtual-reality/
+ cable | U+E1CB | https://emoj.ie/ga/emoji/cable/
+ tablet | U+E1CC | https://emoj.ie/ga/emoji/tablet/
+ gps | U+E1CD | https://emoj.ie/ga/emoji/gps/
+ smartwatch | U+E1CE | https://emoj.ie/ga/emoji/smartwatch/
+ washing machine | U+E1CF | https://emoj.ie/ga/emoji/washing-machine/
+ ibeacon | U+E1D0 | https://emoj.ie/ga/emoji/ibeacon/
+ keyboard | U+E1D1 | https://emoj.ie/ga/emoji/keyboard-e1d1/
+ drone | U+E1D2 | https://emoj.ie/ga/emoji/drone/
+ arduino | U+E1D3 | https://emoj.ie/ga/emoji/arduino/
+ wire | U+E1D4 | https://emoj.ie/ga/emoji/wire/
+ potentiometer | U+E1D5 | https://emoj.ie/ga/emoji/potentiometer/
+ solar cell | U+E1D6 | https://emoj.ie/ga/emoji/solar-cell/
+ circuit | U+E1D7 | https://emoj.ie/ga/emoji/circuit/
+ qr code | U+E1D8 | https://emoj.ie/ga/emoji/qr-code/
+ barcode | U+E1D9 | https://emoj.ie/ga/emoji/barcode/
+ cafeteria | U+E200 | https://emoj.ie/ga/emoji/cafeteria/
+ emergency exit | U+E201 | https://emoj.ie/ga/emoji/emergency-exit/
+ stairway | U+E202 | https://emoj.ie/ga/emoji/stairway/
+ town | U+E203 | https://emoj.ie/ga/emoji/town/
+ elevator | U+E204 | https://emoj.ie/ga/emoji/elevator-e204/
+ eiffel tower | U+E205 | https://emoj.ie/ga/emoji/eiffel-tower/
+ parking garage | U+E206 | https://emoj.ie/ga/emoji/parking-garage/
+ schwäbisch gmünd forum gold und silber | U+E207 | https://emoj.ie/ga/emoji/schwabisch-gmund-forum-gold-und-silber/
+ schwäbisch gmünd fünfknopfturm | U+E208 | https://emoj.ie/ga/emoji/schwabisch-gmund-funfknopfturm/
+ schwäbisch gmünd ratshaus | U+E209 | https://emoj.ie/ga/emoji/schwabisch-gmund-ratshaus/
+ stuttgart fernsehturm | U+E20A | https://emoj.ie/ga/emoji/stuttgart-fernsehturm/
+ space shuttle | U+E20B | https://emoj.ie/ga/emoji/space-shuttle/
+ viennese coffee house | U+E20C | https://emoj.ie/ga/emoji/viennese-coffee-house/
+ black hole | U+E20D | https://emoj.ie/ga/emoji/black-hole/
+ foggy mountain | U+E20E | https://emoj.ie/ga/emoji/foggy-mountain/
+ great pyramid of giza | U+E20F | https://emoj.ie/ga/emoji/great-pyramid-of-giza/
+ colossus of rhodes | U+E210 | https://emoj.ie/ga/emoji/colossus-of-rhodes/
+ hanging gardens of babylon | U+E211 | https://emoj.ie/ga/emoji/hanging-gardens-of-babylon/
+ lighthouse of alexandria | U+E212 | https://emoj.ie/ga/emoji/lighthouse-of-alexandria/
+ mausoleum at halicarnassus | U+E213 | https://emoj.ie/ga/emoji/mausoleum-at-halicarnassus/
+ statue of zeus at olympia | U+E214 | https://emoj.ie/ga/emoji/statue-of-zeus-at-olympia/
+ temple of artemis at ephesus | U+E215 | https://emoj.ie/ga/emoji/temple-of-artemis-at-ephesus/
+ moai | U+E216 | https://emoj.ie/ga/emoji/moai-e216/
+ mark | U+E240 | https://emoj.ie/ga/emoji/mark/
+ toggle button | U+E241 | https://emoj.ie/ga/emoji/toggle-button/
+ location indicator | U+E242 | https://emoj.ie/ga/emoji/location-indicator/
+ scale | U+E243 | https://emoj.ie/ga/emoji/scale/
+ locomotion | U+E244 | https://emoj.ie/ga/emoji/locomotion/
+ toggle button state B | U+E245 | https://emoj.ie/ga/emoji/toggle-button-state-b/
+ people dialogue | U+E246 | https://emoj.ie/ga/emoji/people-dialogue/
+ safety | U+E247 | https://emoj.ie/ga/emoji/safety/
+ chats | U+E248 | https://emoj.ie/ga/emoji/chats/
+ collaboration | U+E249 | https://emoj.ie/ga/emoji/collaboration/
+ interview | U+E24A | https://emoj.ie/ga/emoji/interview/
+ intricate | U+E24B | https://emoj.ie/ga/emoji/intricate/
+ simple | U+E24C | https://emoj.ie/ga/emoji/simple/
+ return | U+E24D | https://emoj.ie/ga/emoji/return/
+ close | U+E24E | https://emoj.ie/ga/emoji/close/
+ forward | U+E24F | https://emoj.ie/ga/emoji/forward/
+ hamburger menu | U+E250 | https://emoj.ie/ga/emoji/hamburger-menu/
+ upload | U+E251 | https://emoj.ie/ga/emoji/upload/
+ download | U+E252 | https://emoj.ie/ga/emoji/download/
+ share | U+E253 | https://emoj.ie/ga/emoji/share/
+ wifi | U+E254 | https://emoj.ie/ga/emoji/wifi/
+ copy | U+E255 | https://emoj.ie/ga/emoji/copy/
+ contacts | U+E256 | https://emoj.ie/ga/emoji/contacts/
+ filter | U+E257 | https://emoj.ie/ga/emoji/filter/
+ cursor | U+E258 | https://emoj.ie/ga/emoji/cursor/
+ details | U+E259 | https://emoj.ie/ga/emoji/details/
+ hold | U+E25A | https://emoj.ie/ga/emoji/hold/
+ duplicate | U+E25B | https://emoj.ie/ga/emoji/duplicate/
+ save | U+E25C | https://emoj.ie/ga/emoji/save/
+ edit | U+E25D | https://emoj.ie/ga/emoji/edit/
+ home button | U+E25E | https://emoj.ie/ga/emoji/home-button/
+ add button | U+E25F | https://emoj.ie/ga/emoji/add-button/
+ archive | U+E260 | https://emoj.ie/ga/emoji/archive/
+ overview | U+E261 | https://emoj.ie/ga/emoji/overview/
+ delete | U+E262 | https://emoj.ie/ga/emoji/delete/
+ comment | U+E263 | https://emoj.ie/ga/emoji/comment/
+ more information | U+E264 | https://emoj.ie/ga/emoji/more-information/
+ sort | U+E265 | https://emoj.ie/ga/emoji/sort/
+ inbox | U+E266 | https://emoj.ie/ga/emoji/inbox/
+ compose | U+E267 | https://emoj.ie/ga/emoji/compose/
+ add contact | U+E268 | https://emoj.ie/ga/emoji/add-contact/
+ link | U+E269 | https://emoj.ie/ga/emoji/link-e269/
+🫙‍🟥 jar with red content | U+1FAD9 U+200D U+1F7E5 | https://emoj.ie/ga/emoji/jar-with-red-content/
+🫙‍🟦 jar with blue content | U+1FAD9 U+200D U+1F7E6 | https://emoj.ie/ga/emoji/jar-with-blue-content/
+🫙‍🟧 jar with orange content | U+1FAD9 U+200D U+1F7E7 | https://emoj.ie/ga/emoji/jar-with-orange-content/
+🫙‍🟨 jar with yellow content | U+1FAD9 U+200D U+1F7E8 | https://emoj.ie/ga/emoji/jar-with-yellow-content/
+🫙‍🟩 jar with green content | U+1FAD9 U+200D U+1F7E9 | https://emoj.ie/ga/emoji/jar-with-green-content/
+🫙‍🟪 jar with purple content | U+1FAD9 U+200D U+1F7EA | https://emoj.ie/ga/emoji/jar-with-purple-content/
+🫙‍🟫 jar with brown content | U+1FAD9 U+200D U+1F7EB | https://emoj.ie/ga/emoji/jar-with-brown-content/
+🇦 regional indicator A | U+1F1E6 | https://emoj.ie/ga/emoji/regional-indicator-a/
+🇧 regional indicator B | U+1F1E7 | https://emoj.ie/ga/emoji/regional-indicator-b/
+🇨 regional indicator C | U+1F1E8 | https://emoj.ie/ga/emoji/regional-indicator-c/
+🇩 regional indicator D | U+1F1E9 | https://emoj.ie/ga/emoji/regional-indicator-d/
+🇪 regional indicator E | U+1F1EA | https://emoj.ie/ga/emoji/regional-indicator-e/
+🇫 regional indicator F | U+1F1EB | https://emoj.ie/ga/emoji/regional-indicator-f/
+🇬 regional indicator G | U+1F1EC | https://emoj.ie/ga/emoji/regional-indicator-g/
+🇭 regional indicator H | U+1F1ED | https://emoj.ie/ga/emoji/regional-indicator-h/
+🇮 regional indicator I | U+1F1EE | https://emoj.ie/ga/emoji/regional-indicator-i/
+🇯 regional indicator J | U+1F1EF | https://emoj.ie/ga/emoji/regional-indicator-j/
+🇰 regional indicator K | U+1F1F0 | https://emoj.ie/ga/emoji/regional-indicator-k/
+🇱 regional indicator L | U+1F1F1 | https://emoj.ie/ga/emoji/regional-indicator-l/
+🇲 regional indicator M | U+1F1F2 | https://emoj.ie/ga/emoji/regional-indicator-m/
+🇳 regional indicator N | U+1F1F3 | https://emoj.ie/ga/emoji/regional-indicator-n/
+🇴 regional indicator O | U+1F1F4 | https://emoj.ie/ga/emoji/regional-indicator-o/
+🇵 regional indicator P | U+1F1F5 | https://emoj.ie/ga/emoji/regional-indicator-p/
+🇶 regional indicator Q | U+1F1F6 | https://emoj.ie/ga/emoji/regional-indicator-q/
+🇷 regional indicator R | U+1F1F7 | https://emoj.ie/ga/emoji/regional-indicator-r/
+🇸 regional indicator S | U+1F1F8 | https://emoj.ie/ga/emoji/regional-indicator-s/
+🇹 regional indicator T | U+1F1F9 | https://emoj.ie/ga/emoji/regional-indicator-t/
+🇺 regional indicator U | U+1F1FA | https://emoj.ie/ga/emoji/regional-indicator-u/
+🇻 regional indicator V | U+1F1FB | https://emoj.ie/ga/emoji/regional-indicator-v/
+🇼 regional indicator W | U+1F1FC | https://emoj.ie/ga/emoji/regional-indicator-w/
+🇽 regional indicator X | U+1F1FD | https://emoj.ie/ga/emoji/regional-indicator-x/
+🇾 regional indicator Y | U+1F1FE | https://emoj.ie/ga/emoji/regional-indicator-y/
+🇿 regional indicator Z | U+1F1FF | https://emoj.ie/ga/emoji/regional-indicator-z/
+🏴󠁡󠁶󠁿 Alabama flag | U+1F3F4 U+E0061 U+E0076 U+E007F | https://emoj.ie/ga/emoji/alabama-flag/
+🏴󠁣󠁡󠁱󠁣󠁿 quebec flag | U+1F3F4 U+E0063 U+E0061 U+E0071 U+E0063 U+E007F | https://emoj.ie/ga/emoji/quebec-flag/
+🏴󠁤󠁥󠁢󠁥󠁿 berlin flag | U+1F3F4 U+E0064 U+E0065 U+E0062 U+E0065 U+E007F | https://emoj.ie/ga/emoji/berlin-flag/
+🏴󠁤󠁥󠁢󠁹󠁿 bavaria flag | U+1F3F4 U+E0064 U+E0065 U+E0062 U+E0079 U+E007F | https://emoj.ie/ga/emoji/bavaria-flag/
+🏴󠁥󠁳󠁡󠁮󠁿 andalusia flag | U+1F3F4 U+E0065 U+E0073 U+E0061 U+E006E U+E007F | https://emoj.ie/ga/emoji/andalusia-flag/
+🏴󠁥󠁳󠁡󠁲󠁿 aragon flag | U+1F3F4 U+E0065 U+E0073 U+E0061 U+E0072 U+E007F | https://emoj.ie/ga/emoji/aragon-flag/
+🏴󠁥󠁳󠁡󠁳󠁿 asturian flag | U+1F3F4 U+E0065 U+E0073 U+E0061 U+E0073 U+E007F | https://emoj.ie/ga/emoji/asturian-flag/
+🏴󠁥󠁳󠁣󠁢󠁿 cantabria flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0062 U+E007F | https://emoj.ie/ga/emoji/cantabria-flag/
+🏴󠁥󠁳󠁣󠁥󠁿 ceuta flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0065 U+E007F | https://emoj.ie/ga/emoji/ceuta-flag/
+🏴󠁥󠁳󠁣󠁬󠁿 castile and le�n flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006C U+E007F | https://emoj.ie/ga/emoji/castile-and-le-n-flag/
+🏴󠁥󠁳󠁣󠁭󠁿 castile-la mancha flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006D U+E007F | https://emoj.ie/ga/emoji/castile-la-mancha-flag/
+🏴󠁥󠁳󠁣󠁮󠁿 canary islands flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006E U+E007F | https://emoj.ie/ga/emoji/canary-islands-flag/
+🏴󠁥󠁳󠁣󠁴󠁿 catalonia flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0074 U+E007F | https://emoj.ie/ga/emoji/catalonia-flag/
+🏴󠁥󠁳󠁥󠁸󠁿 extremadura flag | U+1F3F4 U+E0065 U+E0073 U+E0065 U+E0078 U+E007F | https://emoj.ie/ga/emoji/extremadura-flag/
+🏴󠁥󠁳󠁧󠁡󠁿 galicia flag | U+1F3F4 U+E0065 U+E0073 U+E0067 U+E0061 U+E007F | https://emoj.ie/ga/emoji/galicia-flag/
+🏴󠁥󠁳󠁩󠁢󠁿 balearic islands flag | U+1F3F4 U+E0065 U+E0073 U+E0069 U+E0062 U+E007F | https://emoj.ie/ga/emoji/balearic-islands-flag/
+🏴󠁥󠁳󠁭󠁣󠁿 murcia flag | U+1F3F4 U+E0065 U+E0073 U+E006D U+E0063 U+E007F | https://emoj.ie/ga/emoji/murcia-flag/
+🏴󠁥󠁳󠁭󠁤󠁿 madrid autonomous community flag | U+1F3F4 U+E0065 U+E0073 U+E006D U+E0064 U+E007F | https://emoj.ie/ga/emoji/madrid-autonomous-community-flag/
+🏴󠁥󠁳󠁭󠁬󠁿 melilla flag | U+1F3F4 U+E0065 U+E0073 U+E006D U+E006C U+E007F | https://emoj.ie/ga/emoji/melilla-flag/
+🏴󠁥󠁳󠁮󠁣󠁿 navarra chartered community | U+1F3F4 U+E0065 U+E0073 U+E006E U+E0063 U+E007F | https://emoj.ie/ga/emoji/navarra-chartered-community/
+🏴󠁥󠁳󠁰󠁶󠁿 basque flag | U+1F3F4 U+E0065 U+E0073 U+E0070 U+E0076 U+E007F | https://emoj.ie/ga/emoji/basque-flag/
+🏴󠁥󠁳󠁲󠁩󠁿 la rioja flag | U+1F3F4 U+E0065 U+E0073 U+E0072 U+E0069 U+E007F | https://emoj.ie/ga/emoji/la-rioja-flag/
+🏴󠁥󠁳󠁶󠁣󠁿 valencian community flag | U+1F3F4 U+E0065 U+E0073 U+E0076 U+E0063 U+E007F | https://emoj.ie/ga/emoji/valencian-community-flag/
+🏴󠁦󠁲󠁢󠁲󠁥󠁿 bretagne flag | U+1F3F4 U+E0066 U+E0072 U+E0062 U+E0072 U+E0065 U+E007F | https://emoj.ie/ga/emoji/bretagne-flag/
+🏴󠁵󠁳󠁣󠁡󠁿 california flag | U+1F3F4 U+E0075 U+E0073 U+E0063 U+E0061 U+E007F | https://emoj.ie/ga/emoji/california-flag/
+🏴󠁵󠁳󠁣󠁯󠁿 colorado flag | U+1F3F4 U+E0075 U+E0073 U+E0063 U+E006F U+E007F | https://emoj.ie/ga/emoji/colorado-flag/
+🏴󠁵󠁳󠁴󠁸󠁿 texas flag | U+1F3F4 U+E0075 U+E0073 U+E0074 U+E0078 U+E007F | https://emoj.ie/ga/emoji/texas-flag/
+🏴󠁷󠁤󠁣󠁿 Washington D.C. | U+1F3F4 U+E0077 U+E0064 U+E0063 U+E007F | https://emoj.ie/ga/emoji/washington-d-c/
+- fleiscín-lúide | U+002D | https://emoj.ie/ga/emoji/fleiscin-luide/
+🄍 circled zero with slash | U+1F10D | https://emoj.ie/ga/emoji/circled-zero-with-slash/
+🄎 circled anticlockwise arrow | U+1F10E | https://emoj.ie/ga/emoji/circled-anticlockwise-arrow/
+🄏 circled dollar sign with overlaid backslash | U+1F10F | https://emoj.ie/ga/emoji/circled-dollar-sign-with-overlaid-backslash/
+🄯 copyleft symbol | U+1F12F | https://emoj.ie/ga/emoji/copyleft-symbol/
+🅭 circled cc | U+1F16D | https://emoj.ie/ga/emoji/circled-cc/
+🅮 circled c with overlaid backslash | U+1F16E | https://emoj.ie/ga/emoji/circled-c-with-overlaid-backslash/
+🅯 circled human figure | U+1F16F | https://emoj.ie/ga/emoji/circled-human-figure/
+🉠 rounded symbol for fu | U+1F260 | https://emoj.ie/ga/emoji/rounded-symbol-for-fu/
+🉡 rounded symbol for lu | U+1F261 | https://emoj.ie/ga/emoji/rounded-symbol-for-lu/
+🉢 rounded symbol for shou | U+1F262 | https://emoj.ie/ga/emoji/rounded-symbol-for-shou/
+🉣 rounded symbol for xi | U+1F263 | https://emoj.ie/ga/emoji/rounded-symbol-for-xi/
+🉤 rounded symbol for shuangxi | U+1F264 | https://emoj.ie/ga/emoji/rounded-symbol-for-shuangxi/
+🉥 rounded symbol for cai | U+1F265 | https://emoj.ie/ga/emoji/rounded-symbol-for-cai/
+🐱‍💻 hacker cat | U+1F431 U+200D U+1F4BB | https://emoj.ie/ga/emoji/hacker-cat/
+🯅 stick figure | U+1FBC5 | https://emoj.ie/ga/emoji/stick-figure/
+🯆 stick figure with arms raised | U+1FBC6 | https://emoj.ie/ga/emoji/stick-figure-with-arms-raised/
+🯇 stick figure leaning left | U+1FBC7 | https://emoj.ie/ga/emoji/stick-figure-leaning-left/
+🯈 stick figure leaning right | U+1FBC8 | https://emoj.ie/ga/emoji/stick-figure-leaning-right/
+🯉 stick figure with dress | U+1FBC9 | https://emoj.ie/ga/emoji/stick-figure-with-dress/
+℗ cóipcheart taifid fuaime | U+2117 | https://emoj.ie/ga/emoji/coipcheart-taifid-fuaime/
+℠ service mark | U+2120 | https://emoj.ie/ga/emoji/service-mark/
+⊜ circled equals | U+229C | https://emoj.ie/ga/emoji/circled-equals/
+⏻ power symbol | U+23FB | https://emoj.ie/ga/emoji/power-symbol/
+⏼ power on-off symbol | U+23FC | https://emoj.ie/ga/emoji/power-on-off-symbol/
+⏽ power on symbol | U+23FD | https://emoj.ie/ga/emoji/power-on-symbol/
+⏾ power sleep symbol | U+23FE | https://emoj.ie/ga/emoji/power-sleep-symbol/
+□ cearnóg tholl | U+25A1 | https://emoj.ie/ga/emoji/cearnog-tholl/
+▬ dronuilleog líonta | U+25AC | https://emoj.ie/ga/emoji/dronuilleog-lionta/
+▭ dronuilleog tholl | U+25AD | https://emoj.ie/ga/emoji/dronuilleog-tholl/
+▮ dronuilleog ingearach líonta | U+25AE | https://emoj.ie/ga/emoji/dronuilleog-ingearach-lionta/
+◉ ciorcal toll a bhfuil ciorcal líonta istigh ann | U+25C9 | https://emoj.ie/ga/emoji/ciorcal-toll-a-bhfuil-ciorcal-lionta-istigh-ann/
+◐ ciorcal leathlíonta ar chlé | U+25D0 | https://emoj.ie/ga/emoji/ciorcal-leathlionta-ar-chle/
+◑ ciorcal leathlíonta ar dheis | U+25D1 | https://emoj.ie/ga/emoji/ciorcal-leathlionta-ar-dheis/
+◧ square with left half black | U+25E7 | https://emoj.ie/ga/emoji/square-with-left-half-black/
+◨ square with right half black | U+25E8 | https://emoj.ie/ga/emoji/square-with-right-half-black/
+◩ square with upper left diagonal black | U+25E9 | https://emoj.ie/ga/emoji/square-with-upper-left-diagonal-black/
+◪ square with lower right diagonal black | U+25EA | https://emoj.ie/ga/emoji/square-with-lower-right-diagonal-black/
+◭ up-pointing triangle with left half black | U+25ED | https://emoj.ie/ga/emoji/up-pointing-triangle-with-left-half-black/
+◮ up-pointing triangle with right half black | U+25EE | https://emoj.ie/ga/emoji/up-pointing-triangle-with-right-half-black/
+★ black star | U+2605 | https://emoj.ie/ga/emoji/black-star/
+⬌ left right black arrow | U+2B0C | https://emoj.ie/ga/emoji/left-right-black-arrow/
+⬍ up down black arrow | U+2B0D | https://emoj.ie/ga/emoji/up-down-black-arrow/
+⬟ black pentagon | U+2B1F | https://emoj.ie/ga/emoji/black-pentagon/
+⬠ white pentagon | U+2B20 | https://emoj.ie/ga/emoji/white-pentagon/
+⬡ white hexagon | U+2B21 | https://emoj.ie/ga/emoji/white-hexagon/
+⬢ black hexagon | U+2B22 | https://emoj.ie/ga/emoji/black-hexagon/
+⬣ horizontal black hexagon  | U+2B23 | https://emoj.ie/ga/emoji/horizontal-black-hexagon/
+⬤ black large circle | U+2B24 | https://emoj.ie/ga/emoji/black-large-circle/
+⬮ black vertical ellipse | U+2B2E | https://emoj.ie/ga/emoji/black-vertical-ellipse/
+⬯ white vertical ellipse | U+2B2F | https://emoj.ie/ga/emoji/white-vertical-ellipse/
+⭘ heavy circle | U+2B58 | https://emoj.ie/ga/emoji/heavy-circle/
+⮏ anticlockwise triangle-headed top u-shaped arrow | U+2B8F | https://emoj.ie/ga/emoji/anticlockwise-triangle-headed-top-u-shaped-arrow/
+⮺ overlapping white squares | U+2BBA | https://emoj.ie/ga/emoji/overlapping-white-squares/
+⮻ overlapping white and black squares | U+2BBB | https://emoj.ie/ga/emoji/overlapping-white-and-black-squares/
+⮼ overlapping black squares | U+2BBC | https://emoj.ie/ga/emoji/overlapping-black-squares/
+⯃ horizontal black octagon | U+2BC3 | https://emoj.ie/ga/emoji/horizontal-black-octagon/
+⯄ black octagon | U+2BC4 | https://emoj.ie/ga/emoji/black-octagon/
+⯪ star with left half black | U+2BEA | https://emoj.ie/ga/emoji/star-with-left-half-black/
+⯫ star with right half black | U+2BEB | https://emoj.ie/ga/emoji/star-with-right-half-black/
+🏁 bratach chríche | U+1F3C1 | https://emoj.ie/ga/emoji/bratach-chriche/
+🚩 bratach thriantánach | U+1F6A9 | https://emoj.ie/ga/emoji/bratach-thriantanach/
+🎌 bratacha trasnaithe | U+1F38C | https://emoj.ie/ga/emoji/bratacha-trasnaithe/
+🏴 bratach dhubh | U+1F3F4 | https://emoj.ie/ga/emoji/bratach-dhubh/
+🏳️ bratach bhán | U+1F3F3 U+FE0F | https://emoj.ie/ga/emoji/bratach-bhan-1f3f3/
+🏳️‍🌈 bratach ildaite | U+1F3F3 U+FE0F U+200D U+1F308 | https://emoj.ie/ga/emoji/bratach-ildaite/
+🏳️‍⚧️ bratach ghorm, bhándearg agus bhán | U+1F3F3 U+FE0F U+200D U+26A7 U+FE0F | https://emoj.ie/ga/emoji/bratach-ghorm-bhandearg-agus-bhan/
+🏴‍☠️ bratach foghlaithe | U+1F3F4 U+200D U+2620 U+FE0F | https://emoj.ie/ga/emoji/bratach-foghlaithe/
+🇦🇨 bratach: Oileán na Deascabhála | U+1F1E6 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-oilean-na-deascabhala/
+🇦🇩 bratach: Andóra | U+1F1E6 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-andora/
+🇦🇪 bratach: Aontas na nÉimíríochtaí Arabacha | U+1F1E6 U+1F1EA | https://emoj.ie/ga/emoji/bratach-aontas-na-neimiriochtai-arabacha/
+🇦🇫 bratach: an Afganastáin | U+1F1E6 U+1F1EB | https://emoj.ie/ga/emoji/bratach-an-afganastain/
+🇦🇬 bratach: Antigua agus Barbúda | U+1F1E6 U+1F1EC | https://emoj.ie/ga/emoji/bratach-antigua-agus-barbuda/
+🇦🇮 bratach: Angaíle | U+1F1E6 U+1F1EE | https://emoj.ie/ga/emoji/bratach-angaile/
+🇦🇱 bratach: an Albáin | U+1F1E6 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-an-albain/
+🇦🇲 bratach: an Airméin | U+1F1E6 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-an-airmein/
+🇦🇴 bratach: Angóla | U+1F1E6 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-angola/
+🇦🇶 bratach: Antartaice | U+1F1E6 U+1F1F6 | https://emoj.ie/ga/emoji/bratach-antartaice/
+🇦🇷 bratach: an Airgintín | U+1F1E6 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-airgintin/
+🇦🇸 bratach: Samó Mheiriceá | U+1F1E6 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-samo-mheiricea/
+🇦🇹 bratach: an Ostair | U+1F1E6 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-ostair/
+🇦🇺 bratach: an Astráil | U+1F1E6 U+1F1FA | https://emoj.ie/ga/emoji/bratach-an-astrail/
+🇦🇼 bratach: Arúba | U+1F1E6 U+1F1FC | https://emoj.ie/ga/emoji/bratach-aruba/
+🇦🇽 bratach: Oileáin Åland | U+1F1E6 U+1F1FD | https://emoj.ie/ga/emoji/bratach-oileain-aland/
+🇦🇿 bratach: an Asarbaiseáin | U+1F1E6 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-asarbaiseain/
+🇧🇦 bratach: an Bhoisnia agus an Heirseagaivéin | U+1F1E7 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-bhoisnia-agus-an-heirseagaivein/
+🇧🇧 bratach: Barbadós | U+1F1E7 U+1F1E7 | https://emoj.ie/ga/emoji/bratach-barbados/
+🇧🇩 bratach: an Bhanglaidéis | U+1F1E7 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-an-bhanglaideis/
+🇧🇪 bratach: an Bheilg | U+1F1E7 U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-bheilg/
+🇧🇫 bratach: Buircíne Fasó | U+1F1E7 U+1F1EB | https://emoj.ie/ga/emoji/bratach-buircine-faso/
+🇧🇬 bratach: an Bhulgáir | U+1F1E7 U+1F1EC | https://emoj.ie/ga/emoji/bratach-an-bhulgair/
+🇧🇭 bratach: Bairéin | U+1F1E7 U+1F1ED | https://emoj.ie/ga/emoji/bratach-bairein/
+🇧🇮 bratach: an Bhurúin | U+1F1E7 U+1F1EE | https://emoj.ie/ga/emoji/bratach-an-bhuruin/
+🇧🇯 bratach: Beinin | U+1F1E7 U+1F1EF | https://emoj.ie/ga/emoji/bratach-beinin/
+🇧🇱 bratach: Saint Barthélemy | U+1F1E7 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-saint-barthelemy/
+🇧🇲 bratach: Beirmiúda | U+1F1E7 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-beirmiuda/
+🇧🇳 bratach: Brúiné | U+1F1E7 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-bruine/
+🇧🇴 bratach: an Bholaiv | U+1F1E7 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-bholaiv/
+🇧🇶 bratach: an Ísiltír Chairibeach | U+1F1E7 U+1F1F6 | https://emoj.ie/ga/emoji/bratach-an-isiltir-chairibeach/
+🇧🇷 bratach: an Bhrasaíl | U+1F1E7 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-bhrasail/
+🇧🇸 bratach: na Bahámaí | U+1F1E7 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-na-bahamai/
+🇧🇹 bratach: an Bhútáin | U+1F1E7 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-bhutain/
+🇧🇻 bratach: Oileán Bouvet | U+1F1E7 U+1F1FB | https://emoj.ie/ga/emoji/bratach-oilean-bouvet/
+🇧🇼 bratach: an Bhotsuáin | U+1F1E7 U+1F1FC | https://emoj.ie/ga/emoji/bratach-an-bhotsuain/
+🇧🇾 bratach: an Bhealarúis | U+1F1E7 U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-bhealaruis/
+🇧🇿 bratach: an Bheilís | U+1F1E7 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-bheilis/
+🇨🇦 bratach: Ceanada | U+1F1E8 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-ceanada/
+🇨🇨 bratach: Oileáin Cocos (Keeling) | U+1F1E8 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-oileain-cocos-keeling/
+🇨🇩 bratach: Poblacht Dhaonlathach an Chongó | U+1F1E8 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-poblacht-dhaonlathach-an-chongo/
+🇨🇫 bratach: Poblacht na hAfraice Láir | U+1F1E8 U+1F1EB | https://emoj.ie/ga/emoji/bratach-poblacht-na-hafraice-lair/
+🇨🇬 bratach: Congó-Brazzaville | U+1F1E8 U+1F1EC | https://emoj.ie/ga/emoji/bratach-congo-brazzaville/
+🇨🇭 bratach: an Eilvéis | U+1F1E8 U+1F1ED | https://emoj.ie/ga/emoji/bratach-an-eilveis/
+🇨🇮 bratach: Côte d’Ivoire | U+1F1E8 U+1F1EE | https://emoj.ie/ga/emoji/bratach-cote-d-ivoire/
+🇨🇰 bratach: Oileáin Cook | U+1F1E8 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-oileain-cook/
+🇨🇱 bratach: an tSile | U+1F1E8 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-an-tsile/
+🇨🇲 bratach: Camarún | U+1F1E8 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-camarun/
+🇨🇳 bratach: an tSín | U+1F1E8 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-tsin/
+🇨🇴 bratach: an Cholóim | U+1F1E8 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-choloim/
+🇨🇵 bratach: Oileán Clipperton | U+1F1E8 U+1F1F5 | https://emoj.ie/ga/emoji/bratach-oilean-clipperton/
+🇨🇷 bratach: Cósta Ríce | U+1F1E8 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-costa-rice/
+🇨🇺 bratach: Cúba | U+1F1E8 U+1F1FA | https://emoj.ie/ga/emoji/bratach-cuba/
+🇨🇻 bratach: Poblacht Cabo Verde | U+1F1E8 U+1F1FB | https://emoj.ie/ga/emoji/bratach-poblacht-cabo-verde/
+🇨🇼 bratach: Cúrasó | U+1F1E8 U+1F1FC | https://emoj.ie/ga/emoji/bratach-curaso/
+🇨🇽 bratach: Oileán na Nollag | U+1F1E8 U+1F1FD | https://emoj.ie/ga/emoji/bratach-oilean-na-nollag/
+🇨🇾 bratach: an Chipir | U+1F1E8 U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-chipir/
+🇨🇿 bratach: an tSeicia | U+1F1E8 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-tseicia/
+🇩🇪 bratach: an Ghearmáin | U+1F1E9 U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-ghearmain/
+🇩🇬 bratach: Diego Garcia | U+1F1E9 U+1F1EC | https://emoj.ie/ga/emoji/bratach-diego-garcia/
+🇩🇯 bratach: Djibouti | U+1F1E9 U+1F1EF | https://emoj.ie/ga/emoji/bratach-djibouti/
+🇩🇰 bratach: an Danmhairg | U+1F1E9 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-an-danmhairg/
+🇩🇲 bratach: Doiminice | U+1F1E9 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-doiminice/
+🇩🇴 bratach: an Phoblacht Dhoiminiceach | U+1F1E9 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-phoblacht-dhoiminiceach/
+🇩🇿 bratach: an Ailgéir | U+1F1E9 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-ailgeir/
+🇪🇦 bratach: Ceuta agus Melilla | U+1F1EA U+1F1E6 | https://emoj.ie/ga/emoji/bratach-ceuta-agus-melilla/
+🇪🇨 bratach: Eacuadór | U+1F1EA U+1F1E8 | https://emoj.ie/ga/emoji/bratach-eacuador/
+🇪🇪 bratach: an Eastóin | U+1F1EA U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-eastoin/
+🇪🇬 bratach: an Éigipt | U+1F1EA U+1F1EC | https://emoj.ie/ga/emoji/bratach-an-eigipt/
+🇪🇭 bratach: an Sahára Thiar | U+1F1EA U+1F1ED | https://emoj.ie/ga/emoji/bratach-an-sahara-thiar/
+🇪🇷 bratach: an Eiritré | U+1F1EA U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-eiritre/
+🇪🇸 bratach: an Spáinn | U+1F1EA U+1F1F8 | https://emoj.ie/ga/emoji/bratach-an-spainn/
+🇪🇹 bratach: an Aetóip | U+1F1EA U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-aetoip/
+🇪🇺 bratach: an tAontas Eorpach | U+1F1EA U+1F1FA | https://emoj.ie/ga/emoji/bratach-an-taontas-eorpach/
+🇫🇮 bratach: an Fhionlainn | U+1F1EB U+1F1EE | https://emoj.ie/ga/emoji/bratach-an-fhionlainn/
+🇫🇯 bratach: Fidsí | U+1F1EB U+1F1EF | https://emoj.ie/ga/emoji/bratach-fidsi/
+🇫🇰 bratach: Oileáin Fháclainne | U+1F1EB U+1F1F0 | https://emoj.ie/ga/emoji/bratach-oileain-fhaclainne/
+🇫🇲 bratach: an Mhicrinéis | U+1F1EB U+1F1F2 | https://emoj.ie/ga/emoji/bratach-an-mhicrineis/
+🇫🇴 bratach: Oileáin Fharó | U+1F1EB U+1F1F4 | https://emoj.ie/ga/emoji/bratach-oileain-fharo/
+🇫🇷 bratach: an Fhrainc | U+1F1EB U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-fhrainc/
+🇬🇦 bratach: an Ghabúin | U+1F1EC U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-ghabuin/
+🇬🇧 bratach: an Ríocht Aontaithe | U+1F1EC U+1F1E7 | https://emoj.ie/ga/emoji/bratach-an-riocht-aontaithe/
+🇬🇩 bratach: Greanáda | U+1F1EC U+1F1E9 | https://emoj.ie/ga/emoji/bratach-greanada/
+🇬🇪 bratach: an tSeoirsia | U+1F1EC U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-tseoirsia/
+🇬🇫 bratach: Guáin na Fraince | U+1F1EC U+1F1EB | https://emoj.ie/ga/emoji/bratach-guain-na-fraince/
+🇬🇬 bratach: Geansaí | U+1F1EC U+1F1EC | https://emoj.ie/ga/emoji/bratach-geansai/
+🇬🇭 bratach: Gána | U+1F1EC U+1F1ED | https://emoj.ie/ga/emoji/bratach-gana/
+🇬🇮 bratach: Giobráltar | U+1F1EC U+1F1EE | https://emoj.ie/ga/emoji/bratach-giobraltar/
+🇬🇱 bratach: an Ghraonlainn | U+1F1EC U+1F1F1 | https://emoj.ie/ga/emoji/bratach-an-ghraonlainn/
+🇬🇲 bratach: an Ghaimbia | U+1F1EC U+1F1F2 | https://emoj.ie/ga/emoji/bratach-an-ghaimbia/
+🇬🇳 bratach: an Ghuine | U+1F1EC U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-ghuine/
+🇬🇵 bratach: Guadalúip | U+1F1EC U+1F1F5 | https://emoj.ie/ga/emoji/bratach-guadaluip/
+🇬🇶 bratach: an Ghuine Mheánchiorclach | U+1F1EC U+1F1F6 | https://emoj.ie/ga/emoji/bratach-an-ghuine-mheanchiorclach/
+🇬🇷 bratach: an Ghréig | U+1F1EC U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-ghreig/
+🇬🇸 bratach: An tSeoirsia Theas agus Oileáin Sandwich Theas | U+1F1EC U+1F1F8 | https://emoj.ie/ga/emoji/bratach-an-tseoirsia-theas-agus-oileain-sandwich-theas/
+🇬🇹 bratach: Guatamala | U+1F1EC U+1F1F9 | https://emoj.ie/ga/emoji/bratach-guatamala/
+🇬🇺 bratach: Guam | U+1F1EC U+1F1FA | https://emoj.ie/ga/emoji/bratach-guam/
+🇬🇼 bratach: Guine Bissau | U+1F1EC U+1F1FC | https://emoj.ie/ga/emoji/bratach-guine-bissau/
+🇬🇾 bratach: An Ghuáin | U+1F1EC U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-ghuain/
+🇭🇰 bratach: Sainréigiún Riaracháin Hong Cong, Daonphoblacht na Síne | U+1F1ED U+1F1F0 | https://emoj.ie/ga/emoji/bratach-sainreigiun-riarachain-hong-cong-daonphoblacht-na-sine/
+🇭🇲 bratach: Oileán Heard agus Oileáin McDonald | U+1F1ED U+1F1F2 | https://emoj.ie/ga/emoji/bratach-oilean-heard-agus-oileain-mcdonald/
+🇭🇳 bratach: Hondúras | U+1F1ED U+1F1F3 | https://emoj.ie/ga/emoji/bratach-honduras/
+🇭🇷 bratach: an Chróit | U+1F1ED U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-chroit/
+🇭🇹 bratach: Háítí | U+1F1ED U+1F1F9 | https://emoj.ie/ga/emoji/bratach-haiti/
+🇭🇺 bratach: an Ungáir | U+1F1ED U+1F1FA | https://emoj.ie/ga/emoji/bratach-an-ungair/
+🇮🇨 bratach: na hOileáin Chanáracha | U+1F1EE U+1F1E8 | https://emoj.ie/ga/emoji/bratach-na-hoileain-chanaracha/
+🇮🇩 bratach: an Indinéis | U+1F1EE U+1F1E9 | https://emoj.ie/ga/emoji/bratach-an-indineis/
+🇮🇪 bratach: Éire | U+1F1EE U+1F1EA | https://emoj.ie/ga/emoji/bratach-eire/
+🇮🇱 bratach: Iosrael | U+1F1EE U+1F1F1 | https://emoj.ie/ga/emoji/bratach-iosrael/
+🇮🇲 bratach: Oileán Mhanann | U+1F1EE U+1F1F2 | https://emoj.ie/ga/emoji/bratach-oilean-mhanann/
+🇮🇳 bratach: an India | U+1F1EE U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-india/
+🇮🇴 bratach: Críoch Aigéan Indiach na Breataine | U+1F1EE U+1F1F4 | https://emoj.ie/ga/emoji/bratach-crioch-aigean-indiach-na-breataine/
+🇮🇶 bratach: an Iaráic | U+1F1EE U+1F1F6 | https://emoj.ie/ga/emoji/bratach-an-iaraic/
+🇮🇷 bratach: an Iaráin | U+1F1EE U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-iarain/
+🇮🇸 bratach: an Íoslainn | U+1F1EE U+1F1F8 | https://emoj.ie/ga/emoji/bratach-an-ioslainn/
+🇮🇹 bratach: an Iodáil | U+1F1EE U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-iodail/
+🇯🇪 bratach: Geirsí | U+1F1EF U+1F1EA | https://emoj.ie/ga/emoji/bratach-geirsi/
+🇯🇲 bratach: Iamáice | U+1F1EF U+1F1F2 | https://emoj.ie/ga/emoji/bratach-iamaice/
+🇯🇴 bratach: an Iordáin | U+1F1EF U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-iordain/
+🇯🇵 bratach: an tSeapáin | U+1F1EF U+1F1F5 | https://emoj.ie/ga/emoji/bratach-an-tseapain/
+🇰🇪 bratach: an Chéinia | U+1F1F0 U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-cheinia/
+🇰🇬 bratach: an Chirgeastáin | U+1F1F0 U+1F1EC | https://emoj.ie/ga/emoji/bratach-an-chirgeastain/
+🇰🇭 bratach: an Chambóid | U+1F1F0 U+1F1ED | https://emoj.ie/ga/emoji/bratach-an-chamboid/
+🇰🇮 bratach: Ciribeas | U+1F1F0 U+1F1EE | https://emoj.ie/ga/emoji/bratach-ciribeas/
+🇰🇲 bratach: Oileáin Chomóra | U+1F1F0 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-oileain-chomora/
+🇰🇳 bratach: San Críostóir-Nimheas | U+1F1F0 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-san-criostoir-nimheas/
+🇰🇵 bratach: an Chóiré Thuaidh | U+1F1F0 U+1F1F5 | https://emoj.ie/ga/emoji/bratach-an-choire-thuaidh/
+🇰🇷 bratach: an Chóiré Theas | U+1F1F0 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-choire-theas/
+🇰🇼 bratach: Cuáit | U+1F1F0 U+1F1FC | https://emoj.ie/ga/emoji/bratach-cuait/
+🇰🇾 bratach: Oileáin Cayman | U+1F1F0 U+1F1FE | https://emoj.ie/ga/emoji/bratach-oileain-cayman/
+🇰🇿 bratach: an Chasacstáin | U+1F1F0 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-chasacstain/
+🇱🇦 bratach: Laos | U+1F1F1 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-laos/
+🇱🇧 bratach: an Liobáin | U+1F1F1 U+1F1E7 | https://emoj.ie/ga/emoji/bratach-an-liobain/
+🇱🇨 bratach: Saint Lucia | U+1F1F1 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-saint-lucia/
+🇱🇮 bratach: Lichtinstéin | U+1F1F1 U+1F1EE | https://emoj.ie/ga/emoji/bratach-lichtinstein/
+🇱🇰 bratach: Srí Lanca | U+1F1F1 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-sri-lanca/
+🇱🇷 bratach: an Libéir | U+1F1F1 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-libeir/
+🇱🇸 bratach: Leosóta | U+1F1F1 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-leosota/
+🇱🇹 bratach: an Liotuáin | U+1F1F1 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-liotuain/
+🇱🇺 bratach: Lucsamburg | U+1F1F1 U+1F1FA | https://emoj.ie/ga/emoji/bratach-lucsamburg/
+🇱🇻 bratach: an Laitvia | U+1F1F1 U+1F1FB | https://emoj.ie/ga/emoji/bratach-an-laitvia/
+🇱🇾 bratach: an Libia | U+1F1F1 U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-libia/
+🇲🇦 bratach: Maracó | U+1F1F2 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-maraco/
+🇲🇨 bratach: Monacó | U+1F1F2 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-monaco/
+🇲🇩 bratach: an Mholdóiv | U+1F1F2 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-an-mholdoiv/
+🇲🇪 bratach: Montainéagró | U+1F1F2 U+1F1EA | https://emoj.ie/ga/emoji/bratach-montaineagro/
+🇲🇫 bratach: Saint-Martin | U+1F1F2 U+1F1EB | https://emoj.ie/ga/emoji/bratach-saint-martin/
+🇲🇬 bratach: Madagascar | U+1F1F2 U+1F1EC | https://emoj.ie/ga/emoji/bratach-madagascar/
+🇲🇭 bratach: Oileáin Marshall | U+1F1F2 U+1F1ED | https://emoj.ie/ga/emoji/bratach-oileain-marshall/
+🇲🇰 bratach: an Mhacadóin Thuaidh | U+1F1F2 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-an-mhacadoin-thuaidh/
+🇲🇱 bratach: Mailí | U+1F1F2 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-maili/
+🇲🇲 bratach: Maenmar (Burma) | U+1F1F2 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-maenmar-burma/
+🇲🇳 bratach: an Mhongóil | U+1F1F2 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-mhongoil/
+🇲🇴 bratach: Sainréigiún Riaracháin Macao, Daonphoblacht na Síne | U+1F1F2 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-sainreigiun-riarachain-macao-daonphoblacht-na-sine/
+🇲🇵 bratach: Na hOileáin Mháirianacha Thuaidh | U+1F1F2 U+1F1F5 | https://emoj.ie/ga/emoji/bratach-na-hoileain-mhairianacha-thuaidh/
+🇲🇶 bratach: Martinique | U+1F1F2 U+1F1F6 | https://emoj.ie/ga/emoji/bratach-martinique/
+🇲🇷 bratach: an Mháratáin | U+1F1F2 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-mharatain/
+🇲🇸 bratach: Montsarat | U+1F1F2 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-montsarat/
+🇲🇹 bratach: Málta | U+1F1F2 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-malta/
+🇲🇺 bratach: Oileán Mhuirís | U+1F1F2 U+1F1FA | https://emoj.ie/ga/emoji/bratach-oilean-mhuiris/
+🇲🇻 bratach: Oileáin Mhaildíve | U+1F1F2 U+1F1FB | https://emoj.ie/ga/emoji/bratach-oileain-mhaildive/
+🇲🇼 bratach: an Mhaláiv | U+1F1F2 U+1F1FC | https://emoj.ie/ga/emoji/bratach-an-mhalaiv/
+🇲🇽 bratach: Meicsiceo | U+1F1F2 U+1F1FD | https://emoj.ie/ga/emoji/bratach-meicsiceo/
+🇲🇾 bratach: an Mhalaeisia | U+1F1F2 U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-mhalaeisia/
+🇲🇿 bratach: Mósaimbíc | U+1F1F2 U+1F1FF | https://emoj.ie/ga/emoji/bratach-mosaimbic/
+🇳🇦 bratach: an Namaib | U+1F1F3 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-namaib/
+🇳🇨 bratach: an Nua-Chaladóin | U+1F1F3 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-an-nua-chaladoin/
+🇳🇪 bratach: an Nígir | U+1F1F3 U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-nigir/
+🇳🇫 bratach: Oileán Norfolk | U+1F1F3 U+1F1EB | https://emoj.ie/ga/emoji/bratach-oilean-norfolk/
+🇳🇬 bratach: an Nigéir | U+1F1F3 U+1F1EC | https://emoj.ie/ga/emoji/bratach-an-nigeir/
+🇳🇮 bratach: Nicearagua | U+1F1F3 U+1F1EE | https://emoj.ie/ga/emoji/bratach-nicearagua/
+🇳🇱 bratach: an Ísiltír | U+1F1F3 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-an-isiltir/
+🇳🇴 bratach: an Iorua | U+1F1F3 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-iorua/
+🇳🇵 bratach: Neipeal | U+1F1F3 U+1F1F5 | https://emoj.ie/ga/emoji/bratach-neipeal/
+🇳🇷 bratach: Nárú | U+1F1F3 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-naru/
+🇳🇺 bratach: Niue | U+1F1F3 U+1F1FA | https://emoj.ie/ga/emoji/bratach-niue/
+🇳🇿 bratach: an Nua-Shéalainn | U+1F1F3 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-nua-shealainn/
+🇴🇲 bratach: Óman | U+1F1F4 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-oman/
+🇵🇦 bratach: Panama | U+1F1F5 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-panama/
+🇵🇪 bratach: Peiriú | U+1F1F5 U+1F1EA | https://emoj.ie/ga/emoji/bratach-peiriu/
+🇵🇫 bratach: Polainéis na Fraince | U+1F1F5 U+1F1EB | https://emoj.ie/ga/emoji/bratach-polaineis-na-fraince/
+🇵🇬 bratach: Nua-Ghuine Phapua | U+1F1F5 U+1F1EC | https://emoj.ie/ga/emoji/bratach-nua-ghuine-phapua/
+🇵🇭 bratach: Na hOileáin Fhilipíneacha | U+1F1F5 U+1F1ED | https://emoj.ie/ga/emoji/bratach-na-hoileain-fhilipineacha/
+🇵🇰 bratach: an Phacastáin | U+1F1F5 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-an-phacastain/
+🇵🇱 bratach: an Pholainn | U+1F1F5 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-an-pholainn/
+🇵🇲 bratach: San Pierre agus Miquelon | U+1F1F5 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-san-pierre-agus-miquelon/
+🇵🇳 bratach: Oileáin Pitcairn | U+1F1F5 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-oileain-pitcairn/
+🇵🇷 bratach: Pórtó Ríce | U+1F1F5 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-porto-rice/
+🇵🇸 bratach: na Críocha Palaistíneacha | U+1F1F5 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-na-criocha-palaistineacha/
+🇵🇹 bratach: an Phortaingéil | U+1F1F5 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-an-phortaingeil/
+🇵🇼 bratach: Oileáin Palau | U+1F1F5 U+1F1FC | https://emoj.ie/ga/emoji/bratach-oileain-palau/
+🇵🇾 bratach: Paragua | U+1F1F5 U+1F1FE | https://emoj.ie/ga/emoji/bratach-paragua/
+🇶🇦 bratach: Catar | U+1F1F6 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-catar/
+🇷🇪 bratach: La Réunion | U+1F1F7 U+1F1EA | https://emoj.ie/ga/emoji/bratach-la-reunion/
+🇷🇴 bratach: an Rómáin | U+1F1F7 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-romain/
+🇷🇸 bratach: an tSeirbia | U+1F1F7 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-an-tseirbia/
+🇷🇺 bratach: an Rúis | U+1F1F7 U+1F1FA | https://emoj.ie/ga/emoji/bratach-an-ruis/
+🇷🇼 bratach: Ruanda | U+1F1F7 U+1F1FC | https://emoj.ie/ga/emoji/bratach-ruanda/
+🇸🇦 bratach: an Araib Shádach | U+1F1F8 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-araib-shadach/
+🇸🇧 bratach: Oileáin Sholaimh | U+1F1F8 U+1F1E7 | https://emoj.ie/ga/emoji/bratach-oileain-sholaimh/
+🇸🇨 bratach: na Séiséil | U+1F1F8 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-na-seiseil/
+🇸🇩 bratach: an tSúdáin | U+1F1F8 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-an-tsudain/
+🇸🇪 bratach: an tSualainn | U+1F1F8 U+1F1EA | https://emoj.ie/ga/emoji/bratach-an-tsualainn/
+🇸🇬 bratach: Singeapór | U+1F1F8 U+1F1EC | https://emoj.ie/ga/emoji/bratach-singeapor/
+🇸🇭 bratach: San Héilin | U+1F1F8 U+1F1ED | https://emoj.ie/ga/emoji/bratach-san-heilin/
+🇸🇮 bratach: an tSlóivéin | U+1F1F8 U+1F1EE | https://emoj.ie/ga/emoji/bratach-an-tsloivein/
+🇸🇯 bratach: Svalbard agus Jan Mayen | U+1F1F8 U+1F1EF | https://emoj.ie/ga/emoji/bratach-svalbard-agus-jan-mayen/
+🇸🇰 bratach: an tSlóvaic | U+1F1F8 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-an-tslovaic/
+🇸🇱 bratach: Siarra Leon | U+1F1F8 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-siarra-leon/
+🇸🇲 bratach: San Mairíne | U+1F1F8 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-san-mairine/
+🇸🇳 bratach: an tSeineagáil | U+1F1F8 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-tseineagail/
+🇸🇴 bratach: an tSomáil | U+1F1F8 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-an-tsomail/
+🇸🇷 bratach: Suranam | U+1F1F8 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-suranam/
+🇸🇸 bratach: an tSúdáin Theas | U+1F1F8 U+1F1F8 | https://emoj.ie/ga/emoji/bratach-an-tsudain-theas/
+🇸🇹 bratach: São Tomé agus Príncipe | U+1F1F8 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-sao-tome-agus-principe/
+🇸🇻 bratach: An tSalvadóir | U+1F1F8 U+1F1FB | https://emoj.ie/ga/emoji/bratach-an-tsalvadoir/
+🇸🇽 bratach: Sint Maarten | U+1F1F8 U+1F1FD | https://emoj.ie/ga/emoji/bratach-sint-maarten/
+🇸🇾 bratach: an tSiria | U+1F1F8 U+1F1FE | https://emoj.ie/ga/emoji/bratach-an-tsiria/
+🇸🇿 bratach: Esuaitíní | U+1F1F8 U+1F1FF | https://emoj.ie/ga/emoji/bratach-esuaitini/
+🇹🇦 bratach: Tristan da Cunha | U+1F1F9 U+1F1E6 | https://emoj.ie/ga/emoji/bratach-tristan-da-cunha/
+🇹🇨 bratach: Oileáin na dTurcach agus Caicos | U+1F1F9 U+1F1E8 | https://emoj.ie/ga/emoji/bratach-oileain-na-dturcach-agus-caicos/
+🇹🇩 bratach: Sead | U+1F1F9 U+1F1E9 | https://emoj.ie/ga/emoji/bratach-sead/
+🇹🇫 bratach: Críocha Francacha Dheisceart an Domhain | U+1F1F9 U+1F1EB | https://emoj.ie/ga/emoji/bratach-criocha-francacha-dheisceart-an-domhain/
+🇹🇬 bratach: Tóga | U+1F1F9 U+1F1EC | https://emoj.ie/ga/emoji/bratach-toga/
+🇹🇭 bratach: an Téalainn | U+1F1F9 U+1F1ED | https://emoj.ie/ga/emoji/bratach-an-tealainn/
+🇹🇯 bratach: an Táidsíceastáin | U+1F1F9 U+1F1EF | https://emoj.ie/ga/emoji/bratach-an-taidsiceastain/
+🇹🇰 bratach: Tócalá | U+1F1F9 U+1F1F0 | https://emoj.ie/ga/emoji/bratach-tocala/
+🇹🇱 bratach: Tíomór Thoir | U+1F1F9 U+1F1F1 | https://emoj.ie/ga/emoji/bratach-tiomor-thoir/
+🇹🇲 bratach: an Tuircméanastáin | U+1F1F9 U+1F1F2 | https://emoj.ie/ga/emoji/bratach-an-tuircmeanastain/
+🇹🇳 bratach: an Tuinéis | U+1F1F9 U+1F1F3 | https://emoj.ie/ga/emoji/bratach-an-tuineis/
+🇹🇴 bratach: Tonga | U+1F1F9 U+1F1F4 | https://emoj.ie/ga/emoji/bratach-tonga/
+🇹🇷 bratach: an Tuirc | U+1F1F9 U+1F1F7 | https://emoj.ie/ga/emoji/bratach-an-tuirc/
+🇹🇹 bratach: Oileán na Tríonóide agus Tobága | U+1F1F9 U+1F1F9 | https://emoj.ie/ga/emoji/bratach-oilean-na-trionoide-agus-tobaga/
+🇹🇻 bratach: Túvalú | U+1F1F9 U+1F1FB | https://emoj.ie/ga/emoji/bratach-tuvalu/
+🇹🇼 bratach: an Téaváin | U+1F1F9 U+1F1FC | https://emoj.ie/ga/emoji/bratach-an-teavain/
+🇹🇿 bratach: an Tansáin | U+1F1F9 U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-tansain/
+🇺🇦 bratach: an Úcráin | U+1F1FA U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-ucrain/
+🇺🇬 bratach: Uganda | U+1F1FA U+1F1EC | https://emoj.ie/ga/emoji/bratach-uganda/
+🇺🇲 bratach: Oileáin Imeallacha S.A.M. | U+1F1FA U+1F1F2 | https://emoj.ie/ga/emoji/bratach-oileain-imeallacha-s-a-m/
+🇺🇳 bratach: na Náisiúin Aontaithe | U+1F1FA U+1F1F3 | https://emoj.ie/ga/emoji/bratach-na-naisiuin-aontaithe/
+🇺🇸 bratach: Stáit Aontaithe Mheiriceá | U+1F1FA U+1F1F8 | https://emoj.ie/ga/emoji/bratach-stait-aontaithe-mheiricea/
+🇺🇾 bratach: Uragua | U+1F1FA U+1F1FE | https://emoj.ie/ga/emoji/bratach-uragua/
+🇺🇿 bratach: an Úisbéiceastáin | U+1F1FA U+1F1FF | https://emoj.ie/ga/emoji/bratach-an-uisbeiceastain/
+🇻🇦 bratach: Cathair na Vatacáine | U+1F1FB U+1F1E6 | https://emoj.ie/ga/emoji/bratach-cathair-na-vatacaine/
+🇻🇨 bratach: San Uinseann agus na Greanáidíní | U+1F1FB U+1F1E8 | https://emoj.ie/ga/emoji/bratach-san-uinseann-agus-na-greanaidini/
+🇻🇪 bratach: Veiniséala | U+1F1FB U+1F1EA | https://emoj.ie/ga/emoji/bratach-veiniseala/
+🇻🇬 bratach: Oileáin Bhriotanacha na Maighdean | U+1F1FB U+1F1EC | https://emoj.ie/ga/emoji/bratach-oileain-bhriotanacha-na-maighdean/
+🇻🇮 bratach: Oileáin Mheiriceánacha na Maighdean | U+1F1FB U+1F1EE | https://emoj.ie/ga/emoji/bratach-oileain-mheiriceanacha-na-maighdean/
+🇻🇳 bratach: Vítneam | U+1F1FB U+1F1F3 | https://emoj.ie/ga/emoji/bratach-vitneam/
+🇻🇺 bratach: Vanuatú | U+1F1FB U+1F1FA | https://emoj.ie/ga/emoji/bratach-vanuatu/
+🇼🇫 bratach: Vailís agus Futúna | U+1F1FC U+1F1EB | https://emoj.ie/ga/emoji/bratach-vailis-agus-futuna/
+🇼🇸 bratach: Samó | U+1F1FC U+1F1F8 | https://emoj.ie/ga/emoji/bratach-samo/
+🇽🇰 bratach: an Chosaiv | U+1F1FD U+1F1F0 | https://emoj.ie/ga/emoji/bratach-an-chosaiv/
+🇾🇪 bratach: Éimin | U+1F1FE U+1F1EA | https://emoj.ie/ga/emoji/bratach-eimin/
+🇾🇹 bratach: Mayotte | U+1F1FE U+1F1F9 | https://emoj.ie/ga/emoji/bratach-mayotte/
+🇿🇦 bratach: an Afraic Theas | U+1F1FF U+1F1E6 | https://emoj.ie/ga/emoji/bratach-an-afraic-theas/
+🇿🇲 bratach: an tSaimbia | U+1F1FF U+1F1F2 | https://emoj.ie/ga/emoji/bratach-an-tsaimbia/
+🇿🇼 bratach: an tSiombáib | U+1F1FF U+1F1FC | https://emoj.ie/ga/emoji/bratach-an-tsiombaib/
+🏴󠁧󠁢󠁥󠁮󠁧󠁿 bratach: Sasana | U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F | https://emoj.ie/ga/emoji/bratach-sasana/
+🏴󠁧󠁢󠁳󠁣󠁴󠁿 bratach: Albain | U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F | https://emoj.ie/ga/emoji/bratach-albain/
+🏴󠁧󠁢󠁷󠁬󠁳󠁿 bratach: an Bhreatain Bheag | U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F | https://emoj.ie/ga/emoji/bratach-an-bhreatain-bheag/
+🍇 caora fíniúna | U+1F347 | https://emoj.ie/ga/emoji/caora-finiuna/
+🍈 mealbhacán | U+1F348 | https://emoj.ie/ga/emoji/mealbhacan/
+🍉 mealbhacán uisce | U+1F349 | https://emoj.ie/ga/emoji/mealbhacan-uisce/
+🍊 táinséirín | U+1F34A | https://emoj.ie/ga/emoji/tainseirin/
+🍋 líomóid | U+1F34B | https://emoj.ie/ga/emoji/liomoid/
+🍋‍🟩 líoma | U+1F34B U+200D U+1F7E9 | https://emoj.ie/ga/emoji/lioma/
+🍌 banana | U+1F34C | https://emoj.ie/ga/emoji/banana/
+🍍 anann | U+1F34D | https://emoj.ie/ga/emoji/anann/
+🥭 mangó | U+1F96D | https://emoj.ie/ga/emoji/mango/
+🍎 úll dearg | U+1F34E | https://emoj.ie/ga/emoji/ull-dearg/
+🍏 úll glas | U+1F34F | https://emoj.ie/ga/emoji/ull-glas/
+🍐 piorra | U+1F350 | https://emoj.ie/ga/emoji/piorra/
+🍑 péitseog | U+1F351 | https://emoj.ie/ga/emoji/peitseog/
+🍒 silíní | U+1F352 | https://emoj.ie/ga/emoji/silini/
+🍓 sú talún | U+1F353 | https://emoj.ie/ga/emoji/su-talun/
+🫐 fraochán | U+1FAD0 | https://emoj.ie/ga/emoji/fraochan/
+🥝 cíobhaí | U+1F95D | https://emoj.ie/ga/emoji/ciobhai/
+🍅 tráta | U+1F345 | https://emoj.ie/ga/emoji/trata/
+🫒 ológ | U+1FAD2 | https://emoj.ie/ga/emoji/olog/
+🥥 cnó cócó | U+1F965 | https://emoj.ie/ga/emoji/cno-coco/
+🥑 abhacád | U+1F951 | https://emoj.ie/ga/emoji/abhacad/
+🍆 ubhthoradh | U+1F346 | https://emoj.ie/ga/emoji/ubhthoradh/
+🥔 práta | U+1F954 | https://emoj.ie/ga/emoji/prata/
+🥕 meacan dearg | U+1F955 | https://emoj.ie/ga/emoji/meacan-dearg/
+🌽 dias arbhair | U+1F33D | https://emoj.ie/ga/emoji/dias-arbhair/
+🌶️ píobar te | U+1F336 U+FE0F | https://emoj.ie/ga/emoji/piobar-te/
+🫑 piobar | U+1FAD1 | https://emoj.ie/ga/emoji/piobar/
+🥒 cúcamar | U+1F952 | https://emoj.ie/ga/emoji/cucamar/
+🥬 glasra duilleach | U+1F96C | https://emoj.ie/ga/emoji/glasra-duilleach/
+🥦 brocailí | U+1F966 | https://emoj.ie/ga/emoji/brocaili/
+🧄 gairleog | U+1F9C4 | https://emoj.ie/ga/emoji/gairleog/
+🧅 oiniún | U+1F9C5 | https://emoj.ie/ga/emoji/oiniun/
+🥜 pis talún | U+1F95C | https://emoj.ie/ga/emoji/pis-talun/
+🫘 pónairí | U+1FAD8 | https://emoj.ie/ga/emoji/ponairi/
+🌰 cnó capaill | U+1F330 | https://emoj.ie/ga/emoji/cno-capaill/
+🫚 sinséar fréimhe | U+1FADA | https://emoj.ie/ga/emoji/sinsear-freimhe/
+🫛 faighneog pise | U+1FADB | https://emoj.ie/ga/emoji/faighneog-pise/
+🍄‍🟫 beacán donn | U+1F344 U+200D U+1F7EB | https://emoj.ie/ga/emoji/beacan-donn/
+🍞 arán | U+1F35E | https://emoj.ie/ga/emoji/aran/
+🥐 croissant | U+1F950 | https://emoj.ie/ga/emoji/croissant/
+🥖 baguette | U+1F956 | https://emoj.ie/ga/emoji/baguette/
+🫓 arán leathan | U+1FAD3 | https://emoj.ie/ga/emoji/aran-leathan/
+🥨 preatsal | U+1F968 | https://emoj.ie/ga/emoji/preatsal/
+🥯 béigeal | U+1F96F | https://emoj.ie/ga/emoji/beigeal/
+🥞 pancóga | U+1F95E | https://emoj.ie/ga/emoji/pancoga/
+🧇 vaifeal | U+1F9C7 | https://emoj.ie/ga/emoji/vaifeal/
+🧀 ding cháise | U+1F9C0 | https://emoj.ie/ga/emoji/ding-chaise/
+🍖 feoil le cnámh | U+1F356 | https://emoj.ie/ga/emoji/feoil-le-cnamh/
+🍗 cos sicín | U+1F357 | https://emoj.ie/ga/emoji/cos-sicin/
+🥩 gearradh feola | U+1F969 | https://emoj.ie/ga/emoji/gearradh-feola/
+🥓 bagún | U+1F953 | https://emoj.ie/ga/emoji/bagun/
+🍔 burgar | U+1F354 | https://emoj.ie/ga/emoji/burgar/
+🍟 sceallóga | U+1F35F | https://emoj.ie/ga/emoji/scealloga/
+🍕 píotsa | U+1F355 | https://emoj.ie/ga/emoji/piotsa/
+🌭 brocaire te | U+1F32D | https://emoj.ie/ga/emoji/brocaire-te/
+🥪 ceapaire | U+1F96A | https://emoj.ie/ga/emoji/ceapaire/
+🌮 taco | U+1F32E | https://emoj.ie/ga/emoji/taco/
+🌯 burrito | U+1F32F | https://emoj.ie/ga/emoji/burrito/
+🫔 tamale | U+1FAD4 | https://emoj.ie/ga/emoji/tamale/
+🥙 arán leathan stuáilte | U+1F959 | https://emoj.ie/ga/emoji/aran-leathan-stuailte/
+🧆 falafel | U+1F9C6 | https://emoj.ie/ga/emoji/falafel/
+🥚 ubh | U+1F95A | https://emoj.ie/ga/emoji/ubh/
+🍳 cócaireacht | U+1F373 | https://emoj.ie/ga/emoji/cocaireacht/
+🥘 panna tanaí le bia | U+1F958 | https://emoj.ie/ga/emoji/panna-tanai-le-bia/
+🍲 pota le bia | U+1F372 | https://emoj.ie/ga/emoji/pota-le-bia/
+🫕 fondú | U+1FAD5 | https://emoj.ie/ga/emoji/fondu/
+🥣 babhla le spúnóg | U+1F963 | https://emoj.ie/ga/emoji/babhla-le-spunog/
+🥗 sailéad | U+1F957 | https://emoj.ie/ga/emoji/sailead/
+🍿 grán rósta | U+1F37F | https://emoj.ie/ga/emoji/gran-rosta/
+🧈 im | U+1F9C8 | https://emoj.ie/ga/emoji/im/
+🧂 salann | U+1F9C2 | https://emoj.ie/ga/emoji/salann/
+🥫 bia stánaithe | U+1F96B | https://emoj.ie/ga/emoji/bia-stanaithe/
+🍱 bosca bento | U+1F371 | https://emoj.ie/ga/emoji/bosca-bento/
+🍘 craicear ríse | U+1F358 | https://emoj.ie/ga/emoji/craicear-rise/
+🍙 liathróid ríse | U+1F359 | https://emoj.ie/ga/emoji/liathroid-rise/
+🍚 rís chócaráilte | U+1F35A | https://emoj.ie/ga/emoji/ris-chocarailte/
+🍛 curaí agus rís | U+1F35B | https://emoj.ie/ga/emoji/curai-agus-ris/
+🍜 ramen | U+1F35C | https://emoj.ie/ga/emoji/ramen/
+🍝 spaigití | U+1F35D | https://emoj.ie/ga/emoji/spaigiti/
+🍠 práta milis | U+1F360 | https://emoj.ie/ga/emoji/prata-milis/
+🍢 bia mara | U+1F362 | https://emoj.ie/ga/emoji/bia-mara/
+🍣 sushi | U+1F363 | https://emoj.ie/ga/emoji/sushi/
+🍤 séacla friochta | U+1F364 | https://emoj.ie/ga/emoji/seacla-friochta/
+🍥 cáca éisc le guairneán | U+1F365 | https://emoj.ie/ga/emoji/caca-eisc-le-guairnean/
+🥮 cáca gealaí | U+1F96E | https://emoj.ie/ga/emoji/caca-gealai/
+🍡 dango | U+1F361 | https://emoj.ie/ga/emoji/dango/
+🥟 domplagán | U+1F95F | https://emoj.ie/ga/emoji/domplagan/
+🥠 brioscán feasa | U+1F960 | https://emoj.ie/ga/emoji/brioscan-feasa/
+🥡 bosca beir leat | U+1F961 | https://emoj.ie/ga/emoji/bosca-beir-leat/
+🦀 portán | U+1F980 | https://emoj.ie/ga/emoji/portan/
+🦞 gliomach | U+1F99E | https://emoj.ie/ga/emoji/gliomach/
+🦐 ribe róibéis | U+1F990 | https://emoj.ie/ga/emoji/ribe-roibeis/
+🦑 scuid | U+1F991 | https://emoj.ie/ga/emoji/scuid/
+🦪 oisre | U+1F9AA | https://emoj.ie/ga/emoji/oisre/
+🍦 uachtar reoite coipthe | U+1F366 | https://emoj.ie/ga/emoji/uachtar-reoite-coipthe/
+🍧 oighear bearrtha | U+1F367 | https://emoj.ie/ga/emoji/oighear-bearrtha/
+🍨 uachtar reoite | U+1F368 | https://emoj.ie/ga/emoji/uachtar-reoite/
+🍩 taoschnó | U+1F369 | https://emoj.ie/ga/emoji/taoschno/
+🍪 briosca | U+1F36A | https://emoj.ie/ga/emoji/briosca/
+🎂 cáca breithe | U+1F382 | https://emoj.ie/ga/emoji/caca-breithe/
+🍰 brioscarán | U+1F370 | https://emoj.ie/ga/emoji/brioscaran/
+🧁 cístín cupa | U+1F9C1 | https://emoj.ie/ga/emoji/cistin-cupa/
+🥧 pióg | U+1F967 | https://emoj.ie/ga/emoji/piog/
+🍫 seacláid | U+1F36B | https://emoj.ie/ga/emoji/seaclaid/
+🍬 milseán | U+1F36C | https://emoj.ie/ga/emoji/milsean/
+🍭 líreacán | U+1F36D | https://emoj.ie/ga/emoji/lireacan/
+🍮 custard | U+1F36E | https://emoj.ie/ga/emoji/custard/
+🍯 pota meala | U+1F36F | https://emoj.ie/ga/emoji/pota-meala/
+🍼 buidéal babaí | U+1F37C | https://emoj.ie/ga/emoji/buideal-babai/
+🥛 gloine bainne | U+1F95B | https://emoj.ie/ga/emoji/gloine-bainne/
+☕️ deoch the | U+2615 U+FE0F | https://emoj.ie/ga/emoji/deoch-the/
+🫖 taephota | U+1FAD6 | https://emoj.ie/ga/emoji/taephota/
+🍵 cupán gan chluas | U+1F375 | https://emoj.ie/ga/emoji/cupan-gan-chluas/
+🍶 sáicí | U+1F376 | https://emoj.ie/ga/emoji/saici/
+🍾 buidéal le corc ag popáil | U+1F37E | https://emoj.ie/ga/emoji/buideal-le-corc-ag-popail/
+🍷 gloine fíona | U+1F377 | https://emoj.ie/ga/emoji/gloine-fiona/
+🍸️ gloine mhanglaim | U+1F378 U+FE0F | https://emoj.ie/ga/emoji/gloine-mhanglaim/
+🍹 deoch thrópaiceach | U+1F379 | https://emoj.ie/ga/emoji/deoch-thropaiceach/
+🍺 pionta beorach | U+1F37A | https://emoj.ie/ga/emoji/pionta-beorach/
+🍻 gloiní beorach | U+1F37B | https://emoj.ie/ga/emoji/gloini-beorach/
+🥂 gloiní a ghligleáil | U+1F942 | https://emoj.ie/ga/emoji/gloini-a-ghligleail/
+🥃 gloine | U+1F943 | https://emoj.ie/ga/emoji/gloine/
+🫗 leacht a dhoirteadh | U+1FAD7 | https://emoj.ie/ga/emoji/leacht-a-dhoirteadh/
+🥤 cupán le sop | U+1F964 | https://emoj.ie/ga/emoji/cupan-le-sop/
+🧋 tae bolgán | U+1F9CB | https://emoj.ie/ga/emoji/tae-bolgan/
+🧃 bosca dí | U+1F9C3 | https://emoj.ie/ga/emoji/bosca-di/
+🧉 maité | U+1F9C9 | https://emoj.ie/ga/emoji/maite/
+🧊 ciúb oighir | U+1F9CA | https://emoj.ie/ga/emoji/ciub-oighir/
+🥢 cipíní itheacháin | U+1F962 | https://emoj.ie/ga/emoji/cipini-itheachain/
+🍽️ forc agus scian le pláta | U+1F37D U+FE0F | https://emoj.ie/ga/emoji/forc-agus-scian-le-plata/
+🍴 scian agus forc | U+1F374 | https://emoj.ie/ga/emoji/scian-agus-forc/
+🥄 spúnóg | U+1F944 | https://emoj.ie/ga/emoji/spunog/
+🔪 scian | U+1F52A | https://emoj.ie/ga/emoji/scian/
+🫙 crúsca | U+1FAD9 | https://emoj.ie/ga/emoji/crusca/
+🏺 amfara | U+1F3FA | https://emoj.ie/ga/emoji/amfara/
+👓️ spéaclaí | U+1F453 U+FE0F | https://emoj.ie/ga/emoji/speaclai/
+🕶️ spéaclaí gréine | U+1F576 U+FE0F | https://emoj.ie/ga/emoji/speaclai-greine/
+🥽 spéaclaí cosanta | U+1F97D | https://emoj.ie/ga/emoji/speaclai-cosanta/
+🥼 cóta saotharlainne | U+1F97C | https://emoj.ie/ga/emoji/cota-saotharlainne/
+🦺 veist sábháilteachta | U+1F9BA | https://emoj.ie/ga/emoji/veist-sabhailteachta/
+👔 carbhat | U+1F454 | https://emoj.ie/ga/emoji/carbhat/
+👕 t-léine | U+1F455 | https://emoj.ie/ga/emoji/t-leine/
+👖 brístí géine | U+1F456 | https://emoj.ie/ga/emoji/bristi-geine/
+🧣 scairf | U+1F9E3 | https://emoj.ie/ga/emoji/scairf/
+🧤 lámhainní | U+1F9E4 | https://emoj.ie/ga/emoji/lamhainni/
+🧥 cóta | U+1F9E5 | https://emoj.ie/ga/emoji/cota/
+🧦 stocaí | U+1F9E6 | https://emoj.ie/ga/emoji/stocai/
+👗 gúna | U+1F457 | https://emoj.ie/ga/emoji/guna/
+👘 cimeonó | U+1F458 | https://emoj.ie/ga/emoji/cimeono/
+🥻 sáirí | U+1F97B | https://emoj.ie/ga/emoji/sairi/
+🩱 culaith shnámha aonphíosa | U+1FA71 | https://emoj.ie/ga/emoji/culaith-shnamha-aonphiosa/
+🩲 culaith shnámha fir | U+1FA72 | https://emoj.ie/ga/emoji/culaith-shnamha-fir/
+🩳 brístí gearra | U+1FA73 | https://emoj.ie/ga/emoji/bristi-gearra/
+👙 bicíní | U+1F459 | https://emoj.ie/ga/emoji/bicini/
+👚 éadaí mná | U+1F45A | https://emoj.ie/ga/emoji/eadai-mna/
+🪭 fean láimhe infhillte | U+1FAAD | https://emoj.ie/ga/emoji/fean-laimhe-infhillte/
+👛 sparán | U+1F45B | https://emoj.ie/ga/emoji/sparan/
+👜 mála láimhe | U+1F45C | https://emoj.ie/ga/emoji/mala-laimhe/
+👝 mála | U+1F45D | https://emoj.ie/ga/emoji/mala/
+🛍️ málaí siopadóireachta | U+1F6CD U+FE0F | https://emoj.ie/ga/emoji/malai-siopadoireachta/
+🎒 mála scoile | U+1F392 | https://emoj.ie/ga/emoji/mala-scoile/
+🩴 cuarán | U+1FA74 | https://emoj.ie/ga/emoji/cuaran/
+👞 bróg fir | U+1F45E | https://emoj.ie/ga/emoji/brog-fir/
+👟 bróg reatha | U+1F45F | https://emoj.ie/ga/emoji/brog-reatha/
+🥾 buatais siúlóireachta | U+1F97E | https://emoj.ie/ga/emoji/buatais-siuloireachta/
+🥿 bróg chothrom | U+1F97F | https://emoj.ie/ga/emoji/brog-chothrom/
+👠 sáil ard | U+1F460 | https://emoj.ie/ga/emoji/sail-ard/
+👡 cuarán mná | U+1F461 | https://emoj.ie/ga/emoji/cuaran-mna/
+🩰 bróga bailé | U+1FA70 | https://emoj.ie/ga/emoji/broga-baile/
+👢 buataisí mná | U+1F462 | https://emoj.ie/ga/emoji/buataisi-mna/
+🪮 biorán gruaige | U+1FAAE | https://emoj.ie/ga/emoji/bioran-gruaige/
+👑 coróin | U+1F451 | https://emoj.ie/ga/emoji/coroin/
+👒 hata mná | U+1F452 | https://emoj.ie/ga/emoji/hata-mna/
+🎩 hata ard | U+1F3A9 | https://emoj.ie/ga/emoji/hata-ard/
+🎓️ caipín bronnta céime | U+1F393 U+FE0F | https://emoj.ie/ga/emoji/caipin-bronnta-ceime/
+🧢 caipín speiceach | U+1F9E2 | https://emoj.ie/ga/emoji/caipin-speiceach/
+🪖 clogad míleata | U+1FA96 | https://emoj.ie/ga/emoji/clogad-mileata/
+⛑️ clogad tarrthálaí | U+26D1 U+FE0F | https://emoj.ie/ga/emoji/clogad-tarrthalai/
+📿 paidrín urnaí | U+1F4FF | https://emoj.ie/ga/emoji/paidrin-urnai/
+💄 béaldath | U+1F484 | https://emoj.ie/ga/emoji/bealdath/
+💍 fáinne | U+1F48D | https://emoj.ie/ga/emoji/fainne/
+💎 geamchloch | U+1F48E | https://emoj.ie/ga/emoji/geamchloch/
+🔇 callaire maothaithe | U+1F507 | https://emoj.ie/ga/emoji/callaire-maothaithe/
+🔈️ callaire íslithe | U+1F508 U+FE0F | https://emoj.ie/ga/emoji/callaire-islithe/
+🔉 callaire fuaime ísle | U+1F509 | https://emoj.ie/ga/emoji/callaire-fuaime-isle/
+🔊 callaire fuaime airde | U+1F50A | https://emoj.ie/ga/emoji/callaire-fuaime-airde/
+📢 callaire | U+1F4E2 | https://emoj.ie/ga/emoji/callaire/
+📣 meigeafón | U+1F4E3 | https://emoj.ie/ga/emoji/meigeafon/
+📯 corn poist | U+1F4EF | https://emoj.ie/ga/emoji/corn-poist/
+🔔 cloigín | U+1F514 | https://emoj.ie/ga/emoji/cloigin/
+🔕 cloigín ar ceal | U+1F515 | https://emoj.ie/ga/emoji/cloigin-ar-ceal/
+🎼 scór ceoil | U+1F3BC | https://emoj.ie/ga/emoji/scor-ceoil/
+🎵 nóta ceoil | U+1F3B5 | https://emoj.ie/ga/emoji/nota-ceoil/
+🎶 nótaí ceoil | U+1F3B6 | https://emoj.ie/ga/emoji/notai-ceoil/
+🎙️ micreafón stiúideo | U+1F399 U+FE0F | https://emoj.ie/ga/emoji/micreafon-stiuideo/
+🎚️ sleamhnán leibhéil | U+1F39A U+FE0F | https://emoj.ie/ga/emoji/sleamhnan-leibheil/
+🎛️ cnaipí rialaithe | U+1F39B U+FE0F | https://emoj.ie/ga/emoji/cnaipi-rialaithe/
+🎤 micreafón | U+1F3A4 | https://emoj.ie/ga/emoji/micreafon/
+🎧️ cluasáin | U+1F3A7 U+FE0F | https://emoj.ie/ga/emoji/cluasain/
+📻️ raidió | U+1F4FB U+FE0F | https://emoj.ie/ga/emoji/raidio/
+🎷 sacsafón | U+1F3B7 | https://emoj.ie/ga/emoji/sacsafon/
+🪗 bosca ceoil | U+1FA97 | https://emoj.ie/ga/emoji/bosca-ceoil/
+🎸 giotár | U+1F3B8 | https://emoj.ie/ga/emoji/giotar/
+🎹 pianó | U+1F3B9 | https://emoj.ie/ga/emoji/piano/
+🎺 trumpa | U+1F3BA | https://emoj.ie/ga/emoji/trumpa/
+🎻 veidhlín | U+1F3BB | https://emoj.ie/ga/emoji/veidhlin/
+🪕 bainseó | U+1FA95 | https://emoj.ie/ga/emoji/bainseo/
+🥁 druma | U+1F941 | https://emoj.ie/ga/emoji/druma/
+🪘 druma fada | U+1FA98 | https://emoj.ie/ga/emoji/druma-fada/
+🪇 maracas | U+1FA87 | https://emoj.ie/ga/emoji/maracas/
+🪈 fliúit | U+1FA88 | https://emoj.ie/ga/emoji/fliuit/
+📱 guthán | U+1F4F1 | https://emoj.ie/ga/emoji/guthan/
+📲 guthán le saighead | U+1F4F2 | https://emoj.ie/ga/emoji/guthan-le-saighead/
+☎️ teileafón | U+260E U+FE0F | https://emoj.ie/ga/emoji/teileafon/
+📞 glacadán fóin | U+1F4DE | https://emoj.ie/ga/emoji/glacadan-foin/
+📟️ glaoire | U+1F4DF U+FE0F | https://emoj.ie/ga/emoji/glaoire/
+📠 meaisín facsála | U+1F4E0 | https://emoj.ie/ga/emoji/meaisin-facsala/
+🔋 ceallra | U+1F50B | https://emoj.ie/ga/emoji/ceallra/
+🪫 cadhnra íseal | U+1FAAB | https://emoj.ie/ga/emoji/cadhnra-iseal/
+🔌 pluga leictreach | U+1F50C | https://emoj.ie/ga/emoji/pluga-leictreach/
+💻️ ríomhaire glúine | U+1F4BB U+FE0F | https://emoj.ie/ga/emoji/riomhaire-gluine/
+🖥️ ríomhaire deisce | U+1F5A5 U+FE0F | https://emoj.ie/ga/emoji/riomhaire-deisce/
+🖨️ printéir | U+1F5A8 U+FE0F | https://emoj.ie/ga/emoji/printeir/
+⌨️ méarchlár | U+2328 U+FE0F | https://emoj.ie/ga/emoji/mearchlar/
+🖱️ luchóg ríomhaire | U+1F5B1 U+FE0F | https://emoj.ie/ga/emoji/luchog-riomhaire/
+🖲️ rianliathróid | U+1F5B2 U+FE0F | https://emoj.ie/ga/emoji/rianliathroid/
+💽 diosca ríomhaire | U+1F4BD | https://emoj.ie/ga/emoji/diosca-riomhaire/
+💾 diosca bog | U+1F4BE | https://emoj.ie/ga/emoji/diosca-bog/
+💿️ diosca optúil | U+1F4BF U+FE0F | https://emoj.ie/ga/emoji/diosca-optuil/
+📀 DVD | U+1F4C0 | https://emoj.ie/ga/emoji/dvd/
+🧮 abacas | U+1F9EE | https://emoj.ie/ga/emoji/abacas/
+🎥 ceamara scannáin | U+1F3A5 | https://emoj.ie/ga/emoji/ceamara-scannain/
+🎞️ frámaí scánnáin | U+1F39E U+FE0F | https://emoj.ie/ga/emoji/framai-scannain/
+📽️ teilgeoir scannáin | U+1F4FD U+FE0F | https://emoj.ie/ga/emoji/teilgeoir-scannain/
+🎬️ clabaire | U+1F3AC U+FE0F | https://emoj.ie/ga/emoji/clabaire/
+📺️ teilifís | U+1F4FA U+FE0F | https://emoj.ie/ga/emoji/teilifis/
+📷️ ceamara | U+1F4F7 U+FE0F | https://emoj.ie/ga/emoji/ceamara/
+📸 ceamara le splanc | U+1F4F8 | https://emoj.ie/ga/emoji/ceamara-le-splanc/
+📹️ físcheamara | U+1F4F9 U+FE0F | https://emoj.ie/ga/emoji/fischeamara/
+📼 fístéip | U+1F4FC | https://emoj.ie/ga/emoji/fisteip/
+🔍️ gloine formhéadúcháin ar chlé | U+1F50D U+FE0F | https://emoj.ie/ga/emoji/gloine-formheaduchain-ar-chle/
+🔎 gloine formhéadúcháin ar dheis | U+1F50E | https://emoj.ie/ga/emoji/gloine-formheaduchain-ar-dheis/
+🕯️ coinneal | U+1F56F U+FE0F | https://emoj.ie/ga/emoji/coinneal/
+💡 bolgán solais | U+1F4A1 | https://emoj.ie/ga/emoji/bolgan-solais/
+🔦 tóirse | U+1F526 | https://emoj.ie/ga/emoji/toirse/
+🏮 laindéar dearg | U+1F3EE | https://emoj.ie/ga/emoji/laindear-dearg/
+🪔 lampa diya | U+1FA94 | https://emoj.ie/ga/emoji/lampa-diya/
+📔 leabhar nótaí maisithe | U+1F4D4 | https://emoj.ie/ga/emoji/leabhar-notai-maisithe/
+📕 leabhar dúnta | U+1F4D5 | https://emoj.ie/ga/emoji/leabhar-dunta/
+📖 leabhar oscailte | U+1F4D6 | https://emoj.ie/ga/emoji/leabhar-oscailte/
+📗 leabhar glas | U+1F4D7 | https://emoj.ie/ga/emoji/leabhar-glas/
+📘 leabhar gorm | U+1F4D8 | https://emoj.ie/ga/emoji/leabhar-gorm/
+📙 leabhar flannbhuí | U+1F4D9 | https://emoj.ie/ga/emoji/leabhar-flannbhui/
+📚️ leabhair | U+1F4DA U+FE0F | https://emoj.ie/ga/emoji/leabhair/
+📓 leabhar nótaí | U+1F4D3 | https://emoj.ie/ga/emoji/leabhar-notai/
+📒 mórleabhar | U+1F4D2 | https://emoj.ie/ga/emoji/morleabhar/
+📃 leathanach le coirnín | U+1F4C3 | https://emoj.ie/ga/emoji/leathanach-le-coirnin/
+📜 scrolla | U+1F4DC | https://emoj.ie/ga/emoji/scrolla/
+📄 leathanach iompaithe suas | U+1F4C4 | https://emoj.ie/ga/emoji/leathanach-iompaithe-suas/
+📰 nuachtán | U+1F4F0 | https://emoj.ie/ga/emoji/nuachtan/
+🗞️ nuachtán rollaithe suas | U+1F5DE U+FE0F | https://emoj.ie/ga/emoji/nuachtan-rollaithe-suas/
+📑 clibeanna leabharmhairc | U+1F4D1 | https://emoj.ie/ga/emoji/clibeanna-leabharmhairc/
+🔖 leabharmharc | U+1F516 | https://emoj.ie/ga/emoji/leabharmharc/
+🏷️ lipéad | U+1F3F7 U+FE0F | https://emoj.ie/ga/emoji/lipead/
+💰️ mála airgead | U+1F4B0 U+FE0F | https://emoj.ie/ga/emoji/mala-airgead/
+🪙 bonn | U+1FA99 | https://emoj.ie/ga/emoji/bonn/
+💴 nóta bainc yen | U+1F4B4 | https://emoj.ie/ga/emoji/nota-bainc-yen/
+💵 nóta bainc dollair | U+1F4B5 | https://emoj.ie/ga/emoji/nota-bainc-dollair/
+💶 nóta bainc euro | U+1F4B6 | https://emoj.ie/ga/emoji/nota-bainc-euro/
+💷 nóta bainc puint | U+1F4B7 | https://emoj.ie/ga/emoji/nota-bainc-puint/
+💸 airgead ag eitilt | U+1F4B8 | https://emoj.ie/ga/emoji/airgead-ag-eitilt/
+💳️ cárta creidmheasa | U+1F4B3 U+FE0F | https://emoj.ie/ga/emoji/carta-creidmheasa/
+🧾 admháil | U+1F9FE | https://emoj.ie/ga/emoji/admhail/
+💹 margadh ag méadú le yen | U+1F4B9 | https://emoj.ie/ga/emoji/margadh-ag-meadu-le-yen/
+✉️ clúdach litreach | U+2709 U+FE0F | https://emoj.ie/ga/emoji/cludach-litreach/
+📧 ríomhphost | U+1F4E7 | https://emoj.ie/ga/emoji/riomhphost/
+📨 post isteach | U+1F4E8 | https://emoj.ie/ga/emoji/post-isteach/
+📩 clúdach litreach le saighead | U+1F4E9 | https://emoj.ie/ga/emoji/cludach-litreach-le-saighead/
+📤️ trae an bhosca amach | U+1F4E4 U+FE0F | https://emoj.ie/ga/emoji/trae-an-bhosca-amach/
+📥️ trae an bhosca isteach | U+1F4E5 U+FE0F | https://emoj.ie/ga/emoji/trae-an-bhosca-isteach/
+📦️ pacáiste | U+1F4E6 U+FE0F | https://emoj.ie/ga/emoji/pacaiste/
+📫️ bosca poist dúnta le bratach ardaithe | U+1F4EB U+FE0F | https://emoj.ie/ga/emoji/bosca-poist-dunta-le-bratach-ardaithe/
+📪️ bosca poist dúnta le bratach íslithe | U+1F4EA U+FE0F | https://emoj.ie/ga/emoji/bosca-poist-dunta-le-bratach-islithe/
+📬️ bosca poist oscailte le bratach ardaithe | U+1F4EC U+FE0F | https://emoj.ie/ga/emoji/bosca-poist-oscailte-le-bratach-ardaithe/
+📭️ bosca poist oscailte le bratach íslithe | U+1F4ED U+FE0F | https://emoj.ie/ga/emoji/bosca-poist-oscailte-le-bratach-islithe/
+📮 bosca poist | U+1F4EE | https://emoj.ie/ga/emoji/bosca-poist/
+🗳️ bosca ballóide le ballóid | U+1F5F3 U+FE0F | https://emoj.ie/ga/emoji/bosca-balloide-le-balloid/
+✏️ peann luaidhe | U+270F U+FE0F | https://emoj.ie/ga/emoji/peann-luaidhe/
+✒️ gob dubh | U+2712 U+FE0F | https://emoj.ie/ga/emoji/gob-dubh/
+🖋️ peann tobair | U+1F58B U+FE0F | https://emoj.ie/ga/emoji/peann-tobair/
+🖊️ peann | U+1F58A U+FE0F | https://emoj.ie/ga/emoji/peann/
+🖌️ scuab phéinteála | U+1F58C U+FE0F | https://emoj.ie/ga/emoji/scuab-pheinteala/
+🖍️ crián | U+1F58D U+FE0F | https://emoj.ie/ga/emoji/crian/
+📝 meabhrán | U+1F4DD | https://emoj.ie/ga/emoji/meabhran/
+💼 mála cáipéisí | U+1F4BC | https://emoj.ie/ga/emoji/mala-caipeisi/
+📁 fillteán comhad | U+1F4C1 | https://emoj.ie/ga/emoji/filltean-comhad/
+📂 fillteán oscailte | U+1F4C2 | https://emoj.ie/ga/emoji/filltean-oscailte/
+🗂️ roinnteoirí innéacs cárta | U+1F5C2 U+FE0F | https://emoj.ie/ga/emoji/roinnteoiri-inneacs-carta/
+📅 féilire | U+1F4C5 | https://emoj.ie/ga/emoji/feilire/
+📆 féilire instróicthe | U+1F4C6 | https://emoj.ie/ga/emoji/feilire-instroicthe/
+🗒️ ceap nótaí bíseach | U+1F5D2 U+FE0F | https://emoj.ie/ga/emoji/ceap-notai-biseach/
+🗓️ féilire bíseach | U+1F5D3 U+FE0F | https://emoj.ie/ga/emoji/feilire-biseach/
+📇 innéacs cártaí | U+1F4C7 | https://emoj.ie/ga/emoji/inneacs-cartai/
+📈 cairt mhéadaitheach | U+1F4C8 | https://emoj.ie/ga/emoji/cairt-mheadaitheach/
+📉 cairt íslitheach | U+1F4C9 | https://emoj.ie/ga/emoji/cairt-islitheach/
+📊 barrachairt | U+1F4CA | https://emoj.ie/ga/emoji/barrachairt/
+📋️ gearrthaisce | U+1F4CB U+FE0F | https://emoj.ie/ga/emoji/gearrthaisce/
+📌 tacóid ordóige | U+1F4CC | https://emoj.ie/ga/emoji/tacoid-ordoige/
+📍 tacóid chruinn | U+1F4CD | https://emoj.ie/ga/emoji/tacoid-chruinn/
+📎 fáiscín páipéir | U+1F4CE | https://emoj.ie/ga/emoji/faiscin-paipeir/
+🖇️ fáiscíní páipéir nasctha | U+1F587 U+FE0F | https://emoj.ie/ga/emoji/faiscini-paipeir-nasctha/
+📏 rialóir díreach | U+1F4CF | https://emoj.ie/ga/emoji/rialoir-direach/
+📐 rialóir triantánach | U+1F4D0 | https://emoj.ie/ga/emoji/rialoir-triantanach/
+✂️ siosúr | U+2702 U+FE0F | https://emoj.ie/ga/emoji/siosur/
+🗃️ bosca comhad cárta | U+1F5C3 U+FE0F | https://emoj.ie/ga/emoji/bosca-comhad-carta/
+🗄️ caibinéad comhad | U+1F5C4 U+FE0F | https://emoj.ie/ga/emoji/caibinead-comhad/
+🗑️ bosca bruscair | U+1F5D1 U+FE0F | https://emoj.ie/ga/emoji/bosca-bruscair/
+🔒️ glasáilte | U+1F512 U+FE0F | https://emoj.ie/ga/emoji/glasailte/
+🔓️ neamhghlasáilte | U+1F513 U+FE0F | https://emoj.ie/ga/emoji/neamhghlasailte/
+🔏 glasáilte le peann | U+1F50F | https://emoj.ie/ga/emoji/glasailte-le-peann/
+🔐 glasáilte le heochair | U+1F510 | https://emoj.ie/ga/emoji/glasailte-le-heochair/
+🔑 eochair | U+1F511 | https://emoj.ie/ga/emoji/eochair/
+🗝️ sean-eochair | U+1F5DD U+FE0F | https://emoj.ie/ga/emoji/sean-eochair/
+🔨 casúr | U+1F528 | https://emoj.ie/ga/emoji/casur/
+🪓 tua | U+1FA93 | https://emoj.ie/ga/emoji/tua/
+⛏️ piocóid | U+26CF U+FE0F | https://emoj.ie/ga/emoji/piocoid/
+⚒️ casúr agus piocóid | U+2692 U+FE0F | https://emoj.ie/ga/emoji/casur-agus-piocoid/
+🛠️ casúr agus rinse | U+1F6E0 U+FE0F | https://emoj.ie/ga/emoji/casur-agus-rinse/
+🗡️ miodóg | U+1F5E1 U+FE0F | https://emoj.ie/ga/emoji/miodog/
+⚔️ claimhte crosáilte | U+2694 U+FE0F | https://emoj.ie/ga/emoji/claimhte-crosailte/
+💣️ buama | U+1F4A3 U+FE0F | https://emoj.ie/ga/emoji/buama/
+🪃 búmarang | U+1FA83 | https://emoj.ie/ga/emoji/bumarang/
+🏹 saighead is bogha | U+1F3F9 | https://emoj.ie/ga/emoji/saighead-is-bogha/
+🛡️ sciath | U+1F6E1 U+FE0F | https://emoj.ie/ga/emoji/sciath/
+🪚 sábh cearpantóireachta | U+1FA9A | https://emoj.ie/ga/emoji/sabh-cearpantoireachta/
+🔧 rinse | U+1F527 | https://emoj.ie/ga/emoji/rinse/
+🪛 scriúire | U+1FA9B | https://emoj.ie/ga/emoji/scriuire/
+🔩 cnó agus bolta | U+1F529 | https://emoj.ie/ga/emoji/cno-agus-bolta/
+⚙️ giar | U+2699 U+FE0F | https://emoj.ie/ga/emoji/giar/
+🗜️ clampa | U+1F5DC U+FE0F | https://emoj.ie/ga/emoji/clampa/
+⚖️ scála | U+2696 U+FE0F | https://emoj.ie/ga/emoji/scala/
+🦯 cána bán | U+1F9AF | https://emoj.ie/ga/emoji/cana-ban/
+🔗 nasc | U+1F517 | https://emoj.ie/ga/emoji/nasc/
+⛓️‍💥 slabhra briste | U+26D3 U+FE0F U+200D U+1F4A5 | https://emoj.ie/ga/emoji/slabhra-briste/
+⛓️ slabhraí | U+26D3 U+FE0F | https://emoj.ie/ga/emoji/slabhrai/
+🪝 crúca | U+1FA9D | https://emoj.ie/ga/emoji/cruca/
+🧰 bosca uirlisí | U+1F9F0 | https://emoj.ie/ga/emoji/bosca-uirlisi/
+🧲 maighnéad | U+1F9F2 | https://emoj.ie/ga/emoji/maighnead/
+🪜 dréimire | U+1FA9C | https://emoj.ie/ga/emoji/dreimire/
+⚗️ leamóg | U+2697 U+FE0F | https://emoj.ie/ga/emoji/leamog/
+🧪 triaileadán | U+1F9EA | https://emoj.ie/ga/emoji/triaileadan/
+🧫 mias Petri | U+1F9EB | https://emoj.ie/ga/emoji/mias-petri/
+🧬 ADN | U+1F9EC | https://emoj.ie/ga/emoji/adn/
+🔬 micreascóp | U+1F52C | https://emoj.ie/ga/emoji/micreascop/
+🔭 teileascóp | U+1F52D | https://emoj.ie/ga/emoji/teileascop/
+📡 aeróg satailíte | U+1F4E1 | https://emoj.ie/ga/emoji/aerog-satailite/
+💉 instealladh | U+1F489 | https://emoj.ie/ga/emoji/instealladh/
+🩸 braoinín fola | U+1FA78 | https://emoj.ie/ga/emoji/braoinin-fola/
+💊 piolla | U+1F48A | https://emoj.ie/ga/emoji/piolla/
+🩹 bindealán greamaitheach | U+1FA79 | https://emoj.ie/ga/emoji/bindealan-greamaitheach/
+🩼 maide croise | U+1FA7C | https://emoj.ie/ga/emoji/maide-croise/
+🩺 steiteascóp | U+1FA7A | https://emoj.ie/ga/emoji/steiteascop/
+🩻 x-gha | U+1FA7B | https://emoj.ie/ga/emoji/x-gha/
+🚪 doras | U+1F6AA | https://emoj.ie/ga/emoji/doras/
+🛗 ardaitheoir | U+1F6D7 | https://emoj.ie/ga/emoji/ardaitheoir/
+🪞 scáthán | U+1FA9E | https://emoj.ie/ga/emoji/scathan/
+🪟 fuinneog | U+1FA9F | https://emoj.ie/ga/emoji/fuinneog/
+🛏️ leaba | U+1F6CF U+FE0F | https://emoj.ie/ga/emoji/leaba/
+🛋️ tolg agus lampa | U+1F6CB U+FE0F | https://emoj.ie/ga/emoji/tolg-agus-lampa/
+🪑 cathaoir | U+1FA91 | https://emoj.ie/ga/emoji/cathaoir/
+🚽 leithreas | U+1F6BD | https://emoj.ie/ga/emoji/leithreas/
+🪠 suncaire | U+1FAA0 | https://emoj.ie/ga/emoji/suncaire/
+🚿 cithfholcadán | U+1F6BF | https://emoj.ie/ga/emoji/cithfholcadan/
+🛁 folcadán | U+1F6C1 | https://emoj.ie/ga/emoji/folcadan/
+🪤 gaiste luchóg | U+1FAA4 | https://emoj.ie/ga/emoji/gaiste-luchog/
+🪒 rásúr | U+1FA92 | https://emoj.ie/ga/emoji/rasur/
+🧴 buidéal lóise | U+1F9F4 | https://emoj.ie/ga/emoji/buideal-loise/
+🧷 biorán dúnta | U+1F9F7 | https://emoj.ie/ga/emoji/bioran-dunta/
+🧹 scruab | U+1F9F9 | https://emoj.ie/ga/emoji/scruab/
+🧺 ciseán | U+1F9FA | https://emoj.ie/ga/emoji/cisean/
+🧻 rolla páipéir | U+1F9FB | https://emoj.ie/ga/emoji/rolla-paipeir/
+🪣 buicéad | U+1FAA3 | https://emoj.ie/ga/emoji/buicead/
+🧼 sópa | U+1F9FC | https://emoj.ie/ga/emoji/sopa/
+🫧 boilgeoga | U+1FAE7 | https://emoj.ie/ga/emoji/boilgeoga/
+🪥 scuab fiacla | U+1FAA5 | https://emoj.ie/ga/emoji/scuab-fiacla/
+🧽 spúinse | U+1F9FD | https://emoj.ie/ga/emoji/spuinse/
+🧯 múchtóir tine | U+1F9EF | https://emoj.ie/ga/emoji/muchtoir-tine/
+🛒 tralaí | U+1F6D2 | https://emoj.ie/ga/emoji/tralai/
+🚬 toitín | U+1F6AC | https://emoj.ie/ga/emoji/toitin/
+⚰️ cónra | U+26B0 U+FE0F | https://emoj.ie/ga/emoji/conra/
+🪦 leac uaighe | U+1FAA6 | https://emoj.ie/ga/emoji/leac-uaighe/
+⚱️ próca | U+26B1 U+FE0F | https://emoj.ie/ga/emoji/proca/
+🧿 briocht nazar | U+1F9FF | https://emoj.ie/ga/emoji/briocht-nazar/
+🪬 hamsa | U+1FAAC | https://emoj.ie/ga/emoji/hamsa/
+🗿 dealbh Oileán na Cásca | U+1F5FF | https://emoj.ie/ga/emoji/dealbh-oilean-na-casca/
+🪧 plaiceard | U+1FAA7 | https://emoj.ie/ga/emoji/plaiceard/
+🪪 cárta aitheantais | U+1FAAA | https://emoj.ie/ga/emoji/carta-aitheantais/
+👋 lámh ag croitheadh | U+1F44B | https://emoj.ie/ga/emoji/lamh-ag-croitheadh/
+🤚 cúl láimhe in airde | U+1F91A | https://emoj.ie/ga/emoji/cul-laimhe-in-airde/
+🖐️ lámh le méara spréite | U+1F590 U+FE0F | https://emoj.ie/ga/emoji/lamh-le-meara-spreite/
+✋️ lámh ardaithe | U+270B U+FE0F | https://emoj.ie/ga/emoji/lamh-ardaithe/
+🖖 cuirtéis Bholcáin | U+1F596 | https://emoj.ie/ga/emoji/cuirteis-bholcain/
+🫱 lámh ar dheis | U+1FAF1 | https://emoj.ie/ga/emoji/lamh-ar-dheis/
+🫲 lámh ar chlé | U+1FAF2 | https://emoj.ie/ga/emoji/lamh-ar-chle/
+🫳 lámh le bos faoi | U+1FAF3 | https://emoj.ie/ga/emoji/lamh-le-bos-faoi/
+🫴 lámh le bos suas | U+1FAF4 | https://emoj.ie/ga/emoji/lamh-le-bos-suas/
+🫷 brú láimhe ar chlé | U+1FAF7 | https://emoj.ie/ga/emoji/bru-laimhe-ar-chle/
+🫸 brú láimhe ar dheis | U+1FAF8 | https://emoj.ie/ga/emoji/bru-laimhe-ar-dheis/
+👌 lámh OK | U+1F44C | https://emoj.ie/ga/emoji/lamh-ok/
+🤌 méara fáiscthe le chéile | U+1F90C | https://emoj.ie/ga/emoji/meara-faiscthe-le-cheile/
+🤏 lámh ag pinseáil | U+1F90F | https://emoj.ie/ga/emoji/lamh-ag-pinseail/
+✌️ comhartha an bhua | U+270C U+FE0F | https://emoj.ie/ga/emoji/comhartha-an-bhua/
+🤞 méarsa trasna | U+1F91E | https://emoj.ie/ga/emoji/mearsa-trasna/
+🫰 lámh a bhfuil a corrmhéar agus a ordóg trasna ar a chéile | U+1FAF0 | https://emoj.ie/ga/emoji/lamh-a-bhfuil-a-corrmhear-agus-a-ordog-trasna-ar-a-cheile/
+🤟 comhartha grá | U+1F91F | https://emoj.ie/ga/emoji/comhartha-gra/
+🤘 siombail na n-adharc | U+1F918 | https://emoj.ie/ga/emoji/siombail-na-n-adharc/
+🤙 an lámh cur glao orm | U+1F919 | https://emoj.ie/ga/emoji/an-lamh-cur-glao-orm/
+👈️ cúl corrmhéire ag díriú ar chlé | U+1F448 U+FE0F | https://emoj.ie/ga/emoji/cul-corrmheire-ag-diriu-ar-chle/
+👉️ cúl corrmhéire ag díriú ar dheis | U+1F449 U+FE0F | https://emoj.ie/ga/emoji/cul-corrmheire-ag-diriu-ar-dheis/
+👆️ cúl corrmhéire ag díriú suas | U+1F446 U+FE0F | https://emoj.ie/ga/emoji/cul-corrmheire-ag-diriu-suas/
+🖕 méar láir | U+1F595 | https://emoj.ie/ga/emoji/mear-lair/
+👇️ cúl corrmhéire ag díriú síos | U+1F447 U+FE0F | https://emoj.ie/ga/emoji/cul-corrmheire-ag-diriu-sios/
+☝️ corrmhéar ag díriú suas | U+261D U+FE0F | https://emoj.ie/ga/emoji/corrmhear-ag-diriu-suas/
+🫵 corrmhéar ag díriú ar an mbreathnóir | U+1FAF5 | https://emoj.ie/ga/emoji/corrmhear-ag-diriu-ar-an-mbreathnoir/
+👍️ ordóg suas | U+1F44D U+FE0F | https://emoj.ie/ga/emoji/ordog-suas/
+👎️ ordóg síos | U+1F44E U+FE0F | https://emoj.ie/ga/emoji/ordog-sios/
+✊️ dorn ardaithe | U+270A U+FE0F | https://emoj.ie/ga/emoji/dorn-ardaithe/
+👊 dorn atá chugat | U+1F44A | https://emoj.ie/ga/emoji/dorn-ata-chugat/
+🤛 dorn ar chlé | U+1F91B | https://emoj.ie/ga/emoji/dorn-ar-chle/
+🤜 dorn ar dheis | U+1F91C | https://emoj.ie/ga/emoji/dorn-ar-dheis/
+👏 bualadh bos | U+1F44F | https://emoj.ie/ga/emoji/bualadh-bos/
+🙌 lámha ardaithe | U+1F64C | https://emoj.ie/ga/emoji/lamha-ardaithe/
+🫶 lámha croí | U+1FAF6 | https://emoj.ie/ga/emoji/lamha-croi/
+👐 lámha ar oscailt | U+1F450 | https://emoj.ie/ga/emoji/lamha-ar-oscailt/
+🤲 bosa le chéile | U+1F932 | https://emoj.ie/ga/emoji/bosa-le-cheile/
+🤝 croitheadh lámh | U+1F91D | https://emoj.ie/ga/emoji/croitheadh-lamh/
+🙏 lámha le chéile | U+1F64F | https://emoj.ie/ga/emoji/lamha-le-cheile/
+✍️ lámh scríbhneoireachta | U+270D U+FE0F | https://emoj.ie/ga/emoji/lamh-scribhneoireachta/
+💅 vearnais ingne | U+1F485 | https://emoj.ie/ga/emoji/vearnais-ingne/
+🤳 féinín | U+1F933 | https://emoj.ie/ga/emoji/feinin/
+💪 bícéips lúbtha | U+1F4AA | https://emoj.ie/ga/emoji/biceips-lubtha/
+🦾 lámh mheicniúil | U+1F9BE | https://emoj.ie/ga/emoji/lamh-mheicniuil/
+🦿 cos mheicniúil | U+1F9BF | https://emoj.ie/ga/emoji/cos-mheicniuil/
+🦵 cos | U+1F9B5 | https://emoj.ie/ga/emoji/cos/
+🦶 troigh | U+1F9B6 | https://emoj.ie/ga/emoji/troigh/
+👂️ cluas | U+1F442 U+FE0F | https://emoj.ie/ga/emoji/cluas/
+🦻 cluas le háis éisteachta | U+1F9BB | https://emoj.ie/ga/emoji/cluas-le-hais-eisteachta/
+👃 srón | U+1F443 | https://emoj.ie/ga/emoji/sron/
+🧠 inchinn | U+1F9E0 | https://emoj.ie/ga/emoji/inchinn/
+🫀 croí anatamaíoch | U+1FAC0 | https://emoj.ie/ga/emoji/croi-anatamaioch/
+🫁 scámhóga | U+1FAC1 | https://emoj.ie/ga/emoji/scamhoga/
+🦷 fiacal | U+1F9B7 | https://emoj.ie/ga/emoji/fiacal/
+🦴 cnámh | U+1F9B4 | https://emoj.ie/ga/emoji/cnamh/
+👀 súile | U+1F440 | https://emoj.ie/ga/emoji/suile/
+👁️ súil | U+1F441 U+FE0F | https://emoj.ie/ga/emoji/suil/
+👅 teanga amach | U+1F445 | https://emoj.ie/ga/emoji/teanga-amach/
+👄 béal | U+1F444 | https://emoj.ie/ga/emoji/beal/
+🫦 ag baint greim as an liopa | U+1FAE6 | https://emoj.ie/ga/emoji/ag-baint-greim-as-an-liopa/
+👶 babaí | U+1F476 | https://emoj.ie/ga/emoji/babai/
+🧒 leanbh | U+1F9D2 | https://emoj.ie/ga/emoji/leanbh/
+👦 buachaill | U+1F466 | https://emoj.ie/ga/emoji/buachaill/
+👧 cailín | U+1F467 | https://emoj.ie/ga/emoji/cailin/
+🧑 aosach | U+1F9D1 | https://emoj.ie/ga/emoji/aosach/
+👱 duine: gruaig fhionn | U+1F471 | https://emoj.ie/ga/emoji/duine-gruaig-fhionn/
+👨 fear | U+1F468 | https://emoj.ie/ga/emoji/fear/
+🧔 duine: feasóg | U+1F9D4 | https://emoj.ie/ga/emoji/duine-feasog/
+🧔‍♂️ fear: feasóg | U+1F9D4 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-feasog/
+🧔‍♀️ bean: feasóg | U+1F9D4 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bean-feasog/
+👨‍🦰 fear: gruaig rua | U+1F468 U+200D U+1F9B0 | https://emoj.ie/ga/emoji/fear-gruaig-rua/
+👨‍🦱 fear: gruaig chatach | U+1F468 U+200D U+1F9B1 | https://emoj.ie/ga/emoji/fear-gruaig-chatach/
+👨‍🦳 fear: gruaig bhán | U+1F468 U+200D U+1F9B3 | https://emoj.ie/ga/emoji/fear-gruaig-bhan/
+👨‍🦲 fear: maol | U+1F468 U+200D U+1F9B2 | https://emoj.ie/ga/emoji/fear-maol/
+👩 bean | U+1F469 | https://emoj.ie/ga/emoji/bean/
+👩‍🦰 bean: gruaig rua | U+1F469 U+200D U+1F9B0 | https://emoj.ie/ga/emoji/bean-gruaig-rua/
+🧑‍🦰 aosach: gruaig rua | U+1F9D1 U+200D U+1F9B0 | https://emoj.ie/ga/emoji/aosach-gruaig-rua/
+👩‍🦱 bean: gruaig chatach | U+1F469 U+200D U+1F9B1 | https://emoj.ie/ga/emoji/bean-gruaig-chatach/
+🧑‍🦱 aosach: gruaig chatach | U+1F9D1 U+200D U+1F9B1 | https://emoj.ie/ga/emoji/aosach-gruaig-chatach/
+👩‍🦳 bean: gruaig bhán | U+1F469 U+200D U+1F9B3 | https://emoj.ie/ga/emoji/bean-gruaig-bhan/
+🧑‍🦳 aosach: gruaig bhán | U+1F9D1 U+200D U+1F9B3 | https://emoj.ie/ga/emoji/aosach-gruaig-bhan/
+👩‍🦲 bean: maol | U+1F469 U+200D U+1F9B2 | https://emoj.ie/ga/emoji/bean-maol/
+🧑‍🦲 aosach: maol | U+1F9D1 U+200D U+1F9B2 | https://emoj.ie/ga/emoji/aosach-maol/
+👱‍♀️ bean: gruaig fhionn | U+1F471 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bean-gruaig-fhionn/
+👱‍♂️ fear: gruaig fhionn | U+1F471 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-gruaig-fhionn/
+🧓 seanduine | U+1F9D3 | https://emoj.ie/ga/emoji/seanduine/
+👴 seanfhear | U+1F474 | https://emoj.ie/ga/emoji/seanfhear/
+👵 seanbhean | U+1F475 | https://emoj.ie/ga/emoji/seanbhean/
+🙍 duine le púic air | U+1F64D | https://emoj.ie/ga/emoji/duine-le-puic-air/
+🙎 duine le puisín air | U+1F64E | https://emoj.ie/ga/emoji/duine-le-puisin-air/
+🙅 duine ag comharthú NÍL | U+1F645 | https://emoj.ie/ga/emoji/duine-ag-comharthu-nil/
+🙆 duine ag comharthú OK | U+1F646 | https://emoj.ie/ga/emoji/duine-ag-comharthu-ok/
+💁 duine lena lámh amach | U+1F481 | https://emoj.ie/ga/emoji/duine-lena-lamh-amach/
+🙋 duine lena lámh suas | U+1F64B | https://emoj.ie/ga/emoji/duine-lena-lamh-suas/
+🧏 duine bodhar | U+1F9CF | https://emoj.ie/ga/emoji/duine-bodhar/
+🧏‍♂️ fear bodhar | U+1F9CF U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-bodhar/
+🧏‍♀️ bean bhodhar | U+1F9CF U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bean-bhodhar/
+🙇 duine ag umhlú | U+1F647 | https://emoj.ie/ga/emoji/duine-ag-umhlu/
+🤦 duine lena aghaidh ina bhos | U+1F926 | https://emoj.ie/ga/emoji/duine-lena-aghaidh-ina-bhos/
+🤷 duine ag croitheadh a ghuaillí | U+1F937 | https://emoj.ie/ga/emoji/duine-ag-croitheadh-a-ghuailli/
+🧑‍⚕️ oibrí sláinte | U+1F9D1 U+200D U+2695 U+FE0F | https://emoj.ie/ga/emoji/oibri-slainte/
+👨‍⚕️ oibrí sláinte fireann | U+1F468 U+200D U+2695 U+FE0F | https://emoj.ie/ga/emoji/oibri-slainte-fireann/
+👩‍⚕️ oibrí sláinte baineann | U+1F469 U+200D U+2695 U+FE0F | https://emoj.ie/ga/emoji/oibri-slainte-baineann/
+🧑‍🎓 mac léinn | U+1F9D1 U+200D U+1F393 | https://emoj.ie/ga/emoji/mac-leinn/
+👨‍🎓 scoláire fir | U+1F468 U+200D U+1F393 | https://emoj.ie/ga/emoji/scolaire-fir/
+👩‍🎓 scoláire baineann | U+1F469 U+200D U+1F393 | https://emoj.ie/ga/emoji/scolaire-baineann/
+🧑‍🏫 múinteoir | U+1F9D1 U+200D U+1F3EB | https://emoj.ie/ga/emoji/muinteoir/
+👨‍🏫 múinteoir fireann | U+1F468 U+200D U+1F3EB | https://emoj.ie/ga/emoji/muinteoir-fireann/
+👩‍🏫 múinteoir baineann | U+1F469 U+200D U+1F3EB | https://emoj.ie/ga/emoji/muinteoir-baineann/
+🧑‍⚖️ breitheamh | U+1F9D1 U+200D U+2696 U+FE0F | https://emoj.ie/ga/emoji/breitheamh/
+👨‍⚖️ breitheamh fireann | U+1F468 U+200D U+2696 U+FE0F | https://emoj.ie/ga/emoji/breitheamh-fireann/
+👩‍⚖️ breitheamh baineann | U+1F469 U+200D U+2696 U+FE0F | https://emoj.ie/ga/emoji/breitheamh-baineann/
+🧑‍🌾 feirmeoir | U+1F9D1 U+200D U+1F33E | https://emoj.ie/ga/emoji/feirmeoir/
+👨‍🌾 feirmeoir fireann | U+1F468 U+200D U+1F33E | https://emoj.ie/ga/emoji/feirmeoir-fireann/
+👩‍🌾 feirmeoir baineann | U+1F469 U+200D U+1F33E | https://emoj.ie/ga/emoji/feirmeoir-baineann/
+🧑‍🍳 cócaire | U+1F9D1 U+200D U+1F373 | https://emoj.ie/ga/emoji/cocaire/
+👨‍🍳 cócaire fireann | U+1F468 U+200D U+1F373 | https://emoj.ie/ga/emoji/cocaire-fireann/
+👩‍🍳 cócaire baineann | U+1F469 U+200D U+1F373 | https://emoj.ie/ga/emoji/cocaire-baineann/
+🧑‍🔧 meicneoir | U+1F9D1 U+200D U+1F527 | https://emoj.ie/ga/emoji/meicneoir/
+👨‍🔧 meicneoir fireann | U+1F468 U+200D U+1F527 | https://emoj.ie/ga/emoji/meicneoir-fireann/
+👩‍🔧 meicneoir baineann | U+1F469 U+200D U+1F527 | https://emoj.ie/ga/emoji/meicneoir-baineann/
+🧑‍🏭 oibrí monarchan | U+1F9D1 U+200D U+1F3ED | https://emoj.ie/ga/emoji/oibri-monarchan/
+👨‍🏭 oibrí monarchan fireann | U+1F468 U+200D U+1F3ED | https://emoj.ie/ga/emoji/oibri-monarchan-fireann/
+👩‍🏭 oibrí monarchan baineann | U+1F469 U+200D U+1F3ED | https://emoj.ie/ga/emoji/oibri-monarchan-baineann/
+🧑‍💼 oibrí oifige | U+1F9D1 U+200D U+1F4BC | https://emoj.ie/ga/emoji/oibri-oifige/
+👨‍💼 oibrí oifige fireann | U+1F468 U+200D U+1F4BC | https://emoj.ie/ga/emoji/oibri-oifige-fireann/
+👩‍💼 oibrí oifige baineann | U+1F469 U+200D U+1F4BC | https://emoj.ie/ga/emoji/oibri-oifige-baineann/
+🧑‍🔬 eolaí | U+1F9D1 U+200D U+1F52C | https://emoj.ie/ga/emoji/eolai/
+👨‍🔬 eolaí fireann | U+1F468 U+200D U+1F52C | https://emoj.ie/ga/emoji/eolai-fireann/
+👩‍🔬 eolaí baineann | U+1F469 U+200D U+1F52C | https://emoj.ie/ga/emoji/eolai-baineann/
+🧑‍💻 teicneolaí | U+1F9D1 U+200D U+1F4BB | https://emoj.ie/ga/emoji/teicneolai/
+👨‍💻 teicneolaí fireann | U+1F468 U+200D U+1F4BB | https://emoj.ie/ga/emoji/teicneolai-fireann/
+👩‍💻 teicneolaí baineann | U+1F469 U+200D U+1F4BB | https://emoj.ie/ga/emoji/teicneolai-baineann/
+🧑‍🎤 amhránaí | U+1F9D1 U+200D U+1F3A4 | https://emoj.ie/ga/emoji/amhranai/
+👨‍🎤 amhránaí fireann | U+1F468 U+200D U+1F3A4 | https://emoj.ie/ga/emoji/amhranai-fireann/
+👩‍🎤 amhránaí baineann | U+1F469 U+200D U+1F3A4 | https://emoj.ie/ga/emoji/amhranai-baineann/
+🧑‍🎨 ealaíontóir | U+1F9D1 U+200D U+1F3A8 | https://emoj.ie/ga/emoji/ealaiontoir/
+👨‍🎨 ealaíontóir fearann | U+1F468 U+200D U+1F3A8 | https://emoj.ie/ga/emoji/ealaiontoir-fearann/
+👩‍🎨 ealaíontóir baineann | U+1F469 U+200D U+1F3A8 | https://emoj.ie/ga/emoji/ealaiontoir-baineann/
+🧑‍✈️ píolóta | U+1F9D1 U+200D U+2708 U+FE0F | https://emoj.ie/ga/emoji/piolota/
+👨‍✈️ píolóta fireann | U+1F468 U+200D U+2708 U+FE0F | https://emoj.ie/ga/emoji/piolota-fireann/
+👩‍✈️ píolóta baineann | U+1F469 U+200D U+2708 U+FE0F | https://emoj.ie/ga/emoji/piolota-baineann/
+🧑‍🚀 spásaire | U+1F9D1 U+200D U+1F680 | https://emoj.ie/ga/emoji/spasaire/
+👨‍🚀 spásaire fireann | U+1F468 U+200D U+1F680 | https://emoj.ie/ga/emoji/spasaire-fireann/
+👩‍🚀 spásaire baineann | U+1F469 U+200D U+1F680 | https://emoj.ie/ga/emoji/spasaire-baineann/
+🧑‍🚒 comhraiceoir tine | U+1F9D1 U+200D U+1F692 | https://emoj.ie/ga/emoji/comhraiceoir-tine/
+👨‍🚒 fear múchta dóiteán | U+1F468 U+200D U+1F692 | https://emoj.ie/ga/emoji/fear-muchta-doitean/
+👩‍🚒 bean mhúchta dóiteán | U+1F469 U+200D U+1F692 | https://emoj.ie/ga/emoji/bean-mhuchta-doitean/
+👮 póilín | U+1F46E | https://emoj.ie/ga/emoji/poilin/
+👮‍♂️ garda | U+1F46E U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/garda/
+👮‍♀️ bangharda | U+1F46E U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bangharda/
+🕵️ bleachtaire | U+1F575 U+FE0F | https://emoj.ie/ga/emoji/bleachtaire/
+🕵️‍♂️ bleachtaire fireann | U+1F575 U+FE0F U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/bleachtaire-fireann/
+🕵️‍♀️ bleachtaire baineann | U+1F575 U+FE0F U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bleachtaire-baineann/
+💂 garda an rí | U+1F482 | https://emoj.ie/ga/emoji/garda-an-ri/
+💂‍♂️ garda oifigeach | U+1F482 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/garda-oifigeach/
+💂‍♀️ bangharda oifigeach | U+1F482 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bangharda-oifigeach/
+🥷 ninja | U+1F977 | https://emoj.ie/ga/emoji/ninja/
+👷 tógálaí | U+1F477 | https://emoj.ie/ga/emoji/togalai/
+👷‍♂️ tógálaí fireann | U+1F477 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/togalai-fireann/
+👷‍♀️ tógálaí baineann | U+1F477 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/togalai-baineann/
+🫅 duine le coróin air | U+1FAC5 | https://emoj.ie/ga/emoji/duine-le-coroin-air/
+🤴 prionsa | U+1F934 | https://emoj.ie/ga/emoji/prionsa/
+👸 banphrionsa | U+1F478 | https://emoj.ie/ga/emoji/banphrionsa/
+👳 duine le turban air | U+1F473 | https://emoj.ie/ga/emoji/duine-le-turban-air/
+👲 fear le gua pi mao air | U+1F472 | https://emoj.ie/ga/emoji/fear-le-gua-pi-mao-air/
+🧕 bean le caifirín | U+1F9D5 | https://emoj.ie/ga/emoji/bean-le-caifirin/
+🤵 duine a bhfuil culaith dhinnéir air | U+1F935 | https://emoj.ie/ga/emoji/duine-a-bhfuil-culaith-dhinneir-air/
+👰 duine le caille air | U+1F470 | https://emoj.ie/ga/emoji/duine-le-caille-air/
+🤰 bean ag iompar clainne | U+1F930 | https://emoj.ie/ga/emoji/bean-ag-iompar-clainne/
+🫃 fear torrach | U+1FAC3 | https://emoj.ie/ga/emoji/fear-torrach/
+🫄 duine torrach | U+1FAC4 | https://emoj.ie/ga/emoji/duine-torrach/
+🤱 cothú cíche | U+1F931 | https://emoj.ie/ga/emoji/cothu-ciche/
+🧑‍🍼 duine ag beathú linbh | U+1F9D1 U+200D U+1F37C | https://emoj.ie/ga/emoji/duine-ag-beathu-linbh/
+👼 aingeal óg | U+1F47C | https://emoj.ie/ga/emoji/aingeal-og/
+🎅 Daidí na Nollag | U+1F385 | https://emoj.ie/ga/emoji/daidi-na-nollag/
+🤶 Bean Uí Claus | U+1F936 | https://emoj.ie/ga/emoji/bean-ui-claus/
+🧑‍🎄 Bean Shaintí | U+1F9D1 U+200D U+1F384 | https://emoj.ie/ga/emoji/bean-shainti/
+🦸 sárlaoch | U+1F9B8 | https://emoj.ie/ga/emoji/sarlaoch/
+🦸‍♂️ fear-sárlaoch | U+1F9B8 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-sarlaoch/
+🦸‍♀️ ban-sárlaoch | U+1F9B8 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/ban-sarlaoch/
+🦹 sárbhithiúnach | U+1F9B9 | https://emoj.ie/ga/emoji/sarbhithiunach/
+🦹‍♂️ fear-dhrochdhuine | U+1F9B9 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-dhrochdhuine/
+🦹‍♀️ ban-drochdhuine | U+1F9B9 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/ban-drochdhuine/
+🧙 duine draíochta | U+1F9D9 | https://emoj.ie/ga/emoji/duine-draiochta/
+🧙‍♂️ fear draíochta | U+1F9D9 U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fear-draiochta/
+🧙‍♀️ bean dhraíochta | U+1F9D9 U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/bean-dhraiochta/
+🧚 síog | U+1F9DA | https://emoj.ie/ga/emoji/siog/
+🧚‍♂️ sióg fhireann | U+1F9DA U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/siog-fhireann/
+🧚‍♀️ sióg bhaineann | U+1F9DA U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/siog-bhaineann/
+🧛 vaimpír | U+1F9DB | https://emoj.ie/ga/emoji/vaimpir/
+🧛‍♂️ vaimpír fhireann | U+1F9DB U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/vaimpir-fhireann/
+🧛‍♀️ vaimpír bhaineann | U+1F9DB U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/vaimpir-bhaineann/
+🧜 duine murúch | U+1F9DC | https://emoj.ie/ga/emoji/duine-muruch/
+🧜‍♂️ murúch fir | U+1F9DC U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/muruch-fir/
+🧜‍♀️ murúch | U+1F9DC U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/muruch/
+🧝 lucharachán | U+1F9DD | https://emoj.ie/ga/emoji/lucharachan/
+🧝‍♂️ síofra fireann | U+1F9DD U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/siofra-fireann/
+🧝‍♀️ síofra baineann | U+1F9DD U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/siofra-baineann/
+🧞 ginid | U+1F9DE | https://emoj.ie/ga/emoji/ginid/
+🧞‍♂️ ginid fhireann | U+1F9DE U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/ginid-fhireann/
+🧞‍♀️ ginid bhaineann | U+1F9DE U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/ginid-bhaineann/
+🧟 zombaí | U+1F9DF | https://emoj.ie/ga/emoji/zombai/
+🧟‍♂️ zombaí fireann | U+1F9DF U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/zombai-fireann/
+🧟‍♀️ zombaí baineann | U+1F9DF U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/zombai-baineann/
+🧌 troll | U+1F9CC | https://emoj.ie/ga/emoji/troll/
+💆 duine ag fáil suathaireachta | U+1F486 | https://emoj.ie/ga/emoji/duine-ag-fail-suathaireachta/
+💇 duine ag fáil bearradh gruaige | U+1F487 | https://emoj.ie/ga/emoji/duine-ag-fail-bearradh-gruaige/
+🚶 coisí | U+1F6B6 | https://emoj.ie/ga/emoji/coisi/
+🧍 duine ina sheasamh | U+1F9CD | https://emoj.ie/ga/emoji/duine-ina-sheasamh/
+🧎 duine ar a ghlúine | U+1F9CE | https://emoj.ie/ga/emoji/duine-ar-a-ghluine/
+🧑‍🦯 duine le cána bán | U+1F9D1 U+200D U+1F9AF | https://emoj.ie/ga/emoji/duine-le-cana-ban/
+🧑‍🦼 duine i gcathaoir rothaí innealta | U+1F9D1 U+200D U+1F9BC | https://emoj.ie/ga/emoji/duine-i-gcathaoir-rothai-innealta/
+🧑‍🦽 duine i gcathaoir rothaí láimhe | U+1F9D1 U+200D U+1F9BD | https://emoj.ie/ga/emoji/duine-i-gcathaoir-rothai-laimhe/
+🏃 reathaí | U+1F3C3 | https://emoj.ie/ga/emoji/reathai/
+💃 bean ag damhsa | U+1F483 | https://emoj.ie/ga/emoji/bean-ag-damhsa/
+🕺 fear ag damhsa | U+1F57A | https://emoj.ie/ga/emoji/fear-ag-damhsa/
+🕴️ fear i gculaith gnó ar eadarbhuas | U+1F574 U+FE0F | https://emoj.ie/ga/emoji/fear-i-gculaith-gno-ar-eadarbhuas/
+👯 daoine le cluasa coiníní orthu | U+1F46F | https://emoj.ie/ga/emoji/daoine-le-cluasa-coinini-orthu/
+👯‍♂️ fir le cluasa coiníní orthu | U+1F46F U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fir-le-cluasa-coinini-orthu/
+👯‍♀️ mná le cluasa coiníní orthu | U+1F46F U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/mna-le-cluasa-coinini-orthu/
+🧖 duine i seomra gaile | U+1F9D6 | https://emoj.ie/ga/emoji/duine-i-seomra-gaile/
+🧗 duine ag dreapadóireacht | U+1F9D7 | https://emoj.ie/ga/emoji/duine-ag-dreapadoireacht/
+🤺 duine ag pionsóireacht | U+1F93A | https://emoj.ie/ga/emoji/duine-ag-pionsoireacht/
+🏇 rásaíocht capall | U+1F3C7 | https://emoj.ie/ga/emoji/rasaiocht-capall/
+⛷️ sciálaí | U+26F7 U+FE0F | https://emoj.ie/ga/emoji/scialai/
+🏂️ clárscimeálaí sneachta | U+1F3C2 U+FE0F | https://emoj.ie/ga/emoji/clarscimealai-sneachta/
+🏌️ duine ag imirt gailf | U+1F3CC U+FE0F | https://emoj.ie/ga/emoji/duine-ag-imirt-gailf/
+🏄️ duine ag surfáil | U+1F3C4 U+FE0F | https://emoj.ie/ga/emoji/duine-ag-surfail/
+🚣 bád rámhaíochta | U+1F6A3 | https://emoj.ie/ga/emoji/bad-ramhaiochta/
+🏊️ snámhaí | U+1F3CA U+FE0F | https://emoj.ie/ga/emoji/snamhai/
+⛹️ duine le liathróid | U+26F9 U+FE0F | https://emoj.ie/ga/emoji/duine-le-liathroid/
+🏋️ duine ag tógáil meachán | U+1F3CB U+FE0F | https://emoj.ie/ga/emoji/duine-ag-togail-meachan/
+🚴 rothaí | U+1F6B4 | https://emoj.ie/ga/emoji/rothai/
+🚵 rothaí sléibhe | U+1F6B5 | https://emoj.ie/ga/emoji/rothai-sleibhe/
+🤸 rothchasadh | U+1F938 | https://emoj.ie/ga/emoji/rothchasadh/
+🤼 coraíocht | U+1F93C | https://emoj.ie/ga/emoji/coraiocht/
+🤼‍♂️ fir ag coraíocht | U+1F93C U+200D U+2642 U+FE0F | https://emoj.ie/ga/emoji/fir-ag-coraiocht/
+🤼‍♀️ mná ag coraíocht | U+1F93C U+200D U+2640 U+FE0F | https://emoj.ie/ga/emoji/mna-ag-coraiocht/
+🤽 póló uisce | U+1F93D | https://emoj.ie/ga/emoji/polo-uisce/
+🤾 liathróid láimhe | U+1F93E | https://emoj.ie/ga/emoji/liathroid-laimhe/
+🤹 lámhchleasaíocht | U+1F939 | https://emoj.ie/ga/emoji/lamhchleasaiocht/
+🧘 duine i suíomh na loiteoige | U+1F9D8 | https://emoj.ie/ga/emoji/duine-i-suiomh-na-loiteoige/
+🛀 duine ag folcadh | U+1F6C0 | https://emoj.ie/ga/emoji/duine-ag-folcadh/
+🛌 duine sa leaba | U+1F6CC | https://emoj.ie/ga/emoji/duine-sa-leaba/
+🧑‍🤝‍🧑 daone a bhfuil greim láimhe acu ar a chéile | U+1F9D1 U+200D U+1F91D U+200D U+1F9D1 | https://emoj.ie/ga/emoji/daone-a-bhfuil-greim-laimhe-acu-ar-a-cheile/
+👭 beirt bhan le chéile | U+1F46D | https://emoj.ie/ga/emoji/beirt-bhan-le-cheile/
+👫 fear agus bean le chéile | U+1F46B | https://emoj.ie/ga/emoji/fear-agus-bean-le-cheile/
+👬 beirt fhear le chéile | U+1F46C | https://emoj.ie/ga/emoji/beirt-fhear-le-cheile/
+💏 póg | U+1F48F | https://emoj.ie/ga/emoji/pog/
+👩‍❤️‍💋‍👨 póg: bean, fear | U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468 | https://emoj.ie/ga/emoji/pog-bean-fear/
+👨‍❤️‍💋‍👨 póg: fear, fear | U+1F468 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F468 | https://emoj.ie/ga/emoji/pog-fear-fear/
+👩‍❤️‍💋‍👩 póg: bean, bean | U+1F469 U+200D U+2764 U+FE0F U+200D U+1F48B U+200D U+1F469 | https://emoj.ie/ga/emoji/pog-bean-bean/
+💑 lanúin le croí | U+1F491 | https://emoj.ie/ga/emoji/lanuin-le-croi/
+👩‍❤️‍👨 lanúin le croí: bean, fear | U+1F469 U+200D U+2764 U+FE0F U+200D U+1F468 | https://emoj.ie/ga/emoji/lanuin-le-croi-bean-fear/
+👨‍❤️‍👨 lanúin le croí: fear, fear | U+1F468 U+200D U+2764 U+FE0F U+200D U+1F468 | https://emoj.ie/ga/emoji/lanuin-le-croi-fear-fear/
+👩‍❤️‍👩 lanúin le croí: bean, bean | U+1F469 U+200D U+2764 U+FE0F U+200D U+1F469 | https://emoj.ie/ga/emoji/lanuin-le-croi-bean-bean/
+👨‍👩‍👦 teaghlach: fear, bean, buachaill | U+1F468 U+200D U+1F469 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-bean-buachaill/
+👨‍👩‍👧 teaghlach: fear, bean, cailín | U+1F468 U+200D U+1F469 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-bean-cailin/
+👨‍👩‍👧‍👦 teaghlach: fear, bean, cailín, buachaill | U+1F468 U+200D U+1F469 U+200D U+1F467 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-bean-cailin-buachaill/
+👨‍👩‍👦‍👦 teaghlach: fear, bean, buachaill, buachaill | U+1F468 U+200D U+1F469 U+200D U+1F466 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-bean-buachaill-buachaill/
+👨‍👩‍👧‍👧 teaghlach: fear, bean, cailín, cailín | U+1F468 U+200D U+1F469 U+200D U+1F467 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-bean-cailin-cailin/
+👨‍👨‍👦 teaghlach: fear, fear, buachaill | U+1F468 U+200D U+1F468 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-fear-buachaill/
+👨‍👨‍👧 teaghlach: fear, fear, cailín | U+1F468 U+200D U+1F468 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-fear-cailin/
+👨‍👨‍👧‍👦 teaghlach: fear, fear, cailín, buachaill | U+1F468 U+200D U+1F468 U+200D U+1F467 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-fear-cailin-buachaill/
+👨‍👨‍👦‍👦 teaghlach: fear, fear, buachaill, buachaill | U+1F468 U+200D U+1F468 U+200D U+1F466 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-fear-buachaill-buachaill/
+👨‍👨‍👧‍👧 teaghlach: fear, fear, cailín, cailín | U+1F468 U+200D U+1F468 U+200D U+1F467 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-fear-cailin-cailin/
+👩‍👩‍👦 teaghlach: bean, bean, buachaill | U+1F469 U+200D U+1F469 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-bean-buachaill/
+👩‍👩‍👧 teaghlach: bean, bean, cailín | U+1F469 U+200D U+1F469 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-bean-bean-cailin/
+👩‍👩‍👧‍👦 teaghlach: bean, bean, cailín, buachaill | U+1F469 U+200D U+1F469 U+200D U+1F467 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-bean-cailin-buachaill/
+👩‍👩‍👦‍👦 teaghlach: bean, bean, buachaill, buachaill | U+1F469 U+200D U+1F469 U+200D U+1F466 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-bean-buachaill-buachaill/
+👩‍👩‍👧‍👧 teaghlach: bean, bean, cailín, cailín | U+1F469 U+200D U+1F469 U+200D U+1F467 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-bean-bean-cailin-cailin/
+👨‍👦 teaghlach: fear, buachaill | U+1F468 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-buachaill/
+👨‍👦‍👦 teaghlach: fear, buachaill, buachaill | U+1F468 U+200D U+1F466 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-buachaill-buachaill/
+👨‍👧 teaghlach: fear, cailín | U+1F468 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-cailin/
+👨‍👧‍👦 teaghlach: fear, cailín, buachaill | U+1F468 U+200D U+1F467 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-fear-cailin-buachaill/
+👨‍👧‍👧 teaghlach: fear, cailín, cailín | U+1F468 U+200D U+1F467 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-fear-cailin-cailin/
+👩‍👦 teaghlach: bean, buachaill | U+1F469 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-buachaill/
+👩‍👦‍👦 teaghlach: bean, buachaill, buachaill | U+1F469 U+200D U+1F466 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-buachaill-buachaill/
+👩‍👧 teaghlach: bean, cailín | U+1F469 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-bean-cailin/
+👩‍👧‍👦 teaghlach: bean, cailín, buachaill | U+1F469 U+200D U+1F467 U+200D U+1F466 | https://emoj.ie/ga/emoji/teaghlach-bean-cailin-buachaill/
+👩‍👧‍👧 teaghlach: bean, cailín, cailín | U+1F469 U+200D U+1F467 U+200D U+1F467 | https://emoj.ie/ga/emoji/teaghlach-bean-cailin-cailin/
+🗣️ ceann ag caint | U+1F5E3 U+FE0F | https://emoj.ie/ga/emoji/ceann-ag-caint/
+👤 scáthchruth cinn | U+1F464 | https://emoj.ie/ga/emoji/scathchruth-cinn/
+👥 scáthchruth ceann | U+1F465 | https://emoj.ie/ga/emoji/scathchruth-ceann/
+🫂 daoine ag tabhairt barróige | U+1FAC2 | https://emoj.ie/ga/emoji/daoine-ag-tabhairt-barroige/
+👪️ teaghlach | U+1F46A U+FE0F | https://emoj.ie/ga/emoji/teaghlach/
+🧑‍🧑‍🧒 teaghlach: duine fásta, duine fásta, leanbh | U+1F9D1 U+200D U+1F9D1 U+200D U+1F9D2 | https://emoj.ie/ga/emoji/teaghlach-duine-fasta-duine-fasta-leanbh/
+🧑‍🧑‍🧒‍🧒 teaghlach: duine fásta, duine fásta, leanbh, leanbh | U+1F9D1 U+200D U+1F9D1 U+200D U+1F9D2 U+200D U+1F9D2 | https://emoj.ie/ga/emoji/teaghlach-duine-fasta-duine-fasta-leanbh-leanbh/
+🧑‍🧒 teaghlach: duine fásta, leanbh | U+1F9D1 U+200D U+1F9D2 | https://emoj.ie/ga/emoji/teaghlach-duine-fasta-leanbh/
+🧑‍🧒‍🧒 teaghlach: duine fásta, leanbh, leanbh | U+1F9D1 U+200D U+1F9D2 U+200D U+1F9D2 | https://emoj.ie/ga/emoji/teaghlach-duine-fasta-leanbh-leanbh/
+👣 loirg choise | U+1F463 | https://emoj.ie/ga/emoji/loirg-choise/
+😀 straoiseog ghealgháireach | U+1F600 | https://emoj.ie/ga/emoji/straoiseog-ghealghaireach/
+😃 straoiseog ag gáire le súile móra | U+1F603 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-suile-mora/
+😄 straoiseog ag gáire le súile gealgháireacha uirthi | U+1F604 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-suile-gealghaireacha-uirthi/
+😁 straoiseog gháire le súile & miongháire | U+1F601 | https://emoj.ie/ga/emoji/straoiseog-ghaire-le-suile-mionghaire/
+😆 straoiseog ag gáire le súile dúnta | U+1F606 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-suile-dunta/
+😅 straoiseog ag gáire le fuarallas | U+1F605 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-fuarallas/
+🤣 sna trithí gáire | U+1F923 | https://emoj.ie/ga/emoji/sna-trithi-gaire/
+😂 straoiseog le deora áthais | U+1F602 | https://emoj.ie/ga/emoji/straoiseog-le-deora-athais/
+🙂 straoiseog ag miongháire de bheagán | U+1F642 | https://emoj.ie/ga/emoji/straoiseog-ag-mionghaire-de-bheagan/
+🙃 straoiseog bun os cionn | U+1F643 | https://emoj.ie/ga/emoji/straoiseog-bun-os-cionn/
+🫠 straoiseog atá ag leá | U+1FAE0 | https://emoj.ie/ga/emoji/straoiseog-ata-ag-lea/
+😉 straoiseog ag caochadh | U+1F609 | https://emoj.ie/ga/emoji/straoiseog-ag-caochadh/
+😊 straoiseog aoibhiúil le súile le miongháire | U+1F60A | https://emoj.ie/ga/emoji/straoiseog-aoibhiuil-le-suile-le-mionghaire/
+😇 straoiseog ag gáire le luan | U+1F607 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-luan/
+🥰 straoiseog ag miongháire le croíthe | U+1F970 | https://emoj.ie/ga/emoji/straoiseog-ag-mionghaire-le-croithe/
+😍 staoiseog ag gáire le croíthe ina súile | U+1F60D | https://emoj.ie/ga/emoji/staoiseog-ag-gaire-le-croithe-ina-suile/
+🤩 straoiseog faoi gheasa | U+1F929 | https://emoj.ie/ga/emoji/straoiseog-faoi-gheasa/
+😘 straoiseog ag séideadh póige | U+1F618 | https://emoj.ie/ga/emoji/straoiseog-ag-seideadh-poige/
+😗 straoiseog ag pógadh | U+1F617 | https://emoj.ie/ga/emoji/straoiseog-ag-pogadh/
+☺️ straoiseog ag miongháire | U+263A U+FE0F | https://emoj.ie/ga/emoji/straoiseog-ag-mionghaire/
+😚 straoiseog ag pógadh le súile dúnta | U+1F61A | https://emoj.ie/ga/emoji/straoiseog-ag-pogadh-le-suile-dunta/
+😙 straoiseog ag pógadh le súile le miongháire | U+1F619 | https://emoj.ie/ga/emoji/straoiseog-ag-pogadh-le-suile-le-mionghaire/
+🥲 straoiseog shásta le deora | U+1F972 | https://emoj.ie/ga/emoji/straoiseog-shasta-le-deora/
+😋 straoiseog ag baint taitneamh as bia blasta | U+1F60B | https://emoj.ie/ga/emoji/straoiseog-ag-baint-taitneamh-as-bia-blasta/
+😛 straoiseog le teanga amach | U+1F61B | https://emoj.ie/ga/emoji/straoiseog-le-teanga-amach/
+😜 straoiseog ag caochadh le teanga amach | U+1F61C | https://emoj.ie/ga/emoji/straoiseog-ag-caochadh-le-teanga-amach/
+🤪 straoiseog chraiceáilte | U+1F92A | https://emoj.ie/ga/emoji/straoiseog-chraiceailte/
+😝 straoiseog le teanga amach agus súile dúnta | U+1F61D | https://emoj.ie/ga/emoji/straoiseog-le-teanga-amach-agus-suile-dunta/
+🤑 straoiseog le hairgead ina béal | U+1F911 | https://emoj.ie/ga/emoji/straoiseog-le-hairgead-ina-beal/
+🤗 aghaidh ghealgháireach agus na lámha oscailte | U+1F917 | https://emoj.ie/ga/emoji/aghaidh-ghealghaireach-agus-na-lamha-oscailte/
+🤭 straoiseog lena lámh ar a béal | U+1F92D | https://emoj.ie/ga/emoji/straoiseog-lena-lamh-ar-a-beal/
+🫢 straoiseog le súile oscailte agus lámh ar an mbéal | U+1FAE2 | https://emoj.ie/ga/emoji/straoiseog-le-suile-oscailte-agus-lamh-ar-an-mbeal/
+🫣 straoiseog le súil ag píceáil | U+1FAE3 | https://emoj.ie/ga/emoji/straoiseog-le-suil-ag-piceail/
+🤫 straoiseog do do chur i do thost | U+1F92B | https://emoj.ie/ga/emoji/straoiseog-do-do-chur-i-do-thost/
+🤔 straoiseog ag smaoineamh | U+1F914 | https://emoj.ie/ga/emoji/straoiseog-ag-smaoineamh/
+🫡 straoiseog ag déanamh cúirtéise | U+1FAE1 | https://emoj.ie/ga/emoji/straoiseog-ag-deanamh-cuirteise/
+🤐 straoiseog le béal zipeáilte | U+1F910 | https://emoj.ie/ga/emoji/straoiseog-le-beal-zipeailte/
+🤨 straoiseog le mala ardaithe | U+1F928 | https://emoj.ie/ga/emoji/straoiseog-le-mala-ardaithe/
+😐️ straoiseog neodrach | U+1F610 U+FE0F | https://emoj.ie/ga/emoji/straoiseog-neodrach/
+😑 straoiseog le haghaidh fholamh | U+1F611 | https://emoj.ie/ga/emoji/straoiseog-le-haghaidh-fholamh/
+😶 straoiseog gan bhéal | U+1F636 | https://emoj.ie/ga/emoji/straoiseog-gan-bheal/
+🫥 straoiseog le líne phoncaithe | U+1FAE5 | https://emoj.ie/ga/emoji/straoiseog-le-line-phoncaithe/
+😶‍🌫️ aghaidh sna scamaill | U+1F636 U+200D U+1F32B U+FE0F | https://emoj.ie/ga/emoji/aghaidh-sna-scamaill/
+😏 straoiseog ag déanamh seitgháire | U+1F60F | https://emoj.ie/ga/emoji/straoiseog-ag-deanamh-seitghaire/
+😒 straoiseog mhíshásta | U+1F612 | https://emoj.ie/ga/emoji/straoiseog-mhishasta/
+🙄 straoiseog le súile ag casadh | U+1F644 | https://emoj.ie/ga/emoji/straoiseog-le-suile-ag-casadh/
+😬 straoiseog le cár uirthi | U+1F62C | https://emoj.ie/ga/emoji/straoiseog-le-car-uirthi/
+😮‍💨 aghaidh ag análú | U+1F62E U+200D U+1F4A8 | https://emoj.ie/ga/emoji/aghaidh-ag-analu/
+🤥 straoiseog ag insint bréag | U+1F925 | https://emoj.ie/ga/emoji/straoiseog-ag-insint-breag/
+🫨 aghaidh croitheadh | U+1FAE8 | https://emoj.ie/ga/emoji/aghaidh-croitheadh/
+🙂‍↔️ ceann ag croitheadh go cothrománach | U+1F642 U+200D U+2194 U+FE0F | https://emoj.ie/ga/emoji/ceann-ag-croitheadh-go-cothromanach/
+🙂‍↕️ croitheadh ceann go hingearach | U+1F642 U+200D U+2195 U+FE0F | https://emoj.ie/ga/emoji/croitheadh-ceann-go-hingearach/
+😌 straoiseog a bhfuil faoiseamh uirthi | U+1F60C | https://emoj.ie/ga/emoji/straoiseog-a-bhfuil-faoiseamh-uirthi/
+😔 straoiseog mhachnamhach | U+1F614 | https://emoj.ie/ga/emoji/straoiseog-mhachnamhach/
+😪 straoiseog chodlatach | U+1F62A | https://emoj.ie/ga/emoji/straoiseog-chodlatach/
+🤤 straoiseog ag prislíneacht | U+1F924 | https://emoj.ie/ga/emoji/straoiseog-ag-prislineacht/
+😴 straoiseog ina codladh | U+1F634 | https://emoj.ie/ga/emoji/straoiseog-ina-codladh/
+😷 straoiseog le masc leighis | U+1F637 | https://emoj.ie/ga/emoji/straoiseog-le-masc-leighis/
+🤒 straoiseog le teirmiméadar | U+1F912 | https://emoj.ie/ga/emoji/straoiseog-le-teirmimeadar/
+🤕 straoiseog le bindealán ar a ceann | U+1F915 | https://emoj.ie/ga/emoji/straoiseog-le-bindealan-ar-a-ceann/
+🤢 straoiseog bhreoite | U+1F922 | https://emoj.ie/ga/emoji/straoiseog-bhreoite/
+🤮 straoiseog ag cur amach | U+1F92E | https://emoj.ie/ga/emoji/straoiseog-ag-cur-amach/
+🤧 straoiseog ag sraotharthach | U+1F927 | https://emoj.ie/ga/emoji/straoiseog-ag-sraotharthach/
+🥵 straoiseog the | U+1F975 | https://emoj.ie/ga/emoji/straoiseog-the/
+🥶 straoiseog fhuar | U+1F976 | https://emoj.ie/ga/emoji/straoiseog-fhuar/
+🥴 straoiseog trína chéile | U+1F974 | https://emoj.ie/ga/emoji/straoiseog-trina-cheile/
+😵 aghaidh a bhfuil crosa curtha trína súile | U+1F635 | https://emoj.ie/ga/emoji/aghaidh-a-bhfuil-crosa-curtha-trina-suile/
+😵‍💫 aghaidh le súile bíse | U+1F635 U+200D U+1F4AB | https://emoj.ie/ga/emoji/aghaidh-le-suile-bise/
+🤯 straoiseog lena ceann ag pléasadh | U+1F92F | https://emoj.ie/ga/emoji/straoiseog-lena-ceann-ag-pleasadh/
+🤠 straoiseog le hata buachaill bó | U+1F920 | https://emoj.ie/ga/emoji/straoiseog-le-hata-buachaill-bo/
+🥳 straoiseog chóisireachta | U+1F973 | https://emoj.ie/ga/emoji/straoiseog-choisireachta/
+🥸 straiseog faoi bhréagriocht | U+1F978 | https://emoj.ie/ga/emoji/straiseog-faoi-bhreagriocht/
+😎 straoiseog ag gáire le spéaclaí gréine | U+1F60E | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-speaclai-greine/
+🤓 straoiseog shaoithíneach | U+1F913 | https://emoj.ie/ga/emoji/straoiseog-shaoithineach/
+🧐 straoiseog le leathspéacla | U+1F9D0 | https://emoj.ie/ga/emoji/straoiseog-le-leathspeacla/
+😕 straoiseog mhearaithe | U+1F615 | https://emoj.ie/ga/emoji/straoiseog-mhearaithe/
+🫤 straoiseog le béal fiarthrasna | U+1FAE4 | https://emoj.ie/ga/emoji/straoiseog-le-beal-fiarthrasna/
+😟 straoiseog imníoch | U+1F61F | https://emoj.ie/ga/emoji/straoiseog-imnioch/
+🙁 straoiseog le mionghrainc uirthi | U+1F641 | https://emoj.ie/ga/emoji/straoiseog-le-mionghrainc-uirthi/
+☹️ straoiseog le grainc uirthi | U+2639 U+FE0F | https://emoj.ie/ga/emoji/straoiseog-le-grainc-uirthi/
+😮 straoiseog le béal oscailte | U+1F62E | https://emoj.ie/ga/emoji/straoiseog-le-beal-oscailte/
+😯 straoiseog ina tost | U+1F62F | https://emoj.ie/ga/emoji/straoiseog-ina-tost/
+😲 straoiseog iontais | U+1F632 | https://emoj.ie/ga/emoji/straoiseog-iontais/
+😳 straoiseog dhearg | U+1F633 | https://emoj.ie/ga/emoji/straoiseog-dhearg/
+🥺 straoiseog impíoch | U+1F97A | https://emoj.ie/ga/emoji/straoiseog-impioch/
+🥹 straoiseog ag coinneáil siar na deora | U+1F979 | https://emoj.ie/ga/emoji/straoiseog-ag-coinneail-siar-na-deora/
+😦 straoiseag ghruama le béal oscailte | U+1F626 | https://emoj.ie/ga/emoji/straoiseag-ghruama-le-beal-oscailte/
+😧 straoiseog chráite | U+1F627 | https://emoj.ie/ga/emoji/straoiseog-chraite/
+😨 straoiseog eaglach | U+1F628 | https://emoj.ie/ga/emoji/straoiseog-eaglach/
+😰 straoiseog fhaiteach le hallas | U+1F630 | https://emoj.ie/ga/emoji/straoiseog-fhaiteach-le-hallas/
+😥 straoiseog a bhfuil díoma ach le faoiseamh | U+1F625 | https://emoj.ie/ga/emoji/straoiseog-a-bhfuil-dioma-ach-le-faoiseamh/
+😢 straoiseog chaointeach | U+1F622 | https://emoj.ie/ga/emoji/straoiseog-chaointeach/
+😭 straoiseog ag caoineadh os ard | U+1F62D | https://emoj.ie/ga/emoji/straoiseog-ag-caoineadh-os-ard/
+😱 straoiseog ag béiceach amach le heagla | U+1F631 | https://emoj.ie/ga/emoji/straoiseog-ag-beiceach-amach-le-heagla/
+😖 straoiseog le mearbhall uirthi | U+1F616 | https://emoj.ie/ga/emoji/straoiseog-le-mearbhall-uirthi/
+😣 straoiseog bhuanseasmhachta | U+1F623 | https://emoj.ie/ga/emoji/straoiseog-bhuanseasmhachta/
+😞 straoiseog dhíomách | U+1F61E | https://emoj.ie/ga/emoji/straoiseog-dhiomach/
+😓 straoiseog in ísle brí le fuarallas | U+1F613 | https://emoj.ie/ga/emoji/straoiseog-in-isle-bri-le-fuarallas/
+😩 straoiseog thraochta | U+1F629 | https://emoj.ie/ga/emoji/straoiseog-thraochta/
+😫 straoiseog thuirseach | U+1F62B | https://emoj.ie/ga/emoji/straoiseog-thuirseach/
+🥱 aghaidh ag méanfach | U+1F971 | https://emoj.ie/ga/emoji/aghaidh-ag-meanfach/
+😤 straoiseog le gal ón tsrón | U+1F624 | https://emoj.ie/ga/emoji/straoiseog-le-gal-on-tsron/
+😡 aghaidh fheargach | U+1F621 | https://emoj.ie/ga/emoji/aghaidh-fheargach/
+😠 straoiseog fheargach | U+1F620 | https://emoj.ie/ga/emoji/straoiseog-fheargach/
+🤬 straoiseog le siombailí ar an mbéal | U+1F92C | https://emoj.ie/ga/emoji/straoiseog-le-siombaili-ar-an-mbeal/
+😈 straoiseog ag gáire le hadharca | U+1F608 | https://emoj.ie/ga/emoji/straoiseog-ag-gaire-le-hadharca/
+👿 straoiseog fheargach le hadharca | U+1F47F | https://emoj.ie/ga/emoji/straoiseog-fheargach-le-hadharca/
+💀 blaosc | U+1F480 | https://emoj.ie/ga/emoji/blaosc/
+☠️ blaosc agus croschnámah | U+2620 U+FE0F | https://emoj.ie/ga/emoji/blaosc-agus-croschnamah/
+💩 carn caca | U+1F4A9 | https://emoj.ie/ga/emoji/carn-caca/
+🤡 fearr grinn | U+1F921 | https://emoj.ie/ga/emoji/fearr-grinn/
+👹 fathach | U+1F479 | https://emoj.ie/ga/emoji/fathach/
+👺 gruagach | U+1F47A | https://emoj.ie/ga/emoji/gruagach/
+👻 taibhse | U+1F47B | https://emoj.ie/ga/emoji/taibhse/
+👽️ eachtrán | U+1F47D U+FE0F | https://emoj.ie/ga/emoji/eachtran/
+👾 arracht eachtráin | U+1F47E | https://emoj.ie/ga/emoji/arracht-eachtrain/
+🤖 róbat | U+1F916 | https://emoj.ie/ga/emoji/robat/
+😺 cat ag miongháire | U+1F63A | https://emoj.ie/ga/emoji/cat-ag-mionghaire/
+😸 straoiseog cait le súile le miongháire | U+1F638 | https://emoj.ie/ga/emoji/straoiseog-cait-le-suile-le-mionghaire/
+😹 straoiseog cait le deora áthais | U+1F639 | https://emoj.ie/ga/emoji/straoiseog-cait-le-deora-athais/
+😻 straoiseog cait le croíthe ina súile | U+1F63B | https://emoj.ie/ga/emoji/straoiseog-cait-le-croithe-ina-suile/
+😼 straoiseog cait le miongháire dóite | U+1F63C | https://emoj.ie/ga/emoji/straoiseog-cait-le-mionghaire-doite/
+😽 cat ag pógadh | U+1F63D | https://emoj.ie/ga/emoji/cat-ag-pogadh/
+🙀 cat tuirseach | U+1F640 | https://emoj.ie/ga/emoji/cat-tuirseach/
+😿 cat ag gol | U+1F63F | https://emoj.ie/ga/emoji/cat-ag-gol/
+😾 cat le puisín air | U+1F63E | https://emoj.ie/ga/emoji/cat-le-puisin-air/
+🙈 moncaí nach bhfeiceann aon olc | U+1F648 | https://emoj.ie/ga/emoji/moncai-nach-bhfeiceann-aon-olc/
+🙉 moncaí nach gcloiseann aon olc | U+1F649 | https://emoj.ie/ga/emoji/moncai-nach-gcloiseann-aon-olc/
+🙊 moncaí nach ndeir aon olc | U+1F64A | https://emoj.ie/ga/emoji/moncai-nach-ndeir-aon-olc/
+💌 litir ghrá | U+1F48C | https://emoj.ie/ga/emoji/litir-ghra/
+💘 croí agus saighead | U+1F498 | https://emoj.ie/ga/emoji/croi-agus-saighead/
+💝 croí le ribín | U+1F49D | https://emoj.ie/ga/emoji/croi-le-ribin/
+💖 croí ag lonrú | U+1F496 | https://emoj.ie/ga/emoji/croi-ag-lonru/
+💗 croí ag fás | U+1F497 | https://emoj.ie/ga/emoji/croi-ag-fas/
+💓 croí ag preabadh | U+1F493 | https://emoj.ie/ga/emoji/croi-ag-preabadh/
+💞 croíthe ag rothlú | U+1F49E | https://emoj.ie/ga/emoji/croithe-ag-rothlu/
+💕 dhá chroí | U+1F495 | https://emoj.ie/ga/emoji/dha-chroi/
+💟 maisiúchán croí | U+1F49F | https://emoj.ie/ga/emoji/maisiuchan-croi/
+❣️ comhartha uaillbhreasa croí | U+2763 U+FE0F | https://emoj.ie/ga/emoji/comhartha-uaillbhreasa-croi/
+💔 croíbhriste | U+1F494 | https://emoj.ie/ga/emoji/croibhriste/
+❤️‍🔥 croí trí thine | U+2764 U+FE0F U+200D U+1F525 | https://emoj.ie/ga/emoji/croi-tri-thine/
+❤️‍🩹 croí atá ag dul i bhfeabhas | U+2764 U+FE0F U+200D U+1FA79 | https://emoj.ie/ga/emoji/croi-ata-ag-dul-i-bhfeabhas/
+❤️ croí dearg | U+2764 U+FE0F | https://emoj.ie/ga/emoji/croi-dearg/
+🩷 croí bándearg | U+1FA77 | https://emoj.ie/ga/emoji/croi-bandearg/
+🧡 croí flannbhuí | U+1F9E1 | https://emoj.ie/ga/emoji/croi-flannbhui/
+💛 croí buí | U+1F49B | https://emoj.ie/ga/emoji/croi-bui/
+💚 croí glas | U+1F49A | https://emoj.ie/ga/emoji/croi-glas/
+💙 croí gorm | U+1F499 | https://emoj.ie/ga/emoji/croi-gorm/
+🩵 croí bánghorm | U+1FA75 | https://emoj.ie/ga/emoji/croi-banghorm/
+💜 croí corcra | U+1F49C | https://emoj.ie/ga/emoji/croi-corcra/
+🤎 croí donn | U+1F90E | https://emoj.ie/ga/emoji/croi-donn/
+🖤 croí dubh | U+1F5A4 | https://emoj.ie/ga/emoji/croi-dubh/
+🩶 croí liath | U+1FA76 | https://emoj.ie/ga/emoji/croi-liath/
+🤍 croí bán | U+1F90D | https://emoj.ie/ga/emoji/croi-ban/
+💋 marc póg | U+1F48B | https://emoj.ie/ga/emoji/marc-pog/
+💯 scór iomlán | U+1F4AF | https://emoj.ie/ga/emoji/scor-iomlan/
+💢 siombail feirge | U+1F4A2 | https://emoj.ie/ga/emoji/siombail-feirge/
+💥 pléasc | U+1F4A5 | https://emoj.ie/ga/emoji/pleasc/
+💫 meadhrán | U+1F4AB | https://emoj.ie/ga/emoji/meadhran/
+💦 broainíní allais | U+1F4A6 | https://emoj.ie/ga/emoji/broainini-allais/
+💨 rith | U+1F4A8 | https://emoj.ie/ga/emoji/rith/
+🕳️ poll | U+1F573 U+FE0F | https://emoj.ie/ga/emoji/poll/
+💬 bolgán cainte | U+1F4AC | https://emoj.ie/ga/emoji/bolgan-cainte/
+👁️‍🗨️ súil i mbolgán cainte | U+1F441 U+FE0F U+200D U+1F5E8 U+FE0F | https://emoj.ie/ga/emoji/suil-i-mbolgan-cainte/
+🗨️ bolgán cainte ar chlé | U+1F5E8 U+FE0F | https://emoj.ie/ga/emoji/bolgan-cainte-ar-chle/
+🗯️ bolgán feirge ar dheis | U+1F5EF U+FE0F | https://emoj.ie/ga/emoji/bolgan-feirge-ar-dheis/
+💭 bolgán smaointe | U+1F4AD | https://emoj.ie/ga/emoji/bolgan-smaointe/
+💤 ZZZ | U+1F4A4 | https://emoj.ie/ga/emoji/zzz/
+🏧 comhartha ATM | U+1F3E7 | https://emoj.ie/ga/emoji/comhartha-atm/
+🚮 comhartha bosca bruscair | U+1F6AE | https://emoj.ie/ga/emoji/comhartha-bosca-bruscair/
+🚰 uisce inólta | U+1F6B0 | https://emoj.ie/ga/emoji/uisce-inolta/
+♿️ bealach isteach do chathaoireacha rothaí | U+267F U+FE0F | https://emoj.ie/ga/emoji/bealach-isteach-do-chathaoireacha-rothai/
+🚹️ Fir | U+1F6B9 U+FE0F | https://emoj.ie/ga/emoji/fir/
+🚺️ Mná | U+1F6BA U+FE0F | https://emoj.ie/ga/emoji/mna/
+🚻 comhartha na leithreas | U+1F6BB | https://emoj.ie/ga/emoji/comhartha-na-leithreas/
+🚼️ comhartha linbh | U+1F6BC U+FE0F | https://emoj.ie/ga/emoji/comhartha-linbh/
+🚾 na leithris | U+1F6BE | https://emoj.ie/ga/emoji/na-leithris/
+🛂 rialú pasanna | U+1F6C2 | https://emoj.ie/ga/emoji/rialu-pasanna/
+🛃 custaim | U+1F6C3 | https://emoj.ie/ga/emoji/custaim/
+🛄 limistéar bagáiste | U+1F6C4 | https://emoj.ie/ga/emoji/limistear-bagaiste/
+🛅 bagáiste | U+1F6C5 | https://emoj.ie/ga/emoji/bagaiste/
+⚠️ comhartha rabhaidh | U+26A0 U+FE0F | https://emoj.ie/ga/emoji/comhartha-rabhaidh/
+🚸 páistí ag trasnú | U+1F6B8 | https://emoj.ie/ga/emoji/paisti-ag-trasnu/
+⛔️ níl cead dul isteach | U+26D4 U+FE0F | https://emoj.ie/ga/emoji/nil-cead-dul-isteach/
+🚫 cosc ar dhul isteach | U+1F6AB | https://emoj.ie/ga/emoji/cosc-ar-dhul-isteach/
+🚳 cosc ar rothair | U+1F6B3 | https://emoj.ie/ga/emoji/cosc-ar-rothair/
+🚭️ cosc ar thobac | U+1F6AD U+FE0F | https://emoj.ie/ga/emoji/cosc-ar-thobac/
+🚯 ná caitear bruscar | U+1F6AF | https://emoj.ie/ga/emoji/na-caitear-bruscar/
+🚱 uisce nach bhfuil le hól | U+1F6B1 | https://emoj.ie/ga/emoji/uisce-nach-bhfuil-le-hol/
+🚷 cosc ar choisithe | U+1F6B7 | https://emoj.ie/ga/emoji/cosc-ar-choisithe/
+📵 cosc ar fhóin phóca | U+1F4F5 | https://emoj.ie/ga/emoji/cosc-ar-fhoin-phoca/
+🔞 os cionn 18 | U+1F51E | https://emoj.ie/ga/emoji/os-cionn-18/
+☢️ radaighníomhach | U+2622 U+FE0F | https://emoj.ie/ga/emoji/radaighniomhach/
+☣️ bithghuais | U+2623 U+FE0F | https://emoj.ie/ga/emoji/bithghuais/
+⬆️ saighead suas | U+2B06 U+FE0F | https://emoj.ie/ga/emoji/saighead-suas/
+↗️ saighead suas ar dheis | U+2197 U+FE0F | https://emoj.ie/ga/emoji/saighead-suas-ar-dheis/
+➡️ saighead ar dheis | U+27A1 U+FE0F | https://emoj.ie/ga/emoji/saighead-ar-dheis/
+↘️ saighead síos ar dheis | U+2198 U+FE0F | https://emoj.ie/ga/emoji/saighead-sios-ar-dheis/
+⬇️ saighead síos | U+2B07 U+FE0F | https://emoj.ie/ga/emoji/saighead-sios/
+↙️ saighead síos ar chlé | U+2199 U+FE0F | https://emoj.ie/ga/emoji/saighead-sios-ar-chle/
+⬅️ saighead ar chlé | U+2B05 U+FE0F | https://emoj.ie/ga/emoji/saighead-ar-chle/
+↖️ saighead suas ar chlé | U+2196 U+FE0F | https://emoj.ie/ga/emoji/saighead-suas-ar-chle/
+↕️ saighead suas-síos | U+2195 U+FE0F | https://emoj.ie/ga/emoji/saighead-suas-sios/
+↔️ saighead chlé-dheas | U+2194 U+FE0F | https://emoj.ie/ga/emoji/saighead-chle-dheas/
+↩️ saighead dheas ag dul ar chlé | U+21A9 U+FE0F | https://emoj.ie/ga/emoji/saighead-dheas-ag-dul-ar-chle/
+↪️ saighead chlé ag dul ar dheis | U+21AA U+FE0F | https://emoj.ie/ga/emoji/saighead-chle-ag-dul-ar-dheis/
+⤴️ saighead dheas ag dul suas | U+2934 U+FE0F | https://emoj.ie/ga/emoji/saighead-dheas-ag-dul-suas/
+⤵️ saighead dheas ag dul síos | U+2935 U+FE0F | https://emoj.ie/ga/emoji/saighead-dheas-ag-dul-sios/
+🔃 saigheada ingéaracha ar deiseal | U+1F503 | https://emoj.ie/ga/emoji/saigheada-ingearacha-ar-deiseal/
+🔄 cnaipe saighead tuathail | U+1F504 | https://emoj.ie/ga/emoji/cnaipe-saighead-tuathail/
+🔙 saighead SIAR | U+1F519 | https://emoj.ie/ga/emoji/saighead-siar/
+🔚 saighead DEIRIDH | U+1F51A | https://emoj.ie/ga/emoji/saighead-deiridh/
+🔛 saighead AR SIÚL! | U+1F51B | https://emoj.ie/ga/emoji/saighead-ar-siul/
+🔜 saighead GO LUATH | U+1F51C | https://emoj.ie/ga/emoji/saighead-go-luath/
+🔝 saighead BHAIRR | U+1F51D | https://emoj.ie/ga/emoji/saighead-bhairr/
+🛐 teach adhartha | U+1F6D0 | https://emoj.ie/ga/emoji/teach-adhartha/
+⚛️ siombail adaimh | U+269B U+FE0F | https://emoj.ie/ga/emoji/siombail-adaimh/
+🕉️ om | U+1F549 U+FE0F | https://emoj.ie/ga/emoji/om/
+✡️ Réalta Dháiví | U+2721 U+FE0F | https://emoj.ie/ga/emoji/realta-dhaivi/
+☸️ roth dharma | U+2638 U+FE0F | https://emoj.ie/ga/emoji/roth-dharma/
+☯️ yin yang | U+262F U+FE0F | https://emoj.ie/ga/emoji/yin-yang/
+✝️ cros laidineach | U+271D U+FE0F | https://emoj.ie/ga/emoji/cros-laidineach/
+☦️ cros ortadocsach | U+2626 U+FE0F | https://emoj.ie/ga/emoji/cros-ortadocsach/
+☪️ réalta agus corrán | U+262A U+FE0F | https://emoj.ie/ga/emoji/realta-agus-corran/
+☮️ siombail síochána | U+262E U+FE0F | https://emoj.ie/ga/emoji/siombail-siochana/
+🕎 meanóra | U+1F54E | https://emoj.ie/ga/emoji/meanora/
+🔯 réalta shé-rinneach le ponc sa lár | U+1F52F | https://emoj.ie/ga/emoji/realta-she-rinneach-le-ponc-sa-lar/
+🪯 khanda | U+1FAAF | https://emoj.ie/ga/emoji/khanda/
+♈️ an Reithe | U+2648 U+FE0F | https://emoj.ie/ga/emoji/an-reithe/
+♉️ an Tarbh | U+2649 U+FE0F | https://emoj.ie/ga/emoji/an-tarbh/
+♊️ an Cúpla | U+264A U+FE0F | https://emoj.ie/ga/emoji/an-cupla/
+♋️ an Portán | U+264B U+FE0F | https://emoj.ie/ga/emoji/an-portan/
+♌️ an Leon | U+264C U+FE0F | https://emoj.ie/ga/emoji/an-leon/
+♍️ an Mhaighdean | U+264D U+FE0F | https://emoj.ie/ga/emoji/an-mhaighdean/
+♎️ an Mheá | U+264E U+FE0F | https://emoj.ie/ga/emoji/an-mhea/
+♏️ an Scairp | U+264F U+FE0F | https://emoj.ie/ga/emoji/an-scairp/
+♐️ an Saighdeoir | U+2650 U+FE0F | https://emoj.ie/ga/emoji/an-saighdeoir/
+♑️ an Gabhar | U+2651 U+FE0F | https://emoj.ie/ga/emoji/an-gabhar/
+♒️ Iompróir an Uisce | U+2652 U+FE0F | https://emoj.ie/ga/emoji/iomproir-an-uisce/
+♓️ na hÉisc | U+2653 U+FE0F | https://emoj.ie/ga/emoji/na-heisc/
+⛎️ Ophiuchus | U+26CE U+FE0F | https://emoj.ie/ga/emoji/ophiuchus/
+🔀 saighead traiceanna ar suaitheadh | U+1F500 | https://emoj.ie/ga/emoji/saighead-traiceanna-ar-suaitheadh/
+🔁 cnaipe athsheanma | U+1F501 | https://emoj.ie/ga/emoji/cnaipe-athsheanma/
+🔂 cnaipe athsheanma uair amháin | U+1F502 | https://emoj.ie/ga/emoji/cnaipe-athsheanma-uair-amhain/
+▶️ cnaipe seinnte | U+25B6 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seinnte/
+⏩️ cnaipe mearchasaidh | U+23E9 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-mearchasaidh/
+⏭️ cnaipe don chéad amhrán eile | U+23ED U+FE0F | https://emoj.ie/ga/emoji/cnaipe-don-chead-amhran-eile/
+⏯️ cnaipe seinnte nó sosa | U+23EF U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seinnte-no-sosa/
+◀️ cnaipe siar | U+25C0 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-siar/
+⏪️ cnaipe siar ar luas | U+23EA U+FE0F | https://emoj.ie/ga/emoji/cnaipe-siar-ar-luas/
+⏮️ cnaipe don amhrán deireanach | U+23EE U+FE0F | https://emoj.ie/ga/emoji/cnaipe-don-amhran-deireanach/
+🔼 cnaipe suas | U+1F53C | https://emoj.ie/ga/emoji/cnaipe-suas/
+⏫️ cnaipe suas ar luas | U+23EB U+FE0F | https://emoj.ie/ga/emoji/cnaipe-suas-ar-luas/
+🔽 cnaipe síos | U+1F53D | https://emoj.ie/ga/emoji/cnaipe-sios/
+⏬️ cnaipe síos ar luas | U+23EC U+FE0F | https://emoj.ie/ga/emoji/cnaipe-sios-ar-luas/
+⏸️ cnaipe sosa | U+23F8 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-sosa/
+⏹️ cnaipe stop | U+23F9 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-stop/
+⏺️ cnaipe taifeadta | U+23FA U+FE0F | https://emoj.ie/ga/emoji/cnaipe-taifeadta/
+⏏️ cnaipe díchuir | U+23CF U+FE0F | https://emoj.ie/ga/emoji/cnaipe-dichuir/
+🎦 pictiúrlann | U+1F3A6 | https://emoj.ie/ga/emoji/pictiurlann/
+🔅 cnaipe íslithe | U+1F505 | https://emoj.ie/ga/emoji/cnaipe-islithe/
+🔆 cnaipe gile | U+1F506 | https://emoj.ie/ga/emoji/cnaipe-gile/
+📶 comharthaí fóin | U+1F4F6 | https://emoj.ie/ga/emoji/comharthai-foin/
+🛜 gan sreang | U+1F6DC | https://emoj.ie/ga/emoji/gan-sreang/
+📳 mód creatha | U+1F4F3 | https://emoj.ie/ga/emoji/mod-creatha/
+📴 fón casta as | U+1F4F4 | https://emoj.ie/ga/emoji/fon-casta-as/
+♀️ comhartha baineann | U+2640 U+FE0F | https://emoj.ie/ga/emoji/comhartha-baineann/
+♂️ comhartha fireann | U+2642 U+FE0F | https://emoj.ie/ga/emoji/comhartha-fireann/
+⚧️ siombail thrasinsnce | U+26A7 U+FE0F | https://emoj.ie/ga/emoji/siombail-thrasinsnce/
+✖️ comhartha iolrúcháin | U+2716 U+FE0F | https://emoj.ie/ga/emoji/comhartha-iolruchain/
+➕️ móide | U+2795 U+FE0F | https://emoj.ie/ga/emoji/moide/
+➖️ lúide | U+2796 U+FE0F | https://emoj.ie/ga/emoji/luide/
+➗️ roinn | U+2797 U+FE0F | https://emoj.ie/ga/emoji/roinn/
+🟰 comhartha cothrom le | U+1F7F0 | https://emoj.ie/ga/emoji/comhartha-cothrom-le/
+♾️ éigríoch | U+267E U+FE0F | https://emoj.ie/ga/emoji/eigrioch/
+‼️ comhartha uaillbhreasa dúbailte | U+203C U+FE0F | https://emoj.ie/ga/emoji/comhartha-uaillbhreasa-dubailte/
+⁉️ comhartha ceiste agus uaillbhreasa | U+2049 U+FE0F | https://emoj.ie/ga/emoji/comhartha-ceiste-agus-uaillbhreasa/
+❓️ comhartha ceiste dearg | U+2753 U+FE0F | https://emoj.ie/ga/emoji/comhartha-ceiste-dearg/
+❔️ comhartha ceiste bán | U+2754 U+FE0F | https://emoj.ie/ga/emoji/comhartha-ceiste-ban/
+❕️ comhartha uailbhresa bán | U+2755 U+FE0F | https://emoj.ie/ga/emoji/comhartha-uailbhresa-ban/
+❗️ comhartha uaillbhreasa dearg | U+2757 U+FE0F | https://emoj.ie/ga/emoji/comhartha-uaillbhreasa-dearg/
+〰️ dais chorrach | U+3030 U+FE0F | https://emoj.ie/ga/emoji/dais-chorrach/
+💱 malartán airgeadra | U+1F4B1 | https://emoj.ie/ga/emoji/malartan-airgeadra/
+💲 comhartha dollair trom | U+1F4B2 | https://emoj.ie/ga/emoji/comhartha-dollair-trom/
+⚕️ siombail leighis | U+2695 U+FE0F | https://emoj.ie/ga/emoji/siombail-leighis/
+♻️ siombail athchúrsála | U+267B U+FE0F | https://emoj.ie/ga/emoji/siombail-athchursala/
+⚜️ fleur-de-lis | U+269C U+FE0F | https://emoj.ie/ga/emoji/fleur-de-lis/
+🔱 comhartha trírinne | U+1F531 | https://emoj.ie/ga/emoji/comhartha-tririnne/
+📛 suaitheantas ainm | U+1F4DB | https://emoj.ie/ga/emoji/suaitheantas-ainm/
+🔰 siombal Sheapánach le haghaidh tosaitheoirí | U+1F530 | https://emoj.ie/ga/emoji/siombal-sheapanach-le-haghaidh-tosaitheoiri/
+⭕️ ciorcal dearg toll | U+2B55 U+FE0F | https://emoj.ie/ga/emoji/ciorcal-dearg-toll/
+✅️ cnaipe ticmhairc | U+2705 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-ticmhairc/
+☑️ bosca ballóide le tic | U+2611 U+FE0F | https://emoj.ie/ga/emoji/bosca-balloide-le-tic/
+✔️ ticmharc | U+2714 U+FE0F | https://emoj.ie/ga/emoji/ticmharc/
+❌️ crosmharc | U+274C U+FE0F | https://emoj.ie/ga/emoji/crosmharc/
+❎️ cnaipe crosmhairc | U+274E U+FE0F | https://emoj.ie/ga/emoji/cnaipe-crosmhairc/
+➰️ lúb chatach | U+27B0 U+FE0F | https://emoj.ie/ga/emoji/lub-chatach/
+➿️ lúb dhúbailte chatach | U+27BF U+FE0F | https://emoj.ie/ga/emoji/lub-dhubailte-chatach/
+〽️ cuid de mharc ailtéarnaithe | U+303D U+FE0F | https://emoj.ie/ga/emoji/cuid-de-mharc-ailtearnaithe/
+✳️ réiltín le hocht spóca | U+2733 U+FE0F | https://emoj.ie/ga/emoji/reiltin-le-hocht-spoca/
+✴️ réalta le hocht bpointe | U+2734 U+FE0F | https://emoj.ie/ga/emoji/realta-le-hocht-bpointe/
+❇️ gealán | U+2747 U+FE0F | https://emoj.ie/ga/emoji/gealan/
+©️ cóipcheart | U+00A9 U+FE0F | https://emoj.ie/ga/emoji/coipcheart/
+®️ cláraithe | U+00AE U+FE0F | https://emoj.ie/ga/emoji/claraithe/
+™️ comhartha trádmhairc | U+2122 U+FE0F | https://emoj.ie/ga/emoji/comhartha-tradmhairc/
+#️⃣ caipín eochrach: # | U+0023 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-0023-fe0f-20e3/
+*️⃣ caipín eochrach: * | U+002A U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-002a-fe0f-20e3/
+0️⃣ caipín eochrach: 0 | U+0030 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-0/
+1️⃣ caipín eochrach: 1 | U+0031 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-1/
+2️⃣ caipín eochrach: 2 | U+0032 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-2/
+3️⃣ caipín eochrach: 3 | U+0033 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-3/
+4️⃣ caipín eochrach: 4 | U+0034 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-4/
+5️⃣ caipín eochrach: 5 | U+0035 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-5/
+6️⃣ caipín eochrach: 6 | U+0036 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-6/
+7️⃣ caipín eochrach: 7 | U+0037 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-7/
+8️⃣ caipín eochrach: 8 | U+0038 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-8/
+9️⃣ caipín eochrach: 9 | U+0039 U+FE0F U+20E3 | https://emoj.ie/ga/emoji/caipin-eochrach-9/
+🔟 caipín eochrach: 10 | U+1F51F | https://emoj.ie/ga/emoji/caipin-eochrach-10/
+🔠 ceannlitreacha Laidineacha ionchuir | U+1F520 | https://emoj.ie/ga/emoji/ceannlitreacha-laidineacha-ionchuir/
+🔡 mionlitreacha Laidineacha ionchuir | U+1F521 | https://emoj.ie/ga/emoji/mionlitreacha-laidineacha-ionchuir/
+🔢 uimhreacha ionchuir | U+1F522 | https://emoj.ie/ga/emoji/uimhreacha-ionchuir/
+🔣 siombailí ionchuir | U+1F523 | https://emoj.ie/ga/emoji/siombaili-ionchuir/
+🔤 litreacha Laidineacha ionchuir | U+1F524 | https://emoj.ie/ga/emoji/litreacha-laidineacha-ionchuir/
+🅰️ fuilghrúpa A | U+1F170 U+FE0F | https://emoj.ie/ga/emoji/fuilghrupa-a/
+🆎 fuilghrúpa AB | U+1F18E | https://emoj.ie/ga/emoji/fuilghrupa-ab/
+🅱️ fuilghrúpa B | U+1F171 U+FE0F | https://emoj.ie/ga/emoji/fuilghrupa-b/
+🆑 CL | U+1F191 | https://emoj.ie/ga/emoji/cl/
+🆒 cnaipe CÚLÁILTE | U+1F192 | https://emoj.ie/ga/emoji/cnaipe-culailte/
+🆓 cnaipe SAOR IN AISCE | U+1F193 | https://emoj.ie/ga/emoji/cnaipe-saor-in-aisce/
+ℹ️ foinse eolais | U+2139 U+FE0F | https://emoj.ie/ga/emoji/foinse-eolais/
+🆔 cnaipe aitheantais | U+1F194 | https://emoj.ie/ga/emoji/cnaipe-aitheantais/
+Ⓜ️ litir M le ciorcal timpeall air | U+24C2 U+FE0F | https://emoj.ie/ga/emoji/litir-m-le-ciorcal-timpeall-air/
+🆕 cnaipe NUA | U+1F195 | https://emoj.ie/ga/emoji/cnaipe-nua/
+🆖 NG | U+1F196 | https://emoj.ie/ga/emoji/ng/
+🅾️ fuilghrúpa O | U+1F17E U+FE0F | https://emoj.ie/ga/emoji/fuilghrupa-o/
+🆗 cnaipe OK | U+1F197 | https://emoj.ie/ga/emoji/cnaipe-ok/
+🅿️ cnaipe P | U+1F17F U+FE0F | https://emoj.ie/ga/emoji/cnaipe-p/
+🆘 SOS | U+1F198 | https://emoj.ie/ga/emoji/sos/
+🆙 cnaipe THUAS! | U+1F199 | https://emoj.ie/ga/emoji/cnaipe-thuas/
+🆚 cnaipe VS | U+1F19A | https://emoj.ie/ga/emoji/cnaipe-vs/
+🈁 cnaipe Seapáinise "anseo" | U+1F201 | https://emoj.ie/ga/emoji/cnaipe-seapainise-anseo/
+🈂️ cnaipe Seapáinise "táille seirbhíse" | U+1F202 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-taille-seirbhise/
+🈷️ cnaipe Seapáinise "méid míosúil" | U+1F237 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-meid-miosuil/
+🈶 cnaipe Seapáinise "nach bhfuil saor in aisce" | U+1F236 | https://emoj.ie/ga/emoji/cnaipe-seapainise-nach-bhfuil-saor-in-aisce/
+🈯️ cnaipe Seapáinise "coinnithe" | U+1F22F U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-coinnithe/
+🉐 cnaipe Seapáinise "sladmhargadh" | U+1F250 | https://emoj.ie/ga/emoji/cnaipe-seapainise-sladmhargadh/
+🈹 cnaipe Seapáinise "lascaine" | U+1F239 | https://emoj.ie/ga/emoji/cnaipe-seapainise-lascaine/
+🈚️ cnáipe Seapáinise "saor in aisce" | U+1F21A U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-saor-in-aisce/
+🈲 cnaipe Seapáinise "cosc" | U+1F232 | https://emoj.ie/ga/emoji/cnaipe-seapainise-cosc/
+🉑 cnaipe Seapáinise "inghlactha" | U+1F251 | https://emoj.ie/ga/emoji/cnaipe-seapainise-inghlactha/
+🈸 cnaipe Seapáinise "iarratas" | U+1F238 | https://emoj.ie/ga/emoji/cnaipe-seapainise-iarratas/
+🈴 cnaipe Seapáinise "pasmharc" | U+1F234 | https://emoj.ie/ga/emoji/cnaipe-seapainise-pasmharc/
+🈳 cnaipe Seapáinise "folúntas" | U+1F233 | https://emoj.ie/ga/emoji/cnaipe-seapainise-foluntas/
+㊗️ cnaipe Seapáinise "comhghairdeas" | U+3297 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-comhghairdeas/
+㊙️ cnaipe Seapáinise "rún" | U+3299 U+FE0F | https://emoj.ie/ga/emoji/cnaipe-seapainise-run/
+🈺 cnaipe Seapáinise "oscailte le haghaidh gnó" | U+1F23A | https://emoj.ie/ga/emoji/cnaipe-seapainise-oscailte-le-haghaidh-gno/
+🈵 cnaipe Seapáinise "níl aon fholúntas" | U+1F235 | https://emoj.ie/ga/emoji/cnaipe-seapainise-nil-aon-fholuntas/
+🔴 ciorcal dearg | U+1F534 | https://emoj.ie/ga/emoji/ciorcal-dearg/
+🟠 ciorcal flannbhuí | U+1F7E0 | https://emoj.ie/ga/emoji/ciorcal-flannbhui/
+🟡 ciorcal buí | U+1F7E1 | https://emoj.ie/ga/emoji/ciorcal-bui/
+🟢 ciorcal glas | U+1F7E2 | https://emoj.ie/ga/emoji/ciorcal-glas/
+🔵 ciorcal gorm | U+1F535 | https://emoj.ie/ga/emoji/ciorcal-gorm/
+🟣 ciorcal corcra | U+1F7E3 | https://emoj.ie/ga/emoji/ciorcal-corcra/
+🟤 ciorcal donn | U+1F7E4 | https://emoj.ie/ga/emoji/ciorcal-donn/
+⚫️ ciorcal dubh | U+26AB U+FE0F | https://emoj.ie/ga/emoji/ciorcal-dubh/
+⚪️ ciorcal bán | U+26AA U+FE0F | https://emoj.ie/ga/emoji/ciorcal-ban/
+🟥 cearnóg dhearg | U+1F7E5 | https://emoj.ie/ga/emoji/cearnog-dhearg/
+🟧 cearnóg fhlannbhuí | U+1F7E7 | https://emoj.ie/ga/emoji/cearnog-fhlannbhui/
+🟨 cearnóg bhuí | U+1F7E8 | https://emoj.ie/ga/emoji/cearnog-bhui/
+🟩 cearnóg ghlas | U+1F7E9 | https://emoj.ie/ga/emoji/cearnog-ghlas/
+🟦 cearnóg ghorm | U+1F7E6 | https://emoj.ie/ga/emoji/cearnog-ghorm/
+🟪 cearnóg chorcra | U+1F7EA | https://emoj.ie/ga/emoji/cearnog-chorcra/
+🟫 cearnóg dhonn | U+1F7EB | https://emoj.ie/ga/emoji/cearnog-dhonn/
+⬛️ cearnóg mhór dhubh | U+2B1B U+FE0F | https://emoj.ie/ga/emoji/cearnog-mhor-dhubh/
+⬜️ cearnóg mhór bhán | U+2B1C U+FE0F | https://emoj.ie/ga/emoji/cearnog-mhor-bhan/
+◼️ meánchearnóg dhubh | U+25FC U+FE0F | https://emoj.ie/ga/emoji/meanchearnog-dhubh/
+◻️ meánchearnóg bhán | U+25FB U+FE0F | https://emoj.ie/ga/emoji/meanchearnog-bhan/
+◾️ meánchearnóg bheag dhubh | U+25FE U+FE0F | https://emoj.ie/ga/emoji/meanchearnog-bheag-dhubh/
+◽️ meánchearnóg bheag bhán | U+25FD U+FE0F | https://emoj.ie/ga/emoji/meanchearnog-bheag-bhan/
+▪️ cearnóg dhubh bheag | U+25AA U+FE0F | https://emoj.ie/ga/emoji/cearnog-dhubh-bheag/
+▫️ cearnóg bhán bheag | U+25AB U+FE0F | https://emoj.ie/ga/emoji/cearnog-bhan-bheag/
+🔶 muileata mór flannbhuí | U+1F536 | https://emoj.ie/ga/emoji/muileata-mor-flannbhui/
+🔷 muileata mór gorm | U+1F537 | https://emoj.ie/ga/emoji/muileata-mor-gorm/
+🔸 muileata beag flannbhuí | U+1F538 | https://emoj.ie/ga/emoji/muileata-beag-flannbhui/
+🔹 muileata beag gorm | U+1F539 | https://emoj.ie/ga/emoji/muileata-beag-gorm/
+🔺 triantán dearg suas | U+1F53A | https://emoj.ie/ga/emoji/triantan-dearg-suas/
+🔻 triantán dearg síos | U+1F53B | https://emoj.ie/ga/emoji/triantan-dearg-sios/
+💠 muileata le ponc | U+1F4A0 | https://emoj.ie/ga/emoji/muileata-le-ponc/
+🔘 cnaipe raidió | U+1F518 | https://emoj.ie/ga/emoji/cnaipe-raidio/
+🔳 cearnóg bhán | U+1F533 | https://emoj.ie/ga/emoji/cearnog-bhan/
+🔲 cearnóg dhubh | U+1F532 | https://emoj.ie/ga/emoji/cearnog-dhubh/
+🌍️ cruinneog ag taispeáint na hEorpa agus na hAfraice | U+1F30D U+FE0F | https://emoj.ie/ga/emoji/cruinneog-ag-taispeaint-na-heorpa-agus-na-hafraice/
+🌎️ cruinneog ag taispeáint Chríocha Mheiriceá | U+1F30E U+FE0F | https://emoj.ie/ga/emoji/cruinneog-ag-taispeaint-chriocha-mheiricea/
+🌏️ cruinneog ag taispeáint na hÁsie agus na hAstráile | U+1F30F U+FE0F | https://emoj.ie/ga/emoji/cruinneog-ag-taispeaint-na-hasie-agus-na-hastraile/
+🌐 cruinneog le fadlínte | U+1F310 | https://emoj.ie/ga/emoji/cruinneog-le-fadlinte/
+🗺️ léarscáil an domhain | U+1F5FA U+FE0F | https://emoj.ie/ga/emoji/learscail-an-domhain/
+🗾 léarscáil na Seapáine | U+1F5FE | https://emoj.ie/ga/emoji/learscail-na-seapaine/
+🧭 compás | U+1F9ED | https://emoj.ie/ga/emoji/compas/
+🏔️ sliabh le sneachta | U+1F3D4 U+FE0F | https://emoj.ie/ga/emoji/sliabh-le-sneachta/
+⛰️ sliabh | U+26F0 U+FE0F | https://emoj.ie/ga/emoji/sliabh/
+🌋 bolcán | U+1F30B | https://emoj.ie/ga/emoji/bolcan/
+🗻 Sliabh Fuji | U+1F5FB | https://emoj.ie/ga/emoji/sliabh-fuji/
+🏕️ ag campáil | U+1F3D5 U+FE0F | https://emoj.ie/ga/emoji/ag-campail/
+🏖️ trá le scáth gréine | U+1F3D6 U+FE0F | https://emoj.ie/ga/emoji/tra-le-scath-greine/
+🏜️ fásach | U+1F3DC U+FE0F | https://emoj.ie/ga/emoji/fasach/
+🏝️ oileán díthreibhe | U+1F3DD U+FE0F | https://emoj.ie/ga/emoji/oilean-dithreibhe/
+🏞️ páirc náisiúnta | U+1F3DE U+FE0F | https://emoj.ie/ga/emoji/pairc-naisiunta/
+🏟️ staidiam | U+1F3DF U+FE0F | https://emoj.ie/ga/emoji/staidiam/
+🏛️ foirgneamh clasaiceach | U+1F3DB U+FE0F | https://emoj.ie/ga/emoji/foirgneamh-clasaiceach/
+🏗️ foirgníocht | U+1F3D7 U+FE0F | https://emoj.ie/ga/emoji/foirgniocht/
+🧱 bríce | U+1F9F1 | https://emoj.ie/ga/emoji/brice/
+🪨 carraig | U+1FAA8 | https://emoj.ie/ga/emoji/carraig/
+🪵 adhmad | U+1FAB5 | https://emoj.ie/ga/emoji/adhmad/
+🛖 bothán | U+1F6D6 | https://emoj.ie/ga/emoji/bothan/
+🏘️ tithe | U+1F3D8 U+FE0F | https://emoj.ie/ga/emoji/tithe/
+🏚️ teach tréigthe | U+1F3DA U+FE0F | https://emoj.ie/ga/emoji/teach-treigthe/
+🏠️ teach | U+1F3E0 U+FE0F | https://emoj.ie/ga/emoji/teach/
+🏡 teach le gairdín | U+1F3E1 | https://emoj.ie/ga/emoji/teach-le-gairdin/
+🏢 foirgneamh oifigí | U+1F3E2 | https://emoj.ie/ga/emoji/foirgneamh-oifigi/
+🏣 oifig an phoist de chuid na Seapáine | U+1F3E3 | https://emoj.ie/ga/emoji/oifig-an-phoist-de-chuid-na-seapaine/
+🏤 oifig an phoist | U+1F3E4 | https://emoj.ie/ga/emoji/oifig-an-phoist/
+🏥 ospidéal | U+1F3E5 | https://emoj.ie/ga/emoji/ospideal/
+🏦 banc | U+1F3E6 | https://emoj.ie/ga/emoji/banc/
+🏨 óstán | U+1F3E8 | https://emoj.ie/ga/emoji/ostan/
+🏩 óstán grá | U+1F3E9 | https://emoj.ie/ga/emoji/ostan-gra/
+🏪 siopa áise | U+1F3EA | https://emoj.ie/ga/emoji/siopa-aise/
+🏫 scoil | U+1F3EB | https://emoj.ie/ga/emoji/scoil/
+🏬 siopa ilrannach | U+1F3EC | https://emoj.ie/ga/emoji/siopa-ilrannach/
+🏭️ monarcha | U+1F3ED U+FE0F | https://emoj.ie/ga/emoji/monarcha/
+🏯 caisleán Seápánach | U+1F3EF | https://emoj.ie/ga/emoji/caislean-seapanach/
+🏰 caisleán Eorpach | U+1F3F0 | https://emoj.ie/ga/emoji/caislean-eorpach/
+💒 bainis | U+1F492 | https://emoj.ie/ga/emoji/bainis/
+🗼 Túr Thóiceo | U+1F5FC | https://emoj.ie/ga/emoji/tur-thoiceo/
+🗽 Dealbh na Saoirse | U+1F5FD | https://emoj.ie/ga/emoji/dealbh-na-saoirse/
+⛪️ séipéal | U+26EA U+FE0F | https://emoj.ie/ga/emoji/seipeal/
+🕌 mosc | U+1F54C | https://emoj.ie/ga/emoji/mosc/
+🛕 teampall hiondúch | U+1F6D5 | https://emoj.ie/ga/emoji/teampall-hionduch/
+🕍 sionagóg | U+1F54D | https://emoj.ie/ga/emoji/sionagog/
+⛩️ scrín Sinteochais | U+26E9 U+FE0F | https://emoj.ie/ga/emoji/scrin-sinteochais/
+🕋 cába | U+1F54B | https://emoj.ie/ga/emoji/caba/
+⛲️ scairdeán | U+26F2 U+FE0F | https://emoj.ie/ga/emoji/scairdean/
+⛺️ puball | U+26FA U+FE0F | https://emoj.ie/ga/emoji/puball/
+🌁 ceomhar | U+1F301 | https://emoj.ie/ga/emoji/ceomhar/
+🌃 oíche le réaltaí | U+1F303 | https://emoj.ie/ga/emoji/oiche-le-realtai/
+🏙️ dreach cathrach | U+1F3D9 U+FE0F | https://emoj.ie/ga/emoji/dreach-cathrach/
+🌄 éirí na gréine thar na sléibhte | U+1F304 | https://emoj.ie/ga/emoji/eiri-na-greine-thar-na-sleibhte/
+🌅 éirí na gréine | U+1F305 | https://emoj.ie/ga/emoji/eiri-na-greine/
+🌆 dreach cathrach i dtitim na hoíche | U+1F306 | https://emoj.ie/ga/emoji/dreach-cathrach-i-dtitim-na-hoiche/
+🌇 dul faoi na gréine | U+1F307 | https://emoj.ie/ga/emoji/dul-faoi-na-greine/
+🌉 droichead istoíche | U+1F309 | https://emoj.ie/ga/emoji/droichead-istoiche/
+♨️ foinse the | U+2668 U+FE0F | https://emoj.ie/ga/emoji/foinse-the/
+🎠 capall an roithleagáin ró | U+1F3A0 | https://emoj.ie/ga/emoji/capall-an-roithleagain-ro/
+🛝 sleamhnán súgartha | U+1F6DD | https://emoj.ie/ga/emoji/sleamhnan-sugartha/
+🎡 roth Ferris | U+1F3A1 | https://emoj.ie/ga/emoji/roth-ferris/
+🎢 rollchóstóir | U+1F3A2 | https://emoj.ie/ga/emoji/rollchostoir/
+💈 cuaille bearbóra | U+1F488 | https://emoj.ie/ga/emoji/cuaille-bearbora/
+🎪 sorcas | U+1F3AA | https://emoj.ie/ga/emoji/sorcas/
+🚂 inneall traenach | U+1F682 | https://emoj.ie/ga/emoji/inneall-traenach/
+🚃 carráiste iarnróid | U+1F683 | https://emoj.ie/ga/emoji/carraiste-iarnroid/
+🚄 traein ardluais | U+1F684 | https://emoj.ie/ga/emoji/traein-ardluais/
+🚅 traein philéir | U+1F685 | https://emoj.ie/ga/emoji/traein-phileir/
+🚆 traein | U+1F686 | https://emoj.ie/ga/emoji/traein/
+🚇️ traein faoi thalamh | U+1F687 U+FE0F | https://emoj.ie/ga/emoji/traein-faoi-thalamh/
+🚈 iarnród éadrom | U+1F688 | https://emoj.ie/ga/emoji/iarnrod-eadrom/
+🚉 stáisiún traenach | U+1F689 | https://emoj.ie/ga/emoji/staisiun-traenach/
+🚊 tram | U+1F68A | https://emoj.ie/ga/emoji/tram/
+🚝 aonráille | U+1F69D | https://emoj.ie/ga/emoji/aonraille/
+🚞 iarnród sléibhe | U+1F69E | https://emoj.ie/ga/emoji/iarnrod-sleibhe/
+🚋 carráiste tram | U+1F68B | https://emoj.ie/ga/emoji/carraiste-tram/
+🚌 bus | U+1F68C | https://emoj.ie/ga/emoji/bus/
+🚍️ bus atá ag teacht | U+1F68D U+FE0F | https://emoj.ie/ga/emoji/bus-ata-ag-teacht/
+🚎 bus tralaí | U+1F68E | https://emoj.ie/ga/emoji/bus-tralai/
+🚐 mionbhus | U+1F690 | https://emoj.ie/ga/emoji/mionbhus/
+🚑️ otharcharr | U+1F691 U+FE0F | https://emoj.ie/ga/emoji/otharcharr/
+🚒 inneall dóiteáin | U+1F692 | https://emoj.ie/ga/emoji/inneall-doiteain/
+🚓 carr gardaí | U+1F693 | https://emoj.ie/ga/emoji/carr-gardai/
+🚔️ carr gardaí ag teacht | U+1F694 U+FE0F | https://emoj.ie/ga/emoji/carr-gardai-ag-teacht/
+🚕 tacsaí | U+1F695 | https://emoj.ie/ga/emoji/tacsai/
+🚖 tacsaí ag teacht | U+1F696 | https://emoj.ie/ga/emoji/tacsai-ag-teacht/
+🚗 gluaisteán | U+1F697 | https://emoj.ie/ga/emoji/gluaistean/
+🚘️ gluaisteán atá ag teacht | U+1F698 U+FE0F | https://emoj.ie/ga/emoji/gluaistean-ata-ag-teacht/
+🚙 SUV | U+1F699 | https://emoj.ie/ga/emoji/suv/
+🛻 trucail oscailte | U+1F6FB | https://emoj.ie/ga/emoji/trucail-oscailte/
+🚚 trucail seachadta | U+1F69A | https://emoj.ie/ga/emoji/trucail-seachadta/
+🚛 leoraí | U+1F69B | https://emoj.ie/ga/emoji/leorai/
+🚜 tarracóir | U+1F69C | https://emoj.ie/ga/emoji/tarracoir/
+🏎️ carr rása | U+1F3CE U+FE0F | https://emoj.ie/ga/emoji/carr-rasa/
+🏍️ gluaisrothar | U+1F3CD U+FE0F | https://emoj.ie/ga/emoji/gluaisrothar/
+🛵 scútar | U+1F6F5 | https://emoj.ie/ga/emoji/scutar/
+🦽 cathaoir rothaí láimhe | U+1F9BD | https://emoj.ie/ga/emoji/cathaoir-rothai-laimhe/
+🦼 cathaoir rothaí mheicniúil | U+1F9BC | https://emoj.ie/ga/emoji/cathaoir-rothai-mheicniuil/
+🛺 ricseá uathoibríoch | U+1F6FA | https://emoj.ie/ga/emoji/ricsea-uathoibrioch/
+🚲️ rothar | U+1F6B2 U+FE0F | https://emoj.ie/ga/emoji/rothar/
+🛴 scútar gan inneall | U+1F6F4 | https://emoj.ie/ga/emoji/scutar-gan-inneall/
+🛹 clár scátála | U+1F6F9 | https://emoj.ie/ga/emoji/clar-scatala/
+🛼 scáta rothach | U+1F6FC | https://emoj.ie/ga/emoji/scata-rothach/
+🚏 stad bus | U+1F68F | https://emoj.ie/ga/emoji/stad-bus/
+🛣️ mótarbhealach | U+1F6E3 U+FE0F | https://emoj.ie/ga/emoji/motarbhealach/
+🛤️ iarnród | U+1F6E4 U+FE0F | https://emoj.ie/ga/emoji/iarnrod/
+🛢️ druma ola | U+1F6E2 U+FE0F | https://emoj.ie/ga/emoji/druma-ola/
+⛽️ pumpa breosla | U+26FD U+FE0F | https://emoj.ie/ga/emoji/pumpa-breosla/
+🛞 roth | U+1F6DE | https://emoj.ie/ga/emoji/roth/
+🚨 solas rothlach | U+1F6A8 | https://emoj.ie/ga/emoji/solas-rothlach/
+🚥 soilse tráchta cothrománacha | U+1F6A5 | https://emoj.ie/ga/emoji/soilse-trachta-cothromanacha/
+🚦 soilse tráchta ceartingearacha | U+1F6A6 | https://emoj.ie/ga/emoji/soilse-trachta-ceartingearacha/
+🛑 comhartha stop | U+1F6D1 | https://emoj.ie/ga/emoji/comhartha-stop/
+🚧 suíomh tógála | U+1F6A7 | https://emoj.ie/ga/emoji/suiomh-togala/
+⚓️ ancaire | U+2693 U+FE0F | https://emoj.ie/ga/emoji/ancaire/
+🛟 baoi fáinneach | U+1F6DF | https://emoj.ie/ga/emoji/baoi-fainneach/
+⛵️ bád seoil | U+26F5 U+FE0F | https://emoj.ie/ga/emoji/bad-seoil/
+🛶 canú | U+1F6F6 | https://emoj.ie/ga/emoji/canu/
+🚤 luasbhád | U+1F6A4 | https://emoj.ie/ga/emoji/luasbhad/
+🛳️ long paisinéirí | U+1F6F3 U+FE0F | https://emoj.ie/ga/emoji/long-paisineiri/
+⛴️ bád farantóireachta | U+26F4 U+FE0F | https://emoj.ie/ga/emoji/bad-farantoireachta/
+🛥️ mótarbhád | U+1F6E5 U+FE0F | https://emoj.ie/ga/emoji/motarbhad/
+🚢 long | U+1F6A2 | https://emoj.ie/ga/emoji/long/
+✈️ eitleán | U+2708 U+FE0F | https://emoj.ie/ga/emoji/eitlean/
+🛩️ eitleán beag | U+1F6E9 U+FE0F | https://emoj.ie/ga/emoji/eitlean-beag/
+🛫 imeacht eitleáin | U+1F6EB | https://emoj.ie/ga/emoji/imeacht-eitleain/
+🛬 teacht eitleáin | U+1F6EC | https://emoj.ie/ga/emoji/teacht-eitleain/
+🪂 paraisiút | U+1FA82 | https://emoj.ie/ga/emoji/paraisiut/
+💺 suíochán | U+1F4BA | https://emoj.ie/ga/emoji/suiochan/
+🚁 héileacaptar | U+1F681 | https://emoj.ie/ga/emoji/heileacaptar/
+🚟 iarnród crochta | U+1F69F | https://emoj.ie/ga/emoji/iarnrod-crochta/
+🚠 cáblabhealach sléibhe | U+1F6A0 | https://emoj.ie/ga/emoji/cablabhealach-sleibhe/
+🚡 trambhealach aerga | U+1F6A1 | https://emoj.ie/ga/emoji/trambhealach-aerga/
+🛰️ satailít | U+1F6F0 U+FE0F | https://emoj.ie/ga/emoji/satailit/
+🚀 roicéad | U+1F680 | https://emoj.ie/ga/emoji/roicead/
+🛸 sásar eitilte | U+1F6F8 | https://emoj.ie/ga/emoji/sasar-eitilte/
+🛎️ clog óstáin | U+1F6CE U+FE0F | https://emoj.ie/ga/emoji/clog-ostain/
+🧳 málaí | U+1F9F3 | https://emoj.ie/ga/emoji/malai/
+⌛️ orláiste críochnaithe | U+231B U+FE0F | https://emoj.ie/ga/emoji/orlaiste-criochnaithe/
+⏳️ orláiste lán | U+23F3 U+FE0F | https://emoj.ie/ga/emoji/orlaiste-lan/
+⌚️ uaireadóir | U+231A U+FE0F | https://emoj.ie/ga/emoji/uaireadoir/
+⏰️ clog aláraim | U+23F0 U+FE0F | https://emoj.ie/ga/emoji/clog-alaraim/
+⏱️ stopuaireadóir | U+23F1 U+FE0F | https://emoj.ie/ga/emoji/stopuaireadoir/
+⏲️ clog ama | U+23F2 U+FE0F | https://emoj.ie/ga/emoji/clog-ama/
+🕰️ clog matail | U+1F570 U+FE0F | https://emoj.ie/ga/emoji/clog-matail/
+🕛️ 12 an chloig | U+1F55B U+FE0F | https://emoj.ie/ga/emoji/12-an-chloig/
+🕧️ leathuair tar éis a dó dhéag | U+1F567 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-do-dheag/
+🕐️ 1 an chloig | U+1F550 U+FE0F | https://emoj.ie/ga/emoji/1-an-chloig/
+🕜️ leathuair tar éis a haon | U+1F55C U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-haon/
+🕑️ 2 an chloig | U+1F551 U+FE0F | https://emoj.ie/ga/emoji/2-an-chloig/
+🕝️ leathuair tar éis a dó | U+1F55D U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-do/
+🕒️ 3 an chloig | U+1F552 U+FE0F | https://emoj.ie/ga/emoji/3-an-chloig/
+🕞️ leathuair tar éis a trí | U+1F55E U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-tri/
+🕓️ 4 an chloig | U+1F553 U+FE0F | https://emoj.ie/ga/emoji/4-an-chloig/
+🕟️ leathuair tar éis a ceathair | U+1F55F U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-ceathair/
+🕔️ 5 an chloig | U+1F554 U+FE0F | https://emoj.ie/ga/emoji/5-an-chloig/
+🕠️ leathuair tar éis a cúig | U+1F560 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-cuig/
+🕕️ 6 an chloig | U+1F555 U+FE0F | https://emoj.ie/ga/emoji/6-an-chloig/
+🕡️ leathuair tar éis a sé | U+1F561 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-se/
+🕖️ 7 an chloig | U+1F556 U+FE0F | https://emoj.ie/ga/emoji/7-an-chloig/
+🕢️ leathuair tar éis a seacht | U+1F562 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-seacht/
+🕗️ 8 an chloig | U+1F557 U+FE0F | https://emoj.ie/ga/emoji/8-an-chloig/
+🕣️ leathuair tar éis a hocht | U+1F563 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-hocht/
+🕘️ 9 an chloig | U+1F558 U+FE0F | https://emoj.ie/ga/emoji/9-an-chloig/
+🕤️ leathuair tar éis a naoi | U+1F564 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-naoi/
+🕙️ 10 an chloig | U+1F559 U+FE0F | https://emoj.ie/ga/emoji/10-an-chloig/
+🕥️ leathuair tar éis a deich | U+1F565 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-deich/
+🕚️ 11 an chloig | U+1F55A U+FE0F | https://emoj.ie/ga/emoji/11-an-chloig/
+🕦️ leathuair tar éis a haon déag | U+1F566 U+FE0F | https://emoj.ie/ga/emoji/leathuair-tar-eis-a-haon-deag/
+🌑 gealach úr | U+1F311 | https://emoj.ie/ga/emoji/gealach-ur/
+🌒 corrán gealaí atá ag líonadh | U+1F312 | https://emoj.ie/ga/emoji/corran-gealai-ata-ag-lionadh/
+🌓 céad cheathrú na gealí | U+1F313 | https://emoj.ie/ga/emoji/cead-cheathru-na-geali/
+🌔 gealach scothlán atá ag líonadh | U+1F314 | https://emoj.ie/ga/emoji/gealach-scothlan-ata-ag-lionadh/
+🌕️ gealach lán | U+1F315 U+FE0F | https://emoj.ie/ga/emoji/gealach-lan/
+🌖 gealach scothlán atá ag caitheamh | U+1F316 | https://emoj.ie/ga/emoji/gealach-scothlan-ata-ag-caitheamh/
+🌗 ceathrú deireanach na gealaí | U+1F317 | https://emoj.ie/ga/emoji/ceathru-deireanach-na-gealai/
+🌘 corrán gealaí atá ag caitheamh | U+1F318 | https://emoj.ie/ga/emoji/corran-gealai-ata-ag-caitheamh/
+🌙 corrán gealaí | U+1F319 | https://emoj.ie/ga/emoji/corran-gealai/
+🌚 gealach úr le haghaidh | U+1F31A | https://emoj.ie/ga/emoji/gealach-ur-le-haghaidh/
+🌛 céad cheathrú na gealaí le haghaidh | U+1F31B | https://emoj.ie/ga/emoji/cead-cheathru-na-gealai-le-haghaidh/
+🌜️ ceathrú deireanach na gealaí le haghaidh | U+1F31C U+FE0F | https://emoj.ie/ga/emoji/ceathru-deireanach-na-gealai-le-haghaidh/
+🌡️ teirmiméadar | U+1F321 U+FE0F | https://emoj.ie/ga/emoji/teirmimeadar/
+☀️ grian | U+2600 U+FE0F | https://emoj.ie/ga/emoji/grian/
+🌝 aghaidh na gealaí láine | U+1F31D | https://emoj.ie/ga/emoji/aghaidh-na-gealai-laine/
+🌞 an ghrian le haghaidh | U+1F31E | https://emoj.ie/ga/emoji/an-ghrian-le-haghaidh/
+🪐 pláinéad le fáinne | U+1FA90 | https://emoj.ie/ga/emoji/plainead-le-fainne/
+⭐️ réalta | U+2B50 U+FE0F | https://emoj.ie/ga/emoji/realta/
+🌟 réalta ag lonrú | U+1F31F | https://emoj.ie/ga/emoji/realta-ag-lonru/
+🌠 réalta reatha | U+1F320 | https://emoj.ie/ga/emoji/realta-reatha/
+🌌 Bealach na Bó Finne | U+1F30C | https://emoj.ie/ga/emoji/bealach-na-bo-finne/
+☁️ scamall | U+2601 U+FE0F | https://emoj.ie/ga/emoji/scamall/
+⛅️ grian taobh thiar de na scamaill | U+26C5 U+FE0F | https://emoj.ie/ga/emoji/grian-taobh-thiar-de-na-scamaill/
+⛈️ scamall le tintreach agus fearthainn | U+26C8 U+FE0F | https://emoj.ie/ga/emoji/scamall-le-tintreach-agus-fearthainn/
+🌤️ grian taobh thiar de scamall beag | U+1F324 U+FE0F | https://emoj.ie/ga/emoji/grian-taobh-thiar-de-scamall-beag/
+🌥️ grian taobh thiar de scamall mór | U+1F325 U+FE0F | https://emoj.ie/ga/emoji/grian-taobh-thiar-de-scamall-mor/
+🌦️ grian taobh thiar de scamall le fearthainn | U+1F326 U+FE0F | https://emoj.ie/ga/emoji/grian-taobh-thiar-de-scamall-le-fearthainn/
+🌧️ scamall le fearthainn | U+1F327 U+FE0F | https://emoj.ie/ga/emoji/scamall-le-fearthainn/
+🌨️ scamall le sneachta | U+1F328 U+FE0F | https://emoj.ie/ga/emoji/scamall-le-sneachta/
+🌩️ scamall le tintreach | U+1F329 U+FE0F | https://emoj.ie/ga/emoji/scamall-le-tintreach/
+🌪️ tornádó | U+1F32A U+FE0F | https://emoj.ie/ga/emoji/tornado/
+🌫️ ceo | U+1F32B U+FE0F | https://emoj.ie/ga/emoji/ceo/
+🌬️ aghaidh na gaoithe | U+1F32C U+FE0F | https://emoj.ie/ga/emoji/aghaidh-na-gaoithe/
+🌀 cioclón | U+1F300 | https://emoj.ie/ga/emoji/cioclon/
+🌈 bogha báistí | U+1F308 | https://emoj.ie/ga/emoji/bogha-baisti/
+🌂 scáth báistí dúnta | U+1F302 | https://emoj.ie/ga/emoji/scath-baisti-dunta/
+☂️ scáth báistí | U+2602 U+FE0F | https://emoj.ie/ga/emoji/scath-baisti/
+☔️ scáth báistí le braonta báistí | U+2614 U+FE0F | https://emoj.ie/ga/emoji/scath-baisti-le-braonta-baisti/
+⛱️ scáth báistí ar an talamh | U+26F1 U+FE0F | https://emoj.ie/ga/emoji/scath-baisti-ar-an-talamh/
+⚡️ ardvoltas | U+26A1 U+FE0F | https://emoj.ie/ga/emoji/ardvoltas/
+❄️ calóg shneachta | U+2744 U+FE0F | https://emoj.ie/ga/emoji/calog-shneachta/
+☃️ fear sneachta | U+2603 U+FE0F | https://emoj.ie/ga/emoji/fear-sneachta/
+⛄️ fear sneachta gan sneachta | U+26C4 U+FE0F | https://emoj.ie/ga/emoji/fear-sneachta-gan-sneachta/
+☄️ cóiméad | U+2604 U+FE0F | https://emoj.ie/ga/emoji/coimead/
+🔥 tine | U+1F525 | https://emoj.ie/ga/emoji/tine/
+💧 braoinín | U+1F4A7 | https://emoj.ie/ga/emoji/braoinin/
+🌊 tonn san uisce | U+1F30A | https://emoj.ie/ga/emoji/tonn-san-uisce/
