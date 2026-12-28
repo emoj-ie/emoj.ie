@@ -111,6 +111,27 @@ test.describe('pages people search for', () => {
     expect((await page.goto(href!))?.status()).toBe(200);
   });
 
+  test('every colour page has its emoji, copies, and leads back', async ({ page }) => {
+    await page.goto('/emoji-by-colour/');
+    await expect(page.locator('.colour-card')).toHaveCount(12);
+    const links = await page
+      .locator('.colour-card[href^="/emoji-by-colour/"]')
+      .evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+    expect(links).toHaveLength(10);
+    for (const href of links) {
+      expect((await page.goto(href))?.status(), href).toBe(200);
+      const count = await page.locator('.nm .c').count();
+      expect(count, href).toBeGreaterThanOrEqual(24);
+      expect(await page.title()).toContain(`${count} to copy and paste`);
+    }
+    await page.goto('/ga/emoji-by-colour/blue/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.nm .c').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('💙');
+    await page.locator('.nm .end').click();
+    await expect(page).toHaveURL('/ga/emoji-by-colour/');
+  });
+
   test('how to type emoji answers match the search data', async ({ page }) => {
     await page.goto('/how-to-type-emoji/');
     const shown = await page.locator('.ways h3').allTextContents();

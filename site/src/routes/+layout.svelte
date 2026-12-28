@@ -67,17 +67,14 @@
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
   }
 
-  // Global keymap (issue #17): `/` focuses search, `t` cycles theme,
+  // Global keymap (issue #17; `/` is in app.html): `t` cycles theme,
   // `c` copies the current detail page's emoji. All lightweight — no long
   // tasks, nothing async before clipboard writes.
   function handleGlobalKeydown(event: KeyboardEvent) {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     if (isTypingTarget(event.target)) return;
 
-    if (event.key === '/') {
-      event.preventDefault();
-      document.querySelector<HTMLInputElement>('.search-island input[type="search"]')?.focus();
-    } else if (event.key === 't') {
+    if (event.key === 't') {
       cycleTheme();
     } else if (event.key === 'c') {
       const entry = getPageEmoji();

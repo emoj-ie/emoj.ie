@@ -30,6 +30,17 @@
           /* default styling applies */
         }
       })();
+      // `/` goes to the search box. Here so that it works from the first moment,
+      // before the rest of the page's script has loaded.
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+          return;
+        var box = document.querySelector('.search-island input[type="search"]');
+        if (!box) return;
+        e.preventDefault();
+        box.focus();
+      });
     </script>
 
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />

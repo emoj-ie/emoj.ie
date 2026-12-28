@@ -1,5 +1,6 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import ColourTiles from '#lib/components/ColourTiles.svelte';
   import CollectionTile from '#lib/components/CollectionTile.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import { t } from '#lib/i18n/messages';
@@ -44,4 +45,5 @@
       />
     {/each}
   </div>
+  <ColourTiles locale={data.locale} also="collections" />
 </main>

@@ -36,6 +36,16 @@ test.describe('journey A: / → type → ↓ → Enter copies', () => {
   });
 });
 
+test('/ reaches the search box before the page script has loaded', async ({ page }) => {
+  await page.route('**/_app/**/*.js', () => {}); // never answers
+  await page.goto('/', { waitUntil: 'commit' });
+  const input = page.locator('.search-island input[type="search"]');
+  await expect(input).toBeVisible();
+  await page.keyboard.press('/');
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+});
+
 test.describe('journey B: c on a detail page', () => {
   test('c copies the page emoji; unicode mode copies codepoints', async ({ page }) => {
     await page.goto('/emoji/fire/');

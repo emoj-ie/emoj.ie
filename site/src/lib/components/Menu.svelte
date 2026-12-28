@@ -30,6 +30,8 @@
     ['whatsNew', '/new/', '✨', 'food-drink'],
     ['textFaces', '/text-faces/', '🤷', 'flags'],
     ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
+    ['byColour', '/emoji-by-colour/', '🎨', 'home'],
+    ['heartMeanings', '/heart-emoji-meanings/', '💖', 'animals-nature'],
     ['compare', '/compare/', '⚖️', 'activities'],
     ['favourites', '/favourites/', '💛', 'travel-places'],
   ] as const;

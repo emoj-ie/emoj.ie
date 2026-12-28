@@ -57,6 +57,12 @@ test.describe('GEO: AI-assistant discovery surface', () => {
     expect(text).toContain('☘️ shamrock | U+2618 U+FE0F | https://emoj.ie/emoji/shamrock/');
   });
 
+  test('llms-full-ga.txt lists the Irish pages', async ({ request }) => {
+    const text = await (await request.get('/llms-full-ga.txt')).text();
+    expect(text.split('\n').filter((l) => l.includes('/ga/emoji/')).length).toBeGreaterThan(1500);
+    expect(text).toContain('https://emoj.ie/ga/emoji/seamrog/');
+  });
+
   test('llms-full.txt code points reconstruct every listed emoji exactly', async ({ request }) => {
     const text = await (await request.get('/llms-full.txt')).text();
     const lines = text.split('\n').filter((l) => l.includes(' | U+'));

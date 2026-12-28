@@ -65,6 +65,13 @@ aggregators 2–4; thin pages — speed + one-tap copy is our edge)
 | heart symbol text copy | copy | /text-symbols/ | snippet |
 | fada letters copy paste | copy | /text-symbols/ | open |
 | what do the heart emoji colours mean | meaning | /heart-emoji-meanings/ | snippet |
+| blue emojis copy and paste | copy | /emoji-by-colour/blue/ | open |
+| red emojis copy and paste | copy | /emoji-by-colour/red/ | open |
+| pink emojis copy and paste | copy | /emoji-by-colour/pink/ | open |
+| green emojis copy paste | copy | /emoji-by-colour/green/ | open |
+| purple emojis copy paste | copy | /emoji-by-colour/purple/ | open |
+| black and white emojis | copy | /emoji-by-colour/black/, /emoji-by-colour/white/ | open |
+| emojis by color | browse | /emoji-by-colour/ | open |
 | how to type emoji on windows | lookup | /how-to-type-emoji/ | snippet |
 | how to get emojis on mac | lookup | /how-to-type-emoji/ | snippet |
 

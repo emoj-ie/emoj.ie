@@ -5,6 +5,7 @@
  *                   licensing, locales, key entry points
  *   llms-full.txt - one line per indexable emoji detail page (name, char,
  *                   codepoints, canonical URL), grouped by category
+ *   llms-full-ga.txt - the same list with the Irish names and pages
  *
  * Like build-sitemap.mjs it scans the prerendered build/ output, so the
  * published list and the deployed pages can never drift: only emoji whose
@@ -107,12 +108,16 @@ annotations where they exist. Details: ${SITE_URL}/about/licensing/
 - New emoji by Unicode release: ${SITE_URL}/new/
 - Curated collections (birthday, Christmas, wedding, St Patrick's Day and
   more): ${SITE_URL}/collections/
+- Emoji by colour (red, orange, yellow, green, blue, purple, pink, brown,
+  black, white): ${SITE_URL}/emoji-by-colour/{colour}/
 
 ## Key pages
 
 - [All emoji, one line each](${SITE_URL}/llms-full.txt): name, character, codepoints, URL
+- [The same list in Irish](${SITE_URL}/llms-full-ga.txt)
 ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')}
 
+- [Emoji by colour](${SITE_URL}/emoji-by-colour/)
 - [What each heart emoji means](${SITE_URL}/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](${SITE_URL}/compare/)
 - [How to type emoji on any device](${SITE_URL}/how-to-type-emoji/)
@@ -143,6 +148,31 @@ lines.push('');
 
 fs.writeFileSync(path.join(buildDir, 'llms.txt'), llms);
 fs.writeFileSync(path.join(buildDir, 'llms-full.txt'), lines.join('\n'));
+
+const gaByHex = JSON.parse(
+  fs.readFileSync(path.join(siteDir, 'src/lib/data/generated/slugs.ga.json'), 'utf8')
+);
+const inIrish = listed
+  .map((e) => ({ e, ga: gaByHex[e.hexcode] }))
+  .filter(({ ga }) => {
+    if (!ga) return false;
+    const file = path.join(buildDir, 'ga/emoji', ga.slug, 'index.html');
+    return fs.existsSync(file) && !NOINDEX_RE.test(fs.readFileSync(file, 'utf8'));
+  });
+fs.writeFileSync(
+  path.join(buildDir, 'llms-full-ga.txt'),
+  [
+    `# emoj.ie: gach emoji (${inIrish.length})`,
+    '',
+    'Formáid: {emoji} {ainm} | {códphointí} | {url}',
+    '',
+    ...inIrish.map(
+      ({ e, ga }) =>
+        `${e.emoji} ${ga.annotation} | ${codepoints(e.emoji)} | ${SITE_URL}/ga/emoji/${ga.slug}/`
+    ),
+    '',
+  ].join('\n')
+);
 
 console.log(`llms: ${listed.length} emoji across ${groups.length} groups (noindex pages excluded)`);
 
