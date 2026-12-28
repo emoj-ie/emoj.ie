@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Text you tap to copy, in named sets. Used by text faces and symbols. */
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
   import { track, currentLocale } from '#lib/analytics';
   import { t, type Locale } from '#lib/i18n/messages';
   import { showMessage } from '#lib/state/bar.svelte';
@@ -18,6 +19,11 @@
     /** A few emoji to a cell, in even columns. */
     even?: boolean;
   } = $props();
+
+  // Windows has no country flags: those are drawn, and still copied as text.
+  const parts = (text: string) => text.split(/([\u{1F1E6}-\u{1F1FF}]{2})/u).filter(Boolean);
+  const isFlag = (part: string) => /^[\u{1F1E6}-\u{1F1FF}]/u.test(part);
+  const hexOf = (part: string) => [...part].map((c) => c.codePointAt(0)!.toString(16)).join('-');
 
   let last = $state('');
 
@@ -38,7 +44,12 @@
           class={{ ok: last === text }}
           aria-label={name ?? `${set.name} ${i + 1}: ${text}`}
           lang={name && locale === 'ga' ? 'en' : undefined}
-          onclick={() => copy(text)}>{text}</button
+          onclick={() => copy(text)}
+          >{#each parts(text) as part, j (j)}{#if isFlag(part)}<EmojiImage
+                hex={hexOf(part)}
+                emoji={part}
+                size={26}
+              />{:else}{part}{/if}{/each}</button
         >
       {/each}
     </div>
@@ -72,6 +83,12 @@
       500 1.25rem/1.3 system-ui,
       sans-serif;
     white-space: pre;
+  }
+  button :global(img) {
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    vertical-align: -0.3em;
   }
   button:hover {
     background: var(--tint);
