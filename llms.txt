@@ -6,7 +6,8 @@
 
 Names are emoji short names derived from Unicode CLDR v49.1.0 via
 OpenMoji 15.1.0 (lightly normalized; OpenMoji's own extras included);
-artwork is OpenMoji (CC BY-SA 4.0). Irish pages use official CLDR ga
+artwork comes in six open styles: OpenMoji, Twemoji, Fluent, Fluent flat,
+Noto and EmojiTwo. Irish pages use official CLDR ga
 annotations where they exist. Details: https://emoj.ie/about/licensing/
 
 ## URL structure
@@ -20,7 +21,8 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
   hreflang alternate — do not construct /ga/ URLs from EN slugs
 - Every category and group on one page: https://emoj.ie/categories/
 - New emoji by Unicode release: https://emoj.ie/new/
-- Curated collections: https://emoj.ie/collections/
+- Curated collections (birthday, Christmas, wedding, St Patrick's Day and
+  more): https://emoj.ie/collections/
 
 ## Key pages
 
@@ -37,8 +39,13 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 - [Symbols](https://emoj.ie/symbols/)
 - [Travel & places](https://emoj.ie/travel-places/)
 
+- [What each heart emoji means](https://emoj.ie/heart-emoji-meanings/)
+- [Emoji comparisons: which one do I use?](https://emoj.ie/compare/)
+- [How to type emoji on any device](https://emoj.ie/how-to-type-emoji/)
+- [Text faces to copy](https://emoj.ie/text-faces/): ¯\_(ツ)_/¯ and others
+- [Text symbols to copy](https://emoj.ie/text-symbols/): ♥ ★ → ✓
+
 ## Machine-readable
 
-- [Emoji comparisons — which one do I use?](https://emoj.ie/compare/)
 - [Sitemap index](https://emoj.ie/sitemap.xml)
 - [Search index JSON](https://emoj.ie/search-index.json)
