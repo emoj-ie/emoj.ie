@@ -66,6 +66,7 @@ test('switching language keeps you on the same page, everywhere', async ({ page 
     '/compare/thumbs-up-vs-ok-hand/',
     '/about/licensing/',
     '/emoji-combinations/',
+    '/emoji-combinations/birthday/',
     '/text-faces/',
     '/text-symbols/',
     '/heart-emoji-meanings/',
