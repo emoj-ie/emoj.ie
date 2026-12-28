@@ -97,6 +97,31 @@ test.describe('pages people search for', () => {
     await expect.poll(() => clipboardText(page)).toBe('❤️‍🔥💋');
   });
 
+  test('an emoji page has its combinations, and leads to the themes', async ({ page }) => {
+    await page.setViewportSize({ width: 342, height: 740 });
+    for (const path of ['/emoji/fox/', '/ga/emoji/seamrog/']) {
+      await page.goto(path);
+      const more = page.locator('#combinations a.end');
+      const fits = await more.evaluate(
+        (a) => a.scrollWidth <= a.clientWidth && a.getBoundingClientRect().right <= innerWidth
+      );
+      expect(fits, path).toBe(true);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      ).toBeLessThanOrEqual(0);
+    }
+    await page.goto('/emoji/fox/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#combinations button').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('🦊🌲');
+    await page.getByRole('link', { name: 'More combinations' }).click();
+    await page.locator('#birthday h2 a').click();
+    await expect(page).toHaveURL('/emoji-combinations/birthday/');
+    await expect(page.locator('h1')).toHaveText('Birthday emoji combinations');
+    await expect(page.locator('#two button')).toHaveCount(24);
+    await expect(page.locator('#three button')).toHaveCount(12);
+  });
+
   test('a flag in a combination is drawn, and copies as text', async ({ page }) => {
     await page.goto('/emoji-combinations/');
     await page.waitForLoadState('networkidle');
@@ -107,7 +132,7 @@ test.describe('pages people search for', () => {
     await expect
       .poll(() => flag.evaluate((i: HTMLImageElement) => i.naturalWidth))
       .toBeGreaterThan(0);
-    await expect(page.locator('#ireland img')).toHaveCount(3);
+    await expect(page.locator('#ireland img')).toHaveCount(2);
     await button.click();
     await expect.poll(() => clipboardText(page)).toBe('🇮🇪☘️');
   });

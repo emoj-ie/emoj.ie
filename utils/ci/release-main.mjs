@@ -16,7 +16,9 @@
  *      (production-smoke),
  *   5. records the mapping between the production deployment and the source SHA
  *      (production-source-sha),
- *   6. records the release in PostgreSQL, writes a hashed release manifest, and
+ *   6. tells search engines which pages changed (see indexnow.mjs); a refusal
+ *      is logged and recorded but does not undo or fail the release,
+ *   7. records the release in PostgreSQL, writes a hashed release manifest, and
  *      posts a SHA-bound summary to Discord.
  *
  * The run reaches `complete` only when every step above succeeded. Any missing
@@ -54,6 +56,8 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { announce } from './indexnow.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_SOURCE = path.resolve(SCRIPT_DIR, '..', '..');
@@ -503,7 +507,12 @@ async function main() {
       // files staged from `dist` — anything previously published and no longer
       // built is dropped.
       const fetched = await step(['fetch', '--depth', '1', 'origin', pagesBranch]);
-      if (fetched.code === 0) await must(['reset', '--soft', 'FETCH_HEAD'], 'git reset');
+      let previousSourceSha = null;
+      if (fetched.code === 0) {
+        await must(['reset', '--soft', 'FETCH_HEAD'], 'git reset');
+        const last = await must(['log', '-1', '--format=%B'], 'git log');
+        previousSourceSha = last.out.match(/^Source-SHA: ([0-9a-f]{40})$/m)?.[1] ?? null;
+      }
 
       // The published tree is exactly the build output — nothing else.
       for (const entry of await fsp.readdir(pagesWorktree)) {
@@ -568,6 +577,7 @@ async function main() {
         nojekyll: true,
         indexSha256: await sha256File(path.join(pagesWorktree, 'index.html')),
         sourceSha,
+        previousSourceSha,
       };
     });
 
@@ -651,7 +661,20 @@ async function main() {
     failure = error;
   }
 
-  // 6 — manifest, durable record, Discord summary ----------------------------
+  // 6 — search engines --------------------------------------------------------
+  let announcement = null;
+  if (!failure && !dryRun) {
+    try {
+      const since = deployment.previousSourceSha;
+      announcement = await announce({ source, sha: sourceSha, since, siteUrl: productionUrl });
+      log(`indexnow: ${announcement.sent} pages sent`);
+    } catch (error) {
+      announcement = { sent: 0, error: String(error.message || error) };
+      log(`indexnow: NOT SENT — ${announcement.error}`);
+    }
+  }
+
+  // 7 — manifest, durable record, Discord summary ----------------------------
   release.skipRemaining(REQUIRED_STEPS);
   const complete = !failure && release.steps.every((step) => step.status === 'pass');
 
@@ -683,6 +706,7 @@ async function main() {
     dryRun,
     steps: release.steps,
     deployment,
+    announcement,
     artifacts,
     // A rehearsal never claims `complete`: nothing was published, so nothing
     // was really verified in production.

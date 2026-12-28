@@ -1,165 +1,267 @@
-import type { TextSet } from './text-faces';
+/**
+ * Emoji that go well together, by what they are for. Twenty-four pairs and
+ * twelve threes to a theme, so rows are full; each list starts with its best.
+ */
+export interface Theme {
+  slug: string;
+  glyph: string;
+  /** The category whose colour the page takes. */
+  world: string;
+  en: string;
+  ga: string;
+  pairs: string[];
+  threes: string[];
+}
 
-/** Emoji that go well together, by what they are for. Twelve each, so rows are full. */
+const words = (text: string) => text.trim().split(/\s+/);
 
-const set = (id: string, glyph: string, en: string, ga: string, lines: string): TextSet => ({
-  id,
-  glyph,
-  en,
-  ga,
-  items: lines
-    .trim()
-    .split(/\s+/)
-    .map((line) => [line]),
-});
+const theme = (
+  slug: string,
+  glyph: string,
+  world: string,
+  en: string,
+  ga: string,
+  pairs: string,
+  threes: string
+): Theme => ({ slug, glyph, world, en, ga, pairs: words(pairs), threes: words(threes) });
 
-export const COMBINATIONS: TextSet[] = [
-  set(
+export const THEMES: Theme[] = [
+  theme(
     'love',
     '💕',
+    'people-body',
     'Love',
     'Grá',
-    '🥰💕 ❤️‍🔥💋 💌🌹 😘💞 🫶💗 💑✨ 🌹🍫💝 👀💘 🫂❤️ 💍🥹 🧸💕🎀 ☕💛'
+    `🥰💕 ❤️‍🔥💋 💌🌹 😘💞 🫶💗 💑✨ 👀💘 🫂❤️ 💍🥹 ☕💛 😍🔥 🌹❤️
+     💐💕 🐻💗 🔐❤️ 🧲💘 🌙💞 🎶💖 🍓💋 🕊️💍 🐧💙 🦢💕 🏡❤️ 📱💓`,
+    `🌹🍫💝 🧸💕🎀 💌✨💋 👉❤️👈 🥂🌹✨ 👩‍❤️‍👨🌅💕 🍷🍝❤️ 🌃💫💑 ❤️🧡💛 🐻🍯💛 😘💨💗 🔥❤️🔥`
   ),
-  set(
+  theme(
     'friends',
     '👯',
+    'smileys-emotion',
     'Friends',
     'Cairde',
-    '👯💃 🤝💛 🫂🥹 🤪🤙 🍕🎬🛋️ ☕🗣️ 👭🛍️ 🥂👯 🎮🍿 🤞💫 😂🫵 🫶🌻'
+    `👯💃 🤝💛 🫂🥹 🤪🤙 ☕🗣️ 👭🛍️ 🥂👯 🎮🍿 🤞💫 😂🫵 🫶🌻 🤗💛
+     🍻🙌 📸😝 🎤👯 🧋💬 🍦👭 💌🤗 🌈🫶 🚗🎶 🏕️🍻 🎲😄 📞💬 🌟🤝`,
+    `🍕🎬🛋️ 👯🎶💃 🫶✨💛 ☕🍰💬 👭🌅📸 🍿🎬😂 🍻🎉😆 🤞💛🤞 🎮🍕😎 🛍️👭☕ 🚗🗺️🎶 🌻🫂☀️`
   ),
-  set(
+  theme(
     'birthday',
     '🎂',
+    'food-drink',
     'Birthday',
     'Breithlá',
-    '🎂🎉 🎈🎁🎂 🥳🎊 🎂🕯️✨ 🍰🥂 🎁💝 🎉👑 🧁🎈 🍾🥳 🎂💃 🎈🧸 🎶🎂'
+    `🎂🎉 🥳🎊 🍰🥂 🎁💝 🎉👑 🧁🎈 🍾🥳 🎂💃 🎈🧸 🎶🎂 🎈🎉 🎁🎀
+     🍰✨ 🕯️🎂 🥳💕 🎂🌹 🦄🎂 🎊🙌 🍫🎁 🎂🍕 🎈☀️ 💐🎂 🎂🍻 ⭐🎂`,
+    `🎈🎁🎂 🎂🕯️✨ 🥳🎉🎊 🎂🥂🎉 👑🎂👑 🎁🎀💝 🎈🎈🎈 🍰☕💐 🎶🎂🎶 🦖🎂🎈 🧁🍬🎉 🎂😋🍴`
   ),
-  set(
+  theme(
     'congratulations',
     '👏',
+    'activities',
     'Congratulations',
     'Comhghairdeas',
-    '👏🎉 🏆🥇 🙌✨ 🎓🥳 🍾🥂 💪🏆 🌟👏 🎊🙌 🔑🏡🎉 💍🥂 👶🎈 🚀🌟'
+    `👏🎉 🏆🥇 🙌✨ 🎓🥳 🍾🥂 💪🏆 🌟👏 🎊🙌 💍🥂 👶🎈 🚀🌟 🥇🔥
+     👏👑 💐🎉 🏡🥂 🎓🎊 💼🎉 🏅😎 🎯👏 📣🎉 🤩👏 🥂✨ 🚗🔑 🏁🏆`,
+    `🔑🏡🎉 👏👏👏 🎓📜🎉 🥇🥈🥉 💍🤵👰 🍾🥂🎊 👶🍼💙 👶🍼💗 💼📈🥂 🏆🙌🎉 🌟💪🌟 🎤👏💐`
   ),
-  set(
+  theme(
     'good-morning',
     '🌅',
+    'travel-places',
     'Good morning',
     'Maidin mhaith',
-    '☀️☕ 🌅💛 🌞👋 🥐☕ 🌻☀️ 🐓🌅 😴➡️😀 🥞🍓 🐦🌤️ 🧘🌅 🏃🌄 ☕📖'
+    `☀️☕ 🌅💛 🌞👋 🥐☕ 🌻☀️ 🐓🌅 🥞🍓 🐦🌤️ 🧘🌅 🏃🌄 ☕📖 🌞😊
+     🍳🥓 🌤️💛 ⏰😴 🚿🎶 🌷☀️ 🍊☀️ 🥣🍌 🐝🌻 😘☀️ 🙏🌅 💪☀️ 🪴☕`,
+    `😴➡️😀 ☀️☕🥐 🌅🐦🎶 ☕🥞🍓 🌻☀️💛 ⏰☕😵 🌞🌼🦋 🍳🥓☕ 🏃🌅💪 ☀️😎👋 🛌☀️🥱 🌤️🌷💗`
   ),
-  set(
+  theme(
     'good-night',
     '🌙',
+    'symbols',
     'Good night',
     'Oíche mhaith',
-    '🌙✨ 😴💤 🌙💫⭐ 🛌🌙 🌌💤 🧸🌙 🌃😴 📖🕯️🌙 🦉🌙 🫖🌙 💤☁️ 🌙💜'
+    `🌙✨ 😴💤 🛌🌙 🌌💤 🧸🌙 🌃😴 🦉🌙 🫖🌙 💤☁️ 🌙💜 😘🌙 ⭐💤
+     🌙🐑 🕯️🌙 📖🛏️ 🌠🙏 🐻💤 🌙🤍 🥱🌙 🦇🌙 🌜⭐ 🛁🕯️ 🎧💤 💫😴`,
+    `🌙💫⭐ 📖🕯️🌙 🛌💤🌙 🐑🐑🐑 🌙🧸💤 ✨🌙✨ 🥱😴💤 🌃🌉🌙 🍵📖🛌 😘💤💕 ☁️🌙☁️ 🌌🔭⭐`
   ),
-  set(
-    'soft',
+  theme(
+    'cute',
     '🎀',
-    'Soft and pretty',
-    'Bog agus gleoite',
-    '🎀🩰🤍 🌸🫧 ☁️🕊️🤍 🧸🎀☁️ 🌷🍓🎀 🦢🤍 🍑🌸✨ 🫧🐚 🍰🎀🌸 🐇🌷 💗🍬 🪞🩷'
+    'people-body',
+    'Cute',
+    'Gleoite',
+    `🌸🫧 🦢🤍 🫧🐚 🐇🌷 💗🍬 🪞🩷 🎀🩰 🧸🤎 🍓🎀 ☁️🤍 🌷💌 🐰🎀
+     🍒💋 🦋✨ 🐱💕 🍡🌸 🫐💙 🌼🐥 🍮🧸 🐑☁️ 🎀✨ 🍼🧸 🐣💛 🪷🦢`,
+    `🎀🩰🤍 ☁️🕊️🤍 🧸🎀☁️ 🌷🍓🎀 🍰🎀🌸 🌸✨🌸 🐇🤍🌷 🍓🍰🥛 🫧🐚🤍 🐻🍯🌼 🦋💜✨ 🍒🎀🍒`
   ),
-  set(
+  theme(
     'nature',
     '🌿',
+    'animals-nature',
     'Nature',
     'Dúlra',
-    '🌿🍃 🌲🏔️ 🍄🌿🐌 🌻🐝 🌾☀️ 🦋🌸 🌳🍂 🌊🐚 🪴🌱 🐸🍄 🌙🌲 🏕️🔥🌌'
+    `🌿🍃 🌲🏔️ 🌻🐝 🌾☀️ 🦋🌸 🌳🍂 🌊🐚 🪴🌱 🐸🍄 🌙🌲 🍄🐌 🦊🌲
+     🐿️🌳 🏞️🛶 🌧️🌱 🌵☀️ 🐦🌿 🐢🌊 🌺🌴 🦌🌲 🌹🐞 🪨🌿 🌍💚 🪻🐝`,
+    `🍄🌿🐌 🏕️🔥🌌 🌱🌿🌳 🌻🐝🍯 🌲🌲🌲 🏔️🌲🦅 🌊🐠🪸 🌧️🌱🌷 🍃🌸🍃 🐸🪷💧 🌞🌾🚜 🦔🍂🍄`
   ),
-  set(
+  theme(
     'dark',
     '🖤',
+    'objects',
     'Dark',
     'Dorcha',
-    '🖤🥀 🌑🕷️ 🦇🌙 🕯️🔮 ⛓️🖤 🐈‍⬛🌙 🥀🩸 🕸️🕷️ 💀🖤 🐍🖤 🌫️🌲 🎧🖤'
+    `🖤🥀 🌑🕷️ 🦇🌙 🕯️🔮 ⛓️🖤 🐈‍⬛🌙 🥀🩸 🕸️🕷️ 💀🖤 🐍🖤 🌫️🌲 🎧🖤
+     🌑✨ 🗡️🥀 🐺🌕 ☠️⛓️ 🪦🥀 🌙🖤 🔮🌙 🕯️💀 🦉🌑 🍷🖤 🖤🔥 ⚰️🦇`,
+    `🖤⛓️🖤 🕯️🥀🕯️ 🌑🐺🌲 🦇🏰🌙 🔮🌙✨ 🕷️🕸️🖤 💀🌹💀 🐈‍⬛🔮🌙 🌫️🌲🌑 🥀🩸🗡️ 🎸🤘🖤 🌑🌘🌗`
   ),
-  set(
+  theme(
     'space',
     '🪐',
+    'travel-places',
     'Space',
     'Spás',
-    '🚀🌕 🪐✨ 🌌🔭 👽🛸 ☄️🌠 👩‍🚀🌍 🌙⭐ 🛰️🌎 🌑🌓🌕 🤖🚀 💫🪐 🛸🐄'
+    `🚀🌕 🪐✨ 🌌🔭 👽🛸 ☄️🌠 👩‍🚀🌍 🌙⭐ 🛰️🌎 🤖🚀 💫🪐 🛸🐄 🌑🌟
+     🌞🌍 👨‍🚀🚀 🔭⭐ 👾🛸 🌌✨ 🌠🙏 🛰️📡 🪐💜 🌘🌠 🚀💨 👽✌️ 🌍🌙`,
+    `🌑🌓🌕 🚀🌕👩‍🚀 🪐⭐🌙 🛸👽🛸 🌍🚀🌕 ☄️🌎🦖 🔭🌌✨ 🌞🌍🌙 🛰️🌍📡 3️⃣2️⃣1️⃣ 👾🚀💥 🌠💫🌠`
   ),
-  set(
+  theme(
     'summer',
     '🏖️',
+    'food-drink',
     'Summer',
     'Samhradh',
-    '☀️🌊 🏖️🍹 🌴🥥 🍉☀️ 🕶️🏝️ 🍦🎡 🏄🌊 👙☀️ 🌅🌴 🐚🌊 🧴☀️ 🔥🍔🍺'
+    `☀️🌊 🏖️🍹 🌴🥥 🍉☀️ 🕶️🏝️ 🍦🎡 🏄🌊 👙☀️ 🌅🌴 🐚🌊 🧴☀️ ☀️😎
+     🍓🍦 ⛱️📖 🩴🏖️ 🍋🧊 🌞🌻 🐬🌊 🏕️🔥 🚲☀️ 🎶🏖️ 🍍🌺 ⛵🌅 🥵🧊`,
+    `🔥🍔🍺 ☀️🌊🏖️ 🌴🍹😎 🍉🍓🍒 🏄🌊🤙 ⛱️📖🍹 🌅🌴🌊 🍦☀️😋 ✈️🏝️🌺 🎪🎶☀️ 🐚🦀🌊 🚐🏕️🌲`
   ),
-  set(
+  theme(
     'autumn',
     '🍂',
+    'flags',
     'Autumn',
     'Fómhar',
-    '🍂🍁 🎃👻 🍂☕ 🧣🍁 🌰🍂 🥧🍎 🌧️📚 🦔🍂 🍄🍁 🕯️🍂 🐿️🌰 🌾🎃'
+    `🍂🍁 🎃👻 🍂☕ 🧣🍁 🌰🍂 🥧🍎 🌧️📚 🦔🍂 🍄🍁 🕯️🍂 🐿️🌰 🌾🎃
+     🍁🦊 🧥🍂 ☕🥧 🎃🕯️ 🌽🍁 🍎🧺 🌬️🍃 🦉🍁 🍂📖 🌕🎃 🥾🍂 🧡🍁`,
+    `🍂🍁🍂 🎃👻🍬 ☕🍂📖 🧣🧥🍁 🌰🐿️🍂 🥧🍎🍂 🌧️☕📚 🍄🍂🦔 🕯️🎃🌙 🌽🎃🌾 🧡🤎💛 🥾🍁🌲`
   ),
-  set(
+  theme(
     'winter',
     '❄️',
+    'travel-places',
     'Winter',
     'Geimhreadh',
-    '❄️⛄ 🧣☕ ⛷️🏔️ 🔥🧦 ☃️🌨️ 🐧❄️ ⛸️❄️ 🥶🧤 🛷🌲 🍲🔥 🌨️🏡 🦌❄️'
+    `❄️⛄ 🧣☕ ⛷️🏔️ 🔥🧦 ☃️🌨️ 🐧❄️ ⛸️❄️ 🥶🧤 🛷🌲 🍲🔥 🌨️🏡 🦌❄️
+     ❄️🤍 🏂🏔️ 🕯️❄️ 🐻‍❄️🧊 🧥🧣 🌲❄️ ☕🍪 🛋️🔥 🦊❄️ 🫖🧣 🧊💙 🌬️❄️`,
+    `❄️⛄❄️ 🧣🧤🧥 ☕🔥📖 ⛷️🏔️❄️ 🏡🌨️🔥 🌲❄️🌲 🐧🧊🐧 🥶❄️🥶 🛷☃️🌨️ 🍲🥖🔥 🕯️🧦🛋️ 🏂🌨️🤙`
   ),
-  set(
+  theme(
     'christmas',
     '🎄',
+    'animals-nature',
     'Christmas',
     'Nollaig',
-    '🎄🎁 🎅🦌 ⛄❄️🎄 🔔🎄 🍪🥛🎅 🌟🎄 🎁❤️💚 🧦🎁 🤶🎅 🕯️🎄 🦃🥔🎄 🎶🔔'
+    `🎄🎁 🎅🦌 🔔🎄 🌟🎄 🧦🎁 🤶🎅 🕯️🎄 🎶🔔 ⛄🎁 🍪🥛 🎅🛷 ❄️🎄
+     🎁🎀 🦃🍽️ 🎄❤️ 👼⭐ 🧝🎁 🍷🎄 🎬🎄 🍫🎄 🐑⭐ 💌🎅 🥕🦌 🎄✨`,
+    `⛄❄️🎄 🍪🥛🎅 🎁❤️💚 🦃🥔🎄 🎅🦌🛷 🎄✨🎁 🔔🎶🎄 🧦🎁🔥 ⭐🎄⭐ 🏡❄️🎄 🎅🎁🧒 🥂🎄🎆`
   ),
-  set(
+  theme(
     'ireland',
     '☘️',
+    'animals-nature',
     'Ireland',
     'Éire',
-    '☘️💚 🇮🇪☘️ 🌧️☘️🌈 🐑🌧️ 🍺☘️ 🎻🍺 ☕🥔 🌈🪙 🟩⬜🟧 🏐🇮🇪 🐎🇮🇪 🌊🏰🌿'
+    `☘️💚 🇮🇪☘️ 🐑🌧️ 🍺☘️ 🎻🍺 ☕🥔 🌈🪙 🏐🇮🇪 🐎🇮🇪 💚🇮🇪 🐄🌿 🏉☘️
+     🌧️☔ 🥃🔥 🏰☘️ 🎶🎻 🌊🇮🇪 🧈🍞 🥊🇮🇪 🐟🍟 ⛪🌿 🚜🌾 🦢🌙 🏑🇮🇪`,
+    `🌧️☘️🌈 🟩⬜🟧 🌊🏰🌿 ☘️☘️☘️ 🇮🇪💚🇮🇪 🎻🎶🍺 🌧️☀️🌧️ 🐑🐑☘️ 🌈🪙☘️ 🥔🧈😋 🏐🏆🇮🇪 ☕🍪💬`
   ),
-  set('food', '🍕', 'Food', 'Bia', '🍔🍟🥤 🍕🍺 🍣🥢 🌮🌶️ ☕🍰 🍝🍷 🥑🍞 🍿🎬 🥓🍳 🍜🥢 🧀🍷 🍪🥛'),
-  set(
+  theme(
+    'food',
+    '🍕',
+    'food-drink',
+    'Food',
+    'Bia',
+    `🍕🍺 🍣🥢 🌮🌶️ ☕🍰 🍝🍷 🥑🍞 🍿🎬 🥓🍳 🍜🥢 🧀🍷 🍪🥛 🍔🍟
+     🥞🍯 🍓🍫 🐟🍟 🍞🧈 🍦🍒 🥗💚 🍗🔥 😋🍽️ 🥪🍎 🍩☕ 🥟🍵 🧇🍓`,
+    `🍔🍟🥤 🥓🍳☕ 🍕🍕🍕 🍝🍷🥖 🌮🌶️🍹 🍣🍱🥢 🥞🍯🍓 🍓🍌🥝 🥕🥦🌽 🍦🍫🍒 🧀🍇🍷 👨‍🍳🍳😋`
+  ),
+  theme(
     'music',
     '🎶',
+    'objects',
     'Music',
     'Ceol',
-    '🎧🎶 🎤✨ 🎸🔥 🎹🎵 🎶💃 🎻🎼 🥁🤘 🪩🕺 🎧😌 🎷🌃 🎤👑 📻🎶'
+    `🎧🎶 🎤✨ 🎸🔥 🎹🎵 🎶💃 🎻🎼 🥁🤘 🪩🕺 🎧😌 🎷🌃 🎤👑 📻🎶
+     🎶❤️ 🎧🌧️ 🎺🎉 🪕🤠 🎸🤘 🎵☀️ 🎹🌙 🪗🎻 🎧🚶 💿🎧 🎤😭 🪇💃`,
+    `🎸🥁🎤 🎶🎧🎶 🕺🪩💃 🎹🎻🎼 🎤🎶👏 🎸🤘🔥 🎧☕📖 🎪🎶☀️ 🎷🎺🥁 🎵💗🎵 🚗🎶😎 🎧🌙✨`
   ),
-  set(
+  theme(
     'travel',
     '✈️',
+    'travel-places',
     'Travel',
     'Taisteal',
-    '✈️🌍 🧳✈️ 🗺️📍 🚗💨 🏝️✈️ 📸🗼 🚆🏞️ 🛫😴🛬 🏕️🚐 🎒🌄 🛳️🌅 🗽🍎'
+    `✈️🌍 🧳✈️ 🗺️📍 🚗💨 🏝️✈️ 📸🗼 🚆🏞️ 🏕️🚐 🎒🌄 🛳️🌅 🗽🍎 🧭🗺️
+     🛂✈️ 🏔️🎒 🚲🌻 ⛵🌊 🏨🛎️ 🛵🍕 🚂💨 🌏🧳 🕌🌙 🛶🏞️ 🐫🏜️ 🎫🚆`,
+    `🛫😴🛬 🧳✈️🌴 🗺️📍🚗 🏔️🎒🥾 📸🌍✨ 🚐🏕️🔥 🛳️🌊🌅 🚆🎧🏞️ ✈️☁️☀️ 🗼🥐🍷 🏝️🍹😎 🚗🎶🛣️`
   ),
-  set(
+  theme(
     'study',
     '📚',
-    'Study and work',
-    'Staidéar agus obair',
-    '📚☕ 📝💡 🎓📖 💻☕ 🧠💪 ⏰📚 🤓📖 📈💼 📅✅ 😵‍💫📚 🎧💻 ✏️📐'
+    'objects',
+    'Study',
+    'Staidéar',
+    `📚☕ 📝💡 🎓📖 💻☕ 🧠💪 ⏰📚 🤓📖 📅✅ 😵‍💫📚 🎧💻 ✏️📐 🔬🧪
+     📖🌙 🧮➕ 📓🖊️ 🏫🎒 💻🔥 🤯📚 🗒️✅ 📚🐛 🖍️🎨 🌍📖 💯📝 🍎📚`,
+    `📚☕🎧 💻📈💼 📝✅💯 ⏰☕📚 🎓📜🎉 🧠💡✨ 🔬🧪🥼 📖🕯️🌙 ✏️📓📐 😴📚😴 🎒🚌🏫 📚🤯☕`
   ),
-  set(
+  theme(
     'sport',
     '⚽',
+    'activities',
     'Sport',
     'Spórt',
-    '⚽🔥 🏆⚽ 💪🏋️ 🏃💨 🏀🔥 🥊💥 🚴⛰️ 🏊🌊 🎾☀️ 🏉💚 🧗🏔️ 🥅⚽🙌'
+    `⚽🔥 🏆⚽ 💪🏋️ 🏃💨 🏀🔥 🥊💥 🚴⛰️ 🏊🌊 🎾☀️ 🏉💚 🧗🏔️ 🥇💪
+     ⚽🥅 🏐🙌 🏸💨 🏈🏟️ ⛳🏌️ 🏇💨 🎯👌 🏓⚡ 🥋🥇 🎳💥 🏏☀️ 👟💨`,
+    `🥅⚽🙌 🏆🥇🎉 🏃💨🏁 🏊🚴🏃 🏋️💪🔥 🏀🔥🏀 ⚽❤️⚽ 🥊💥🏆 🎾☀️🍓 🏉🏆🙌 ⛷️🏔️❄️ 🏟️📣👏`
   ),
-  set(
+  theme(
     'funny',
     '😂',
+    'smileys-emotion',
     'Funny',
     'Greannmhar',
-    '😂👌 💀💀💀 🤡🎪 👁️👄👁️ 🙃👍 🐔🏃💨 🫠🫠 🤏😌 🐒🍌 🚩🚩🚩 🧍‍♂️🧍 🗿🍷'
+    `😂👌 🤡🎪 🙃👍 🤏😌 🐒🍌 🗿🍷 😭✋ 🤓☝️ 🦆👟 💀🪑 🐸☕ 🙈😂
+     🐔🛣️ 😏🍿 🧠💨 🤣🫵 🧀🐀 🥴🍻 🦖👋 🐟🚲 🫠☀️ 🦄💩 🐢🚀 👀🍵`,
+    `💀💀💀 👁️👄👁️ 🐔🏃💨 🚩🚩🚩 😂🤣😂 🤡🤡🤡 🤯💥🧠 🐈📦😼 🙈🙉🙊 🫠🫠🫠 🏃💨🚪 🧍🧍🧍`
   ),
-  set(
+  theme(
     'sad',
     '😢',
+    'symbols',
     'Sad',
     'Brónach',
-    '😢💔 🌧️😔 🥀💔 😭🍦 🫂😢 🖤🌧️ 😞🎧 💔🩹 🥺👉👈 🌊😢 🕯️🤍 🛌😶'
+    `😢💔 🌧️😔 🥀💔 😭🍦 🫂😢 🖤🌧️ 😞🎧 💔🩹 🌊😢 🕯️🤍 🛌😶 😢🌙
+     🥺💧 🌫️😔 😭📱 🧸💔 🍂😞 💙🌧️ 😿💧 🕊️🤍 😔🚶 🎻😢 ☁️😞 🥲👍`,
+    `🥺👉👈 😭😭😭 💔🌧️🥀 🌧️🎧😔 🛌😢🍦 💔🩹❤️ 🌊🌑🌊 🖤🥀🖤 🕯️🤍🕊️ 😞🚶🌧️ 😢👋💔 🌧️🌧️🌈`
   ),
 ];
+
+/** What the page of all themes shows of each. */
+export const taste = (t: Theme) => [...t.pairs.slice(0, 8), ...t.threes.slice(0, 4)];
+
+const letters = new Intl.Segmenter('en', { granularity: 'grapheme' });
+const bare = (s: string) => s.replace(/\uFE0F/g, '');
+
+/** One combination into its emoji. */
+export const emojiIn = (text: string) => [...letters.segment(text)].map((s) => s.segment);
+
+/** Combinations with this emoji in them, each once, up to twelve. */
+export function combinationsWith(emoji: string): string[] {
+  const wanted = bare(emoji);
+  const found = THEMES.flatMap((t) => [...t.pairs, ...t.threes]).filter((text) =>
+    emojiIn(text).some((e) => bare(e) === wanted)
+  );
+  return [...new Set(found)].slice(0, 12);
+}

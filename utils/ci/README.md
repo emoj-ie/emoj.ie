@@ -211,6 +211,13 @@ Useful options: `--pages-branch` (default `gh-pages`), `--production-url`
 | `production-smoke` | `https://emoj.ie/` returns 200 and its body hashes to the exact `index.html` just published; it retries until it does, then fails loudly. |
 | `production-source-sha` | The remote `gh-pages` tip is the published commit and records `Source-SHA: <merged main SHA>`. |
 
+After those checks pass, the release tells search engines that use IndexNow
+which pages changed since the last release (`utils/ci/indexnow.mjs`). It sends
+public page addresses and the public key in `site/static/<key>.txt`, nothing
+else. A refusal is logged as `indexnow: NOT SENT` and recorded in the manifest,
+but does not fail the release. To send again:
+`node utils/ci/indexnow.mjs --sha <released-sha> [--since <older-sha>]`.
+
 The run reaches `complete` only when all five steps pass **and** the release is
 recorded in PostgreSQL (`local_ci_releases`) with a Discord summary; otherwise
 `release-manifest.json` records `failed`, the workspace is kept for triage, and

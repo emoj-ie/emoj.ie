@@ -1,3 +1,4 @@
+import { combinationsWith } from '#lib/discovery/combinations';
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { CATEGORY_GLYPHS, rendersNatively } from '#lib/data/popular';
@@ -144,7 +145,10 @@ export const load: PageServerLoad = async ({ params }) => {
       )
     : [];
 
+  const combinations = combinationsWith(emoji.emoji);
+
   return {
+    ...(combinations.length > 1 ? { combinations } : {}),
     ...(tonedStyles.length ? { tonedStyles } : {}),
     needsTitleDisambiguation,
     inCollections,

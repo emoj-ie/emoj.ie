@@ -30,6 +30,8 @@ const PAGES = [
   '/ga/compare/thumbs-up-vs-ok-hand/',
   '/ga/about/licensing/',
   '/emoji-combinations/',
+  '/emoji-combinations/birthday/',
+  '/ga/emoji-combinations/ireland/',
   '/text-faces/',
   '/text-symbols/',
   '/heart-emoji-meanings/',

@@ -6,6 +6,7 @@
   import CompareTile from '#lib/components/CompareTile.svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
   import Icon from '#lib/components/Icon.svelte';
+  import TextSets from '#lib/components/TextSets.svelte';
   import Styles from '#lib/components/Styles.svelte';
   import Mosaic from '#lib/components/Mosaic.svelte';
   import Variants from '#lib/components/Variants.svelte';
@@ -277,6 +278,25 @@
         world={data.world}
         source="detail"
         pictures={data.pictureOnly}
+      />
+    {/if}
+
+    {#if data.combinations}
+      <TextSets
+        sets={[
+          {
+            id: 'combinations',
+            name: `${t(loc, 'combinations')} ${loc === 'ga' ? 'le' : 'with'} ${emoji.emoji}`,
+            items: data.combinations.map((text) => [text]),
+          },
+        ]}
+        locale={loc}
+        even
+        end={{
+          text: loc === 'ga' ? 'Tuilleadh' : 'More',
+          name: loc === 'ga' ? 'Tuilleadh teaglamaí' : 'More combinations',
+          href: `${loc === 'ga' ? '/ga' : ''}/emoji-combinations/`,
+        }}
       />
     {/if}
 

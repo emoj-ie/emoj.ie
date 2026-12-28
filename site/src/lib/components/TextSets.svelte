@@ -1,6 +1,8 @@
 <script lang="ts">
-  /** Text you tap to copy, in named sets. Used by text faces and symbols. */
+  /** Text you tap to copy, in named sets. Used by text faces, symbols and combinations. */
   import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import Icon from '#lib/components/Icon.svelte';
+  import { leftover } from '#lib/data/fit';
   import { track, currentLocale } from '#lib/analytics';
   import { t, type Locale } from '#lib/i18n/messages';
   import { showMessage } from '#lib/state/bar.svelte';
@@ -11,13 +13,17 @@
     locale,
     square = false,
     even = false,
+    end,
   }: {
-    sets: { id: string; name: string; items: [string, string?][] }[];
+    /** With `href`, the heading links to the page for that set. */
+    sets: { id: string; name: string; href?: string; items: [string, string?][] }[];
     locale: Locale;
     /** One character to a cell, in even columns. */
     square?: boolean;
     /** A few emoji to a cell, in even columns. */
     even?: boolean;
+    /** A link that closes the last row of an even set. */
+    end?: { text: string; name: string; href: string };
   } = $props();
 
   // Windows has no country flags: those are drawn, and still copied as text.
@@ -37,8 +43,13 @@
 
 {#each sets as set (set.id)}
   <section id={set.id} class={{ square, even }}>
-    <h2>{set.name}</h2>
-    <div>
+    <h2>
+      {#if set.href}<a href={set.href}>{set.name}<Icon name="arrow" /></a>{:else}{set.name}{/if}
+    </h2>
+    <div
+      style={end &&
+        [4, 6].map((c) => `--s${c}:span ${leftover(set.items.length, c) || c}`).join(';')}
+    >
       {#each set.items as [text, name], i (text)}
         <button
           class={{ ok: last === text }}
@@ -52,6 +63,9 @@
               />{:else}{part}{/if}{/each}</button
         >
       {/each}
+      {#if end}<a class="end" href={end.href} aria-label={end.name}
+          >{end.text}<Icon name="arrow" /></a
+        >{/if}
     </div>
   </section>
 {/each}
@@ -68,6 +82,36 @@
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1.1;
+  }
+  h2 a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: -12px calc(var(--g) * -1) -11px;
+    padding: 12px var(--g) 11px;
+    color: inherit;
+  }
+  h2 a:hover {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  .end {
+    grid-column: var(--s4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 64px;
+    padding: 8px 6px 8px 8px;
+    font-size: 0.875rem;
+    background: var(--tint);
+    color: var(--fg);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .end:hover {
+    background: var(--sun);
+    color: var(--ink);
   }
   div {
     display: flex;
@@ -123,6 +167,11 @@
     }
     .square div {
       grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .end {
+      grid-column: var(--s6);
+      padding: 8px 14px;
+      font-size: 1rem;
     }
     button {
       min-height: 84px;

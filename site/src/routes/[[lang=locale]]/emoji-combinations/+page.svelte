@@ -13,12 +13,12 @@
   const title = $derived(
     ga
       ? 'Teaglamaí emoji le cóipeáil: 🥰💕 🎂🎉 ☘️💚 | emoj.ie'
-      : 'Emoji combinations to copy and paste: 🥰💕 🎀🩰🤍 | emoj.ie'
+      : 'Emoji combinations to copy and paste: 🥰💕 🎂🎉 | emoj.ie'
   );
   const description = $derived(
     ga
       ? `${data.count} teaglaim emoji le cóipeáil le tapáil amháin: grá, breithlá, maidin mhaith, oíche mhaith, an Nollaig, Éire agus eile.`
-      : `${data.count} emoji combinations to copy with one tap: love, birthday, good morning, good night, soft and pretty, dark, Christmas, Ireland and more.`
+      : `${data.count} emoji combinations to copy with one tap: love, birthday, good morning, good night, cute, dark, Christmas, Ireland and more.`
   );
   const home = $derived(`https://emoj.ie${ga ? '/ga' : ''}/`);
   const canonicalUrl = $derived(`${home}emoji-combinations/`);
@@ -46,7 +46,7 @@
           { label: heading },
         ]}
       />
-      <Rail items={data.sets.map((s) => ({ href: `#${s.id}`, glyph: s.glyph, name: s.name }))} />
+      <Rail items={data.sets} />
     </div>
   </div>
   <div><TextSets sets={data.sets} locale={data.locale} even /></div>
