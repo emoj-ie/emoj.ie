@@ -1596,18 +1596,18 @@ p.say {
 /* Seven: our own style takes a wider tile, so every row is full. */
 .sty[style*='7'] .st:nth-child(2) {
   grid-column: 1 / -1;
-  grid-template: 1fr auto auto / repeat(3, minmax(0, 1fr));
+  grid-template: 1fr auto auto auto / repeat(3, minmax(0, 1fr));
 }
 
 .sty[style*='7'] .st:nth-child(2) img {
-  grid-area: 1 / 1 / 4 / 2;
+  grid-area: 1 / 1 / 5 / 2;
   align-self: center;
   width: 88px;
   height: 88px;
   margin: 0;
 }
 
-.sty[style*='7'] .st:nth-child(2) :is(h3, .us) {
+.sty[style*='7'] .st:nth-child(2) :is(h3, .us, button:first-of-type) {
   grid-column: 2 / -1;
 }
 
@@ -1655,6 +1655,15 @@ p.say {
 
 .st > button {
   color: var(--sun);
+}
+
+.st > button:first-of-type {
+  grid-column: 1 / -1;
+  margin-bottom: 1px;
+}
+
+.st > .png {
+  color: var(--slab-fg);
 }
 
 .st > a {

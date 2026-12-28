@@ -40,7 +40,7 @@ test('switcher round-trip EN → GA → EN lands on the starting URL', async ({ 
 
 test('GA detail pages carry GA accessible names on the hero and copy control', async ({ page }) => {
   await page.goto('/ga/emoji/seamrog/');
-  await expect(page.locator('.st a').first()).toHaveAccessibleName('Sábháil: emoj.ie');
+  await expect(page.locator('.st a').first()).toHaveAccessibleName('Sábháil SVG: emoj.ie');
   await expect(page.locator('.emoji-actions .copy-btn').first()).toHaveAccessibleName(
     /Cóipeáil: seamróg/
   );
@@ -65,6 +65,7 @@ test('switching language keeps you on the same page, everywhere', async ({ page 
     '/compare/',
     '/compare/thumbs-up-vs-ok-hand/',
     '/about/licensing/',
+    '/emoji-combinations/',
     '/text-faces/',
     '/text-symbols/',
     '/heart-emoji-meanings/',

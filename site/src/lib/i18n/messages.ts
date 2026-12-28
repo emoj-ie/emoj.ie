@@ -53,6 +53,7 @@ export interface Messages {
   allCategories: string;
   newShort: string;
   compare: string;
+  combinations: string;
   textFaces: string;
   textSymbols: string;
   heartMeanings: string;
@@ -77,6 +78,8 @@ export interface Messages {
   sections: string;
   favourite: string;
   copyBlocked: string;
+  saved: string;
+  saveFailed: string;
   licensing: string;
   builderFull: string;
   builderTray: string;
@@ -130,6 +133,7 @@ const messages = {
     allCategories: 'All categories',
     newShort: 'New',
     compare: 'Compare',
+    combinations: 'Emoji combinations',
     textFaces: 'Text faces',
     textSymbols: 'Text symbols',
     heartMeanings: 'Heart emoji meanings',
@@ -153,6 +157,8 @@ const messages = {
     otherCategories: 'Other categories',
     sections: 'Sections',
     favourite: 'Favourite',
+    saved: 'Saved',
+    saveFailed: "Couldn't save the picture",
     copyBlocked: "Couldn't copy. Your browser blocked it",
     licensing: 'Licensing & attribution',
     builderFull: "That's a lot of emoji 😅 50 is the most",
@@ -205,6 +211,7 @@ const messages = {
     allCategories: 'Gach catagóir',
     newShort: 'Nua',
     compare: 'Cuir i gcomparáid',
+    combinations: 'Teaglamaí emoji',
     textFaces: 'Aghaidheanna téacs',
     textSymbols: 'Siombailí téacs',
     heartMeanings: 'Bríonna na gcroíthe',
@@ -228,6 +235,8 @@ const messages = {
     otherCategories: 'Catagóirí eile',
     sections: 'Rannóga',
     favourite: 'Cuir le ceanáin',
+    saved: 'Sábháilte',
+    saveFailed: 'Níorbh fhéidir an pictiúr a shábháil',
     copyBlocked: 'Níorbh fhéidir cóipeáil. Chuir do bhrabhsálaí bac air',
     licensing: 'Ceadúnú',
     builderFull: 'Sin an-chuid emoji 😅 50 ar a mhéad',

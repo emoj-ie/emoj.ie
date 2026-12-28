@@ -7,7 +7,7 @@
   import { getStyle, setStyle } from '#lib/state/style.svelte';
   import { showMessage } from '#lib/state/bar.svelte';
   import { track } from '#lib/analytics';
-  import { copyPicture } from '#lib/utils/copy-picture';
+  import { copyPicture, savePng } from '#lib/utils/copy-picture';
 
   let {
     styles,
@@ -46,6 +46,11 @@
     track('copy', { format: 'picture', source: 'detail', locale });
     setTimeout(() => copied === style && (copied = ''), 1500);
   }
+
+  async function png(style: StyleKey) {
+    const saved = await savePng(srcOf(style), `${file}-${style}`);
+    showMessage(t(locale, saved ? 'saved' : 'saveFailed'));
+  }
 </script>
 
 <section class="sty" style="--n:{styles.length}" aria-label={t(locale, 'styles')} data-keep>
@@ -56,10 +61,14 @@
       <h3>{STYLES[style].name}</h3>
       <button aria-label="{t(locale, 'copy')}: {STYLES[style].name}" onclick={() => copy(style)}
         ><span aria-live="polite">{t(locale, copied === style ? 'copied' : 'copy')}</span></button
+      ><button
+        class="png"
+        aria-label="{t(locale, 'save')} PNG: {STYLES[style].name}"
+        onclick={() => png(style)}>PNG</button
       ><a
         href={srcOf(style)}
         download="{file}-{style}.svg"
-        aria-label="{t(locale, 'save')}: {STYLES[style].name}">{t(locale, 'save')}</a
+        aria-label="{t(locale, 'save')} SVG: {STYLES[style].name}">SVG</a
       ><button
         class="us"
         aria-pressed={getStyle() === style}

@@ -90,6 +90,13 @@ test.describe('pages people search for', () => {
     await expect.poll(() => clipboardText(page)).toBe('¯\\_(ツ)_/¯');
   });
 
+  test('an emoji combination copies whole', async ({ page }) => {
+    await page.goto('/emoji-combinations/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#love button').nth(1).click();
+    await expect.poll(() => clipboardText(page)).toBe('❤️‍🔥💋');
+  });
+
   test('a text symbol copies and has a spoken name', async ({ page }) => {
     await page.goto('/text-symbols/');
     await page.waitForLoadState('networkidle');

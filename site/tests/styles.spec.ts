@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 /** Every free pack's drawing of an emoji, on its own page. */
@@ -55,8 +56,20 @@ test('says so when the browser refuses the picture', async ({ page }) => {
 test('saves the file under a useful name', async ({ page }) => {
   await page.goto('/emoji/red-heart/');
   const saving = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'Save: Noto' }).click();
+  await page.getByRole('link', { name: 'Save SVG: Noto' }).click();
   expect((await saving).suggestedFilename()).toBe('red-heart-noto.svg');
+});
+
+test('saves a PNG, 512 pixels across', async ({ page }) => {
+  await page.goto('/emoji/red-heart/');
+  await page.waitForLoadState('networkidle');
+  const saving = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save PNG: emoj.ie' }).click();
+  const file = await saving;
+  expect(file.suggestedFilename()).toBe('red-heart-emojie.png');
+  const bytes = readFileSync(await file.path());
+  expect(bytes.subarray(1, 4).toString()).toBe('PNG');
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([512, 512]);
 });
 
 test('lists only the packs that have it: no Noto or Fluent flags', async ({ page }) => {
