@@ -1,5 +1,6 @@
 <script lang="ts">
   /** One emoji as each free pack draws it: copy the picture, or save the file. */
+  import { onMount } from 'svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
   import { STYLES, styleSrc, type StyleKey } from '#lib/data/styles';
   import { t, type Locale } from '#lib/i18n/messages';
@@ -27,8 +28,15 @@
     locale: Locale;
   } = $props();
 
+  // The page is built without a tone, and waking it up leaves its pictures
+  // alone: a remembered tone has to arrive as a change.
+  let awake = $state(false);
+  onMount(() => {
+    awake = true;
+  });
+
   const srcOf = (style: StyleKey) =>
-    styleSrc(style, tonedHex && tonedStyles.includes(style) ? tonedHex : hex);
+    styleSrc(style, awake && tonedHex && tonedStyles.includes(style) ? tonedHex : hex);
 
   let copied = $state('');
 

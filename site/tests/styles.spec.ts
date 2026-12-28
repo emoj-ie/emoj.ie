@@ -96,3 +96,14 @@ test('the styles follow the chosen skin tone', async ({ page }) => {
   await expect(noto.locator('img')).toHaveAttribute('src', '/assets/emoji/noto/1F44B-1F3FD.svg');
   await expect(noto.locator('a')).toHaveAttribute('href', '/assets/emoji/noto/1F44B-1F3FD.svg');
 });
+
+test('a remembered skin tone is shown from the start, and only that one is marked', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('skinTone', '1f3fd'));
+  await page.goto('/emoji/handshake/');
+  const noto = page.locator('.st').filter({ hasText: 'Noto' });
+  await expect(noto.locator('img')).toHaveAttribute('src', '/assets/emoji/noto/1F91D-1F3FD.svg');
+  await expect(noto.locator('a')).toHaveAttribute('href', '/assets/emoji/noto/1F91D-1F3FD.svg');
+  await expect(page.locator('.vs .c.on')).toHaveCount(1);
+});
