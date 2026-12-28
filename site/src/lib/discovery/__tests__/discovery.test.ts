@@ -100,9 +100,9 @@ describe('collections data', () => {
   const byHex = new Map(records.map((r) => [r.hexcode, r]));
   const byStripped = new Map(records.map((r) => [r.hexcode.replace(/-FE0F/g, ''), r]));
 
-  it('has the 12 commissioned collections with unique slugs', () => {
-    expect(COLLECTIONS).toHaveLength(12);
-    expect(new Set(COLLECTIONS.map((c) => c.slug)).size).toBe(12);
+  it('has 36 collections with unique slugs', () => {
+    expect(COLLECTIONS).toHaveLength(36);
+    expect(new Set(COLLECTIONS.map((c) => c.slug)).size).toBe(36);
   });
 
   it('every member resolves to a non-variant dataset record', () => {

@@ -1103,6 +1103,11 @@ button.blk:active {
   color: var(--slab-fg);
 }
 
+.col .long {
+  font-size: min(0.8125rem, 3.7vw);
+  letter-spacing: -0.045em;
+}
+
 .tiles .col:nth-child(even) {
   background: var(--slab-2);
 }
@@ -2039,7 +2044,7 @@ dialog[open] {
   flex: 1 1 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: minmax(84px, 1fr);
+  grid-auto-rows: minmax(74px, 1fr);
 }
 
 .mg .blk {
@@ -2057,7 +2062,7 @@ dialog[open] {
   right: -12px;
   bottom: -16px;
   z-index: -1;
-  font-size: 80px;
+  font-size: 66px;
 }
 
 .mg [aria-pressed='true'] {

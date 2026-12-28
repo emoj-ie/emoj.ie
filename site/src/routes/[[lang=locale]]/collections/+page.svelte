@@ -9,11 +9,13 @@
 
   const SITE_URL = 'https://emoj.ie';
   const ga = $derived(data.locale === 'ga');
-  const title = $derived(ga ? 'Bailiúcháin emoji' : 'Emoji collections');
+  const title = $derived(
+    ga ? 'Bailiúcháin emoji le cóipeáil | emoj.ie' : 'Emoji collections to copy and paste | emoj.ie'
+  );
   const description = $derived(
     ga
-      ? 'Emoji roghnaithe do gach ócáid: cóisirí, oícheanta cluthara, Oíche Shamhna agus aimsir na hÉireann.'
-      : 'Hand-picked emoji for every occasion — parties, cozy nights, spooky season and genuinely Irish weather. Browse, copy, enjoy.'
+      ? 'Emoji roghnaithe do gach ócáid: an Nollaig, laethanta breithe, bainiseacha, Lá Fhéile Pádraig, Oíche Shamhna, comhghairdeas agus eile.'
+      : 'Hand-picked emoji for every occasion: Christmas, birthdays, weddings, St Patrick’s Day, Halloween, congratulations and more. Tap to copy.'
   );
   const canonicalUrl = $derived(`${SITE_URL}${ga ? '/ga' : ''}/collections/`);
   const jsonLd = $derived([organizationSchema(), webPageSchema(title, description, canonicalUrl)]);
@@ -25,8 +27,8 @@
   <Poster
     title={t(data.locale, 'collectionsTitle')}
     sub={ga
-      ? 'Emoji roghnaithe do gach ócáid, ó Am Cóisire go hAimsir na hÉireann.'
-      : 'Hand-picked emoji for every occasion, from Party Time to genuinely Irish Weather.'}
+      ? 'Emoji roghnaithe do gach ócáid, ó lá breithe go haimsir na hÉireann.'
+      : 'Hand-picked emoji for every occasion, from birthdays to Irish weather.'}
     glyph="🎁"
     crumbs={[
       { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },

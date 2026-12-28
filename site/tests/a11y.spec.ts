@@ -29,6 +29,11 @@ const PAGES = [
   '/ga/collections/',
   '/ga/compare/thumbs-up-vs-ok-hand/',
   '/ga/about/licensing/',
+  '/text-faces/',
+  '/text-symbols/',
+  '/heart-emoji-meanings/',
+  '/how-to-type-emoji/',
+  '/ga/heart-emoji-meanings/',
   '/definitely-not-a-page/', // 404 surface
 ];
 

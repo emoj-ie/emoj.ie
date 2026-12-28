@@ -48,9 +48,25 @@ aggregators 2–4; thin pages — speed + one-tap copy is our edge)
 | cute emojis to copy | browse | /collections/ | open |
 | party emojis copy paste | copy | /collections/party-time/ | open |
 | halloween emojis copy paste | copy | /collections/spooky-season/ | open |
-| christmas emojis copy and paste | copy | /collections/winter-warmers/ | snippet |
+| christmas emojis copy and paste | copy | /collections/christmas/ | snippet |
 | beach emojis copy paste | copy | /collections/sea-and-sunshine/ | open |
 | love emojis copy paste | copy | /collections/love-notes/ | snippet |
+| birthday emojis copy and paste | copy | /collections/birthday/ | snippet |
+| happy new year emoji copy paste | copy | /collections/new-year/ | snippet |
+| st patricks day emojis | copy | /collections/st-patricks-day/ | open |
+| congratulations emoji copy and paste | copy | /collections/congratulations/ | open |
+| wedding emojis copy paste | copy | /collections/wedding/ | open |
+| good luck emoji | copy | /collections/good-luck/ | open |
+| shrug emoticon copy paste | copy | /text-faces/ | snippet |
+| lenny face copy paste | copy | /text-faces/ | snippet |
+| text faces copy and paste | browse | /text-faces/ | snippet |
+| text symbols copy and paste | browse | /text-symbols/ | snippet |
+| tick symbol copy paste | copy | /text-symbols/ | snippet |
+| heart symbol text copy | copy | /text-symbols/ | snippet |
+| fada letters copy paste | copy | /text-symbols/ | open |
+| what do the heart emoji colours mean | meaning | /heart-emoji-meanings/ | snippet |
+| how to type emoji on windows | lookup | /how-to-type-emoji/ | snippet |
+| how to get emojis on mac | lookup | /how-to-type-emoji/ | snippet |
 
 ## 2. Shortcode lookups (SERP: scattered — GitHub gists, Slack docs, dead
 cheat-sheets; genuinely winnable)

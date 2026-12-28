@@ -53,6 +53,10 @@ export interface Messages {
   allCategories: string;
   newShort: string;
   compare: string;
+  textFaces: string;
+  textSymbols: string;
+  heartMeanings: string;
+  howToType: string;
   favourites: string;
   builder: string;
   language: string;
@@ -125,6 +129,10 @@ const messages = {
     allCategories: 'All categories',
     newShort: 'New',
     compare: 'Compare',
+    textFaces: 'Text faces',
+    textSymbols: 'Text symbols',
+    heartMeanings: 'Heart emoji meanings',
+    howToType: 'How to type emoji',
     favourites: 'Favourites',
     builder: 'Builder',
     language: 'Language',
@@ -195,6 +203,10 @@ const messages = {
     allCategories: 'Gach catagóir',
     newShort: 'Nua',
     compare: 'Cuir i gcomparáid',
+    textFaces: 'Aghaidheanna téacs',
+    textSymbols: 'Siombailí téacs',
+    heartMeanings: 'Bríonna na gcroíthe',
+    howToType: 'Conas emoji a chlóscríobh',
     favourites: 'Ceanáin',
     builder: 'Tógálaí',
     language: 'Teanga',

@@ -60,6 +60,108 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
     blurb:
       'Daichead cineál báistí, ceithre shéasúr roimh am lóin. Tabhair leat scáth báistí, geansaí agus dóchas.',
   },
+  'new-year': {
+    title: 'Athbhliain faoi mhaise',
+    blurb: 'Tinte ealaíne, sláinte ag meán oíche agus dea-ghuí don bhliain nua.',
+  },
+  christmas: {
+    title: 'An Nollaig',
+    blurb:
+      'Crainn, bronntanais, Daidí na Nollag agus sneachta, do chártaí agus do theachtaireachtaí teaghlaigh.',
+  },
+  birthday: {
+    title: 'Lá Breithe',
+    blurb: 'Císte, coinnle, balúin agus bronntanais do theachtaireacht lá breithe.',
+  },
+  wedding: {
+    title: 'Bainis',
+    blurb: 'Fáinní, bláthanna, císte agus sláinte, do chuirí agus do dhea-ghuí.',
+  },
+  'valentines-day': {
+    title: 'Lá Fhéile Vailintín',
+    blurb: 'Croíthe, rósanna, seacláidí agus litreacha grá don 14 Feabhra.',
+  },
+  'st-patricks-day': {
+    title: 'Lá Fhéile Pádraig',
+    blurb: 'Seamróga, croíthe glasa, ceol agus bratach na hÉireann don 17 Márta.',
+  },
+  easter: {
+    title: 'An Cháisc',
+    blurb: 'Uibheacha, sicíní, coiníní agus bláthanna an earraigh.',
+  },
+  'mothers-day': {
+    title: 'Lá na Máithreacha',
+    blurb:
+      'Bláthanna, barróga agus croíthe do mháithreacha, do sheanmháithreacha agus do chúramóirí.',
+  },
+  spring: {
+    title: 'An tEarrach',
+    blurb: 'Bláth ar na crainn, uain, beacha agus na chéad laethanta teo.',
+  },
+  autumn: {
+    title: 'An Fómhar',
+    blurb: 'Duilleoga ag titim, bia an fhómhair agus éadaí teo.',
+  },
+  congratulations: {
+    title: 'Comhghairdeas',
+    blurb: 'Bualadh bos, coirn agus sláinte do phost nua, do scrúdú nó d’aon dea-scéal.',
+  },
+  'good-luck': {
+    title: 'Ádh Mór',
+    blurb:
+      'Seamair cheithre dhuille, méara crosáilte agus comharthaí áidh roimh scrúdú, cluiche nó agallamh.',
+  },
+  'thank-you': {
+    title: 'Go Raibh Maith Agat',
+    blurb: 'Aghaidheanna cineálta, bláthanna agus croíthe a deir go raibh maith agat.',
+  },
+  sympathy: {
+    title: 'Comhbhrón',
+    blurb: 'Emoji ciúine agus caoine do theachtaireacht comhbhróin.',
+  },
+  pride: {
+    title: 'Bród',
+    blurb:
+      'Bratacha an bhogha báistí agus bratach trasinscneach, croíthe i ngach dath agus emoji cóisire.',
+  },
+  travel: {
+    title: 'Taisteal',
+    blurb: 'Eitleáin, pasanna, léarscáileanna agus málaí don turas agus do na grianghraif.',
+  },
+  'new-baby': {
+    title: 'Leanbh Nua',
+    blurb: 'Buidéil, béiríní, corra bána agus croíthe d’fhógra breithe nó do chárta.',
+  },
+  graduation: {
+    title: 'Bronnadh Céime',
+    blurb:
+      'Caipíní, scrollaí, leabhair agus gártha molta do thorthaí scrúduithe agus do chéimeanna.',
+  },
+  workout: {
+    title: 'Aclaíocht',
+    blurb:
+      'Meáchain, rith, síneadh agus uisce do laethanta giomnáisiam agus do phleananna traenála.',
+  },
+  'match-day': {
+    title: 'Lá an Chluiche',
+    blurb: 'Liathróidí, coirn, bratacha agus béicíl d’aon chluiche, ó pheil go hiománaíocht.',
+  },
+  pets: {
+    title: 'Peataí',
+    blurb: 'Madraí, cait, coiníní, éisc agus gach rud a chognaíonn siad.',
+  },
+  'lunar-new-year': {
+    title: 'Athbhliain na Gealaí',
+    blurb: 'Clúdaigh dhearga, laindéir, dragain agus domplagáin.',
+  },
+  diwali: {
+    title: 'Diwali',
+    blurb: 'Lampaí, milseáin, tinte ealaíne agus dathanna geala d’fhéile na soilse.',
+  },
+  'ramadan-and-eid': {
+    title: 'Ramadan agus Eid',
+    blurb: 'Gealach, mosc, dátaí, coirníní paidreacha agus bronntanais do Ramadan agus Eid.',
+  },
 };
 
 export const COMPARISONS_GA: Record<string, { title: string; difference: string }> = {

@@ -32,6 +32,15 @@ const ROUTES = [
   '/flags/',
   '/extras-unicode/',
   '/component/',
+  '/text-faces/',
+  '/ga/text-faces/',
+  '/text-symbols/',
+  '/ga/text-symbols/',
+  '/heart-emoji-meanings/',
+  '/ga/heart-emoji-meanings/',
+  '/how-to-type-emoji/',
+  '/ga/how-to-type-emoji/',
+  '/collections/christmas/',
 ];
 
 for (const width of WIDTHS) {
