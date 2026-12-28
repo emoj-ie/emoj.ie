@@ -23,6 +23,7 @@
     tones = false,
   }: { items: Variant[]; name: string; world: string; tones?: boolean } = $props();
 
+  const chosen = $derived(applySkinTone(items[0].emoji, getSkinTone()));
   const fit = $derived(fitStyle(items.length, false, name));
 
   function pick(v: Variant) {
@@ -37,10 +38,7 @@
   <h2 class="l"><span><span class="lt">{name}</span></span></h2>
   {#each items as v (v.hexLower)}
     <button
-      class={[
-        'c',
-        { on: tones && toneModifierFrom(getSkinTone()) === toneModifierFrom(v.hexLower) },
-      ]}
+      class={['c', { on: tones && v.emoji === chosen }]}
       aria-label={v.annotation}
       onclick={() => pick(v)}>{v.emoji}</button
     >

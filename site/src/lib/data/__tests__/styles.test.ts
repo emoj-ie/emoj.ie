@@ -19,6 +19,12 @@ describe('emoji styles', () => {
     expect(files.length).toBe(offered.length);
   });
 
+  it('has every skin tone in our own style', () => {
+    const toned = Object.keys(drawn).filter((hex) => /1F3F[B-F]/.test(hex));
+    expect(toned.length).toBeGreaterThan(1800);
+    expect(toned.filter((hex) => !existsSync(resolve(assets, 'base', `${hex}.svg`)))).toEqual([]);
+  });
+
   it('draws every emoji in at least one more style than our own', () => {
     expect(Object.keys(drawn).length).toBeGreaterThan(1800);
   });

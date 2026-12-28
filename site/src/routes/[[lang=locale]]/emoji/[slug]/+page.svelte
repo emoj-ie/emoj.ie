@@ -248,6 +248,8 @@
     {#if data.styles.length > 1}
       <Styles
         styles={data.styles}
+        tonedStyles={data.tonedStyles}
+        tonedHex={data.skinToneVariants.find((v) => v.emoji === toned)?.hexLower}
         hex={emoji.hexLower}
         emoji={emoji.emoji}
         file={emoji.pageSlug}

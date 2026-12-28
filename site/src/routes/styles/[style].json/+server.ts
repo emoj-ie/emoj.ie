@@ -12,7 +12,9 @@ export const entries: EntryGenerator = () => Object.keys(STYLES).map((style) => 
 export const GET: RequestHandler = async ({ params }) => {
   if (params.style === 'openmoji') {
     const { emojiEntries } = await loadEmojiModel();
-    return json(emojiEntries.filter((e) => !e.isVariant).map((e) => e.hexcode));
+    return json(
+      emojiEntries.filter((e) => !e.isVariant || e.isSkinToneVariant).map((e) => e.hexcode)
+    );
   }
   return json(
     Object.entries(stylesByHex as Record<string, string[]>)

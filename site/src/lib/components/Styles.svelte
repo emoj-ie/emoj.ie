@@ -1,5 +1,6 @@
 <script lang="ts">
   /** One emoji as each free pack draws it: copy the picture, or save the file. */
+  import { onMount } from 'svelte';
   import EmojiImage from '#lib/components/EmojiImage.svelte';
   import { STYLES, styleSrc, type StyleKey } from '#lib/data/styles';
   import { t, type Locale } from '#lib/i18n/messages';
@@ -10,16 +11,37 @@
 
   let {
     styles,
+    tonedStyles = [],
+    tonedHex = '',
     hex,
     emoji,
     file,
     locale,
-  }: { styles: StyleKey[]; hex: string; emoji: string; file: string; locale: Locale } = $props();
+  }: {
+    styles: StyleKey[];
+    /** Styles that also draw its skin tones, and the one now chosen. */
+    tonedStyles?: StyleKey[];
+    tonedHex?: string;
+    hex: string;
+    emoji: string;
+    file: string;
+    locale: Locale;
+  } = $props();
+
+  // The page is built without a tone, and waking it up leaves its pictures
+  // alone: a remembered tone has to arrive as a change.
+  let awake = $state(false);
+  onMount(() => {
+    awake = true;
+  });
+
+  const srcOf = (style: StyleKey) =>
+    styleSrc(style, awake && tonedHex && tonedStyles.includes(style) ? tonedHex : hex);
 
   let copied = $state('');
 
   async function copy(style: StyleKey) {
-    if (!(await copyPicture(styleSrc(style, hex)))) return showMessage(t(locale, 'copyBlocked'));
+    if (!(await copyPicture(srcOf(style)))) return showMessage(t(locale, 'copyBlocked'));
     copied = style;
     track('copy', { format: 'picture', source: 'detail', locale });
     setTimeout(() => copied === style && (copied = ''), 1500);
@@ -30,12 +52,12 @@
   <h2>{t(locale, 'styles')}</h2>
   {#each styles as style (style)}
     <div class="st">
-      <EmojiImage {hex} {emoji} src={styleSrc(style, hex)} size={72} />
+      <EmojiImage {hex} {emoji} src={srcOf(style)} size={72} />
       <h3>{STYLES[style].name}</h3>
       <button aria-label="{t(locale, 'copy')}: {STYLES[style].name}" onclick={() => copy(style)}
         ><span aria-live="polite">{t(locale, copied === style ? 'copied' : 'copy')}</span></button
       ><a
-        href={styleSrc(style, hex)}
+        href={srcOf(style)}
         download="{file}-{style}.svg"
         aria-label="{t(locale, 'save')}: {STYLES[style].name}">{t(locale, 'save')}</a
       ><button
