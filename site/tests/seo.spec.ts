@@ -26,7 +26,7 @@ test('detail pages link back to collections that contain them (cap 3)', async ({
 
 test('detail titles include the emoji character for uniqueness', async ({ page }) => {
   await page.goto('/emoji/shamrock/');
-  await expect(page).toHaveTitle(/shamrock ☘️ emoji — copy, meaning, codes \| emoj\.ie/);
+  await expect(page).toHaveTitle(/shamrock ☘️ emoji — copy, meaning, PNG \| emoj\.ie/);
 });
 
 test('Irish emoji pages link to the Irish collections', async ({ page }) => {

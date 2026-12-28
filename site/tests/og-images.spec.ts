@@ -16,10 +16,9 @@ test.describe('og images', () => {
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toContain('image/png');
       const body = await response.body();
-      // Issue #13's 20–60 KB is a sanity band; simple artwork (e.g. the cook
-      // ZWJ card at ~18 KB) legitimately compresses below it, so the floor
-      // here only guards against empty/corrupt output.
-      expect(body.length).toBeGreaterThan(10 * 1024);
+      // Flat colour compresses well, so the floor only guards against empty
+      // or corrupt output.
+      expect(body.length).toBeGreaterThan(4 * 1024);
       expect(body.length).toBeLessThan(60 * 1024);
       // PNG magic + IHDR dimensions 1200×630
       expect(body.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');

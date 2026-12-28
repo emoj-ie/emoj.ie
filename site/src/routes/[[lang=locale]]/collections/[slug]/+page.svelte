@@ -3,6 +3,7 @@
   import { track } from '#lib/analytics';
 
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import CollectionTile from '#lib/components/CollectionTile.svelte';
   import Names from '#lib/components/Names.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
@@ -54,5 +55,8 @@
         href: `${prefix}/collections/`,
       }}
     />
+    <div class="tiles">
+      {#each data.more as c (c.slug)}<CollectionTile {...c} />{/each}
+    </div>
   </div>
 </main>

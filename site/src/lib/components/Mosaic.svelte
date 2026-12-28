@@ -23,6 +23,7 @@
     deco = '',
     source = 'grid',
     pictures = false,
+    span = 0,
   }: {
     items: Tile[];
     name: string;
@@ -36,6 +37,8 @@
     source?: CopySource;
     /** Icons with no real character: open them, never copy them. */
     pictures?: boolean;
+    /** Heading width where groups share one grid (see flow in data/fit.ts). */
+    span?: number;
   } = $props();
 
   const ga = $derived(page.params.lang === 'ga');
@@ -50,12 +53,11 @@
 
 <section
   class={['m', fit.arrow, world && `w-${world}`]}
-  {id}
-  style={fit.style}
+  style="{fit.style}{span ? `;--lf:span 1/span ${span}` : ''}"
   aria-label={name}
   {@attach rove(items)}
 >
-  <h2 class="l">
+  <h2 class="l" {id}>
     <svelte:element this={href ? 'a' : 'span'} href={href || undefined}
       ><span class={['lt', { long: /^.{21}|\S{12}/.test(name) }]}
         >{name}{#if sub}<small>{sub}</small>{/if}</span

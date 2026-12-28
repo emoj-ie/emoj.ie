@@ -1,5 +1,7 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
+  import { flow } from '#lib/data/fit';
+  import Icon from '#lib/components/Icon.svelte';
   import Mosaic from '#lib/components/Mosaic.svelte';
   import Names from '#lib/components/Names.svelte';
   import Poster from '#lib/components/Poster.svelte';
@@ -29,6 +31,7 @@
   ]);
 
   const jsonLd = [organizationSchema()];
+  const grid = $derived(flow(data.next.map((sg) => sg.items.length)));
 </script>
 
 <SeoHead
@@ -59,16 +62,24 @@
       pictures={data.pictures}
       end={{ name: categoryTitle, href: data.parentCategory.route }}
     />
-    {#each data.next as sg (sg.href)}
-      <Mosaic
-        name={sg.name}
-        sub="{sg.count} emoji →"
-        href={sg.href}
-        items={sg.items}
-        world={data.world}
-        deco={sg.items[0][4] ? '' : sg.items[0][0]}
-        pictures={data.pictures}
-      />
-    {/each}
+    <div class="flow">
+      {#each data.next as sg, i (sg.href)}
+        <Mosaic
+          name={sg.name}
+          sub="{sg.count} emoji →"
+          href={sg.href}
+          items={sg.items}
+          world={data.world}
+          deco={sg.items[0][4] ? '' : sg.items[0][0]}
+          pictures={data.pictures}
+          span={grid.widths[i]}
+        />
+      {/each}
+      {#if grid.end}
+        <a class="end" href={data.parentCategory.route} style="--fe:span {grid.end}"
+          >{categoryTitle}<Icon name="arrow" /></a
+        >
+      {/if}
+    </div>
   </div>
 </main>

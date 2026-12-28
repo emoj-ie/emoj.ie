@@ -1,6 +1,8 @@
 <script lang="ts">
   import SeoHead from '#lib/components/SeoHead.svelte';
   import CategoryWall from '#lib/components/CategoryWall.svelte';
+  import { flow } from '#lib/data/fit';
+  import Icon from '#lib/components/Icon.svelte';
   import Mosaic from '#lib/components/Mosaic.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
@@ -27,6 +29,7 @@
   const world = $derived(data.glyph ? data.category.key : 'extra');
 
   const jsonLd = $derived([organizationSchema(), categoryPageSchema(data.category)]);
+  const grid = $derived(flow(data.subgroups.map((sg) => sg.items.length)));
 </script>
 
 <SeoHead
@@ -62,18 +65,26 @@
     </div>
   </div>
   <div class="cq">
-    {#each data.subgroups as sg (sg.key)}
-      <Mosaic
-        id={sg.key}
-        name={sg.name}
-        sub="{sg.items.length} emoji →"
-        href={sg.route}
-        items={sg.items}
-        {world}
-        deco={sg.items[0][4] ? '' : sg.items[0][0]}
-        pictures={data.pictures}
-      />
-    {/each}
+    <div class="flow">
+      {#each data.subgroups as sg, i (sg.key)}
+        <Mosaic
+          id={sg.key}
+          name={sg.name}
+          sub="{sg.items.length} emoji →"
+          href={sg.route}
+          items={sg.items}
+          {world}
+          deco={sg.items[0][4] ? '' : sg.items[0][0]}
+          pictures={data.pictures}
+          span={grid.widths[i]}
+        />
+      {/each}
+      {#if grid.end}
+        <a class="end" href="{loc === 'ga' ? '/ga' : ''}/categories/" style="--fe:span {grid.end}"
+          >{t(loc, 'allCategories')}<Icon name="arrow" /></a
+        >
+      {/if}
+    </div>
     <CategoryWall locale={loc} counts={data.counts} except={data.category.key} class="pn" />
   </div>
 </main>

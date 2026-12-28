@@ -68,10 +68,11 @@
   const categoryTitle = $derived(categoryName(loc, data.breadcrumbData.categoryKey));
   const subgroupTitle = $derived(subgroupName(loc, data.breadcrumbData.subgroupKey));
   const disambiguator = $derived(data.needsTitleDisambiguation ? emoji.hexcode : '');
+  const png = $derived(data.styles.length > 1);
   const title = $derived(
     data.locale === 'ga'
-      ? detailPageTitleGa(displayName, emoji.emoji, disambiguator)
-      : detailPageTitle(emoji.annotation, emoji.emoji, disambiguator)
+      ? detailPageTitleGa(displayName, emoji.emoji, disambiguator, png)
+      : detailPageTitle(emoji.annotation, emoji.emoji, disambiguator, png)
   );
   // A search result shows this on its own, so it names the emoji, and says
   // what else is here when the meaning is short.
@@ -314,12 +315,16 @@
 
     <section class="more-info">
       {#if keywords.length > 0}
-        <h2>{t(loc, 'alsoKnownAs')}</h2>
-        <p class="keywords">{keywords.join(', ')}</p>
+        <div>
+          <h2>{t(loc, 'alsoKnownAs')}</h2>
+          <p class="keywords">{keywords.join(', ')}</p>
+        </div>
       {/if}
       {#each faq.slice(1) as qa (qa.q)}
-        <h2 class="faq-q">{qa.q}</h2>
-        <p>{qa.a}</p>
+        <div>
+          <h2 class="faq-q">{qa.q}</h2>
+          <p>{qa.a}</p>
+        </div>
       {/each}
     </section>
   </div>

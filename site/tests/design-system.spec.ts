@@ -189,3 +189,72 @@ test.describe('home popular wall', () => {
     await expect(page.locator('.builder-item')).toHaveCount(1);
   });
 });
+
+for (const [width, height] of [
+  [768, 1024],
+  [1024, 768],
+  [1440, 900],
+  [1920, 1080],
+]) {
+  test(`pages fill a ${width}px screen and never scroll sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const route of [
+      '/',
+      '/categories/',
+      '/animals-nature/',
+      '/animals-nature/animal-mammal/',
+      '/collections/',
+      '/collections/birthday/',
+      '/emoji/fox/',
+      '/compare/',
+      '/emoji-combinations/',
+      '/about/licensing/',
+      '/ga/',
+      '/ga/food-drink/',
+    ]) {
+      await page.goto(route);
+      const at = await page.evaluate(() => {
+        const cut = [...document.querySelectorAll('.q')].filter(
+          (q) => q.scrollWidth > q.clientWidth + 1 || q.getBoundingClientRect().right > innerWidth
+        );
+        return {
+          sideways: document.documentElement.scrollWidth - innerWidth,
+          main: document.querySelector('main')!.getBoundingClientRect().width,
+          end: document.querySelector('footer')!.getBoundingClientRect().bottom + scrollY,
+          cut: cut.length,
+        };
+      });
+      expect(at.sideways, `${route} sideways`).toBeLessThanOrEqual(0);
+      expect(at.main, `${route} width`).toBeGreaterThan(width - 20);
+      expect(at.end, `${route} footer`).toBeGreaterThanOrEqual(height - 1);
+      expect(at.cut, `${route} cut-off emoji`).toBe(0);
+    }
+  });
+}
+
+test('on a desk a category is one grid with every row full', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const route of [
+    '/smileys-emotion/',
+    '/animals-nature/',
+    '/activities/',
+    '/ga/people-body/',
+  ]) {
+    await page.goto(route);
+    const rows = await page.locator('.flow').evaluate((flow) => {
+      const right = flow.getBoundingClientRect().right;
+      const ends = new Map<number, number>();
+      for (const cell of flow.querySelectorAll('.c, .l, .end')) {
+        const box = cell.getBoundingClientRect();
+        const top = Math.round(box.top);
+        ends.set(top, Math.max(ends.get(top) ?? 0, box.right));
+      }
+      return [...ends.values()].map((end) => Math.round(right - end));
+    });
+    expect(rows.length, route).toBeGreaterThan(5);
+    expect(
+      rows.filter((gap) => gap > 1),
+      route
+    ).toEqual([]);
+  }
+});

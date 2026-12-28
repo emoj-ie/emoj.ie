@@ -62,6 +62,43 @@ export function fitStyle(
   };
 }
 
+/**
+ * Several groups in one continuous grid: how wide each heading is, so that
+ * no heading wraps and the last row is full. As close to four cells as the
+ * numbers allow. Some endings cannot be closed by a heading alone; `end` is
+ * then the width of a link that finishes the row.
+ */
+export function flow(counts: number[], columns = 16): { widths: number[]; end: number } {
+  const narrowest = 3;
+  // The cheapest way to have reached each column so far.
+  let best = new Map<number, { cost: number; widths: number[] }>([[0, { cost: 0, widths: [] }]]);
+  for (const count of counts) {
+    const next: typeof best = new Map();
+    for (const [at, { cost, widths }] of best) {
+      for (let w = narrowest; at + w <= columns; w += 1) {
+        const to = (at + w + count) % columns;
+        const total = cost + (w - LABEL_WIDTH[columns]) ** 2;
+        if (total < (next.get(to)?.cost ?? Infinity)) {
+          next.set(to, { cost: total, widths: [...widths, w] });
+        }
+      }
+    }
+    best = next;
+  }
+  let chosen = { widths: [] as number[], end: 0 };
+  let lowest = Infinity;
+  for (const [at, { cost, widths }] of best) {
+    const end = leftover(at, columns);
+    if (end && end < narrowest) continue;
+    const total = cost + (end && 12 + end);
+    if (total < lowest) {
+      lowest = total;
+      chosen = { widths, end };
+    }
+  }
+  return chosen;
+}
+
 /** Cells left over in the last row of a plain grid. */
 export function leftover(count: number, columns: number): number {
   return (columns - (count % columns)) % columns;

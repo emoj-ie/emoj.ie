@@ -77,16 +77,18 @@
       />
     </div>
   </div>
-  <div class="cq">
+  <div class="picks">
     {#each data.walls as wall (wall.key)}
-      <Mosaic
-        name={categoryShortName(data.locale, wall.key)}
-        sub="{data.counts[wall.key]} emoji"
-        href="{prefix}/{wall.key}/"
-        items={wall.items}
-        deco={CATEGORY_GLYPHS[wall.key]}
-        world={wall.key}
-      />
+      <div class="cq">
+        <Mosaic
+          name={categoryShortName(data.locale, wall.key)}
+          sub="{data.counts[wall.key]} emoji"
+          href="{prefix}/{wall.key}/"
+          items={wall.items}
+          deco={CATEGORY_GLYPHS[wall.key]}
+          world={wall.key}
+        />
+      </div>
     {/each}
   </div>
   {#if !ga}<Discovery />{/if}

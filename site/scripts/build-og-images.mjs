@@ -5,7 +5,7 @@
  * Cards are NOT committed (~2,000 × ~30 KB would bloat the repo forever).
  *
  * Determinism (the release controller rebuilds the SHA and must get the
- * same bytes): text renders in the bundled OFL Instrument Sans via a strict
+ * same bytes): text renders in the bundled OFL Figtree via a strict
  * fontconfig that sees ONLY scripts/assets (never runner system fonts),
  * sharp is pinned exactly in package.json, inputs are processed in stable
  * order, and PNG encoding carries no timestamps.
@@ -16,6 +16,7 @@
  */
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -30,18 +31,32 @@ process.env.FONTCONFIG_FILE = path.join(assetsDir, 'fonts.conf');
 process.env.FONTCONFIG_PATH = assetsDir;
 const { default: sharp } = await import('sharp');
 
-const LAYOUT_VERSION = 'og-v1';
+const LAYOUT_VERSION = 'og-v2';
 const WIDTH = 1200;
 const HEIGHT = 630;
-const EMOJI_SIZE = 400;
+const PANEL = 540;
+const EMOJI_SIZE = 420;
 
-// Brand tokens from site/src/app.css (light theme)
-const BG = '#f6f2e8';
-const TEXT_STRONG = '#1f1b14';
-const TEXT_MUTED = '#3f3a32';
-const ACCENT = '#eeb24b';
-const BRAND_PRIMARY = '#155de0';
+const INK = '#161613';
+const SUN = '#ffd42e';
+/** Each category's colour, as in site/src/app.css. */
+const WORLDS = {
+  'smileys-emotion': '#a98bff',
+  'people-body': '#ff8fc4',
+  'animals-nature': '#35cc74',
+  'food-drink': '#ff7a5f',
+  'travel-places': '#4db5ff',
+  activities: '#bde62e',
+  objects: '#22cdbb',
+  symbols: '#aebfe0',
+  flags: '#ff9b3d',
+};
+const OTHER = '#c9c5b8';
+/** The face from Icon.svelte. */
+const FACE =
+  'M17 0a17 17 0 1 0 0 34 17 17 0 0 0 0-34ZM11.500 8.500a2.300 3.200 0 1 1 0 6.400 2.300 3.200 0 0 1 0-6.400Zm11 0a2.300 3.200 0 1 1 0 6.400 2.300 3.200 0 0 1 0-6.400ZM7.500 18.500h19a9.500 9.500 0 0 1-19 0Z';
 
+const ownDir = path.join(repoRoot, 'assets', 'emoji', 'emojie');
 const svgDir = path.join(repoRoot, 'assets', 'emoji', 'base');
 const cacheDir = path.join(siteDir, '.og-cache');
 const dataPath = path.join(siteDir, 'src', 'lib', 'data', 'generated', 'emoji.json');
@@ -80,41 +95,76 @@ export function wrapAnnotation(annotation, maxChars = 20, maxLines = 3) {
   return lines;
 }
 
-function cardSvg({ lines, withEmoji }) {
-  const fontSize = lines.length >= 3 ? 56 : lines.length === 2 ? 64 : 72;
-  const lineHeight = Math.round(fontSize * 1.18);
-  const blockHeight = lines.length * lineHeight;
-  const textX = withEmoji ? 540 : 100;
-  const firstY = Math.round(HEIGHT / 2 - blockHeight / 2 + fontSize * 0.82);
-  const textSpans = lines
-    .map(
-      (line, i) =>
-        `<text x="${textX}" y="${firstY + i * lineHeight}" font-family="Instrument Sans" font-weight="700" font-size="${fontSize}" fill="${TEXT_STRONG}">${escapeXml(line)}</text>`
-    )
-    .join('\n  ');
+/** A colour mixed with white, for the panel behind the emoji. */
+function tint(hex, amount = 0.3) {
+  const channel = (i) => parseInt(hex.slice(i, i + 2), 16);
+  const mixed = [1, 3, 5].map((i) => Math.round(255 - (255 - channel(i)) * amount));
+  return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** The largest type the name fits in: [size, characters to a line, lines]. */
+const SIZES = [
+  [112, 9, 2],
+  [92, 11, 3],
+  [76, 14, 3],
+  [62, 17, 4],
+  [52, 20, 4],
+];
+
+function setName(name) {
+  for (const [size, chars, max] of SIZES) {
+    const lines = wrapAnnotation(name, chars, max);
+    const whole = lines.join(' ').length === name.split(/\s+/).filter(Boolean).join(' ').length;
+    if (whole && lines.every((line) => line.length <= chars)) return { size, lines };
+  }
+  return { size: 52, lines: wrapAnnotation(name, 20, 4) };
+}
+
+const text = (x, y, size, fill, value) =>
+  `<text x="${x}" y="${y}" font-family="Figtree Black" font-size="${size}" letter-spacing="${(-size * 0.045).toFixed(1)}" fill="${fill}">${escapeXml(value)}</text>`;
+
+const brand = (x, y, size) =>
+  `<path transform="translate(${x} ${y}) scale(${size / 34})" d="${FACE}" fill="${INK}"/>
+  ${text(x + size * 1.22, y + size * 0.76, size * 0.8, INK, 'emoj.ie')}`;
+
+/** The emoji on its category's colour, its name, and a bar with ours. */
+function cardSvg({ name, colour, credit }) {
+  const { size, lines } = setName(name.charAt(0).toUpperCase() + name.slice(1));
+  const x = PANEL + 48;
+  const step = Math.round(size * 0.98);
+  const first = Math.round((HEIGHT - 130) / 2 - (lines.length * step) / 2 + size * 0.8);
   return `<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="${BG}"/>
-  <rect x="0" y="${HEIGHT - 14}" width="${WIDTH}" height="14" fill="${ACCENT}"/>
-  <circle cx="${withEmoji ? 300 : 1050} " cy="315" r="250" fill="${ACCENT}" opacity="0.18"/>
-  ${textSpans}
-  <text x="${textX}" y="${firstY + lines.length * lineHeight + 8}" font-family="Instrument Sans" font-weight="500" font-size="30" fill="${BRAND_PRIMARY}">emoj.ie</text>
-  <text x="${WIDTH - 40}" y="${HEIGHT - 36}" text-anchor="end" font-family="Instrument Sans" font-size="22" fill="${TEXT_MUTED}">OpenMoji · CC BY-SA 4.0</text>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="${colour}"/>
+  <rect width="${PANEL}" height="${HEIGHT}" fill="${tint(colour)}"/>
+  <rect x="${PANEL}" y="${HEIGHT - 130}" width="${WIDTH - PANEL}" height="130" fill="${SUN}"/>
+  ${lines.map((line, i) => text(x, first + i * step, size, INK, line)).join('\n  ')}
+  ${brand(x, HEIGHT - 99, 68)}
+  ${credit ? text(28, HEIGHT - 26, 20, INK, credit).replace(/letter-spacing="[^"]*"/, '') : ''}
 </svg>`;
 }
 
-async function renderCard({ annotation, svgBytes }) {
-  const lines = wrapAnnotation(annotation);
-  const base = sharp(Buffer.from(cardSvg({ lines, withEmoji: Boolean(svgBytes) })));
-  if (!svgBytes) {
-    return base.png({ compressionLevel: 9 }).toBuffer();
-  }
-  const emojiPng = await sharp(svgBytes, { density: 96 * (EMOJI_SIZE / 72) })
-    .resize(EMOJI_SIZE, EMOJI_SIZE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+const drawn = (svgBytes, size) =>
+  sharp(svgBytes, { density: 96 * (size / 72) })
+    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
     .toBuffer();
+
+const PNG = { compressionLevel: 9, palette: true, quality: 95, effort: 4, dither: 0.6 };
+
+async function renderCard({ annotation, group, svgBytes, credit }) {
+  const base = sharp(
+    Buffer.from(cardSvg({ name: annotation, colour: WORLDS[group] ?? OTHER, credit }))
+  );
+  if (!svgBytes) return base.png(PNG).toBuffer();
   return base
-    .composite([{ input: emojiPng, left: 100, top: Math.round((HEIGHT - EMOJI_SIZE) / 2) }])
-    .png({ compressionLevel: 9 })
+    .composite([
+      {
+        input: await drawn(svgBytes, EMOJI_SIZE),
+        left: (PANEL - EMOJI_SIZE) / 2,
+        top: (HEIGHT - EMOJI_SIZE) / 2,
+      },
+    ])
+    .png(PNG)
     .toBuffer();
 }
 
@@ -149,12 +199,13 @@ export async function buildOgImages({ outDir, log = console.log } = {}) {
   let cached = 0;
   let withoutArt = 0;
 
-  for (const record of records) {
-    const svgPath = path.join(svgDir, `${record.hexcode}.svg`);
-    let svgBytes = null;
-    try {
-      svgBytes = await fsp.readFile(svgPath);
-    } catch {
+  const one = async (record) => {
+    const read = (dir) => fsp.readFile(path.join(dir, `${record.hexcode}.svg`)).catch(() => null);
+    const own = await read(ownDir);
+    const svgBytes = own ?? (await read(svgDir));
+    // OpenMoji's licence asks to be named wherever its drawing is used.
+    const credit = own || !svgBytes ? '' : 'OpenMoji, CC BY-SA 4.0';
+    if (!svgBytes) {
       // No local artwork in this checkout: text-only brand card. The card
       // heals automatically once the SVG lands (cache key covers the bytes).
       withoutArt += 1;
@@ -163,6 +214,8 @@ export async function buildOgImages({ outDir, log = console.log } = {}) {
       versionSalt,
       record.slug,
       record.annotation,
+      record.group,
+      credit,
       svgBytes ? crypto.createHash('sha256').update(svgBytes).digest('hex') : 'no-art',
     ]);
     const cachePath = path.join(cacheDir, `${key}.png`);
@@ -170,22 +223,61 @@ export async function buildOgImages({ outDir, log = console.log } = {}) {
     if (fs.existsSync(cachePath)) {
       await fsp.copyFile(cachePath, outPath);
       cached += 1;
-      continue;
+      return;
     }
-    const png = await renderCard({ annotation: record.annotation, svgBytes });
+    const png = await renderCard({
+      annotation: record.annotation.replace('\uFFFD', 'ó'),
+      group: record.group,
+      svgBytes,
+      credit,
+    });
     await fsp.writeFile(cachePath, png);
     await fsp.copyFile(cachePath, outPath);
     rendered += 1;
-  }
+  };
+  // One drawing at a time per core; each file depends only on its own input.
+  const queue = records.values();
+  await Promise.all(
+    Array.from({ length: os.availableParallelism() }, async () => {
+      for (const record of queue) await one(record);
+    })
+  );
 
   log(
     `[og] ${records.length} cards (${rendered} rendered, ${cached} from cache, ${withoutArt} without artwork) in ${((Date.now() - started) / 1000).toFixed(1)}s`
   );
 }
 
+/** The nine category squares from the home page, beside its headline. */
+const WALL = ['1F600', '1F44B', '1F98A', '1F355', '1F680', '26BD', '1F4A1', '1F4A0', '1F3C1'];
+
 async function buildDefaultCard(outPath) {
-  const svgBytes = await fsp.readFile(path.join(svgDir, '1F600.svg')).catch(() => null);
-  const png = await renderCard({ annotation: 'Find your emoji, fast', svgBytes });
+  const cell = HEIGHT / 3;
+  const left = WIDTH - HEIGHT;
+  const squares = Object.values(WORLDS).map(
+    (colour, i) =>
+      `<rect x="${left + (i % 3) * cell}" y="${Math.floor(i / 3) * cell}" width="${cell}" height="${cell}" fill="${colour}"/>`
+  );
+  const words = ['Find an emoji.', 'Tap it.', 'It’s copied.'];
+  const svg = `<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="${SUN}"/>
+  ${squares.join('\n  ')}
+  ${brand(48, 48, 76)}
+  ${words.map((line, i) => text(48, 390 + i * 82, 80, INK, line)).join('\n  ')}
+</svg>`;
+  const size = 160;
+  const png = await sharp(Buffer.from(svg))
+    .composite(
+      await Promise.all(
+        WALL.map(async (hex, i) => ({
+          input: await drawn(await fsp.readFile(path.join(ownDir, `${hex}.svg`)), size),
+          left: left + (i % 3) * cell + (cell - size) / 2,
+          top: Math.floor(i / 3) * cell + (cell - size) / 2,
+        }))
+      )
+    )
+    .png(PNG)
+    .toBuffer();
   await fsp.mkdir(path.dirname(outPath), { recursive: true });
   await fsp.writeFile(outPath, png);
   console.log(`[og] default card → ${outPath}`);

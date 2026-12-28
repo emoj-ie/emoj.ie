@@ -53,6 +53,7 @@
     <a
       href={item.href}
       title={item.name}
+      onclick={() => (seen = item.href)}
       aria-current={item.href === active ? (current ? 'page' : 'true') : undefined}
       >{#if item.picture}<EmojiImage hex={item.picture} emoji={item.glyph} size={32} />{:else}<span
           class="e"
