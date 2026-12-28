@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { fnv1a, dublinDateString, pickEotd, eligibleEntries, EOTD_GROUPS } from '../eotd';
 import { COLLECTIONS } from '../collections';
+import { COLOURS } from '../colours';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SearchEntry } from '../../search/engine';
@@ -122,5 +123,30 @@ describe('collections data', () => {
       expect(new Set(c.hexcodes).size).toBe(c.hexcodes.length);
       expect(c.blurb.length).toBeGreaterThan(20);
     }
+  });
+});
+
+describe('emoji by colour', () => {
+  const known = new Set(
+    (
+      JSON.parse(readFileSync(join(__dirname, '../../data/generated/emoji.json'), 'utf8')) as {
+        emoji: string;
+        isVariant?: boolean;
+      }[]
+    )
+      .filter((e) => !e.isVariant)
+      .map((e) => e.emoji.replaceAll('\uFE0F', ''))
+  );
+
+  it.each(COLOURS)('$slug: every emoji exists and is there once', ({ emoji, preview }) => {
+    const bare = emoji.map((e) => e.replaceAll('\uFE0F', ''));
+    expect(bare.filter((e) => !known.has(e))).toEqual([]);
+    expect(new Set(bare).size).toBe(bare.length);
+    expect(preview.split(' ').filter((e) => !emoji.includes(e))).toEqual([]);
+  });
+
+  it('no emoji has two colours', () => {
+    const all = COLOURS.flatMap((c) => c.emoji);
+    expect(all.filter((e, i) => all.indexOf(e) !== i)).toEqual([]);
   });
 });

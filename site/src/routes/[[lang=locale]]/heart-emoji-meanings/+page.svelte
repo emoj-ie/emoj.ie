@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ColourTiles from '#lib/components/ColourTiles.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { tileHref } from '#lib/data/tiles';
@@ -79,6 +80,8 @@
       {/each}
     </div>
   {/each}
+  <h2>{t(data.locale, 'byColour')}</h2>
+  <ColourTiles locale={data.locale} also="hearts" />
 </main>
 
 <style>

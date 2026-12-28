@@ -33,6 +33,9 @@ const PAGES = [
   '/text-symbols/',
   '/heart-emoji-meanings/',
   '/how-to-type-emoji/',
+  '/emoji-by-colour/',
+  '/emoji-by-colour/blue/',
+  '/ga/emoji-by-colour/white/',
   '/ga/heart-emoji-meanings/',
   '/definitely-not-a-page/', // 404 surface
 ];

@@ -56,6 +56,7 @@ export interface Messages {
   textFaces: string;
   textSymbols: string;
   heartMeanings: string;
+  byColour: string;
   howToType: string;
   favourites: string;
   builder: string;
@@ -132,6 +133,7 @@ const messages = {
     textFaces: 'Text faces',
     textSymbols: 'Text symbols',
     heartMeanings: 'Heart emoji meanings',
+    byColour: 'Emoji by colour',
     howToType: 'How to type emoji',
     favourites: 'Favourites',
     builder: 'Builder',
@@ -206,6 +208,7 @@ const messages = {
     textFaces: 'Aghaidheanna téacs',
     textSymbols: 'Siombailí téacs',
     heartMeanings: 'Bríonna na gcroíthe',
+    byColour: 'Emoji de réir datha',
     howToType: 'Conas emoji a chlóscríobh',
     favourites: 'Ceanáin',
     builder: 'Tógálaí',

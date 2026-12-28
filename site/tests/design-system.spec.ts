@@ -39,6 +39,11 @@ const ROUTES = [
   '/heart-emoji-meanings/',
   '/ga/heart-emoji-meanings/',
   '/how-to-type-emoji/',
+  '/emoji-by-colour/',
+  '/ga/emoji-by-colour/',
+  '/emoji-by-colour/blue/',
+  '/emoji-by-colour/pink/',
+  '/ga/emoji-by-colour/green/',
   '/ga/how-to-type-emoji/',
   '/collections/christmas/',
 ];
