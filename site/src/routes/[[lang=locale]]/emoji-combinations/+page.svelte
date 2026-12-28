@@ -49,5 +49,5 @@
       <Rail items={data.sets.map((s) => ({ href: `#${s.id}`, glyph: s.glyph, name: s.name }))} />
     </div>
   </div>
-  <div><TextSets sets={data.sets} locale={data.locale} /></div>
+  <div><TextSets sets={data.sets} locale={data.locale} even /></div>
 </main>

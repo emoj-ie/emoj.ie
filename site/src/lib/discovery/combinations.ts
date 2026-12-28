@@ -1,6 +1,6 @@
 import type { TextSet } from './text-faces';
 
-/** Emoji that go well together, by what they are for. */
+/** Emoji that go well together, by what they are for. Twelve each, so rows are full. */
 
 const set = (id: string, glyph: string, en: string, ga: string, lines: string): TextSet => ({
   id,
@@ -82,7 +82,7 @@ export const COMBINATIONS: TextSet[] = [
     '🪐',
     'Space',
     'Spás',
-    '🚀🌕 🪐✨ 🌌🔭 👽🛸 ☄️🌠 👩‍🚀🌍 🌙⭐ 🛰️🌎 🌑🌒🌓🌔🌕 🤖🚀 💫🪐 🛸🐄'
+    '🚀🌕 🪐✨ 🌌🔭 👽🛸 ☄️🌠 👩‍🚀🌍 🌙⭐ 🛰️🌎 🌑🌓🌕 🤖🚀 💫🪐 🛸🐄'
   ),
   set(
     'summer',

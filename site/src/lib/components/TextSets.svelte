@@ -9,11 +9,14 @@
     sets,
     locale,
     square = false,
+    even = false,
   }: {
     sets: { id: string; name: string; items: [string, string?][] }[];
     locale: Locale;
     /** One character to a cell, in even columns. */
     square?: boolean;
+    /** A few emoji to a cell, in even columns. */
+    even?: boolean;
   } = $props();
 
   let last = $state('');
@@ -27,7 +30,7 @@
 </script>
 
 {#each sets as set (set.id)}
-  <section id={set.id} class={{ square }}>
+  <section id={set.id} class={{ square, even }}>
     <h2>{set.name}</h2>
     <div>
       {#each set.items as [text, name], i (text)}
@@ -89,7 +92,18 @@
     font-size: 1.75rem;
     line-height: 1;
   }
+  .even div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .even button {
+    padding: 0;
+    font-size: 1.1875rem;
+  }
   @media (width >= 700px) {
+    .even div {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
     .square div {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
@@ -99,6 +113,9 @@
     }
     .square button {
       height: 72px;
+    }
+    .even button {
+      font-size: 1.875rem;
     }
   }
 </style>
