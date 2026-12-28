@@ -49,6 +49,9 @@ const ROUTES = [
   '/ga/emoji-by-colour/green/',
   '/ga/how-to-type-emoji/',
   '/collections/christmas/',
+  '/new/emoji-18-0/',
+  '/emoji/people-wrestling/',
+  '/emoji/ballet-dancer/',
 ];
 
 for (const width of WIDTHS) {

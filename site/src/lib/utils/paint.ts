@@ -6,9 +6,14 @@
  * the device's own.
  */
 import { styleSrc, type StyleKey } from '#lib/data/styles';
+import { pictureSrc } from '#lib/data/tiles';
 
-const PLAIN = '/assets/emoji/base/';
-const SELECTOR = `.e, .c, img[src^="${PLAIN}"], img[data-was]`;
+const SELECTOR = '.e, .c, img[src^="/assets/emoji/"]';
+
+/** `1F98A` from the address of its picture. */
+const hexIn = (src: string) => src.slice(src.lastIndexOf('/') + 1, -4);
+/** Whether this is the picture the page is built with, not a picked style. */
+const isPlain = (src: string) => src === pictureSrc(hexIn(src));
 
 const bare = (hex: string) => hex.replace(/-FE0F/g, '');
 
@@ -88,9 +93,10 @@ function draw(el: HTMLElement) {
   if (el instanceof HTMLImageElement) {
     const now = el.getAttribute('src')!;
     // The page itself moved on to another emoji: forget the last one.
-    if (now.startsWith(PLAIN)) delete el.dataset.was;
+    if (isPlain(now)) delete el.dataset.was;
     const from = el.dataset.was ?? now;
-    const file = files.get(bare(from.slice(PLAIN.length, -4)));
+    if (!isPlain(from)) return;
+    const file = files.get(bare(hexIn(from)));
     const src = style && file ? styleSrc(style, file) : from;
     if (src === now) return void wanted.delete(el);
     if (src === from) {

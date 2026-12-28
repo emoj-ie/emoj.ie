@@ -41,6 +41,11 @@ describe('buildFaq', () => {
     expect(faq).toHaveLength(2);
   });
 
+  it('says "the emoji" where the character may not show', () => {
+    expect(buildFaq({ locale: 'en', ...base, emoji: '' })[1].a).toContain('to put the emoji on');
+    expect(buildFaq({ locale: 'ga', ...base, emoji: '' })[1].a).toContain('chun an emoji a chur');
+  });
+
   it('omits the shortcode sentence when none exists', () => {
     const faq = buildFaq({ locale: 'en', ...base, shortcode: '' });
     expect(faq[1].a).not.toContain('GitHub');

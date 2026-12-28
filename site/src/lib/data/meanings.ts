@@ -1433,4 +1433,32 @@ export const MEANINGS: Record<string, string> = {
   '🧑‍🦲': 'A bald person, by nature, by choice or through illness.',
   '👨‍🦲': 'A bald man, by nature, by choice or through illness.',
   '👩‍🦲': 'A bald woman, by nature, by choice or through illness.',
+
+  // Emoji 16.0
+  '🫩': 'Tired eyes with bags under them: worn out, short of sleep, or fed up.',
+  '🫆': 'A fingerprint: identity, unlocking a phone, or a clue in a mystery.',
+  '🪾': 'A tree with no leaves: winter, drought, or feeling bare and empty.',
+  '🫜': 'A root vegetable, such as a beetroot, radish or turnip.',
+  '🪉': 'A harp: music, heaven or Ireland, where it is the national symbol.',
+  '🪏': 'A shovel: digging, gardening, clearing snow, or digging yourself into a hole.',
+  '🫟': 'A splatter of paint or ink: mess, art, or a splash of colour.',
+  // Emoji 17.0
+  '🫪': 'A face pulled out of shape, with bulging eyes: shock, panic, or things getting strange.',
+  '🫯': 'A cloud of dust from a cartoon fight: an argument, a brawl, or a friendly scrap.',
+  '🫈': 'A big hairy creature, like Bigfoot or the yeti: mystery, or a bad hair day.',
+  '🧑‍🩰': 'A ballet dancer: dance, grace, and hours of practice.',
+  '🫍': 'An orca, also called a killer whale: the sea, power, and family groups.',
+  '🛘': 'Rocks sliding down a mountain: a landslide, danger, or everything falling at once.',
+  '🪊': 'A trombone: brass bands, jazz, or the sad “wah-wah” when a joke falls flat.',
+  '🪎': 'A chest full of treasure: riches, a great find, or something precious.',
+  // Emoji 18.0
+  '🫫': 'A smiling face that is cracking: keeping it together on the outside, but only just.',
+  '🫹': 'A thumb pointing left: this one, that way, or look over there.',
+  '🫺': 'A thumb pointing right: this one, that way, or look over there.',
+  '🫌': 'A monarch butterfly: change, hope, and a very long journey.',
+  '🫝': 'A pickle: gherkins, burgers, or being in a pickle.',
+  '🛙': 'A lighthouse: the coast, guidance, and light in the dark.',
+  '🪋': 'A meteor on fire: space, a big impact, or the end of the world.',
+  '🪌': 'An eraser: fixing a mistake, starting again, or school.',
+  '🪍': 'A net on a handle: catching butterflies or fish, or landing a good catch.',
 };

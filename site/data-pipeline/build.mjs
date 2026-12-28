@@ -108,6 +108,50 @@ function toShortcodeList(value) {
   return Array.isArray(value) ? value.map(String) : [String(value)];
 }
 
+/**
+ * Emoji in the Unicode list that OpenMoji has not drawn yet, as OpenMoji-style
+ * entries. Each sits right after the emoji it follows in Unicode's order.
+ */
+function newerThanOpenMoji(emojibase, release, { groups, subgroups }) {
+  const orders = new Map(
+    release.map((e) => [stripFe0f(normalizeHex(e.hexcode)), Number(e.order) || 0])
+  );
+  const known = new Set(release.map((e) => `${e.group}/${e.subgroups}`));
+  const all = emojibase
+    .flatMap((e) => [e, ...(e.skins || []).map((skin) => ({ ...skin, base: e.hexcode }))])
+    .filter((e) => e.group !== undefined)
+    .sort((a, b) => a.order - b.order);
+  const added = [];
+  let after = 0;
+  let step = 0;
+  for (const e of all) {
+    const order = orders.get(stripFe0f(normalizeHex(e.hexcode)));
+    if (order !== undefined) {
+      after = order;
+      step = 0;
+      continue;
+    }
+    step += 1;
+    const [group, subgroup] = [groups[e.group], subgroups[e.subgroup]];
+    if (!known.has(`${group}/${subgroup}`)) {
+      throw new Error(`${e.hexcode} ${e.label}: no such group ${group}/${subgroup}`);
+    }
+    added.push({
+      emoji: e.emoji,
+      hexcode: e.hexcode,
+      group,
+      subgroups: subgroup,
+      annotation: e.label,
+      tags: (e.tags || []).join(', '),
+      openmoji_tags: '',
+      skintone: e.base ? String(e.tone) : '',
+      skintone_base_hexcode: e.base ?? '',
+      order: after + step / 100,
+    });
+  }
+  return added;
+}
+
 /** Serialize a record with a FIXED key order so output is byte-stable. */
 const RECORD_KEYS = [
   'hexcode',
@@ -140,11 +184,23 @@ function serializeRecord(record) {
 export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log } = {}) {
   const { manifest, resolved } = await ensureInputs({ log });
 
+  // Unicode emoji come from the current OpenMoji release. Its own icons (the
+  // extras) stay as they were first published, since later releases drop some,
+  // and an emoji keeps the group its page was first published under.
+  const first = JSON.parse(await fsp.readFile(resolved['openmoji-first'].path, 'utf8')).map(
+    (entry, index) => ({ ...entry, filePosition: index })
+  );
+  const isExtra = (entry) => entry.group.startsWith('extras-');
+  const placed = new Map(first.map((e) => [e.hexcode, { group: e.group, subgroups: e.subgroups }]));
+  const release = JSON.parse(
+    await fsp.readFile(resolved.openmoji.extracted['package/data/openmoji.json'], 'utf8')
+  )
+    .filter((entry) => !isExtra(entry))
+    .map((entry) => ({ ...entry, ...placed.get(entry.hexcode) }));
+  const extras = first.filter(isExtra);
+
   // filePosition preserves OpenMoji's array order: extras carry no `order`
   // value, and the published site displays them in file order.
-  const openmoji = JSON.parse(await fsp.readFile(resolved.openmoji.path, 'utf8')).map(
-    (entry, index) => ({ ...applyFlagTransform(entry), filePosition: index })
-  );
   const cldrFull = JSON.parse(
     await fsp.readFile(
       resolved['cldr-annotations-full'].extracted['package/annotations/en/annotations.json'],
@@ -161,6 +217,12 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
   ).annotationsDerived.annotations;
   const emojibase = JSON.parse(
     await fsp.readFile(resolved['emojibase-data'].extracted['package/en/data.json'], 'utf8')
+  );
+  const taxonomy = JSON.parse(
+    await fsp.readFile(resolved['emojibase-data'].extracted['package/meta/groups.json'], 'utf8')
+  );
+  const openmoji = [...release, ...newerThanOpenMoji(emojibase, release, taxonomy), ...extras].map(
+    applyFlagTransform
   );
   const shortcodeSets = {
     github: JSON.parse(
@@ -222,11 +284,13 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     }
     return '';
   }
-  function unicodeVersionOf(hexcode) {
+  // Emoji and Unicode versions have been the same number since 11.0, so a
+  // character newer than the UCD release takes its emoji version.
+  function unicodeVersionOf(hexcode, emojiVersion) {
     let best = '';
     let bestNum = -1;
     for (const part of hexcode.split('-')) {
-      const version = ageOfCodepoint(parseInt(part, 16));
+      const version = ageOfCodepoint(parseInt(part, 16)) || emojiVersion;
       const num = Number.parseFloat(version);
       if (Number.isFinite(num) && num > bestNum) {
         bestNum = num;
@@ -316,7 +380,11 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
   }
 
   // ---- page slugs (non-variants only; collisions get -{hexlower}) ----
-  const slugMap = buildSlugMap(working);
+  const slugsPath = path.join(outDir, 'slugs.json');
+  const previousSlugs = fs.existsSync(slugsPath)
+    ? JSON.parse(await fsp.readFile(slugsPath, 'utf8'))
+    : {};
+  const slugMap = buildSlugMap(working, previousSlugs);
 
   // ---- skin-tone variant lists on base records ----
   const skintoneVariantsByBase = new Map();
@@ -428,7 +496,9 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
         tts: item.tts,
         // '' for OpenMoji extras: their private-use codepoints carry a
         // meaningless age of 1.1.
-        unicodeVersion: item.group.startsWith('extras-') ? '' : unicodeVersionOf(item.hexLower),
+        unicodeVersion: item.group.startsWith('extras-')
+          ? ''
+          : unicodeVersionOf(item.hexLower, item.emojiVersion),
         emojiVersion: item.emojiVersion,
         shortcodes: item.shortcodes,
         isVariant: item.isVariant,
@@ -449,14 +519,19 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
   for (const record of records) {
     if (!record.isVariant) slugs[record.hexcode] = record.slug;
   }
-  const slugsPath = path.join(outDir, 'slugs.json');
-  if (fs.existsSync(slugsPath)) {
-    const previous = JSON.parse(await fsp.readFile(slugsPath, 'utf8'));
-    const broken = [];
-    for (const [hex, prevSlug] of Object.entries(previous)) {
-      if (!(hex in slugs)) broken.push(`${hex}: slug "${prevSlug}" DISAPPEARED`);
-      else if (slugs[hex] !== prevSlug) broken.push(`${hex}: "${prevSlug}" → "${slugs[hex]}"`);
-    }
+  // An icon of OpenMoji's own may hand its address to a real emoji of the same
+  // name; the address still answers. Nothing else may move.
+  const groupOf = new Map(records.map((r) => [r.hexcode, r.group]));
+  function brokenSlugs(previous, next) {
+    const owner = new Map(Object.entries(next).map(([hex, slug]) => [slug, hex]));
+    const isExtra = (hex) => (groupOf.get(hex) ?? 'extras-').startsWith('extras-');
+    return Object.entries(previous)
+      .filter(([hex, slug]) => next[hex] !== slug)
+      .filter(([hex, slug]) => !(isExtra(hex) && owner.has(slug) && !isExtra(owner.get(slug))))
+      .map(([hex, slug]) => `${hex}: "${slug}" → ${next[hex] ? `"${next[hex]}"` : 'GONE'}`);
+  }
+  {
+    const broken = brokenSlugs(previousSlugs, slugs);
     if (broken.length > 0) {
       throw new Error(
         `SLUG FREEZE VIOLATION — published URLs would change or vanish (${broken.length}):\n` +
@@ -518,20 +593,29 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     if (!tts) gaFallbacks += 1;
     gaBase.push({
       hexcode: record.hexcode,
+      hexLower: record.hexcode.toLowerCase(),
+      group: record.group,
+      isVariant: false,
       slug: tts ? slugify(tts) : record.slug,
       annotation: tts || record.annotation,
       keywords: ga?.keywords ?? [],
       fallback: !tts,
     });
   }
-  // Disambiguate duplicate GA slugs with the EN -{hexlower} suffix rule.
-  const gaSlugCounts = new Map();
-  for (const g of gaBase) gaSlugCounts.set(g.slug, (gaSlugCounts.get(g.slug) || 0) + 1);
+  const gaPath = path.join(outDir, 'slugs.ga.json');
+  const previousGa = fs.existsSync(gaPath)
+    ? Object.fromEntries(
+        Object.entries(JSON.parse(await fsp.readFile(gaPath, 'utf8'))).map(([hex, g]) => [
+          hex,
+          g.slug,
+        ])
+      )
+    : {};
+  const gaSlugMap = buildSlugMap(gaBase, previousGa);
   const gaSlugs = {};
   for (const g of gaBase) {
-    const pageSlug =
-      (gaSlugCounts.get(g.slug) || 0) > 1 ? `${g.slug}-${g.hexcode.toLowerCase()}` : g.slug;
-    gaSlugs[g.hexcode] = { slug: pageSlug, annotation: g.annotation, keywords: g.keywords };
+    const slug = gaSlugMap.get(g.hexLower);
+    gaSlugs[g.hexcode] = { slug, annotation: g.annotation, keywords: g.keywords };
   }
   const gaCoverage = ((gaBase.length - gaFallbacks) / gaBase.length) * 100;
   console.log(
@@ -543,15 +627,9 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
       `GA coverage regression: ${gaFallbacks}/${gaBase.length} EN fallbacks (budget < 25%)`
     );
   }
-  const gaPath = path.join(outDir, 'slugs.ga.json');
-  if (fs.existsSync(gaPath)) {
-    const prevGa = JSON.parse(await fsp.readFile(gaPath, 'utf8'));
-    const gaBroken = [];
-    for (const [hex, prev] of Object.entries(prevGa)) {
-      if (!(hex in gaSlugs)) gaBroken.push(`${hex}: ga slug "${prev.slug}" DISAPPEARED`);
-      else if (gaSlugs[hex].slug !== prev.slug)
-        gaBroken.push(`${hex}: ga "${prev.slug}" -> "${gaSlugs[hex].slug}"`);
-    }
+  {
+    const next = Object.fromEntries(Object.entries(gaSlugs).map(([hex, g]) => [hex, g.slug]));
+    const gaBroken = brokenSlugs(previousGa, next);
     if (gaBroken.length > 0) {
       throw new Error(
         `GA SLUG FREEZE VIOLATION — published /ga/ URLs would change (${gaBroken.length}):\n` +

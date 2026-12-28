@@ -1,6 +1,6 @@
 /**
  * Imports the emoji styles into assets/emoji/{style}/{HEX}.svg,
- * and the skin tones of OpenMoji, into assets/emoji/base, and
+ * and what is missing of OpenMoji, into assets/emoji/base, and
  * records which emoji each one draws in src/lib/data/generated/styles.json.
  * Run by hand when a pack has a new release; the result is committed.
  *
@@ -125,16 +125,24 @@ for (const [style, open] of Object.entries(STYLES)) {
   }
   console.log(`${style}: ${count} of ${wanted.length}`);
 }
-// OpenMoji's plain emoji are already in base/; its skin tones join them.
-let tones = 0;
+// OpenMoji: a picture that is already in base/ stays as it is. It may not have
+// drawn the newest emoji yet; src/lib/data/tiles.ts names those.
+// Its bunny ears and wrestlers in two skin tones are all the same yellow drawing.
+const untoned = /^1F9D1-1F3F.-200D-(1F430|1FAEF)-/;
+let added = 0;
+const lacking = [];
 const openmoji = asked('openmoji') && folder('openmoji/package/color/svg');
-for (const emoji of openmoji ? wanted.filter(isToned) : []) {
-  const svg = openmoji(emoji);
-  if (!svg) throw new Error(`openmoji lacks ${emoji.hexcode}`);
+for (const emoji of openmoji ? wanted : []) {
   const to = path.join(siteDir, '..', 'assets/emoji/base', `${emoji.hexcode}.svg`);
+  if (fs.existsSync(to)) continue;
+  const svg = !untoned.test(emoji.hexcode) && openmoji(emoji);
+  if (!svg) {
+    lacking.push(emoji.hexcode);
+    continue;
+  }
   fs.writeFileSync(to, checked(svg, `openmoji ${emoji.hexcode}`));
-  tones += 1;
+  added += 1;
 }
-if (openmoji) console.log(`openmoji: ${tones} skin tones`);
+if (openmoji) console.log(`openmoji: ${added} added, lacks ${lacking.join(' ') || 'none'}`);
 
 fs.writeFileSync(file, `${JSON.stringify(drawn)}\n`);

@@ -2329,9 +2329,6 @@ dialog[open] {
   .tiles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .five {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
   .also {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2490,7 +2487,7 @@ dialog[open] {
   }
   .q {
     grid-template-columns: repeat(4, auto);
-    font-size: 32px;
+    font-size: min(32px, 2.25vw);
   }
   .head b,
   .cmps .head b {

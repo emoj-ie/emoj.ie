@@ -37,7 +37,7 @@
       { label: t(data.locale, 'whatsNew') },
     ]}
   />
-  <div class="tiles five">
+  <div class="tiles">
     {#each data.versions as entry (entry.version)}
       <a href="{ga ? '/ga' : ''}/new/{entry.slug}/" class="blk col version-card"
         ><b>Emoji {entry.version}</b><small

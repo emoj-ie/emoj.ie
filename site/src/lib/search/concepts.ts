@@ -77,7 +77,7 @@ export const CONCEPTS: ConceptCluster[] = [
     triggers: ['romance', 'romantic', 'adore', 'crush'],
     keywordAny: ['love', 'heart', 'romance', 'valentine', 'kiss', 'kissing'],
     include: ['2764-FE0F', '1F60D', '1F970', '1F498', '1F48C', '1F495'],
-    exclude: ['1F494'],
+    exclude: ['1F494', '1FA89'],
   },
   {
     id: 'laugh',

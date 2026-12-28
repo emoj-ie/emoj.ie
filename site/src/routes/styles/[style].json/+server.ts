@@ -13,7 +13,9 @@ export const GET: RequestHandler = async ({ params }) => {
   if (params.style === 'openmoji') {
     const { emojiEntries } = await loadEmojiModel();
     return json(
-      emojiEntries.filter((e) => !e.isVariant || e.isSkinToneVariant).map((e) => e.hexcode)
+      emojiEntries
+        .filter((e) => e.useLocalAsset && (!e.isVariant || e.isSkinToneVariant))
+        .map((e) => e.hexcode)
     );
   }
   return json(

@@ -1,8 +1,12 @@
 {
  "schemaVersion": 1,
- "sourcesPinnedAt": "2026-12-25",
+ "sourcesPinnedAt": "2026-12-28",
  "inputs": {
   "openmoji": {
+   "version": "17.0.0",
+   "sha256": "55ee7d13485dec86e9f38c1f3a645a13382d33ff97c0cd845ee824b0aef45e68"
+  },
+  "openmoji-first": {
    "version": "15.1.0",
    "sha256": "04d3915370f10f7e9094747bc1be0402973eeb5f2486df727630e494519dd218"
   },
@@ -24,17 +28,17 @@
   }
  },
  "counts": {
-  "records": 4284,
-  "nonVariant": 2313,
-  "variants": 1971,
+  "records": 4474,
+  "nonVariant": 2338,
+  "variants": 2136,
   "extras": 502
  },
  "joinStats": {
-  "total": 4284,
-  "unicodeScoped": 3782,
+  "total": 4474,
+  "unicodeScoped": 3972,
   "cldrMisses": 0,
   "versionMisses": 0,
-  "shortcodeMisses": 0,
+  "shortcodeMisses": 9,
   "extras": 502
  }
 }

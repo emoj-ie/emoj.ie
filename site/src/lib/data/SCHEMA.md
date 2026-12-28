@@ -18,10 +18,24 @@ sha256-verified inputs in `site/data-pipeline/sources.json`.
 
 | Source                                                          | What it provides                                                                                                                                                                  | License      |
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| OpenMoji `openmoji.json` (GitHub release tag)                   | The emoji inventory: hexcodes, annotations, groups/subgroups, tags, skin-tone structure, Unicode version, display order                                                           | CC BY-SA 4.0 |
+| OpenMoji `openmoji.json` (npm; 15.1.0 from GitHub)              | The emoji inventory: hexcodes, annotations, groups/subgroups, tags, skin-tone structure, Unicode version, display order                                                           | CC BY-SA 4.0 |
 | `cldr-annotations-full` + `cldr-annotations-derived-full` (npm) | `keywords` and `tts` (screen-reader name), joined by codepoints                                                                                                                   | Unicode-3.0  |
-| `emojibase-data` (npm)                                          | `emojiVersion` and the three shortcode sets                                                                                                                                       | MIT          |
+| `emojibase-data` (npm)                                          | `emojiVersion`, the three shortcode sets, and any emoji OpenMoji lacks                                                                                                            | MIT          |
 | `ucd-full` (npm, UCD 17.0.0)                                    | `DerivedAge` → `unicodeVersion`: max age over the sequence's codepoints. OpenMoji's `unicode` field actually holds the _Emoji_ version (1F600 reads 1, not 6.1), so it is unused. | Unicode-3.0  |
+
+Two OpenMoji releases are read. Unicode emoji come from the current one
+(`openmoji`). OpenMoji's own icons (`extras-*`) and the group each published
+emoji sits in come from the first one the site was built with
+(`openmoji-first`), so no published page disappears when OpenMoji drops an icon
+or Unicode regroups an emoji. Emoji newer than the current OpenMoji release are
+added from `emojibase-data`, each after the emoji it follows in Unicode's
+order; `src/lib/data/tiles.ts` lists them, and the emoj.ie picture is used for
+them. When OpenMoji has drawn them, bump its pin, run `import-styles.mjs` and
+empty that list (a unit test fails if one is left behind).
+
+A published slug never changes, with one exception: an `extras-*` icon hands
+its plain slug to a new Unicode emoji of the same name and takes a hex suffix,
+so the address still answers.
 
 Shortcode set mapping (the spec'd `slack.json`/`discord.json` don't exist in
 emojibase): `github` ← `github.json`, `slack` ← `iamcal.json` (the Slack set),

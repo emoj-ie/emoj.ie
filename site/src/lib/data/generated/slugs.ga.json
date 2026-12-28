@@ -1210,6 +1210,13 @@
    "bratach"
   ]
  },
+ "1F1E8-1F1F6": {
+  "slug": "bratach-an-tsairc",
+  "annotation": "bratach: an tSairc",
+  "keywords": [
+   "bratach"
+  ]
+ },
  "1F1E8-1F1F7": {
   "slug": "bratach-costa-rice",
   "annotation": "bratach: Cósta Ríce",
@@ -6013,6 +6020,34 @@
    "inrochtaineacht"
   ]
  },
+ "1F6D8": {
+  "slug": "sciorradh-talun",
+  "annotation": "sciorradh talún",
+  "keywords": [
+   "anachain",
+   "carraigeacha",
+   "contúirt",
+   "crith talún",
+   "maidhm shléibhe",
+   "sciorradh láibe",
+   "sliabh"
+  ]
+ },
+ "1F6D9": {
+  "slug": "teach-solais",
+  "annotation": "teach solais",
+  "keywords": [
+   "comhartha",
+   "dóchas",
+   "farraige",
+   "léargas",
+   "loingseoireacht",
+   "muirí",
+   "rabhchán",
+   "solas",
+   "treoir"
+  ]
+ },
  "1F6DC": {
   "slug": "gan-sreang",
   "annotation": "gan sreang",
@@ -7238,6 +7273,14 @@
    "comhraiceoir tine",
    "dóiteán",
    "inneall dóiteáin"
+  ]
+ },
+ "1F9D1-200D-1FA70": {
+  "slug": "damhsoir-baile",
+  "annotation": "damhsóir bailé",
+  "keywords": [
+   "bailé",
+   "damhsóir"
   ]
  },
  "1F9D1-200D-1FAA9": {
@@ -17713,6 +17756,87 @@
    "maide croise"
   ]
  },
+ "1FA8A": {
+  "slug": "trombon",
+  "annotation": "trombón",
+  "keywords": [
+   "brónach",
+   "ceol",
+   "prás",
+   "sleamhnaigh",
+   "sleamhnú",
+   "snagcheol",
+   "uirlis"
+  ]
+ },
+ "1FA8B": {
+  "slug": "dreige",
+  "annotation": "dreige",
+  "keywords": [
+   "ag titim",
+   "an spás",
+   "apacailipsis",
+   "caor thine",
+   "carraig",
+   "domhantarraingt",
+   "réalta"
+  ]
+ },
+ "1FA8C": {
+  "slug": "scriosan",
+  "annotation": "scriosán",
+  "keywords": [
+   "bain",
+   "botún",
+   "cealaigh",
+   "ceartú",
+   "cuimil",
+   "earráid",
+   "léirscrios",
+   "líníocht",
+   "scríbhneoireacht",
+   "scrios"
+  ]
+ },
+ "1FA8D": {
+  "slug": "lion-le-lamh",
+  "annotation": "líon le lámh",
+  "keywords": [
+   "bailigh",
+   "ceap",
+   "ceap i ngaiste",
+   "mogalra"
+  ]
+ },
+ "1FA8E": {
+  "slug": "cofra-taisce",
+  "annotation": "cófra taisce",
+  "keywords": [
+   "airgead",
+   "creach",
+   "duais",
+   "earraí luachmhara",
+   "ór",
+   "saibhreas",
+   "seoda",
+   "seoid"
+  ]
+ },
+ "1FA8F": {
+  "slug": "sluasaid",
+  "annotation": "sluasaid",
+  "keywords": [
+   "bury",
+   "dig",
+   "garden",
+   "hole",
+   "plant",
+   "scoop",
+   "shovel",
+   "snow",
+   "spade"
+  ]
+ },
  "1FA9A": {
   "slug": "sabh-cearpantoireachta",
   "annotation": "sábh cearpantóireachta",
@@ -18000,6 +18124,17 @@
    "grúpa",
    "máirseáil",
    "píb",
+   "uirlis"
+  ]
+ },
+ "1FA89": {
+  "slug": "clairseach",
+  "annotation": "cláirseach",
+  "keywords": [
+   "ceol",
+   "ceolfhoireann",
+   "cúipid",
+   "grá",
    "uirlis"
   ]
  },
@@ -18462,6 +18597,15 @@
    "sciathán"
   ]
  },
+ "1FABE": {
+  "slug": "crann-lom",
+  "annotation": "crann lom",
+  "keywords": [
+   "geimhreadh",
+   "seasc",
+   "triomach"
+  ]
+ },
  "1FABF": {
   "slug": "ge",
   "annotation": "gé",
@@ -18548,6 +18692,52 @@
    "duine le coróin air",
    "rí",
    "ríochas"
+  ]
+ },
+ "1FAC6": {
+  "slug": "mearlorg",
+  "annotation": "méarlorg",
+  "keywords": [
+   "aitheantas",
+   "fóiréinsic",
+   "sábháilteacht"
+  ]
+ },
+ "1FAC8": {
+  "slug": "neach-gruagach",
+  "annotation": "neach gruagach",
+  "keywords": [
+   "arracht",
+   "clúmhach",
+   "fathach",
+   "fear fiáin",
+   "foraois",
+   "gruagach",
+   "sasquatch",
+   "yeti"
+  ]
+ },
+ "1FACC": {
+  "slug": "bleachtfheileacan",
+  "annotation": "bleachtfhéileacán",
+  "keywords": [
+   "athrú",
+   "bolb",
+   "claochlú",
+   "dóchas",
+   "feithid",
+   "imirce",
+   "leochaileach",
+   "meiteamorfóis"
+  ]
+ },
+ "1FACD": {
+  "slug": "crain-dhubh",
+  "annotation": "cráin dhubh",
+  "keywords": [
+   "aigéan",
+   "mara",
+   "míol mór"
   ]
  },
  "1FACE": {
@@ -18746,6 +18936,45 @@
    "pónairí"
   ]
  },
+ "1FADC": {
+  "slug": "glasra-freimhe",
+  "annotation": "glasra fréimhe",
+  "keywords": [
+   "biatas",
+   "fréamh",
+   "gairdín",
+   "glasra",
+   "tornapa"
+  ]
+ },
+ "1FADD": {
+  "slug": "gircin-picilte",
+  "annotation": "gircín picilte",
+  "keywords": [
+   "anlann goinbhlasta",
+   "blastán",
+   "coip",
+   "cúcamar",
+   "gircín",
+   "sáile",
+   "trioblóid"
+  ]
+ },
+ "1FADF": {
+  "slug": "stealladh",
+  "annotation": "stealladh",
+  "keywords": [
+   "doirteadh",
+   "dúch",
+   "holi",
+   "leacht",
+   "péint",
+   "praiseach",
+   "sileadh",
+   "smálú",
+   "stealladh"
+  ]
+ },
  "1FAE0": {
   "slug": "straoiseog-ata-ag-lea",
   "annotation": "straoiseog atá ag leá",
@@ -18875,6 +19104,53 @@
    "turraing"
   ]
  },
+ "1FAE9": {
+  "slug": "aghaidh-le-sprochailli-faoi-na-suile",
+  "annotation": "aghaidh le sprochaillí faoi na súile",
+  "keywords": [
+   "codlatach",
+   "traochta",
+   "tuirseach"
+  ]
+ },
+ "1FAEA": {
+  "slug": "aghaidh-anchumtha",
+  "annotation": "aghaidh anchumtha",
+  "keywords": [
+   "imní",
+   "iontas",
+   "leochaileach",
+   "scaoll",
+   "séidte",
+   "stangadh"
+  ]
+ },
+ "1FAEB": {
+  "slug": "straoiseog-ag-scoilteadh",
+  "annotation": "straoiseog ag scoilteadh",
+  "keywords": [
+   "acmhainneacht",
+   "ag briseadh",
+   "ag cumhdach",
+   "ag titim as a chéile",
+   "claochlú",
+   "nocht",
+   "teannas"
+  ]
+ },
+ "1FAEF": {
+  "slug": "scamall-troda",
+  "annotation": "scamall troda",
+  "keywords": [
+   "argóint",
+   "bruíon",
+   "coraíocht",
+   "díospóid",
+   "easaontas",
+   "scliúchas",
+   "troid"
+  ]
+ },
  "1FAF0": {
   "slug": "lamh-a-bhfuil-a-corrmhear-agus-a-ordog-trasna-ar-a-cheile",
   "annotation": "lámh a bhfuil a corrmhéar agus a ordóg trasna ar a chéile",
@@ -18971,6 +19247,30 @@
    "diúltaigh",
    "fan",
    "stop"
+  ]
+ },
+ "1FAF9": {
+  "slug": "ordog-ag-diriu-ar-chle",
+  "annotation": "ordóg ag díriú ar chlé",
+  "keywords": [
+   "ar chlé",
+   "greim",
+   "méar a dhíriú",
+   "neodrach",
+   "seo",
+   "sin"
+  ]
+ },
+ "1FAFA": {
+  "slug": "ordog-ag-diriu-ar-dheis",
+  "annotation": "ordóg ag díriú ar dheis",
+  "keywords": [
+   "ar dheis",
+   "greim",
+   "méar a dhíriú",
+   "neodrach",
+   "seo",
+   "sin"
   ]
  },
  "1FBC5": {
