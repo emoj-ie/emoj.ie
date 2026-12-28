@@ -54,6 +54,6 @@ test('a short meaning still makes a useful search description', async ({ page })
   await expect(page.locator('.meaning-text').first()).toHaveText('Play.');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    '▶️ Play button emoji: Play. Copy it with one tap, and see its Unicode and HTML codes.'
+    '▶️ Play button emoji: Play. Copy it with one tap, save it as PNG or SVG, and see its codes.'
   );
 });

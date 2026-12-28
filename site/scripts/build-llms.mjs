@@ -121,6 +121,7 @@ ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')
 - [What each heart emoji means](${SITE_URL}/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](${SITE_URL}/compare/)
 - [How to type emoji on any device](${SITE_URL}/how-to-type-emoji/)
+- [Emoji combinations to copy](${SITE_URL}/emoji-combinations/): by theme, such as love, birthday and Ireland
 - [Text faces to copy](${SITE_URL}/text-faces/): ¯\\_(ツ)_/¯ and others
 - [Text symbols to copy](${SITE_URL}/text-symbols/): ♥ ★ → ✓
 

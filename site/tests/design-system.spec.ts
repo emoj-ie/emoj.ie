@@ -32,6 +32,7 @@ const ROUTES = [
   '/flags/',
   '/extras-unicode/',
   '/component/',
+  '/emoji-combinations/',
   '/text-faces/',
   '/ga/text-faces/',
   '/text-symbols/',

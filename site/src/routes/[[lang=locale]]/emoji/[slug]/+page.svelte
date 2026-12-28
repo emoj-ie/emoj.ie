@@ -82,7 +82,7 @@
   );
   const description = $derived(
     named.length < 110 && data.locale !== 'ga'
-      ? `${named} Copy it with one tap, and see its Unicode and HTML codes.`
+      ? `${named} Copy it with one tap, ${data.styles.length > 1 ? 'save it as PNG or SVG, ' : ''}and see its codes.`
       : named
   );
   const canonicalUrl = $derived(

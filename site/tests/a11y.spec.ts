@@ -29,6 +29,7 @@ const PAGES = [
   '/ga/collections/',
   '/ga/compare/thumbs-up-vs-ok-hand/',
   '/ga/about/licensing/',
+  '/emoji-combinations/',
   '/text-faces/',
   '/text-symbols/',
   '/heart-emoji-meanings/',

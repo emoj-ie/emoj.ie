@@ -90,6 +90,28 @@ test.describe('pages people search for', () => {
     await expect.poll(() => clipboardText(page)).toBe('¯\\_(ツ)_/¯');
   });
 
+  test('an emoji combination copies whole', async ({ page }) => {
+    await page.goto('/emoji-combinations/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#love button').nth(1).click();
+    await expect.poll(() => clipboardText(page)).toBe('❤️‍🔥💋');
+  });
+
+  test('a flag in a combination is drawn, and copies as text', async ({ page }) => {
+    await page.goto('/emoji-combinations/');
+    await page.waitForLoadState('networkidle');
+    const button = page.locator('#ireland button').nth(1);
+    await button.scrollIntoViewIfNeeded();
+    const flag = button.locator('img');
+    await expect(flag).toHaveAttribute('src', '/assets/emoji/base/1F1EE-1F1EA.svg');
+    await expect
+      .poll(() => flag.evaluate((i: HTMLImageElement) => i.naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(page.locator('#ireland img')).toHaveCount(3);
+    await button.click();
+    await expect.poll(() => clipboardText(page)).toBe('🇮🇪☘️');
+  });
+
   test('a text symbol copies and has a spoken name', async ({ page }) => {
     await page.goto('/text-symbols/');
     await page.waitForLoadState('networkidle');

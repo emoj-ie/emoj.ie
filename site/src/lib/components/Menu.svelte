@@ -28,10 +28,12 @@
     ['categories', '/categories/', '🗂️', 'people-body'],
     ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion'],
     ['whatsNew', '/new/', '✨', 'food-drink'],
+    ['combinations', '/emoji-combinations/', '💕', 'smileys-emotion'],
     ['textFaces', '/text-faces/', '🤷', 'flags'],
     ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
     ['byColour', '/emoji-by-colour/', '🎨', 'home'],
     ['heartMeanings', '/heart-emoji-meanings/', '💖', 'animals-nature'],
+    ['howToType', '/how-to-type-emoji/', '⌨️', 'objects'],
     ['compare', '/compare/', '⚖️', 'activities'],
     ['favourites', '/favourites/', '💛', 'travel-places'],
   ] as const;

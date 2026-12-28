@@ -18,6 +18,7 @@
     <a href="{prefix}/favourites/">{t(locale, 'favourites')}</a>
     <a href="{prefix}/collections/">{t(locale, 'collectionsTitle')}</a>
     <a href="{prefix}/compare/">{t(locale, 'compare')}</a>
+    <a href="{prefix}/emoji-combinations/">{t(locale, 'combinations')}</a>
     <a href="{prefix}/text-faces/">{t(locale, 'textFaces')}</a>
     <a href="{prefix}/text-symbols/">{t(locale, 'textSymbols')}</a>
     <a href="{prefix}/emoji-by-colour/">{t(locale, 'byColour')}</a>
