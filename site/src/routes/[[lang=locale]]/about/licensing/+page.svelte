@@ -12,16 +12,27 @@
   const title = $derived(`${ga ? heading : 'Licensing & Attribution'} | emoj.ie`);
   const description = $derived(
     ga
-      ? 'Cá as a dtagann na pictiúir emoji agus na sonraí ar emoj.ie, agus na ceadúnais atá orthu: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo agus Unicode CLDR.'
-      : 'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: OpenMoji, Twemoji, Fluent, Noto, EmojiTwo and Unicode CLDR.'
+      ? 'Cá as a dtagann na pictiúir emoji agus na sonraí ar emoj.ie, agus na ceadúnais atá orthu: emoj.ie, OpenMoji, Twemoji, Fluent, Noto, EmojiTwo agus Unicode CLDR.'
+      : 'Where the emoji artwork and data on emoj.ie come from, and the licenses they carry: emoj.ie, OpenMoji, Twemoji, Fluent, Noto, EmojiTwo and Unicode CLDR.'
   );
   const canonicalUrl = $derived(`https://emoj.ie${ga ? '/ga' : ''}/about/licensing/`);
   const jsonLd = $derived([webPageSchema(heading, description, canonicalUrl)]);
 
   const sources = [
     {
+      name: 'emoj.ie',
+      what: 'The emoj.ie style. © 2026 emoj.ie, all rights reserved.',
+      whatGa: 'An stíl emoj.ie. © 2026 emoj.ie, gach ceart ar cosaint.',
+      license: 'emoj.ie Emoji Licence',
+      licenseGa: 'Ceadúnas Emoji emoj.ie',
+      licenseUrl: '/assets/emoji/emojie/LICENSE.txt',
+      note: 'Free for personal use, such as messages, posts and school work. Selling them, business use, logos and sharing the set need written permission.',
+      noteGa:
+        'Saor in aisce le haghaidh úsáid phearsanta, mar shampla teachtaireachtaí, postálacha agus obair scoile. Tá cead i scríbhinn de dhíth chun iad a dhíol, le haghaidh úsáid ghnó, i lógónna agus chun an tacar a roinnt.',
+    },
+    {
       name: 'OpenMoji',
-      what: 'The emoji artwork on this site. Other emoji are shown in your device’s own font, or in the style you pick.',
+      what: 'The emoji pictures on this site. Other emoji are shown in your device’s own font, or in the style you pick.',
       whatGa:
         'Na pictiúir emoji ar an suíomh seo. Taispeántar emoji eile i gcló do ghléis féin, nó sa stíl a roghnaíonn tú.',
       license: 'CC BY-SA 4.0',
@@ -120,17 +131,23 @@
           <li>
             {ga ? 'Ceadúnas' : 'License'}:
             <a href={source.licenseUrl} target="_blank" rel="noopener noreferrer"
-              >{source.license}</a
+              >{(ga && source.licenseGa) || source.license}</a
             >
           </li>
-          <li>
-            {ga ? 'Foinse' : 'Source'}:
-            <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer"
-              >{source.sourceLabel}</a
-            >
-          </li>
+          {#if source.sourceUrl}
+            <li>
+              {ga ? 'Foinse' : 'Source'}:
+              <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer"
+                >{source.sourceLabel}</a
+              >
+            </li>
+          {/if}
         </ul>
-        <p lang={ga && !source.noteGa ? 'en' : undefined}>{(ga && source.noteGa) || source.note}</p>
+        {#if source.note}
+          <p lang={ga && !source.noteGa ? 'en' : undefined}>
+            {(ga && source.noteGa) || source.note}
+          </p>
+        {/if}
       </section>
     {/each}
   </article>

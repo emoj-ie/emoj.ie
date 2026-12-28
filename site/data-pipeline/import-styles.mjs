@@ -1,22 +1,25 @@
 /**
- * Imports the other free emoji styles into assets/emoji/{style}/{HEX}.svg,
- * and the skin tones of our own style, OpenMoji, into assets/emoji/base, and
+ * Imports the emoji styles into assets/emoji/{style}/{HEX}.svg,
+ * and the skin tones of OpenMoji, into assets/emoji/base, and
  * records which emoji each one draws in src/lib/data/generated/styles.json.
  * Run by hand when a pack has a new release; the result is committed.
  *
- *   node data-pipeline/import-styles.mjs <dir>
+ *   node data-pipeline/import-styles.mjs <dir> [style…]
+ *
+ * With styles named, only those are imported and the rest stay as they are.
  *
  * <dir> holds the unpacked npm packages @iconify-json/{twemoji,noto,
  * fluent-emoji,fluent-emoji-flat} and openmoji (the version pinned in
  * sources.json) as <dir>/<name>/package, and EmojiTwo's
- * repository (github.com/EmojiTwo/emojitwo) as <dir>/emojitwo/src.
+ * repository (github.com/EmojiTwo/emojitwo) as <dir>/emojitwo/src. Our own
+ * style, emoj.ie, is <dir>/emojie/{HEX}.svg.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const packs = process.argv[2];
+const [packs, ...only] = process.argv.slice(2);
 if (!packs) throw new Error('usage: import-styles.mjs <dir with the unpacked packs>');
 const read = (...p) => JSON.parse(fs.readFileSync(path.join(packs, ...p), 'utf8'));
 
@@ -70,12 +73,23 @@ function folder(...where) {
 }
 
 const STYLES = {
-  twemoji: iconify('twemoji'),
-  fluent: iconify('fluent-emoji', 'fluent-emoji-flat'),
-  'fluent-flat': iconify('fluent-emoji-flat'),
-  noto: iconify('noto'),
-  emojitwo: folder('emojitwo/src/svg'),
+  emojie: () => {
+    const draw = folder('emojie');
+    // Saved files leave the site, so each one says whose it is.
+    const notice =
+      '<!-- © 2026 emoj.ie, all rights reserved. Licence: https://emoj.ie/about/licensing/ -->';
+    return (emoji) => draw(emoji)?.replace(/<svg[^>]*>/, (open) => open + notice);
+  },
+  twemoji: () => iconify('twemoji'),
+  fluent: () => iconify('fluent-emoji', 'fluent-emoji-flat'),
+  'fluent-flat': () => iconify('fluent-emoji-flat'),
+  noto: () => iconify('noto'),
+  emojitwo: () => folder('emojitwo/src/svg'),
 };
+for (const style of only) {
+  if (style !== 'openmoji' && !STYLES[style]) throw new Error(`no such style: ${style}`);
+}
+const asked = (style) => !only.length || only.includes(style);
 
 function checked(svg, what) {
   if (/<script|<foreignObject|\son\w+=|href="(?!#|data:image)/i.test(svg)) {
@@ -84,8 +98,17 @@ function checked(svg, what) {
   return svg;
 }
 
+const file = path.join(generated, 'styles.json');
+const before = only.length ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 const drawn = {};
-for (const [style, draw] of Object.entries(STYLES)) {
+for (const [style, open] of Object.entries(STYLES)) {
+  if (!asked(style)) {
+    for (const { hexcode } of wanted) {
+      if (before[hexcode]?.includes(style)) (drawn[hexcode] ??= []).push(style);
+    }
+    continue;
+  }
+  const draw = open();
   const dir = path.join(siteDir, '..', 'assets/emoji', style);
   fs.mkdirSync(dir, { recursive: true });
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.svg')) fs.rmSync(path.join(dir, f));
@@ -103,15 +126,15 @@ for (const [style, draw] of Object.entries(STYLES)) {
   console.log(`${style}: ${count} of ${wanted.length}`);
 }
 // OpenMoji's plain emoji are already in base/; its skin tones join them.
-const openmoji = folder('openmoji/package/color/svg');
 let tones = 0;
-for (const emoji of wanted.filter(isToned)) {
+const openmoji = asked('openmoji') && folder('openmoji/package/color/svg');
+for (const emoji of openmoji ? wanted.filter(isToned) : []) {
   const svg = openmoji(emoji);
   if (!svg) throw new Error(`openmoji lacks ${emoji.hexcode}`);
-  const file = path.join(siteDir, '..', 'assets/emoji/base', `${emoji.hexcode}.svg`);
-  fs.writeFileSync(file, checked(svg, `openmoji ${emoji.hexcode}`));
+  const to = path.join(siteDir, '..', 'assets/emoji/base', `${emoji.hexcode}.svg`);
+  fs.writeFileSync(to, checked(svg, `openmoji ${emoji.hexcode}`));
   tones += 1;
 }
-console.log(`openmoji: ${tones} skin tones`);
+if (openmoji) console.log(`openmoji: ${tones} skin tones`);
 
-fs.writeFileSync(path.join(generated, 'styles.json'), `${JSON.stringify(drawn)}\n`);
+fs.writeFileSync(file, `${JSON.stringify(drawn)}\n`);

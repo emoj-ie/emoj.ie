@@ -8,7 +8,7 @@ import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
 import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
 import { localeFromParam } from '#lib/i18n/messages';
 import stylesByHex from '#lib/data/generated/styles.json';
-import type { StyleKey } from '#lib/data/styles';
+import { STYLES, type StyleKey } from '#lib/data/styles';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Every base (non-variant) emoji gets an EN page, plus the GA smoke slice
@@ -133,15 +133,19 @@ export const load: PageServerLoad = async ({ params }) => {
   // Styles that draw this emoji in every skin tone it has.
   const drawnIn = (hexcode: string) =>
     (stylesByHex as Record<string, string[]>)[hexcode] ?? ([] as string[]);
+  const stylesOf = (hexcode: string) =>
+    (Object.keys(STYLES) as StyleKey[]).filter(
+      (style) => style === 'openmoji' || drawnIn(hexcode).includes(style)
+    );
   const tones = variants.filter((v) => v.isSkinToneVariant);
   const tonedStyles = tones.length
-    ? ['openmoji', ...drawnIn(emoji.hexcode)].filter(
+    ? stylesOf(emoji.hexcode).filter(
         (s) => s === 'openmoji' || tones.every((v) => drawnIn(v.hexcode).includes(s))
       )
     : [];
 
   return {
-    ...(tonedStyles.length ? { tonedStyles: tonedStyles as StyleKey[] } : {}),
+    ...(tonedStyles.length ? { tonedStyles } : {}),
     needsTitleDisambiguation,
     inCollections,
     // Omitted when empty: the field serializes into every page's payload,
@@ -168,7 +172,7 @@ export const load: PageServerLoad = async ({ params }) => {
     world: CATEGORY_GLYPHS[emoji.group] ? emoji.group : 'extra',
     native: rendersNatively(emoji),
     pictureOnly: isPictureOnly(emoji.group),
-    styles: ['openmoji', ...drawnIn(emoji.hexcode)] as StyleKey[],
+    styles: stylesOf(emoji.hexcode),
     /** The name in the other language, when it differs. */
     otherName: locale === 'ga' ? emoji.annotation : (gaCounterpart?.annotation ?? ''),
     meaning,

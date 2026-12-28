@@ -46,8 +46,8 @@
   );
   const description = $derived(
     ga
-      ? `Tapáil emoji chun é a chóipeáil. Cuardaigh ${total} emoji de réir ainm nó brí, le toin chraicinn, bratacha, cóid agus sé stíl pictiúir.`
-      : `Tap any emoji to copy it. Search ${total} emoji by name or meaning, with skin tones, flags, codes and six picture styles.`
+      ? `Tapáil emoji chun é a chóipeáil. Cuardaigh ${total} emoji de réir ainm nó brí, le toin chraicinn, bratacha, cóid agus seacht stíl pictiúir.`
+      : `Tap any emoji to copy it. Search ${total} emoji by name or meaning, with skin tones, flags, codes and seven picture styles.`
   );
   const canonicalUrl = $derived(ga ? 'https://emoj.ie/ga/' : 'https://emoj.ie/');
   const jsonLd = [organizationSchema(), websiteSchema()];

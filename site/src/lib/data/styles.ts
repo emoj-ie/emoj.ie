@@ -1,5 +1,6 @@
-/** The free emoji styles on an emoji's page, in the order they are shown. */
+/** The emoji styles on an emoji's page, in the order they are shown. */
 export const STYLES = {
+  emojie: { name: 'emoj.ie', dir: 'emojie' },
   openmoji: { name: 'OpenMoji', dir: 'base' },
   twemoji: { name: 'Twemoji', dir: 'twemoji' },
   fluent: { name: 'Fluent', dir: 'fluent' },

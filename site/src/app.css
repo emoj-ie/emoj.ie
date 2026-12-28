@@ -1593,6 +1593,29 @@ p.say {
   grid-column: span 2;
 }
 
+/* Seven: our own style takes a wider tile, so every row is full. */
+.sty[style*='7'] .st:nth-child(2) {
+  grid-column: 1 / -1;
+  grid-template: 1fr auto auto / repeat(3, minmax(0, 1fr));
+}
+
+.sty[style*='7'] .st:nth-child(2) img {
+  grid-area: 1 / 1 / 4 / 2;
+  align-self: center;
+  width: 88px;
+  height: 88px;
+  margin: 0;
+}
+
+.sty[style*='7'] .st:nth-child(2) :is(h3, .us) {
+  grid-column: 2 / -1;
+}
+
+.sty[style*='7'] .st:nth-child(2) h3 {
+  align-self: center;
+  font-size: 1.0625rem;
+}
+
 .st {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1660,6 +1683,16 @@ p.say {
   }
   .sty.sty .st:last-child {
     grid-column: auto;
+  }
+  .sty.sty[style*='7'] {
+    --c: 4;
+  }
+  .sty.sty[style*='7'] .st:nth-child(2) {
+    grid-column: span 2;
+  }
+  .sty.sty[style*='7'] .st:nth-child(2) img {
+    width: 120px;
+    height: 120px;
   }
 }
 
@@ -2108,8 +2141,18 @@ dialog[open] {
 }
 
 /* The emoji style picker: in the menu, and under its button in the header. */
+.sp {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.seg.sp > button {
+  height: 72px;
+  padding: 10px 2px 6px;
+}
+
 .sp small {
-  display: none;
+  font-size: 0.75rem;
 }
 
 #style-pop {
@@ -2130,13 +2173,16 @@ dialog[open] {
   font-weight: 700;
 }
 
-#style-pop button {
+#style-pop .sp {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+#style-pop .sp > button {
   height: 92px;
   padding: 14px 4px 8px;
 }
 
 #style-pop small {
-  display: block;
   font-size: 0.8125rem;
 }
 

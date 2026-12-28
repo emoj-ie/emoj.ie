@@ -91,8 +91,8 @@ const llms = `# emoj.ie
 
 Names are emoji short names derived from Unicode CLDR${cldrVersion ? ` v${cldrVersion}` : ''} via
 OpenMoji ${openmojiVersion} (lightly normalized; OpenMoji's own extras included);
-artwork comes in six open styles: OpenMoji, Twemoji, Fluent, Fluent flat,
-Noto and EmojiTwo. Irish pages use official CLDR ga
+artwork comes in seven styles: emoj.ie, OpenMoji, Twemoji, Fluent,
+Fluent flat, Noto and EmojiTwo. Irish pages use official CLDR ga
 annotations where they exist. Details: ${SITE_URL}/about/licensing/
 
 ## URL structure
