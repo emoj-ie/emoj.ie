@@ -34,15 +34,20 @@
 
   const ga = $derived(data.locale === 'ga');
   const prefix = $derived(ga ? '/ga' : '');
+  const total = $derived(
+    Object.values(data.counts)
+      .reduce((sum, n) => sum + n, 0)
+      .toLocaleString('en-IE')
+  );
   const title = $derived(
     ga
-      ? 'Cuardaigh, Cóipeáil agus Fiosraigh Emojis | emoj.ie'
-      : 'Search, Copy, And Explore Emojis | emoj.ie'
+      ? 'Emoji le cóipeáil agus greamú: cuardaigh gach emoji | emoj.ie'
+      : 'Emoji copy and paste: search every emoji | emoj.ie'
   );
   const description = $derived(
     ga
-      ? t('ga', 'homeIntro')
-      : 'Search emojis by category, copy in multiple formats, and jump to detailed pages.'
+      ? `Tapáil emoji chun é a chóipeáil. Cuardaigh ${total} emoji de réir ainm nó brí, le toin chraicinn, bratacha, cóid agus sé stíl pictiúir.`
+      : `Tap any emoji to copy it. Search ${total} emoji by name or meaning, with skin tones, flags, codes and six picture styles.`
   );
   const canonicalUrl = $derived(ga ? 'https://emoj.ie/ga/' : 'https://emoj.ie/');
   const jsonLd = [organizationSchema(), websiteSchema()];
@@ -51,7 +56,9 @@
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
 <main id="main-content">
-  <h1 class="hero">{ga ? 'Aimsigh. Tapáil. Cóipeáilte.' : 'Find it. Tap it. It’s copied.'}</h1>
+  <h1 class="hero">
+    {ga ? 'Aimsigh emoji. Tapáil. Cóipeáilte.' : 'Find an emoji. Tap it. It’s copied.'}
+  </h1>
   <div class="board">
     <CategoryWall locale={data.locale} counts={data.counts} />
     <nav class="strip" aria-label={ga ? 'Tuilleadh' : 'More'}>

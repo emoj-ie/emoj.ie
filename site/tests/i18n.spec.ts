@@ -65,6 +65,10 @@ test('switching language keeps you on the same page, everywhere', async ({ page 
     '/compare/',
     '/compare/thumbs-up-vs-ok-hand/',
     '/about/licensing/',
+    '/text-faces/',
+    '/text-symbols/',
+    '/heart-emoji-meanings/',
+    '/how-to-type-emoji/',
   ];
   for (const path of pages) {
     await page.goto(path);

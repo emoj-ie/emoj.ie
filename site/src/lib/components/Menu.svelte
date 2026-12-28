@@ -28,6 +28,8 @@
     ['categories', '/categories/', '🗂️', 'people-body'],
     ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion'],
     ['whatsNew', '/new/', '✨', 'food-drink'],
+    ['textFaces', '/text-faces/', '🤷', 'flags'],
+    ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
     ['compare', '/compare/', '⚖️', 'activities'],
     ['favourites', '/favourites/', '💛', 'travel-places'],
   ] as const;

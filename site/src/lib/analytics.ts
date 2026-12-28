@@ -11,7 +11,7 @@
  */
 
 export type CopySource = 'grid' | 'search' | 'detail' | 'builder' | 'recents' | 'discovery';
-export type CopyFormat = 'emoji' | 'unicode' | 'html' | 'shortcode' | 'picture';
+export type CopyFormat = 'emoji' | 'unicode' | 'html' | 'shortcode' | 'picture' | 'text';
 export type Locale = 'en' | 'ga';
 export type CountBucket = '1' | '2-5' | '6-20' | '21-50';
 

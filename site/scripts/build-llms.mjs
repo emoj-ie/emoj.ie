@@ -90,7 +90,8 @@ const llms = `# emoj.ie
 
 Names are emoji short names derived from Unicode CLDR${cldrVersion ? ` v${cldrVersion}` : ''} via
 OpenMoji ${openmojiVersion} (lightly normalized; OpenMoji's own extras included);
-artwork is OpenMoji (CC BY-SA 4.0). Irish pages use official CLDR ga
+artwork comes in six open styles: OpenMoji, Twemoji, Fluent, Fluent flat,
+Noto and EmojiTwo. Irish pages use official CLDR ga
 annotations where they exist. Details: ${SITE_URL}/about/licensing/
 
 ## URL structure
@@ -104,16 +105,22 @@ annotations where they exist. Details: ${SITE_URL}/about/licensing/
   hreflang alternate — do not construct /ga/ URLs from EN slugs
 - Every category and group on one page: ${SITE_URL}/categories/
 - New emoji by Unicode release: ${SITE_URL}/new/
-- Curated collections: ${SITE_URL}/collections/
+- Curated collections (birthday, Christmas, wedding, St Patrick's Day and
+  more): ${SITE_URL}/collections/
 
 ## Key pages
 
 - [All emoji, one line each](${SITE_URL}/llms-full.txt): name, character, codepoints, URL
 ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')}
 
+- [What each heart emoji means](${SITE_URL}/heart-emoji-meanings/)
+- [Emoji comparisons: which one do I use?](${SITE_URL}/compare/)
+- [How to type emoji on any device](${SITE_URL}/how-to-type-emoji/)
+- [Text faces to copy](${SITE_URL}/text-faces/): ¯\\_(ツ)_/¯ and others
+- [Text symbols to copy](${SITE_URL}/text-symbols/): ♥ ★ → ✓
+
 ## Machine-readable
 
-- [Emoji comparisons — which one do I use?](${SITE_URL}/compare/)
 - [Sitemap index](${SITE_URL}/sitemap.xml)
 - [Search index JSON](${SITE_URL}/search-index.json)
 `;

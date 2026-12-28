@@ -44,9 +44,9 @@ test.describe('surprise me', () => {
 });
 
 test.describe('collections', () => {
-  test('index lists all 12 and links through', async ({ page }) => {
+  test('index lists all 36 and links through', async ({ page }) => {
     await page.goto('/collections/');
-    await expect(page.locator('.collection-card')).toHaveCount(12);
+    await expect(page.locator('.collection-card')).toHaveCount(36);
     await page.locator('.collection-card', { hasText: 'Irish Weather' }).click();
     await page.waitForURL('**/collections/irish-weather/');
     await expect(page.locator('h1')).toContainText('Irish Weather');
@@ -79,5 +79,43 @@ test.describe('collections', () => {
       expect(response?.status(), slug).toBe(200);
       expect(await page.locator('.nm .c').count(), slug).toBeGreaterThanOrEqual(12);
     }
+  });
+});
+
+test.describe('pages people search for', () => {
+  test('a text face copies exactly as shown', async ({ page }) => {
+    await page.goto('/text-faces/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('#shrug button').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('¯\\_(ツ)_/¯');
+  });
+
+  test('a text symbol copies and has a spoken name', async ({ page }) => {
+    await page.goto('/text-symbols/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'black star', exact: true }).click();
+    await expect.poll(() => clipboardText(page)).toBe('★');
+  });
+
+  test('all 24 hearts have a meaning, copy, and link to their page', async ({ page }) => {
+    for (const path of ['/heart-emoji-meanings/', '/ga/heart-emoji-meanings/']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('.hearts article')).toHaveCount(24);
+      for (const text of await page.locator('.hearts p').allTextContents())
+        expect(text.length).toBeGreaterThan(20);
+      await page.locator('.hearts button').nth(1).click();
+      await expect.poll(() => clipboardText(page)).toBe('🧡');
+    }
+    const href = await page.locator('.hearts h3 a').first().getAttribute('href');
+    expect((await page.goto(href!))?.status()).toBe(200);
+  });
+
+  test('how to type emoji answers match the search data', async ({ page }) => {
+    await page.goto('/how-to-type-emoji/');
+    const shown = await page.locator('.ways h3').allTextContents();
+    const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const faq = data.map((d) => JSON.parse(d)).find((d) => d['@type'] === 'FAQPage');
+    expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(shown);
   });
 });

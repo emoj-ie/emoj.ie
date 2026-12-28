@@ -7,11 +7,11 @@ import { localeFromParam } from '#lib/i18n/messages';
 import type { PageServerLoad } from './$types';
 
 const SHOWN_COLLECTIONS = [
-  'party-time',
+  'birthday',
   'irish-weather',
-  'cozy-night-in',
   'love-notes',
-  'spooky-season',
+  'christmas',
+  'congratulations',
 ];
 const SHOWN_COMPARISONS = 3;
 

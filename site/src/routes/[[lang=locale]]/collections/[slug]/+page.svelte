@@ -14,7 +14,11 @@
   const SITE_URL = 'https://emoj.ie';
   const ga = $derived(data.locale === 'ga');
   const prefix = $derived(ga ? '/ga' : '');
-  const title = $derived(`${data.title} — ${ga ? 'bailiúchán emoji' : 'emoji collection'}`);
+  const title = $derived(
+    ga
+      ? `Emoji: ${data.title}, ${data.items.length} le cóipeáil | emoj.ie`
+      : `${data.title} emoji: ${data.items.length} to copy and paste | emoj.ie`
+  );
   const canonicalUrl = $derived(`${SITE_URL}${prefix}/collections/${data.slug}/`);
   const jsonLd = $derived([organizationSchema(), webPageSchema(title, data.blurb, canonicalUrl)]);
 
