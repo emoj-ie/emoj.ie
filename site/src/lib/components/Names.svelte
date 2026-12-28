@@ -28,7 +28,7 @@
   } = $props();
 
   const ga = $derived(page.params.lang === 'ga');
-  const COLUMNS = [3, 4, 6, 8];
+  const COLUMNS = [3, 4, 6, 8, 12];
   const spans = $derived(
     COLUMNS.map((c, i) => `--s${i}:span ${leftover(items.length, c) || c}`).join(';')
   );

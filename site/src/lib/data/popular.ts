@@ -2,14 +2,15 @@ import type { EmojiEntry } from './types';
 
 /**
  * The home page's tap-to-copy grid: hand-picked everyday emoji, most
- * reached-for first. 48 fills whole rows at the common column counts
- * (8 on wide phones, 16 on desktop).
+ * reached-for first. 60 and a heading fill whole rows at the common column
+ * counts (7 and 8 on phones, 16 on desktop).
  */
 export const POPULAR = [
   ...['😂', '❤️', '🤣', '👍', '😭', '🙏', '😘', '🥰', '😍', '😊', '🎉', '😁'],
   ...['🔥', '🥺', '😅', '💕', '🤦', '🤷', '☘️', '😉', '🤔', '👏', '🙂', '😳'],
   ...['🥳', '😎', '👌', '💜', '😔', '💪', '✨', '💖', '👀', '😋', '😏', '👉'],
   ...['💯', '🌹', '🎂', '💙', '😡', '🙈', '🤞', '🤗', '🙄', '🙌', '✅', '😴'],
+  ...['😢', '😆', '🤩', '🙃', '😇', '🤪', '🖤', '🤍', '💔', '🫶', '🌸', '⭐'],
 ];
 
 /** Home category tiles, most-used first, each with one recognisable glyph. */

@@ -3,9 +3,9 @@ import { loadEmojiModel } from '../load-emoji';
 import { CATEGORY_GLYPHS, POPULAR, findByGlyph, rendersNatively } from '../popular';
 
 describe('popular emoji', () => {
-  it('are 48 unique base emoji that every device font can draw', async () => {
+  it('are 60 unique base emoji that every device font can draw', async () => {
     const { emojiEntries } = await loadEmojiModel();
-    expect(new Set(POPULAR).size).toBe(48);
+    expect(new Set(POPULAR).size).toBe(60);
     for (const glyph of POPULAR) {
       const entry = findByGlyph(emojiEntries, glyph);
       expect(entry, glyph).toBeDefined();

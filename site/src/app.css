@@ -143,6 +143,21 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* A short page still ends with the footer at the bottom of the window. */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  width: 100%;
+  min-width: 0;
+}
+
+footer {
+  flex: 1 0 auto;
+}
+
 h1,
 h2,
 p,
@@ -741,6 +756,12 @@ img {
   background: var(--f, var(--sun));
 }
 
+/* The tone in use, outlined: the heading beside it is the same colour. */
+.vs .c.on {
+  background: none;
+  box-shadow: inset 0 0 0 4px var(--fg);
+}
+
 .c:active {
   font-size: 29px;
 }
@@ -876,6 +897,45 @@ img {
   }
 }
 
+/* A whole category as one grid: each heading follows straight on from the
+   emoji before it, and every row is full. */
+.flow .end {
+  display: none;
+}
+
+@container (width >= 960px) {
+  .flow .end {
+    display: block;
+    grid-column: var(--fe);
+    min-height: 0;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    grid-auto-rows: minmax(68px, auto);
+  }
+  .flow > .m {
+    display: contents;
+  }
+  .flow .l {
+    grid-area: var(--lf);
+  }
+  .flow .m .more.more {
+    display: none;
+  }
+  .flow .c {
+    font-size: clamp(38px, 3.2cqw, 64px);
+  }
+  .flow .c img {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .flow .l:target > * {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+
 /* ---------- squares with names ---------- */
 
 .nm {
@@ -979,6 +1039,15 @@ img {
   }
   .end {
     grid-column: var(--s3);
+  }
+}
+
+@container (width >= 1500px) {
+  .nm {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .end {
+    grid-column: var(--s4);
   }
 }
 
@@ -1731,12 +1800,15 @@ p.say {
   padding: 20px var(--g) 26px;
 }
 
-.more-info h2 {
-  margin-top: 16px;
+.more-info {
+  display: grid;
+  gap: 16px 2.5rem;
 }
 
-.more-info h2:first-child {
-  margin-top: 0;
+@media (min-width: 640px) {
+  .more-info {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
 }
 
 .more-info p {
@@ -1800,6 +1872,21 @@ p.say {
 .prose {
   max-width: 44rem;
   padding: 20px var(--g) 32px;
+}
+
+@media (min-width: 700px) {
+  .prose {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.75rem 2.5rem;
+    max-width: none;
+  }
+  .prose > p {
+    grid-column: 1 / -1;
+  }
+  .prose section > h2 {
+    margin-top: 0;
+  }
 }
 
 .prose h2 {
@@ -2279,7 +2366,7 @@ dialog[open] {
     --g: 1rem;
   }
   main {
-    max-width: 1600px;
+    max-width: 2560px;
     margin: 0 auto;
   }
   .top,
@@ -2440,6 +2527,21 @@ dialog[open] {
     flex: none;
     min-height: 250px;
   }
+  /* Room for the picture under the words. */
+  .side .poster:has(> .e):has(> p) {
+    padding-bottom: 140px;
+  }
+  /* A short page stretches to the bottom of the window. */
+  .split:not(.emo) > .cq {
+    display: flex;
+    flex-direction: column;
+  }
+  .split:not(.emo) > .cq > :is(.flow, .nm, .tiles) {
+    flex: 1 0 auto;
+  }
+  .split .nm > div {
+    grid-template-rows: minmax(88px, 1fr) 48px;
+  }
   .side .poster:has(> .e) :is(h1, p) {
     max-width: none;
   }
@@ -2548,9 +2650,6 @@ dialog[open] {
   .facts b {
     font-size: 1.625rem;
   }
-  .prose {
-    padding-inline: var(--g);
-  }
 
   .idx .rail {
     top: 68px;
@@ -2583,8 +2682,62 @@ dialog[open] {
     font-size: 30px;
   }
   footer nav {
-    display: flex;
-    gap: 2rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 1.5rem;
+  }
+}
+
+/* The nine categories three across: the whole site in one screen. */
+@media (min-width: 1200px) {
+  .picks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .q {
+    grid-template-columns: auto auto;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1699px) {
+  .split .q {
+    grid-template-columns: auto auto;
+  }
+}
+
+/* A phone has the row of collections at the top as well. */
+@media (max-width: 999px) {
+  .split .tiles > :nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (min-width: 1700px) {
+  .board {
+    grid-template-columns: 600px minmax(0, 1fr);
+  }
+  .board .wall a {
+    min-height: 170px;
+  }
+  .board .c {
+    font-size: 52px;
+  }
+  .search-island {
+    max-width: 720px;
+  }
+  .q {
+    gap: 6px 10px;
+    font-size: 40px;
+  }
+  .q img {
+    width: 44px;
+    height: 44px;
+  }
+  .tiles b,
+  .cmp b {
+    font-size: 1.25rem;
   }
 }
 

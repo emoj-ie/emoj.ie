@@ -93,7 +93,7 @@ test.describe('emoji detail page content', () => {
       await page.goto(route);
       const title = await page.title();
       expect(title.length, `${route}: "${title}"`).toBeLessThanOrEqual(60);
-      expect(title).toContain('emoji — copy, meaning, codes | emoj.ie');
+      expect(title).toContain('emoji — copy, meaning, PNG | emoj.ie');
     }
   });
 });

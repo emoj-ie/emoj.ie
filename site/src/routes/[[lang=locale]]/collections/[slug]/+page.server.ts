@@ -26,7 +26,16 @@ export const load: PageServerLoad = async ({ params }) => {
     .filter((e): e is NonNullable<typeof e> => Boolean(e))
     .map((e) => toTile(e, locale));
 
+  // The next two dozen, so each page leads on to different ones.
+  const at = COLLECTIONS.indexOf(collection);
+  const more = [...COLLECTIONS, ...COLLECTIONS].slice(at + 1, at + 25).map((c) => ({
+    slug: c.slug,
+    title: collectionText(c, locale).title,
+    glyphs: c.hexcodes.slice(0, 4).map((h) => (byHex.get(h) ?? byStripped.get(h))?.emoji ?? ''),
+  }));
+
   return {
+    more,
     slug: collection.slug,
     ...collectionText(collection, locale),
     items,

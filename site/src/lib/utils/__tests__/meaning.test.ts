@@ -82,7 +82,7 @@ describe('describeEmoji', () => {
 describe('detailPageTitle', () => {
   it('keeps short names intact and within 60 chars', () => {
     const title = detailPageTitle('fire');
-    expect(title).toBe('fire emoji — copy, meaning, codes | emoj.ie');
+    expect(title).toBe('fire emoji — copy, meaning, PNG | emoj.ie');
     expect(title.length).toBeLessThanOrEqual(60);
   });
 
@@ -90,6 +90,6 @@ describe('detailPageTitle', () => {
     const title = detailPageTitle('family man woman girl boy with extremely long descriptive name');
     expect(title.length).toBeLessThanOrEqual(60);
     expect(title).toContain('…');
-    expect(title).toContain('emoji — copy, meaning, codes | emoj.ie');
+    expect(title).toContain('emoji — copy, meaning, PNG | emoj.ie');
   });
 });

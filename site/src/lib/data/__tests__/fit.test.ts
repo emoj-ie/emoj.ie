@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COLUMNS, fitStyle } from '../fit';
+import { COLUMNS, fitStyle, flow } from '../fit';
 
 describe('fitStyle', () => {
   // The promise of the mosaic: at every column count, with or without the
@@ -19,6 +19,30 @@ describe('fitStyle', () => {
           `${count} items, ${columns} wide`
         ).toBe(0);
       });
+    }
+  });
+});
+
+describe('flow', () => {
+  it('fills every row and never splits a heading, whatever the numbers', () => {
+    const check = (counts: number[]) => {
+      const { widths, end } = flow(counts);
+      expect(widths, `${counts}`).toHaveLength(counts.length);
+      let at = 0;
+      counts.forEach((count, i) => {
+        expect(widths[i], `${counts}`).toBeGreaterThan(2);
+        expect(at + widths[i], `${counts}`).toBeLessThanOrEqual(16);
+        at = (at + widths[i] + count) % 16;
+      });
+      expect((at + end) % 16, `${counts}`).toBe(0);
+      expect(end === 0 || end > 2, `${counts}`).toBe(true);
+    };
+    for (let a = 1; a <= 32; a += 1) {
+      check([a]);
+      for (let b = 1; b <= 32; b += 1) {
+        check([a, b]);
+        check([14, a, 3, b, 1]);
+      }
     }
   });
 });

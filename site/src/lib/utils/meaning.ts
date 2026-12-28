@@ -152,10 +152,15 @@ export function describeEmoji(input: MeaningInput): string {
 /**
  * Detail-page <title>, kept ≤ 60 characters by truncating the annotation
  * gracefully (whole words, ellipsis) rather than letting long names blow the
- * budget. Suffix per issue #12: "emoji — copy, meaning, codes | emoj.ie".
+ * budget. `png` is whether the page has a picture to save as PNG.
  */
-export function detailPageTitle(annotation: string, emojiChar = '', disambiguator = ''): string {
-  const suffix = ' emoji — copy, meaning, codes | emoj.ie';
+export function detailPageTitle(
+  annotation: string,
+  emojiChar = '',
+  disambiguator = '',
+  png = true
+): string {
+  const suffix = ` emoji — copy, meaning, ${png ? 'PNG' : 'codes'} | emoj.ie`;
   const budget = 60 - suffix.length;
   let name = annotation;
   if (name.length > budget) {
@@ -236,8 +241,13 @@ export function describeEmojiGa(input: MeaningInputGa): string {
 }
 
 /** GA page title, same 60-char budget discipline as EN. */
-export function detailPageTitleGa(annotation: string, emojiChar = '', disambiguator = ''): string {
-  const suffix = ' emoji — cóipeáil, brí, cóid | emoj.ie';
+export function detailPageTitleGa(
+  annotation: string,
+  emojiChar = '',
+  disambiguator = '',
+  png = true
+): string {
+  const suffix = ` emoji — cóipeáil, brí, ${png ? 'PNG' : 'cóid'} | emoj.ie`;
   const budget = 60 - suffix.length;
   let name = annotation;
   if (name.length > budget) {

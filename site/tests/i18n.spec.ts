@@ -86,11 +86,11 @@ test('switching language keeps your place on the page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/people-body/');
   await page.waitForLoadState('networkidle');
-  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.evaluate(() => window.scrollTo(0, 700));
   await page.locator('a.locale-switch').evaluate((a: HTMLElement) => a.click());
   await expect(page).toHaveURL('/ga/people-body/');
   await expect(page.locator('main')).toBeFocused();
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1200);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(550);
 });
 
 test('unknown locale prefix is a 404', async ({ page }) => {

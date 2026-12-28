@@ -51,8 +51,10 @@
   </section>
   <section class="more-info">
     {#each [data.a, data.b] as side (side.hexLower)}
-      <h2><span aria-hidden="true">{side.emoji}</span> <b>{side.annotation}</b></h2>
-      <p>{side.meaning}</p>
+      <div>
+        <h2><span aria-hidden="true">{side.emoji}</span> <b>{side.annotation}</b></h2>
+        <p>{side.meaning}</p>
+      </div>
     {/each}
   </section>
 </main>
