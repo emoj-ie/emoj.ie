@@ -134,4 +134,75 @@ test.describe('offline support', () => {
     const controlled = await page.evaluate(() => navigator.serviceWorker.controller !== null);
     expect(controlled).toBe(true);
   });
+
+  test('on a home screen, messages and combinations are there without a visit', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.addInitScript(() => Object.assign(navigator, { standalone: true }));
+    await page.goto('/ga/');
+    await waitForServiceWorker(page);
+    const saved = (path: string) =>
+      page.evaluate(async (p) => Boolean(await caches.match(p)), path);
+    await page.reload();
+    await expect.poll(() => saved('/ga/text-symbols/__data.json'), { timeout: 20000 }).toBe(true);
+    await expect.poll(() => saved('/ga/emoji-messages/wedding/__data.json')).toBe(true);
+    expect(await saved('/emoji-messages/wedding/__data.json')).toBe(false);
+
+    await context.setOffline(true);
+    await page.goto('/ga/emoji-messages/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toHaveText('Teachtaireachtaí');
+    await page.locator('a[href="/ga/emoji-messages/wedding/"]').click();
+    await expect(page.locator('.messages .say').first()).toBeVisible();
+    await expect(page).toHaveURL('/ga/emoji-messages/wedding/');
+    await context.close();
+  });
+
+  test('a visit in a browser saves none of that', async ({ page }) => {
+    await page.goto('/');
+    await waitForServiceWorker(page);
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    expect(
+      await page.evaluate(async () => Boolean(await caches.match('/text-symbols/__data.json')))
+    ).toBe(false);
+  });
+});
+
+test.describe('adding to the home screen', () => {
+  const menu = '.menu-btn, button[aria-label="Menu"]';
+
+  test.describe('on a phone', () => {
+    test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+
+    test('the menu says how when the browser will not ask', async ({ page }) => {
+      await page.goto('/');
+      await page.waitForLoadState('networkidle');
+      await page.locator(menu).first().tap();
+      await page.getByRole('button', { name: 'Add to home screen' }).tap();
+      await expect(page.locator('.how')).toContainText('Open the browser’s menu');
+    });
+  });
+
+  test('the menu asks the browser when it can', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator(menu).first().click();
+    await expect(page.locator('.inst')).toHaveCount(0);
+    await page.evaluate(() => {
+      const offer = new Event('beforeinstallprompt', { cancelable: true });
+      Object.assign(offer, { prompt: async () => void (document.title = 'asked') });
+      window.dispatchEvent(offer);
+    });
+    await page.locator('.inst').click();
+    await expect(page).toHaveTitle('asked');
+    await expect(page.locator('.inst')).toHaveCount(0);
+  });
+
+  test('the Irish site opens in Irish', async ({ page, request }) => {
+    await page.goto('/ga/emoji-messages/');
+    const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+    expect((await (await request.get(href!)).json()).start_url).toBe('/ga/');
+  });
 });

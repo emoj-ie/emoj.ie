@@ -59,6 +59,9 @@ export interface Messages {
   heartMeanings: string;
   emojiMeanings: string;
   messages: string;
+  install: string;
+  installIos: string;
+  installMenu: string;
   share: string;
   shareLink: string;
   byColour: string;
@@ -143,6 +146,9 @@ const messages = {
     heartMeanings: 'Heart emoji meanings',
     emojiMeanings: 'Emoji meanings',
     messages: 'Messages with emoji',
+    install: 'Add to home screen',
+    installIos: 'Tap the browser’s share button, then “Add to Home Screen”.',
+    installMenu: 'Open the browser’s menu, then tap “Add to Home screen” or “Install”.',
     share: 'Share',
     shareLink: 'Add a link to emoj.ie when sharing',
     byColour: 'Emoji by colour',
@@ -225,6 +231,9 @@ const messages = {
     heartMeanings: 'Bríonna na gcroíthe',
     emojiMeanings: 'Bríonna emoji',
     messages: 'Teachtaireachtaí',
+    install: 'Cuir ar an scáileán baile',
+    installIos: 'Tapáil cnaipe comhroinnte an bhrabhsálaí, ansin “Add to Home Screen”.',
+    installMenu: 'Oscail roghchlár an bhrabhsálaí, ansin tapáil “Add to Home screen” nó “Install”.',
     share: 'Comhroinn',
     shareLink: 'Cuir nasc le emoj.ie leis',
     byColour: 'Emoji de réir datha',

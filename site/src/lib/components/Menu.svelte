@@ -4,6 +4,7 @@
   import StylePicker from './StylePicker.svelte';
   import { t, type Locale } from '#lib/i18n/messages';
   import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
+  import { askToInstall, howToInstall } from '#lib/state/install.svelte';
   import { getTheme, setTheme } from '#lib/state/theme.svelte';
   import { getSkinTone, setSkinTone } from '#lib/state/skin-tone.svelte';
   import { getCopyMode, setCopyMode } from '#lib/state/copy-mode.svelte';
@@ -16,6 +17,8 @@
   let dialog: HTMLDialogElement | undefined = $state();
   // The closed menu is empty: it costs the page nothing until it is asked for.
   let opened = $state(false);
+  const install = $derived(opened ? howToInstall() : '');
+  let told = $state(false);
 
   export function open() {
     opened = true;
@@ -80,6 +83,17 @@
         }}><b>{t(locale, 'builder')}</b><span class="e" aria-hidden="true">🧱</span></button
       >
     </nav>
+    {#if install}
+      <button
+        class="inst"
+        aria-expanded={install === 'ask' ? undefined : told}
+        onclick={() => (install === 'ask' ? askToInstall() : (told = !told))}
+        >{t(locale, 'install')}<Icon name="save" /></button
+      >
+      {#if told && install !== 'ask'}
+        <p class="how">{t(locale, install === 'ios' ? 'installIos' : 'installMenu')}</p>
+      {/if}
+    {/if}
     <div class="set">
       <h2 id="set-lang">{t(locale, 'language')}</h2>
       <div class="seg" role="group" aria-labelledby="set-lang">
