@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import { emojiRow } from '#lib/utils/combine-link';
   import { closeBar, getBar } from '#lib/state/bar.svelte';
-  import { addToBuilder, builderState, openBuilder } from '#lib/state/builder.svelte';
+  import { addToBuilder, builderState, fillBuilder, openBuilder } from '#lib/state/builder.svelte';
   import { getSkinTone, setSkinTone } from '#lib/state/skin-tone.svelte';
   import { applySkinTone, canTone } from '#lib/utils/skin-tone-apply';
   import { returnFocus } from '#lib/utils/tap';
@@ -17,6 +19,7 @@
   const builder = builderState();
   const bar = $derived(getBar());
   const copied = $derived(bar.copied);
+  const row = $derived(emojiRow(bar.text));
   const shown = $derived(
     !copied ? '' : copied.exact ? copied.emoji : applySkinTone(copied.emoji, getSkinTone())
   );
@@ -41,6 +44,12 @@
     addToBuilder(first);
     // This bar is gone now; the tray in its place takes the keyboard.
     tick().then(() => document.querySelector<HTMLElement>('.tray .go')?.focus());
+  }
+
+  /** Carry on from the combination that was copied. */
+  function combine() {
+    fillBuilder(row);
+    goto(`${locale === 'ga' ? '/ga' : ''}/combine/`);
   }
 
   function close() {
@@ -90,13 +99,21 @@
         ><Icon name="plus" /></button
       >
     {:else}
-      <p class="x"><b>{bar.message}</b></p>
+      {#if row.length}
+        <p class="x"><b>{t(locale, 'copied')}</b><span class="row">{bar.text}</span></p>
+        <button aria-label={t(locale, 'addToBuilder')} onclick={combine}
+          >{t(locale, 'builder')}</button
+        >
+      {:else}
+        <p class="x"><b>{bar.message}</b></p>
+      {/if}
       {#if bar.text}
         <button
           class="share"
+          aria-label={t(locale, 'share')}
           onclick={() =>
             shareText(bar.text, shareLink.on ? `https://emoj.ie${page.url.pathname}` : '')}
-          ><Icon name="share" />{t(locale, 'share')}</button
+          ><Icon name="share" />{#if !row.length}{t(locale, 'share')}{/if}</button
         >
       {/if}
     {/if}

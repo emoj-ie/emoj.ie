@@ -198,6 +198,21 @@ test('what is picked goes along to the next page; nothing picked, nothing change
   await expect(page.locator('.tray .builder-item')).toHaveCount(1);
 });
 
+test('a ready-made combination can be carried on with', async ({ page }) => {
+  await page.goto('/ga/emoji-combinations/birthday/');
+  await page.waitForLoadState('networkidle');
+  await page.locator('.even button').first().click();
+  await expect(page.locator('.bar .x')).toContainText('🎂🎉');
+  await page.locator('.bar').getByRole('button', { name: 'Cumaisc' }).click();
+  await page.waitForURL('**/ga/combine/');
+  await expect(page.locator('.builder-item')).toHaveText(['🎂', '🎉']);
+  // While combining, tapping another one adds it.
+  await page.goto('/emoji-combinations/birthday/');
+  await page.waitForLoadState('networkidle');
+  await page.locator('.even button').nth(1).click();
+  await expect(page.locator('.tray .builder-item')).toHaveCount(4);
+});
+
 test('axe: zero serious/critical with the tray open', async ({ page }) => {
   const { default: AxeBuilder } = await import('@axe-core/playwright');
   await page.goto(GRID_PAGE);

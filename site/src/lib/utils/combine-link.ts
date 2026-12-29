@@ -12,6 +12,14 @@ const isEmoji = (text: string) =>
 
 const toHex = (emoji: string) => [...emoji].map((c) => c.codePointAt(0)!.toString(16)).join('-');
 
+/** The emoji of a ready-made combination; none if there is anything else in it. */
+export function emojiRow(text: string): string[] {
+  if (!('Segmenter' in Intl)) return [];
+  const parts = [...new Intl.Segmenter().segment(text)].map((s) => s.segment);
+  const drawn = /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u;
+  return parts.length > 1 && parts.every((p) => isEmoji(p) && drawn.test(p)) ? parts : [];
+}
+
 export function combineLink(items: string[], locale: 'en' | 'ga'): string {
   const page = `https://emoj.ie${locale === 'ga' ? '/ga' : ''}/combine/`;
   return items.length ? `${page}#${items.map(toHex).join('.')}` : page;

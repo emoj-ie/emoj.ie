@@ -4,6 +4,8 @@
   import Icon from '#lib/components/Icon.svelte';
   import { leftover } from '#lib/data/fit';
   import type { Locale } from '#lib/i18n/messages';
+  import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
+  import { emojiRow } from '#lib/utils/combine-link';
   import { copyText } from '#lib/utils/copy';
 
   let {
@@ -27,6 +29,13 @@
   let last = $state('');
 
   async function copy(text: string) {
+    // As with any emoji: while combining, a tap adds.
+    const row = isBuilderActive() ? emojiRow(text) : [];
+    if (row.length) {
+      row.every(addToBuilder);
+      last = text;
+      return;
+    }
     if (await copyText(text, 'grid', true)) last = text;
   }
 </script>

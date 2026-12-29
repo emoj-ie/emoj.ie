@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadEmojiModel } from '../../data/load-emoji';
-import { combineLink, readCombineLink } from '../combine-link';
+import { THEMES } from '../../discovery/combinations';
+import { combineLink, emojiRow, readCombineLink } from '../combine-link';
 
 const hashOf = (items: string[]) => new URL(combineLink(items, 'en')).hash;
 
@@ -30,6 +31,14 @@ describe('combine links', () => {
     ['#d800', []],
   ])('%s holds %j', (hash, items) => {
     expect(readCombineLink(hash)).toEqual(items);
+  });
+
+  it('can start from every ready-made combination, and from nothing else', () => {
+    for (const { pairs, threes } of THEMES) {
+      expect(pairs.filter((text) => emojiRow(text).length !== 2)).toEqual([]);
+      expect(threes.filter((text) => emojiRow(text).length !== 3)).toEqual([]);
+    }
+    expect(['¯\\_(ツ)_/¯', '★', 'Happy birthday! 🎂🎉', '🎂'].flatMap(emojiRow)).toEqual([]);
   });
 
   it('stop at fifty', () => {
