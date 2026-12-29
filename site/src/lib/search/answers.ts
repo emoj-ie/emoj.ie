@@ -93,6 +93,14 @@ const WRITTEN: Record<string, string> = {
   'holiday|holidays|vacation': '🏖️ ✈️ 🌴 ☀️ 🧳 🍹 😎',
   'good morning|morning|gm': '☀️ 🌅 ☕ 😊 🌞',
   'weekend|friday': '🎉 🥳 🍻 😎 🕺',
+  'mothers day|happy mothers day': '💐 🌷 ❤️ 🤱 👩 🥰 🎁 ☕',
+  'fathers day|happy fathers day': '👔 💙 👨 🏆 🍺 🧔 🎁 🔧',
+  'anniversary|happy anniversary': '💍 🥂 ❤️ 💑 🌹 🎂 🎉',
+  // Kind words
+  'miss you|i miss you|missing you': '🥺 💙 😢 💭 🤗 💌 💔',
+  'get well|get well soon|feel better': '💐 🤒 🤞 🍲 🫶 🌻 ❤️‍🩹',
+  'encouragement|you got this|you can do it|motivation': '💪 🌟 🙌 🔥 🚀 👏 🌈',
+  'sympathy|condolences|rip|rest in peace|sorry for your loss': '🕊️ 🤍 🕯️ 💐 🙏 🫂 💔',
   // Food and drink
   'coffee|cappuccino|latte': '☕ 🫘 🍩 🥐',
   'tea|cuppa': '☕ 🍵 🫖 🍪',

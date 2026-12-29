@@ -1,12 +1,10 @@
 <script lang="ts">
   /** Text you tap to copy, in named sets. Used by text faces, symbols and combinations. */
-  import EmojiImage from '#lib/components/EmojiImage.svelte';
+  import FlagText from '#lib/components/FlagText.svelte';
   import Icon from '#lib/components/Icon.svelte';
   import { leftover } from '#lib/data/fit';
-  import { track, currentLocale } from '#lib/analytics';
-  import { t, type Locale } from '#lib/i18n/messages';
-  import { showMessage } from '#lib/state/bar.svelte';
-  import { copyBlockedMessage, writeClipboard } from '#lib/utils/copy';
+  import type { Locale } from '#lib/i18n/messages';
+  import { copyText } from '#lib/utils/copy';
 
   let {
     sets,
@@ -26,18 +24,10 @@
     end?: { text: string; name: string; href: string };
   } = $props();
 
-  // Windows has no country flags: those are drawn, and still copied as text.
-  const parts = (text: string) => text.split(/([\u{1F1E6}-\u{1F1FF}]{2})/u).filter(Boolean);
-  const isFlag = (part: string) => /^[\u{1F1E6}-\u{1F1FF}]/u.test(part);
-  const hexOf = (part: string) => [...part].map((c) => c.codePointAt(0)!.toString(16)).join('-');
-
   let last = $state('');
 
   async function copy(text: string) {
-    if (!(await writeClipboard(text))) return showMessage(copyBlockedMessage());
-    last = text;
-    track('copy', { format: 'text', source: 'grid', locale: currentLocale() });
-    showMessage(`${t(locale, 'copied')} ${text}`);
+    if (await copyText(text, 'grid')) last = text;
   }
 </script>
 
@@ -55,12 +45,7 @@
           class={{ ok: last === text }}
           aria-label={name ?? `${set.name} ${i + 1}: ${text}`}
           lang={name && locale === 'ga' ? 'en' : undefined}
-          onclick={() => copy(text)}
-          >{#each parts(text) as part, j (j)}{#if isFlag(part)}<EmojiImage
-                hex={hexOf(part)}
-                emoji={part}
-                size={26}
-              />{:else}{part}{/if}{/each}</button
+          onclick={() => copy(text)}><FlagText {text} /></button
         >
       {/each}
       {#if end}<a class="end" href={end.href} aria-label={end.name}

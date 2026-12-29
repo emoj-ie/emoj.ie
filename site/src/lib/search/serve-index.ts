@@ -8,6 +8,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { SearchIndexFile } from '../search/build-index.ts';
+import type { FoundMessages } from '../search/messages.ts';
 
 async function findRepoRoot(startDir: string): Promise<string> {
   let dir = path.resolve(startDir);
@@ -27,6 +28,7 @@ async function findRepoRoot(startDir: string): Promise<string> {
 
 export async function serveSearchIndex(
   filename: string,
+  messages: FoundMessages[],
   answers?: Record<string, string[]>
 ): Promise<Response> {
   const repoRoot = await findRepoRoot(process.cwd());
@@ -46,7 +48,7 @@ export async function serveSearchIndex(
 
   const rows = index.rows.map((row) => [...row, localAssets.has(`${row[5]}.svg`) ? 1 : 0]);
 
-  return new Response(JSON.stringify({ ...index, answers, rows }), {
+  return new Response(JSON.stringify({ ...index, answers, messages, rows }), {
     headers: { 'content-type': 'application/json' },
   });
 }

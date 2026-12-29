@@ -1,4 +1,5 @@
 import { loadEmojiModel } from '#lib/data/load-emoji';
+import { colourCards } from '#lib/discovery/cards';
 import { localeFromParam } from '#lib/i18n/messages';
 import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
 import type { PageServerLoad } from './$types';
@@ -21,6 +22,7 @@ export const load: PageServerLoad = async ({ params }) => {
       }),
     })),
     locale,
+    colourCards: colourCards(locale, 'collections'),
     altPath: locale === 'ga' ? '/collections/' : '/ga/collections/',
     alternates: { en: '/collections/', ga: '/ga/collections/' },
     bodyClass: 'page-category',

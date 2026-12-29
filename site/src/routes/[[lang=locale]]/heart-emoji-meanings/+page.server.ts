@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { toTile } from '#lib/data/make-tiles';
 import { findByGlyph } from '#lib/data/popular';
-import { meaningCards } from '#lib/discovery/cards';
+import { colourCards, meaningCards } from '#lib/discovery/cards';
 import { HEART_COLOURS, HEARTS_GA, OTHER_HEARTS } from '#lib/discovery/hearts';
 import { localeFromParam } from '#lib/i18n/messages';
 import { describeEmoji } from '#lib/utils/meaning';
@@ -26,6 +26,7 @@ export const load: PageServerLoad = async ({ params }) => {
 
   return {
     locale,
+    colourCards: colourCards(locale, 'hearts'),
     cards: meaningCards(locale, 'hearts'),
     colours: hearts(HEART_COLOURS),
     others: hearts(OTHER_HEARTS),

@@ -442,6 +442,44 @@ img {
   grid-auto-rows: 104px;
 }
 
+.found {
+  background: var(--slab);
+  color: var(--slab-fg);
+}
+
+.found a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 var(--g);
+  font-weight: 800;
+}
+
+.found button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px var(--g);
+  border-top: 1px solid var(--slab-2);
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.found button img {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.3em;
+}
+
+.found :is(a, button):hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
 .search-result {
   display: flex;
   flex-direction: column;

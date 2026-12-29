@@ -7,7 +7,7 @@
 
 <div class="tiles">
   {#each cards as c (c.href)}
-    <a class="blk card w-{c.world}" href={c.href}
+    <a class={['blk', c.world ? `card w-${c.world}` : 'col colour-card']} href={c.href}
       ><b class={{ long: /\S{13}/.test(c.title) }}>{c.title}</b>{#if c.glyphs.length > 1}<span
           class="q e"
           aria-hidden="true"
@@ -24,6 +24,11 @@
   @media (width >= 1000px) {
     .card .long {
       font-size: 1.25rem;
+    }
+  }
+  @media (width < 340px) {
+    b:not(.long) {
+      font-size: 0.9375rem;
     }
   }
   .one {

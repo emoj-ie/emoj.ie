@@ -1,26 +1,21 @@
 <script lang="ts">
   /** Whole messages you tap to copy, with a translation under them if there is one. */
-  import { currentLocale, track } from '#lib/analytics';
-  import { t, type Locale } from '#lib/i18n/messages';
-  import { showMessage } from '#lib/state/bar.svelte';
-  import { copyBlockedMessage, writeClipboard } from '#lib/utils/copy';
+  import FlagText from './FlagText.svelte';
+  import type { Locale } from '#lib/i18n/messages';
+  import { copyText } from '#lib/utils/copy';
 
-  let { items, lang, locale }: { items: [string, string?][]; lang: Locale; locale: Locale } =
-    $props();
+  let { items, lang }: { items: [string, string?][]; lang: Locale } = $props();
   let last = $state('');
 
   async function copy(text: string) {
-    if (!(await writeClipboard(text))) return showMessage(copyBlockedMessage());
-    last = text;
-    track('copy', { format: 'text', source: 'grid', locale: currentLocale() });
-    showMessage(`${t(locale, 'copied')} ${text}`);
+    if (await copyText(text, 'grid')) last = text;
   }
 </script>
 
 <div class="messages">
   {#each items as [text, said] (text)}
     <button class={{ ok: last === text }} onclick={() => copy(text)}
-      ><span {lang}>{text}</span>{#if said}<small lang="en">{said}</small>{/if}</button
+      ><span {lang}><FlagText {text} /></span>{#if said}<small lang="en">{said}</small>{/if}</button
     >
   {/each}
 </div>
@@ -42,6 +37,12 @@
     line-height: 1.3;
     text-align: left;
     text-wrap: pretty;
+  }
+  span :global(img) {
+    display: inline-block;
+    width: 1.3em;
+    height: 1.3em;
+    vertical-align: -0.3em;
   }
   small {
     font-size: 0.9375rem;
