@@ -1,89 +1,53 @@
 import { describe, it, expect } from 'vitest';
-import { fnv1a, dublinDateString, pickEotd, eligibleEntries, EOTD_GROUPS } from '../eotd';
+import { loadEmojiModel } from '../../data/load-emoji';
+import { emojiDays } from '../days';
+import { dublinDateString, pickEotd, plain } from '../eotd';
 import { COLLECTIONS } from '../collections';
 import { COLOURS } from '../colours';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SearchEntry } from '../../search/engine';
 
-function syntheticEntries(): SearchEntry[] {
-  const groups = [
-    'smileys-emotion',
-    'people-body',
-    'animals-nature',
-    'food-drink',
-    'activities',
-    'flags',
-    'symbols',
-    'component',
-    'travel-places',
-    'objects',
-  ];
-  const entries: SearchEntry[] = [];
-  for (let i = 0; i < 200; i += 1) {
-    entries.push({
-      annotation: `emoji ${i}`,
-      emoji: '😀',
-      group: groups[i % groups.length],
-      slug: `emoji-${i}`,
-    });
-  }
-  return entries;
-}
-
 describe('emoji of the day', () => {
-  it('is deterministic: same date, same pick and line', () => {
-    const entries = syntheticEntries();
-    const a = pickEotd(entries, '2026-12-26');
-    const b = pickEotd(entries, '2026-12-26');
-    expect(a).not.toBeNull();
-    expect(a?.entry).toBe(b?.entry);
-    expect(a?.line).toBe(b?.line);
-  });
+  const days = emojiDays();
+  const own = Object.entries(days).filter(([date]) => date.length === 5);
 
-  it('changes across consecutive dates (at least sometimes)', () => {
-    const entries = syntheticEntries();
-    const picks = new Set<string>();
-    for (let day = 1; day <= 10; day += 1) {
-      const date = `2026-11-${String(day).padStart(2, '0')}`;
-      picks.add(String(pickEotd(entries, date)?.entry.slug));
-    }
-    // 10 days over 100 eligible entries: expect real variety.
-    expect(picks.size).toBeGreaterThan(5);
-  });
-
-  it('never selects excluded groups across a full year', () => {
-    const entries = syntheticEntries();
-    for (let day = 0; day < 366; day += 1) {
-      const d = new Date(Date.UTC(2026, 0, 1 + day));
-      const pick = pickEotd(entries, d.toISOString().slice(0, 10));
-      expect(EOTD_GROUPS.has(String(pick?.entry.group))).toBe(true);
+  it('has an emoji and a reason for every date in the year', () => {
+    const dates = Array.from({ length: 366 }, (_, i) =>
+      new Date(Date.UTC(2028, 0, 1 + i)).toISOString().slice(5, 10)
+    );
+    expect(own.map(([date]) => date).sort()).toEqual(dates);
+    for (const [date, [, reason]] of Object.entries(days)) {
+      expect(reason.length, date).toBeGreaterThan(5);
+      // What fits in the box on a small phone.
+      expect(reason.length, date).toBeLessThanOrEqual(91);
     }
   });
 
-  it('line always includes the emoji name', () => {
-    const entries = syntheticEntries();
-    const pick = pickEotd(entries, '2027-03-17');
-    expect(pick?.line).toContain(String(pick?.entry.annotation));
+  it('names only emoji the site has, and none twice', async () => {
+    const { emojiEntries } = await loadEmojiModel();
+    const known = new Set(emojiEntries.map((e) => plain(e.emoji)));
+    expect(Object.entries(days).filter(([, [emoji]]) => !known.has(plain(emoji)))).toEqual([]);
+    const seen = own.map(([, [emoji]]) => emoji);
+    expect(seen.filter((emoji, i) => seen.indexOf(emoji) !== i)).toEqual([]);
   });
 
-  it('returns null with no eligible entries', () => {
-    expect(pickEotd([{ group: 'flags' }], '2026-12-26')).toBeNull();
-    expect(pickEotd([], '2026-12-26')).toBeNull();
+  it('puts days that move about on the right date', () => {
+    // Published dates.
+    expect(days['2027-03-28'][1]).toBe('Easter Sunday');
+    expect(days['2028-04-16'][1]).toBe('Easter Sunday');
+    expect(days['2038-04-25'][1]).toBe('Easter Sunday');
+    expect(days['2027-02-09'][1]).toBe('Pancake Tuesday');
+    expect(days['2027-03-07'][1]).toBe('Mother’s Day in Ireland');
+    expect(days['2027-06-20'][1]).toBe('Father’s Day in Ireland');
+    expect(days['2027-11-25'][1]).toBe('Thanksgiving in the United States');
   });
 
-  it('eligibleEntries keeps index order', () => {
-    const entries = syntheticEntries();
-    const eligible = eligibleEntries(entries);
-    const positions = eligible.map((e) => entries.indexOf(e));
-    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  });
-
-  it('fnv1a matches known vectors', () => {
-    // Published FNV-1a 32-bit test vectors.
-    expect(fnv1a('')).toBe(0x811c9dc5);
-    expect(fnv1a('a')).toBe(0xe40c292c);
-    expect(fnv1a('foobar')).toBe(0xbf9cf968);
+  it('picks the moving day first, then the date', () => {
+    const entries = [{ emoji: '🐣' }, { emoji: '🎄' }] as SearchEntry[];
+    expect(pickEotd(entries, days, '2027-03-28')?.reason).toBe('Easter Sunday');
+    expect(pickEotd(entries, days, '2027-12-25')?.entry.emoji).toBe('🎄');
+    expect(pickEotd([], days, '2027-12-25')).toBeNull();
   });
 
   it('dublinDateString formats an injected instant in Dublin time', () => {

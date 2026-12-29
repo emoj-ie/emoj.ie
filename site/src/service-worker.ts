@@ -46,7 +46,7 @@ const shell = [
 ];
 // Pages and data that make the offline scope work. 404.html is the SPA
 // shell: offline, it can render any route whose data is already cached.
-const PRECACHE_PAGES = ['/', '/offline/', '/404.html', '/search-index.json'];
+const PRECACHE_PAGES = ['/', '/offline/', '/404.html', '/search-index.json', '/days.json'];
 
 sw.addEventListener('install', (event) => {
   event.waitUntil(

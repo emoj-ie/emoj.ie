@@ -8,11 +8,12 @@ async function clipboardText(page: Page): Promise<string> {
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 test.describe('emoji of the day', () => {
-  test('renders a pick with copy and detail link after hydration', async ({ page }) => {
+  test('shows an emoji, why it was picked, and copies it', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-20T12:00:00Z'));
     await page.goto('/');
     const box = page.locator('.day');
     await expect(box.locator('.discovery-emoji')).toBeVisible();
-    await expect(box.locator('p')).not.toHaveText(/every morning/);
+    await expect(box.locator('p')).toHaveText(/^penguin\s*Penguin Awareness Day$/);
     const detail = box.getByRole('link', { name: 'About it' });
     await expect(detail).toHaveAttribute('href', /^\/emoji\/.+\/$/);
     await box.getByRole('button', { name: 'Copy' }).click();
