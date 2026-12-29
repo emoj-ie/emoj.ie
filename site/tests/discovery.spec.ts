@@ -163,11 +163,17 @@ test.describe('pages people search for', () => {
     await page.locator('.tiles .card').first().click();
     await expect(page).toHaveURL('/emoji-messages/new-year/');
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('.messages button')).toHaveCount(18);
-    await page.locator('.messages button').first().click();
+    await expect(page.locator('.messages .say')).toHaveCount(18);
+    await page.locator('.messages .say').first().click();
     await expect.poll(() => clipboardText(page)).toBe('Happy New Year! 🎆🥂');
     await page.getByRole('button', { name: /^Athbhliain faoi mhaise duit/ }).click();
     await expect.poll(() => clipboardText(page)).toBe('Athbhliain faoi mhaise duit! 🎆');
+  });
+
+  test('a computer copies: it has no share buttons', async ({ page }) => {
+    await page.goto('/emoji-messages/birthday/');
+    await expect(page.locator('.messages .share').first()).toBeHidden();
+    await expect(page.locator('.with-link')).toBeHidden();
   });
 
   test('the lists of meanings say something about every emoji, and copy', async ({ page }) => {
@@ -212,5 +218,42 @@ test.describe('pages people search for', () => {
     const data = await page.locator('script[type="application/ld+json"]').allTextContents();
     const faq = data.map((d) => JSON.parse(d)).find((d) => d['@type'] === 'FAQPage');
     expect(faq.mainEntity.map((q: { name: string }) => q.name)).toEqual(shown);
+  });
+});
+
+test.describe('sharing from a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+
+  const shared = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => (window as unknown as { shared: string[] }).shared.at(-1));
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      const w = window as unknown as { shared: string[] };
+      w.shared = [];
+      navigator.share = async (data) => void w.shared.push(data!.text!);
+    })
+  );
+
+  test('a message goes with its link, until that is turned off', async ({ page }) => {
+    await page.goto('/emoji-messages/birthday/');
+    await page.waitForLoadState('networkidle');
+    const share = page.locator('.messages .share').first();
+    await share.tap();
+    await expect
+      .poll(() => shared(page))
+      .toBe('Happy birthday! 🎂🎉\n\nhttps://emoj.ie/emoji-messages/birthday/');
+    await page.locator('.with-link').tap();
+    await share.tap();
+    await expect.poll(() => shared(page)).toBe('Happy birthday! 🎂🎉');
+    await page.goto('/emoji-messages/thank-you/');
+    await expect(page.locator('.with-link input')).not.toBeChecked();
+  });
+
+  test('sympathy never brings a link', async ({ page }) => {
+    await page.goto('/emoji-messages/sympathy/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.with-link')).toHaveCount(0);
+    await page.locator('.messages .share').first().tap();
+    await expect.poll(() => shared(page)).toBe('I’m so sorry for your loss 🕊️🤍');
   });
 });

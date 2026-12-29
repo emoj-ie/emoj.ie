@@ -17,6 +17,7 @@ export type CountBucket = '1' | '2-5' | '6-20' | '21-50';
 
 export type AnalyticsEvent =
   | { name: 'copy'; props: { format: CopyFormat; source: CopySource; locale: Locale } }
+  | { name: 'share'; props: { locale: Locale } }
   | { name: 'search'; props: { locale: Locale } }
   | { name: 'favorite'; props: { locale: Locale } }
   | { name: 'surprise'; props: { locale: Locale } }
