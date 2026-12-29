@@ -1172,7 +1172,8 @@ button.blk:active {
   color: var(--slab-fg);
 }
 
-.col .long {
+.col .long,
+.meaning-card .long {
   font-size: min(0.8125rem, 3.7vw);
   letter-spacing: -0.045em;
 }
@@ -1937,6 +1938,7 @@ footer {
 }
 
 footer nav {
+  column-gap: 10px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 10px;

@@ -32,7 +32,7 @@
     ['textFaces', '/text-faces/', '🤷', 'flags'],
     ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
     ['byColour', '/emoji-by-colour/', '🎨', 'home'],
-    ['heartMeanings', '/heart-emoji-meanings/', '💖', 'animals-nature'],
+    ['emojiMeanings', '/emoji-meanings/', '🤔', 'animals-nature'],
     ['howToType', '/how-to-type-emoji/', '⌨️', 'objects'],
     ['compare', '/compare/', '⚖️', 'activities'],
     ['favourites', '/favourites/', '💛', 'travel-places'],

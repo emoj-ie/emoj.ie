@@ -118,6 +118,9 @@ annotations where they exist. Details: ${SITE_URL}/about/licensing/
 ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')}
 
 - [Emoji by colour](${SITE_URL}/emoji-by-colour/)
+- [What each emoji means](${SITE_URL}/emoji-meanings/): [faces](${SITE_URL}/emoji-meanings/faces/),
+  [hands](${SITE_URL}/emoji-meanings/hands/), [animals](${SITE_URL}/emoji-meanings/animals/),
+  [food](${SITE_URL}/emoji-meanings/food/), [flags](${SITE_URL}/emoji-meanings/flags/)
 - [What each heart emoji means](${SITE_URL}/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](${SITE_URL}/compare/)
 - [How to type emoji on any device](${SITE_URL}/how-to-type-emoji/)
