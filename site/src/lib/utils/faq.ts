@@ -27,12 +27,15 @@ export interface FaqInput {
    * aliases differ (🇮🇪 is :ireland: / :flag-ie: / :flag_ie:) — the code
    * tiles carry those. */
   shortcode?: string;
+  /** A country flag's two letters, or ''. */
+  letters?: string;
   emojiVersion?: string;
   unicodeVersion?: string;
 }
 
 export function buildFaq(input: FaqInput): FaqItem[] {
-  const { locale, displayName, emoji, meaning, shortcode, emojiVersion, unicodeVersion } = input;
+  const { locale, displayName, emoji, meaning, shortcode, letters, emojiVersion, unicodeVersion } =
+    input;
   const items: FaqItem[] = [];
 
   if (locale === 'ga') {
@@ -61,6 +64,12 @@ export function buildFaq(input: FaqInput): FaqItem[] {
       `Tap Copy at the top of this page to put ${emoji || 'the emoji'} on your clipboard.` +
       (shortcode ? ` On GitHub, type ${shortcode}.` : ''),
   });
+  if (letters) {
+    items.push({
+      q: `Why does it show as ${letters}?`,
+      a: `The emoji is made of the letters ${letters}. Most Windows computers have no flag pictures, so they show the letters. Phones and Macs show the flag.`,
+    });
+  }
   if (emojiVersion || unicodeVersion) {
     items.push({
       q: `When was the ${displayName} emoji added?`,

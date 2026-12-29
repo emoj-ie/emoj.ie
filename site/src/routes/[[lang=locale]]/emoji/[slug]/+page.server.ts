@@ -2,7 +2,7 @@ import { combinationsWith } from '#lib/discovery/combinations';
 import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { CATEGORY_GLYPHS, rendersNatively } from '#lib/data/popular';
-import { isPictureOnly, toTile } from '#lib/data/make-tiles';
+import { comparedTiles, isPictureOnly, toTile } from '#lib/data/make-tiles';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
 import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
@@ -112,16 +112,11 @@ export const load: PageServerLoad = async ({ params }) => {
   // emoji.
   const inComparisons = COMPARISONS.filter(
     (c) => c.aSlug === emoji.pageSlug || c.bSlug === emoji.pageSlug
-  ).map((c) => {
-    const glyph = (slug: string) =>
-      model.emojiEntries.find((e) => !e.isVariant && e.pageSlug === slug)?.emoji ?? '';
-    return {
-      slug: c.slug,
-      title: comparisonText(c, locale).title,
-      a: glyph(c.aSlug),
-      b: glyph(c.bSlug),
-    };
-  });
+  ).map((c) => ({
+    slug: c.slug,
+    title: comparisonText(c, locale).title,
+    ...comparedTiles(c, model.emojiEntries),
+  }));
 
   // Title disambiguation (issue #23): only the FE0F twins (e.g. 1F3F3 vs
   // 1F3F3-FE0F) share annotation AND glyph; everything else is unique once

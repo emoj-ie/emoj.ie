@@ -3,6 +3,7 @@ import { loadEmojiModel } from '#lib/data/load-emoji';
 import { localeFromParam } from '#lib/i18n/messages';
 import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
+import { rendersNatively } from '#lib/data/popular';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
@@ -37,6 +38,7 @@ export const load: PageServerLoad = async ({ params }) => {
       annotation: ga?.annotation ?? e.annotation,
       emoji: e.emoji,
       hexLower: e.hexLower,
+      picture: !rendersNatively(e),
       group: e.group,
       detailRoute: ga ? `/ga/emoji/${ga.slug}/` : e.detailRoute,
       meaning: ga

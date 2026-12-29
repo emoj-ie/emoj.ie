@@ -27,12 +27,17 @@ describe('COMPARISONS', () => {
     }
   });
 
-  it('difference copy is substantial and mentions both emoji', () => {
+  it('difference copy is substantial and mentions both emoji, or names both flags', () => {
     const byChar = new Map(
       (dataset as { slug: string; emoji: string }[]).map((e) => [e.slug, e.emoji])
     );
     for (const c of COMPARISONS) {
       expect(c.difference.length, c.slug).toBeGreaterThan(120);
+      if (c.slug.endsWith('-flag')) {
+        for (const name of c.title.replace(/ flag$/, '').split(' vs '))
+          expect(c.difference, c.slug).toContain(name.replace(/ian$/, ''));
+        continue;
+      }
       expect(c.difference, c.slug).toContain(byChar.get(c.aSlug)!);
       expect(c.difference, c.slug).toContain(byChar.get(c.bSlug)!);
     }

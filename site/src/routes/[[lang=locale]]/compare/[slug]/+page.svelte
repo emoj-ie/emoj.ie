@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiImage from '#lib/components/EmojiImage.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import { tapEmoji } from '#lib/utils/tap';
@@ -31,7 +32,11 @@
           aria-label="{t(data.locale, 'copy')} {side.annotation}"
           onclick={() =>
             tapEmoji({ ...side, href: side.detailRoute, world: data.a.group }, 'detail')}
-          >{side.emoji}</button
+          >{#if side.picture}<EmojiImage
+              hex={side.hexLower}
+              emoji={side.emoji}
+              loading="eager"
+            />{:else}{side.emoji}{/if}</button
         >
         <a href={side.detailRoute}><b>{side.annotation}</b></a>
       </div>
@@ -52,7 +57,10 @@
   <section class="more-info">
     {#each [data.a, data.b] as side (side.hexLower)}
       <div>
-        <h2><span aria-hidden="true">{side.emoji}</span> <b>{side.annotation}</b></h2>
+        <h2>
+          {#if !side.picture}<span aria-hidden="true">{side.emoji}</span>{/if}
+          <b>{side.annotation}</b>
+        </h2>
         <p>{side.meaning}</p>
       </div>
     {/each}

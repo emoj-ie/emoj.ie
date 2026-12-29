@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { describeEmoji, detailPageTitle } from '../meaning';
+import { describeEmoji } from '../meaning';
+import { detailPageTitle } from '../page-title';
 
 describe('describeEmoji', () => {
   it('plain smiley reads naturally with keywords', () => {

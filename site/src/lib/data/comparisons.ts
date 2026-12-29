@@ -136,6 +136,183 @@ export const COMPARISONS: Comparison[] = [
     difference:
       '👏 is applause — congratulations, well done (and, typed between words, 👏 emphatic 👏 delivery 👏). 🙌 lifts both hands skyward in triumph or praise: “yes!”, “hallelujah”, “we did it”. Clap for someone else’s win; raise both hands when it’s a shared one.',
   },
+  // Flags. Named in words: many computers show a flag emoji as two letters.
+  {
+    slug: 'ireland-vs-cote-d-ivoire-flag',
+    aSlug: 'ireland',
+    bSlug: 'cote-d-ivoire',
+    title: 'Ireland vs Côte d’Ivoire flag',
+    difference:
+      'The colours are the same and the order is reversed. Ireland’s starts with green at the pole, then white and orange. Côte d’Ivoire’s starts with orange, then white and green. The Irish flag is also longer: twice as wide as it is high.',
+  },
+  {
+    slug: 'ireland-vs-italy-flag',
+    aSlug: 'ireland',
+    bSlug: 'italy',
+    title: 'Ireland vs Italy flag',
+    difference:
+      'Look at the last stripe. Both start with green and white, but Ireland’s ends in orange and Italy’s ends in red. The Irish flag is also longer: twice as wide as it is high, where Italy’s is one and a half times.',
+  },
+  {
+    slug: 'romania-vs-chad-flag',
+    aSlug: 'romania',
+    bSlug: 'chad',
+    title: 'Romania vs Chad flag',
+    difference:
+      'Romania and Chad have almost the same flag: blue, yellow and red stripes standing upright. Chad’s blue is slightly darker. At emoji size it is very hard to tell them apart, so check the name before you copy one.',
+  },
+  {
+    slug: 'indonesia-vs-monaco-flag',
+    aSlug: 'indonesia',
+    bSlug: 'monaco',
+    title: 'Indonesia vs Monaco flag',
+    difference:
+      'Both are red over white. The difference is the shape: Indonesia’s is one and a half times as wide as it is high, and Monaco’s is closer to a square. As emoji they usually look the same, so check the name before you copy one.',
+  },
+  {
+    slug: 'indonesia-vs-poland-flag',
+    aSlug: 'indonesia',
+    bSlug: 'poland',
+    title: 'Indonesia vs Poland flag',
+    difference:
+      'One is the other upside down. Indonesia’s has red on top and white below. Poland’s has white on top and red below. If the red is on top it could also be Monaco.',
+  },
+  {
+    slug: 'netherlands-vs-luxembourg-flag',
+    aSlug: 'netherlands',
+    bSlug: 'luxembourg',
+    title: 'Netherlands vs Luxembourg flag',
+    difference:
+      'Both have red, white and blue stripes lying flat. The blue is the difference: the Netherlands uses a dark blue and Luxembourg a light, sky blue. The French flag has the same colours standing upright.',
+  },
+  {
+    slug: 'australia-vs-new-zealand-flag',
+    aSlug: 'australia',
+    bSlug: 'new-zealand',
+    title: 'Australia vs New Zealand flag',
+    difference:
+      'Count the stars. Both are dark blue with the Union Jack in the corner and the Southern Cross. Australia’s has six white stars, with a large one under the Union Jack. New Zealand’s has four red stars edged in white.',
+  },
+  {
+    slug: 'mali-vs-guinea-flag',
+    aSlug: 'mali',
+    bSlug: 'guinea',
+    title: 'Mali vs Guinea flag',
+    difference:
+      'The colours are the same and the order is reversed. Mali’s goes green, yellow, red from the pole. Guinea’s goes red, yellow, green. Senegal’s is in the same order as Mali’s, with a green star in the middle.',
+  },
+  {
+    slug: 'senegal-vs-mali-flag',
+    aSlug: 'senegal',
+    bSlug: 'mali',
+    title: 'Senegal vs Mali flag',
+    difference:
+      'Look for the star. Both have green, yellow and red stripes standing upright, in the same order. Senegal’s has a green star in the middle of the yellow stripe. Mali’s has nothing on it.',
+  },
+  {
+    slug: 'slovenia-vs-slovakia-flag',
+    aSlug: 'slovenia',
+    bSlug: 'slovakia',
+    title: 'Slovenia vs Slovakia flag',
+    difference:
+      'Look at the shield. Both have white, blue and red stripes. Slovenia’s shield is small, near the top, and shows a mountain with three gold stars. Slovakia’s is larger and shows a white double cross on three hills.',
+  },
+  {
+    slug: 'norway-vs-iceland-flag',
+    aSlug: 'norway',
+    bSlug: 'iceland',
+    title: 'Norway vs Iceland flag',
+    difference:
+      'The red and blue are swapped. Norway’s is red with a blue cross. Iceland’s is blue with a red cross. In both, the cross is edged in white and sits closer to the pole.',
+  },
+  {
+    slug: 'qatar-vs-bahrain-flag',
+    aSlug: 'qatar',
+    bSlug: 'bahrain',
+    title: 'Qatar vs Bahrain flag',
+    difference:
+      'Both have a white band with a zigzag edge. Qatar’s is maroon, with nine white points, and is unusually long. Bahrain’s is bright red, with five white points.',
+  },
+  {
+    slug: 'cuba-vs-puerto-rico-flag',
+    aSlug: 'cuba',
+    bSlug: 'puerto-rico',
+    title: 'Cuba vs Puerto Rico flag',
+    difference:
+      'The same design with the red and blue swapped. Cuba’s has blue and white stripes with a red triangle. Puerto Rico’s has red and white stripes with a blue triangle. Both have one white star.',
+  },
+  {
+    slug: 'united-states-vs-liberia-flag',
+    aSlug: 'united-states',
+    bSlug: 'liberia',
+    title: 'United States vs Liberia flag',
+    difference:
+      'Look at the blue corner. The flag of the United States has 50 small stars and 13 stripes. Liberia’s has one large star and 11 stripes. Liberia was founded by freed Black Americans, and its flag is based on the American one.',
+  },
+  {
+    slug: 'india-vs-niger-flag',
+    aSlug: 'india',
+    bSlug: 'niger',
+    title: 'India vs Niger flag',
+    difference:
+      'Look at the middle. Both have orange, white and green stripes. India’s has a dark blue wheel with 24 spokes. Niger’s has a plain orange circle, and is closer to a square.',
+  },
+  {
+    slug: 'colombia-vs-ecuador-flag',
+    aSlug: 'colombia',
+    bSlug: 'ecuador',
+    title: 'Colombia vs Ecuador flag',
+    difference:
+      'Look for the coat of arms. Both have a wide yellow stripe with blue and red below. Colombia’s has nothing on it. Ecuador’s has a coat of arms with a condor. Venezuela’s has three equal stripes and an arc of stars.',
+  },
+  {
+    slug: 'austria-vs-latvia-flag',
+    aSlug: 'austria',
+    bSlug: 'latvia',
+    title: 'Austria vs Latvia flag',
+    difference:
+      'Both are red, white and red. Austria’s is a bright red with three equal stripes. Latvia’s is a dark red, close to brown, and its white stripe is much thinner.',
+  },
+  {
+    slug: 'costa-rica-vs-thailand-flag',
+    aSlug: 'costa-rica',
+    bSlug: 'thailand',
+    title: 'Costa Rica vs Thailand flag',
+    difference:
+      'The same pattern with the colours swapped. Costa Rica’s has a wide red stripe in the middle and blue at the edges. Thailand’s has a wide blue stripe in the middle and red at the edges.',
+  },
+  {
+    slug: 'el-salvador-vs-nicaragua-flag',
+    aSlug: 'el-salvador',
+    bSlug: 'nicaragua',
+    title: 'El Salvador vs Nicaragua flag',
+    difference:
+      'Look at the emblem. Both have blue, white and blue stripes. El Salvador’s emblem has a wreath and flags around a triangle. Nicaragua’s is a plain triangle inside a ring of words. Honduras has five stars instead.',
+  },
+  {
+    slug: 'italy-vs-mexico-flag',
+    aSlug: 'italy',
+    bSlug: 'mexico',
+    title: 'Italy vs Mexico flag',
+    difference:
+      'Look at the middle. Both have green, white and red stripes standing upright. Mexico’s has an eagle on a cactus eating a snake, and its green is darker. Italy’s has nothing on it.',
+  },
+  {
+    slug: 'belgium-vs-germany-flag',
+    aSlug: 'belgium',
+    bSlug: 'germany',
+    title: 'Belgium vs Germany flag',
+    difference:
+      'Look at which way the stripes run. Belgium’s stand upright: black, yellow, red. Germany’s lie flat: black on top, then red, then gold. The order of the colours is different too.',
+  },
+  {
+    slug: 'palestinian-territories-vs-jordan-flag',
+    aSlug: 'palestinian-territories',
+    bSlug: 'jordan',
+    title: 'Palestinian vs Jordanian flag',
+    difference:
+      'Look for the star. Both have black, white and green stripes with a red triangle at the pole. Jordan’s has a small white star with seven points on the triangle. The Palestinian flag has no star.',
+  },
 ];
 
 /** A comparison's title and text in the page's language. */

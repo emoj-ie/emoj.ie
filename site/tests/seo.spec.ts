@@ -141,6 +141,22 @@ test.describe('GEO: comparison pages (issue #76)', () => {
     await expect(sides.nth(1)).toHaveAttribute('href', '/emoji/four-leaf-clover/');
   });
 
+  test('flags are drawn, not left as letters, and lead to their look-alikes', async ({ page }) => {
+    await page.goto('/emoji/ireland/');
+    await expect(page.locator('.meaning-text').first()).toContainText('The flag of Ireland');
+    await expect(page.locator('main')).toContainText('Why does it show as IE?');
+    await expect(page.locator('.cmps.in-lists a')).toHaveCount(2);
+    await page.locator('.cmps.in-lists a').first().click();
+    await expect(page).toHaveURL(/ireland-vs-cote-d-?ivoire-flag/);
+    const flags = page.locator('.two button img');
+    await expect(flags).toHaveCount(2);
+    for (const flag of await flags.all())
+      await expect
+        .poll(() => flag.evaluate((i) => (i as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+    await expect(page.locator('.compare-difference')).toContainText('reversed');
+  });
+
   test('detail pages link to the comparisons they appear in', async ({ page }) => {
     await page.goto('/emoji/shamrock/');
     const link = page.locator('.in-lists a[href="/compare/shamrock-vs-four-leaf-clover/"]');

@@ -41,6 +41,12 @@ describe('buildFaq', () => {
     expect(faq).toHaveLength(2);
   });
 
+  it('explains the letters a flag shows as on Windows, for flags only', () => {
+    const faq = buildFaq({ locale: 'en', ...base, letters: 'IE' });
+    expect(faq.map((f) => f.q)).toContain('Why does it show as IE?');
+    expect(buildFaq({ locale: 'en', ...base }).some((f) => /show as/.test(f.q))).toBe(false);
+  });
+
   it('says "the emoji" where the character may not show', () => {
     expect(buildFaq({ locale: 'en', ...base, emoji: '' })[1].a).toContain('to put the emoji on');
     expect(buildFaq({ locale: 'ga', ...base, emoji: '' })[1].a).toContain('chun an emoji a chur');

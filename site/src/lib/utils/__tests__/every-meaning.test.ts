@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describeEmoji } from '../meaning';
+import { FLAGS } from '../../data/flag-meanings';
+import { describeEmoji, flagLetters } from '../meaning';
 
 const emoji: {
   emoji: string;
@@ -40,6 +41,15 @@ describe('every emoji with a page', () => {
     }
   });
 
+  it('describes each flag in its own words, and no flag that does not exist', () => {
+    const flags = emoji.filter((e) => /^\p{Regional_Indicator}{2}$/u.test(e.emoji));
+    const letters = flags.map((e) => flagLetters(e.emoji));
+    expect(Object.keys(FLAGS).filter((key) => !letters.includes(key))).toEqual([]);
+    // Ireland's is with the hand-written meanings.
+    expect(letters.filter((key) => !FLAGS[key])).toEqual(['IE']);
+    expect(new Set(Object.values(FLAGS)).size).toBe(Object.keys(FLAGS).length);
+  });
+
   it('says more than the name', () => {
     const bare = emoji.filter((e) => say(e.emoji).length < 36);
     expect(bare.map((e) => `${e.emoji} ${say(e.emoji)}`)).toEqual([]);
@@ -62,13 +72,13 @@ describe('every emoji with a page', () => {
   });
 
   it.each([
-    ['🇫🇷', 'The flag of France. It is typed as the letters FR,'],
-    ['🇺🇸', 'The flag of the United States.'],
-    ['🇳🇱', 'The flag of the Netherlands.'],
-    ['🇻🇦', 'The flag of Vatican City.'],
-    ['🇫🇰', 'The flag of the Falkland Islands.'],
-    ['🇧🇦', 'The flag of Bosnia and Herzegovina.'],
-    ['🇨🇩', 'The flag of the Democratic Republic of the Congo.'],
+    ['🇫🇷', 'The flag of France: blue, white and red'],
+    ['🇺🇸', 'The flag of the United States: the Stars'],
+    ['🇳🇱', 'The flag of the Netherlands: red'],
+    ['🇻🇦', 'The flag of Vatican City: yellow'],
+    ['🇫🇰', 'The flag of the Falkland Islands: a blue'],
+    ['🇧🇦', 'The flag of Bosnia and Herzegovina: a yellow'],
+    ['🇨🇩', 'The flag of the Democratic Republic of the Congo: sky blue'],
     ['🕐️', 'A clock showing one o’clock:'],
     ['🕝️', 'A clock showing two thirty:'],
     ['7️⃣', 'The number 7 in a box'],
