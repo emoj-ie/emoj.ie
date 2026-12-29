@@ -68,6 +68,7 @@ test('switching language keeps you on the same page, everywhere', async ({ page 
     '/emoji-combinations/',
     '/emoji-combinations/birthday/',
     '/emoji-messages/',
+    '/combine/',
     '/emoji-messages/new-year/',
     '/text-faces/',
     '/text-symbols/',

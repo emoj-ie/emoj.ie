@@ -34,6 +34,8 @@ const PAGES = [
   '/emoji-messages/',
   '/emoji-messages/new-year/',
   '/ga/emoji-messages/',
+  '/combine/',
+  '/ga/combine/',
   '/ga/emoji-messages/thank-you/',
   '/ga/emoji-combinations/ireland/',
   '/text-faces/',

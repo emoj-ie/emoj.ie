@@ -14,6 +14,7 @@ export async function GET() {
     '/categories/',
     ...categories.filter((c) => !c.noindex && !c.key.startsWith('extras-')).map((c) => c.route),
     '/favourites/',
+    '/combine/',
     '/emoji-messages/',
     ...MESSAGE_THEMES.map((m) => `/emoji-messages/${m.slug}/`),
     '/emoji-combinations/',

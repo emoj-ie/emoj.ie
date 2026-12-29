@@ -92,6 +92,7 @@ export interface Messages {
   builderTray: string;
   builderEmpty: string;
   copyAll: string;
+  copyLink: string;
   undo: string;
   clear: string;
   builderItem: string;
@@ -154,7 +155,7 @@ const messages = {
     byColour: 'Emoji by colour',
     howToType: 'How to type emoji',
     favourites: 'Favourites',
-    builder: 'Builder',
+    builder: 'Combine',
     language: 'Language',
     theme: 'Theme',
     themeLight: 'Light',
@@ -164,7 +165,7 @@ const messages = {
     tapToCopy: 'Tap to copy',
     recent: 'Recent',
     details: 'Details',
-    addToBuilder: 'Add to builder',
+    addToBuilder: 'Combine with more emoji',
     skinTone: 'Skin tone',
     names: 'names',
     noResults: 'Nothing found. Try a simpler word, or browse:',
@@ -176,9 +177,10 @@ const messages = {
     copyBlocked: "Couldn't copy. Your browser blocked it",
     licensing: 'Licensing & attribution',
     builderFull: "That's a lot of emoji 😅 50 is the most",
-    builderTray: 'Emoji builder tray',
+    builderTray: 'Emoji to combine',
     builderEmpty: 'Tap emoji to add them here',
     copyAll: 'Copy all',
+    copyLink: 'Copy link',
     undo: 'Undo',
     clear: 'Clear',
     builderItem: 'Tap to remove, Shift+arrows to reorder',
@@ -239,7 +241,7 @@ const messages = {
     byColour: 'Emoji de réir datha',
     howToType: 'Conas emoji a chlóscríobh',
     favourites: 'Ceanáin',
-    builder: 'Tógálaí',
+    builder: 'Cumaisc',
     language: 'Teanga',
     theme: 'Téama',
     themeLight: 'Geal',
@@ -249,7 +251,7 @@ const messages = {
     tapToCopy: 'Tapáil chun cóipeáil',
     recent: 'Le déanaí',
     details: 'Sonraí',
-    addToBuilder: 'Cuir leis an tógálaí',
+    addToBuilder: 'Cumaisc le tuilleadh emoji',
     skinTone: 'Dath craicinn',
     names: 'ainm',
     noResults: 'Níor aimsíodh tada. Bain triail as focal níos simplí, nó brabhsáil:',
@@ -261,9 +263,10 @@ const messages = {
     copyBlocked: 'Níorbh fhéidir cóipeáil. Chuir do bhrabhsálaí bac air',
     licensing: 'Ceadúnú',
     builderFull: 'Sin an-chuid emoji 😅 50 ar a mhéad',
-    builderTray: 'Tráidire an tógálaí emoji',
+    builderTray: 'Emoji le cumasc',
     builderEmpty: 'Tapáil emoji chun iad a chur anseo',
     copyAll: 'Cóipeáil uile',
+    copyLink: 'Cóipeáil nasc',
     undo: 'Cealaigh',
     clear: 'Glan',
     builderItem: 'Tapáil chun é a bhaint, Shift+saigheada chun é a bhogadh',

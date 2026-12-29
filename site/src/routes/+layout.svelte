@@ -88,6 +88,6 @@
   <Header />
   {@render children()}
   <Footer />
-  <BuilderTray />
+  {#if !page.route.id?.endsWith('/combine')}<BuilderTray />{/if}
   <Bar />
 </div>

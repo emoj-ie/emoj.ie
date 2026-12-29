@@ -283,11 +283,40 @@ async function buildDefaultCard(outPath) {
   console.log(`[og] default card → ${outPath}`);
 }
 
+/** The card for links to /combine/: three emoji in a row. */
+async function buildCombineCard(outPath) {
+  const row = ['1F389', '1F973', '1F382'];
+  const cell = WIDTH / 3;
+  const svg = `<svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="${SUN}"/>
+  ${['smileys-emotion', 'objects', 'people-body']
+    .map((key, i) => `<rect x="${i * cell}" width="${cell}" height="400" fill="${WORLDS[key]}"/>`)
+    .join('')}
+  ${text(48, 548, 104, INK, 'Combine emoji')}
+  ${brand(WIDTH - 316, 476, 68)}
+</svg>`;
+  const png = await sharp(Buffer.from(svg))
+    .composite(
+      await Promise.all(
+        row.map(async (hex, i) => ({
+          input: await drawn(await fsp.readFile(path.join(ownDir, `${hex}.svg`)), 300),
+          left: i * cell + (cell - 300) / 2,
+          top: 50,
+        }))
+      )
+    )
+    .png(PNG)
+    .toBuffer();
+  await fsp.writeFile(outPath, png);
+  console.log(`[og] combine card → ${outPath}`);
+}
+
 const invokedDirectly =
   process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   if (process.argv.includes('--default')) {
     await buildDefaultCard(path.join(siteDir, 'static', 'og', 'default.png'));
+    await buildCombineCard(path.join(siteDir, 'static', 'og', 'combine.png'));
   } else {
     await buildOgImages({ outDir: path.join(siteDir, 'build', 'og') });
   }

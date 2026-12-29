@@ -5,7 +5,7 @@
   import StylePicker from './StylePicker.svelte';
   import { page } from '$app/state';
   import { t, localeFromParam } from '#lib/i18n/messages';
-  import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
+  import { builderState } from '#lib/state/builder.svelte';
   import { cycleTheme } from '#lib/state/theme.svelte';
 
   const locale = $derived(localeFromParam(page.params.lang));
@@ -36,9 +36,7 @@
       data-sveltekit-reset="false"
       lang={locale === 'en' ? 'ga' : 'en'}>{t(locale, 'localeSwitchLabel')}</a
     >
-    <button class="builder-toggle" aria-pressed={builder.active} onclick={toggleBuilder}
-      >{t(locale, 'builder')}</button
-    >
+    <a href="{prefix}/combine/">{t(locale, 'builder')}</a>
     <button
       class="style-btn"
       aria-label={t(locale, 'emojiStyle')}
@@ -53,7 +51,7 @@
     class="burger"
     aria-label={t(locale, 'menu')}
     aria-haspopup="dialog"
-    data-count={builder.active ? builder.items.length : undefined}
+    data-count={(builder.active && builder.items.length) || undefined}
     onclick={() => menu?.open()}><Icon name="menu" /></button
   >
 </header>
