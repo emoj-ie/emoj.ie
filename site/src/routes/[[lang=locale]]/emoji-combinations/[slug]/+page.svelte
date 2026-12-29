@@ -1,5 +1,6 @@
 <script lang="ts">
   import Names from '#lib/components/Names.svelte';
+  import LinkChoice from '#lib/components/LinkChoice.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
@@ -63,6 +64,7 @@
     </div>
   </div>
   <div class="cq">
+    <LinkChoice locale={data.locale} />
     <TextSets
       sets={sets.map((s) => ({ ...s, items: s.items.map((text) => [text]) }))}
       locale={data.locale}

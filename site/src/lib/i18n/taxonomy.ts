@@ -112,7 +112,6 @@ const SUBGROUP_NAMES: Record<string, string> = {
   geometric: 'Shapes',
   flag: 'Signal & pride flags',
   'country-flag': 'Country flags',
-  'subdivision-flag': 'England, Scotland, Wales',
   brand: 'Brands',
   'climate-environment': 'Climate',
   'ui-element': 'Interface',

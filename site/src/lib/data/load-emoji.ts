@@ -20,6 +20,9 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
   'extras-unicode': 'Unicode extras and supporting symbols.',
 };
 
+/** Three flags are no section of their own: they go with the countries. */
+const MERGED: Record<string, string> = { 'subdivision-flag': 'country-flag' };
+
 const NOINDEX_GROUPS = new Set(['component']);
 
 /** One record of the committed canonical dataset — see SCHEMA.md. */
@@ -122,7 +125,7 @@ export async function loadEmojiModel(): Promise<EmojiModel> {
       hexcode: record.hexcode,
       hexLower,
       group: record.group,
-      subgroup: record.subgroup,
+      subgroup: MERGED[record.subgroup] ?? record.subgroup,
       slug: record.slug,
       pageSlug: record.slug,
       detailRoute: `/emoji/${record.slug}/`,

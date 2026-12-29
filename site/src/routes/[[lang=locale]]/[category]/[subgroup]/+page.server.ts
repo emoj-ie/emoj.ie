@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { CATEGORY_GLYPHS } from '#lib/data/popular';
 import { isPictureOnly, orderedSubgroups, subgroupEmoji, toTile } from '#lib/data/make-tiles';
@@ -17,12 +17,17 @@ export const entries: EntryGenerator = async () => {
       params.push({ lang: 'ga', category: category.key, subgroup: sg.key });
     }
   }
+  // The old address of the flags of England, Scotland and Wales.
+  for (const lang of [undefined, 'ga'] as const)
+    params.push({ lang, category: 'flags', subgroup: 'subdivision-flag' });
   return params;
 };
 
 export const load: PageServerLoad = async ({ params }) => {
   const locale = localeFromParam(params.lang);
   const model = await loadEmojiModel();
+  if (params.subgroup === 'subdivision-flag')
+    redirect(308, `${locale === 'ga' ? '/ga' : ''}/flags/country-flag/`);
   const category = model.categories.find((c) => c.key === params.category);
   const sg = category?.subgroups.find((s) => s.key === params.subgroup);
 

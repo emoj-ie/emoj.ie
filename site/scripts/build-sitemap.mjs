@@ -31,7 +31,8 @@ function collectRoutes(dir, prefix = '/') {
   const indexFile = path.join(dir, 'index.html');
   if (fs.existsSync(indexFile)) {
     const html = fs.readFileSync(indexFile, 'utf8');
-    if (!NOINDEX_RE.test(html)) {
+    // Pages that only send you on to another are not listed either.
+    if (!NOINDEX_RE.test(html) && !/http-equiv="refresh"/.test(html)) {
       routes.push(prefix);
     }
   }

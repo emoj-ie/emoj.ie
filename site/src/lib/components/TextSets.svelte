@@ -27,7 +27,7 @@
   let last = $state('');
 
   async function copy(text: string) {
-    if (await copyText(text, 'grid')) last = text;
+    if (await copyText(text, 'grid', true)) last = text;
   }
 </script>
 

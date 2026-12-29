@@ -17,6 +17,8 @@
   import { page } from '$app/state';
   import { returnFocus } from '#lib/utils/tap';
   import { t, localeFromParam } from '#lib/i18n/messages';
+  import { shareLink } from '#lib/state/share-link.svelte';
+  import { shareText } from '#lib/utils/share';
   import Icon from './Icon.svelte';
 
   const builder = builderState();
@@ -108,6 +110,16 @@
     <div class="builder-actions">
       <button class="go" disabled={builder.items.length === 0} onclick={copyAll}
         >{t(locale, done ? 'copied' : 'copyAll')}</button
+      >
+      <button
+        class="share"
+        disabled={builder.items.length === 0}
+        aria-label={t(locale, 'share')}
+        onclick={() =>
+          shareText(
+            builder.items.join(''),
+            shareLink.on ? `https://emoj.ie/${locale === 'ga' ? 'ga/' : ''}` : ''
+          )}><Icon name="share" /></button
       >
       <button
         disabled={builder.items.length === 0}

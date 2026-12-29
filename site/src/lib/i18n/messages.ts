@@ -226,7 +226,7 @@ const messages = {
     emojiMeanings: 'Bríonna emoji',
     messages: 'Teachtaireachtaí',
     share: 'Comhroinn',
-    shareLink: 'Cuir nasc le emoj.ie leis an teachtaireacht',
+    shareLink: 'Cuir nasc le emoj.ie leis',
     byColour: 'Emoji de réir datha',
     howToType: 'Conas emoji a chlóscríobh',
     favourites: 'Ceanáin',

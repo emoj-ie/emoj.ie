@@ -24,19 +24,21 @@ interface Bar {
   /** What landed on the clipboard. */
   value: string;
   copied: CopiedEmoji | null;
+  /** Text that can also be shared from here. */
+  text: string;
 }
 
-const EMPTY: Bar = { message: '', value: '', copied: null };
+const EMPTY: Bar = { message: '', value: '', copied: null, text: '' };
 let bar = $state.raw<Bar>(EMPTY);
 
 export const getBar = () => bar;
 
-export function showMessage(message: string): void {
-  bar = { ...EMPTY, message };
+export function showMessage(message: string, text = ''): void {
+  bar = { ...EMPTY, message, text };
 }
 
 export function showCopied(message: string, value: string, copied: CopiedEmoji): void {
-  bar = { message, value, copied };
+  bar = { ...EMPTY, message, value, copied };
 }
 
 export function closeBar(): void {

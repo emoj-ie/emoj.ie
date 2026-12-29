@@ -48,6 +48,9 @@ function targetExists(urlPath) {
   return fs.existsSync(path.join(buildDir, clean, 'index.html'));
 }
 
+/** An old address that only sends you on to the new one. */
+const forwards = (html) => /http-equiv="refresh"/.test(html);
+
 const broken = [];
 let checked = 0;
 
@@ -111,7 +114,7 @@ for (const file of htmlFiles(buildDir)) {
   const rel = path.relative(buildDir, path.dirname(file)).split(path.sep).join('/');
   const normalized = rel === '' ? '/' : '/' + rel + '/';
   const html = fs.readFileSync(file, 'utf8');
-  const noindex = /<meta name="robots" content="noindex/.test(html);
+  const noindex = /<meta name="robots" content="noindex/.test(html) || forwards(html);
   checked += 1;
   if (noindex && sitemapUrls.has(normalized)) {
     broken.push(`sitemap lists noindex page: ${normalized}`);
@@ -178,7 +181,7 @@ for (const file of htmlFiles(buildDir)) {
   const rel = path.relative(buildDir, path.dirname(file)).split(path.sep).join('/');
   const normalized = rel === '' ? '/' : '/' + rel + '/';
   const html = fs.readFileSync(file, 'utf8');
-  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  if (/<meta name="robots" content="noindex/.test(html) || forwards(html)) continue;
   const m = html.match(/<title>([^<]*)<\/title>/);
   if (!m) {
     broken.push(`missing <title> on ${normalized}`);
