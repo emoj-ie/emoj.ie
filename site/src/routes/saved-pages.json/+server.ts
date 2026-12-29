@@ -12,9 +12,7 @@ export async function GET() {
   const pages = [
     '/',
     '/categories/',
-    ...categories
-      .filter((c) => !c.noindex && !c.key.startsWith('extras-'))
-      .map((c) => c.route),
+    ...categories.filter((c) => !c.noindex && !c.key.startsWith('extras-')).map((c) => c.route),
     '/favourites/',
     '/emoji-messages/',
     ...MESSAGE_THEMES.map((m) => `/emoji-messages/${m.slug}/`),
