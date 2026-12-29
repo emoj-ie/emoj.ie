@@ -40,11 +40,11 @@
 
 {#snippet english()}
   <h2>{ga ? 'I mBéarla' : 'In English'}</h2>
-  <MessageList items={theme.english.map((m) => [m])} lang="en" locale={data.locale} />
+  <MessageList items={theme.english.map((m) => [m])} lang="en" />
 {/snippet}
 {#snippet irish()}
   <h2>{ga ? 'I nGaeilge' : 'In Irish'}</h2>
-  <MessageList items={theme.irish} lang="ga" locale={data.locale} />
+  <MessageList items={theme.irish} lang="ga" />
 {/snippet}
 
 <main id="main-content" class="w-{theme.world}">

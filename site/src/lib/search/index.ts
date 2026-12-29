@@ -8,6 +8,7 @@
 
 import { buildEntrySearchIndex, type SearchEntry } from './engine';
 import type { SearchIndexFile, SearchIndexRow } from './build-index';
+import type { FoundMessages } from './messages';
 
 type ServedRow = SearchIndexRow;
 
@@ -20,6 +21,11 @@ const answersFor: Partial<Record<SearchLocale, Record<string, string[]>>> = {};
 
 /** Written-down best results, once the index has loaded. */
 export const searchAnswers = (locale: SearchLocale) => answersFor[locale] ?? {};
+
+const messagesIn: Partial<Record<SearchLocale, FoundMessages[]>> = {};
+
+/** Ready-made messages by theme, once the index has loaded. */
+export const messageThemes = (locale: SearchLocale) => messagesIn[locale] ?? [];
 
 const cachedData: Partial<Record<SearchLocale, SearchEntry[]>> = {};
 const loadPromises: Partial<Record<SearchLocale, Promise<SearchEntry[]>>> = {};
@@ -67,8 +73,10 @@ export async function loadSearchData(locale: SearchLocale = 'en'): Promise<Searc
     const index = (await response.json()) as Omit<SearchIndexFile, 'rows'> & {
       rows: ServedRow[];
       answers?: Record<string, string[]>;
+      messages?: FoundMessages[];
     };
     answersFor[locale] = index.answers;
+    messagesIn[locale] = index.messages;
     // Tokenizing thousands of rows takes long enough to make a tap feel
     // stuck on a slow phone, so it is done in slices with a breath between.
     const entries: SearchEntry[] = [];

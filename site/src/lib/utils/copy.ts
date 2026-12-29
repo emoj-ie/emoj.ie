@@ -60,6 +60,14 @@ function execCommandFallback(value: string): boolean {
   return ok;
 }
 
+/** Copy words as they are: a message, a text face, a combination. */
+export async function copyText(text: string, source: CopySource): Promise<boolean> {
+  const ok = await writeClipboard(text);
+  if (ok) track('copy', { format: 'text', source, locale: currentLocale() });
+  showMessage(ok ? `${t(currentLocale(), 'copied')} ${text}` : copyBlockedMessage());
+  return ok;
+}
+
 /**
  * Copy an emoji in the active copy-mode with the active skin tone applied
  * (tone only affects the plain-emoji mode), update recents, show the bar.

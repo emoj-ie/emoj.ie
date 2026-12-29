@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ColourTiles from '#lib/components/ColourTiles.svelte';
   import MeaningList from '#lib/components/MeaningList.svelte';
   import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
@@ -71,7 +70,7 @@
   <h2>{t(data.locale, 'emojiMeanings')}</h2>
   <Cards cards={data.cards} />
   <h2>{t(data.locale, 'byColour')}</h2>
-  <ColourTiles locale={data.locale} also="hearts" />
+  <Cards cards={data.colourCards} />
 </main>
 
 <style>

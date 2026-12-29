@@ -35,6 +35,39 @@ test('a popular emoji says what people mean by it, on the page and to search eng
   );
 });
 
+test.describe('messages in search', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+
+  test('a phrase offers messages to copy, and the page they are from', async ({ page }) => {
+    await page.goto('/');
+    const box = page.locator('.header-search input');
+    await box.fill('happy new year');
+    await expect(page.locator('.found button')).toHaveCount(3);
+    await expect(page.locator('.search-result').first()).toContainText('🎆');
+    await page.locator('.found button').first().click();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe('Happy New Year! 🎆🥂');
+    await page.locator('.found a').click();
+    await expect(page).toHaveURL('/emoji-messages/new-year/');
+    await expect(page.locator('.found')).toHaveCount(0);
+  });
+
+  test('one word offers the page only, and other searches offer nothing', async ({ page }) => {
+    await page.goto('/ga/');
+    const box = page.locator('.header-search input');
+    await box.fill('nollaig');
+    await expect(page.locator('.found a')).toHaveAttribute('href', '/ga/emoji-messages/christmas/');
+    await expect(page.locator('.found button')).toHaveCount(0);
+    await box.fill('Lá Fhéile Pádraig');
+    await expect(page.locator('.found button')).toHaveCount(3);
+    await expect(page.locator('.search-result').first()).toContainText('☘');
+    await box.fill('tine');
+    await expect(page.locator('.search-result').first()).toBeVisible();
+    await expect(page.locator('.found')).toHaveCount(0);
+  });
+});
+
 test.describe('pasted emoji', () => {
   test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 

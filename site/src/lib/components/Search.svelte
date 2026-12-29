@@ -3,12 +3,14 @@
   import { t, localeFromParam as lfp } from '#lib/i18n/messages';
   import { onMount, tick } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
-  import { loadSearchData, searchAnswers } from '#lib/search/index';
+  import { loadSearchData, messageThemes, searchAnswers } from '#lib/search/index';
+  import { messagesFor, type FoundMessages } from '#lib/search/messages';
   import EmojiImage from './EmojiImage.svelte';
+  import FlagText from './FlagText.svelte';
   import CategoryWall from './CategoryWall.svelte';
   import Icon from './Icon.svelte';
   import { filterAndRankEntries, type SearchEntry } from '#lib/search/engine';
-  import { copyEmoji } from '#lib/utils/copy';
+  import { copyEmoji, copyText } from '#lib/utils/copy';
   import { applySkinTone } from '#lib/utils/skin-tone-apply';
   import { getSkinTone } from '#lib/state/skin-tone.svelte';
   import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
@@ -16,6 +18,7 @@
 
   let query = $state('');
   let results = $state<SearchEntry[]>([]);
+  let messages = $state<FoundMessages>();
   let isOpen = $state(false);
   // Milliseconds from ranking start to results rendered, exposed as
   // data-search-ms for the performance budget spec (tests/search-perf).
@@ -83,6 +86,7 @@
     const matched = filterAndRankEntries(searchData, query, searchAnswers(uiLocale));
     // Full rows at 3, 4, 6 and 8 across.
     results = matched.slice(0, 24);
+    messages = messagesFor(query, messageThemes(uiLocale));
     activeIndex = results.length > 0 ? 0 : -1;
     isOpen = true;
     if (!searchTracked) {
@@ -278,31 +282,46 @@
   </div>
 
   {#if isOpen && results.length > 0}
-    <div
-      class="search-overlay results"
-      id="search-results-listbox"
-      role="listbox"
-      aria-label={t(uiLocale, 'searchResultsLabel')}
-    >
-      {#each results as entry, i (entry.hexcode || entry.hexLower)}
-        <a
-          href={getResultLink(entry)}
-          class={['search-result', `w-${entry.group}`, { active: i === activeIndex }]}
-          role="option"
-          tabindex="-1"
-          aria-selected={i === activeIndex}
-          id="search-option-{i}"
-          onclick={(e) => handleResultClick(e, entry, i)}
-        >
-          <span class="search-result-emoji e" aria-hidden="true"
-            >{#if needsPicture(entry)}<EmojiImage
-                hex={String(entry.hexLower)}
-                emoji={String(entry.emoji)}
-              />{:else}{entry.emoji}{/if}</span
+    <div class="search-overlay">
+      {#if messages}
+        <div class="found">
+          <a href="{uiLocale === 'ga' ? '/ga' : ''}/emoji-messages/{messages.slug}/"
+            >{messages.title}<Icon name="arrow" /></a
           >
-          <span class="search-result-name">{entry.annotation}</span>
-        </a>
-      {/each}
+          <!-- One word is most likely after an emoji; a phrase wants saying. -->
+          {#if query.trim().includes(' ')}
+            {#each messages.items as text (text)}
+              <button onclick={() => copyText(text, 'search')}><FlagText {text} /></button>
+            {/each}
+          {/if}
+        </div>
+      {/if}
+      <div
+        class="results"
+        id="search-results-listbox"
+        role="listbox"
+        aria-label={t(uiLocale, 'searchResultsLabel')}
+      >
+        {#each results as entry, i (entry.hexcode || entry.hexLower)}
+          <a
+            href={getResultLink(entry)}
+            class={['search-result', `w-${entry.group}`, { active: i === activeIndex }]}
+            role="option"
+            tabindex="-1"
+            aria-selected={i === activeIndex}
+            id="search-option-{i}"
+            onclick={(e) => handleResultClick(e, entry, i)}
+          >
+            <span class="search-result-emoji e" aria-hidden="true"
+              >{#if needsPicture(entry)}<EmojiImage
+                  hex={String(entry.hexLower)}
+                  emoji={String(entry.emoji)}
+                />{:else}{entry.emoji}{/if}</span
+            >
+            <span class="search-result-name">{entry.annotation}</span>
+          </a>
+        {/each}
+      </div>
     </div>
   {:else if isOpen && query.trim() && dataLoaded}
     <div class="search-overlay">

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ColourTiles from '#lib/components/ColourTiles.svelte';
+  import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { t } from '#lib/i18n/messages';
@@ -43,5 +43,5 @@
       { label: heading },
     ]}
   />
-  <ColourTiles locale={data.locale} also="none" />
+  <Cards cards={data.cards} />
 </main>
