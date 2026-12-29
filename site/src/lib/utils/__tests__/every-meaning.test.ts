@@ -20,6 +20,8 @@ const say = (glyph: string) => {
   return describeEmoji({ ...found, cldrKeywords: [], tags: [] });
 };
 
+const isEmoji = (s: string) => /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(s);
+
 describe('every emoji with a page', () => {
   it('says what it means, never the sentence built from keywords', () => {
     const filler = emoji.filter((e) =>
@@ -43,12 +45,17 @@ describe('every emoji with a page', () => {
     expect(bare.map((e) => `${e.emoji} ${say(e.emoji)}`)).toEqual([]);
   });
 
+  it('knows an emoji when a meaning mentions one', () => {
+    expect(['🦊', '🇮🇪', '7️⃣', '#️⃣', '👍🏽', '👩‍🎤'].filter((s) => !isEmoji(s))).toEqual([]);
+    expect(['a', '7', '#', '’', ' '].filter(isEmoji)).toEqual([]);
+  });
+
   it('only mentions other emoji that most devices can show', () => {
     const plain = (s: string) => s.replace(/\uFE0F|\p{Emoji_Modifier}/gu, '');
     const known = new Map(emoji.map((e) => [plain(e.emoji), Number(e.emojiVersion)]));
     for (const e of emoji) {
       for (const { segment } of new Intl.Segmenter('en').segment(say(e.emoji))) {
-        if (!/\p{Extended_Pictographic}/u.test(segment)) continue;
+        if (!isEmoji(segment)) continue;
         expect(known.get(plain(segment)) ?? 99, `${segment} in ${e.emoji}`).toBeLessThanOrEqual(15);
       }
     }

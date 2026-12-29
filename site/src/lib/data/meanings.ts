@@ -1218,7 +1218,7 @@ export const MEANINGS: Record<string, string> = {
   '🚱': 'Not drinking water: a tap that is not safe to drink from. 🚰 is the safe one.',
   '🚷': 'No pedestrians: no walking here, or keep out.',
   '📵': 'No mobile phones: the sign for places where they must be off, or for time away from the screen.',
-  '🔞': 'Over-18s only: a warning that something is for adults.',
+  '🔞': 'For people aged 18 and over: a warning that something is for adults.',
   '☢️': 'The sign for radiation: a real hazard, or a person or mood that is “toxic”.',
   '☣️': 'A biohazard: dangerous germs, or something “toxic”.',
   '⬆️': 'An arrow pointing up: see above, an increase, or north on a map.',
