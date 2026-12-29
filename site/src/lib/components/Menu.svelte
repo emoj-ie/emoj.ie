@@ -3,7 +3,6 @@
   import Icon from './Icon.svelte';
   import StylePicker from './StylePicker.svelte';
   import { t, type Locale } from '#lib/i18n/messages';
-  import { builderState, toggleBuilder } from '#lib/state/builder.svelte';
   import { askToInstall, howToInstall } from '#lib/state/install.svelte';
   import { getTheme, setTheme } from '#lib/state/theme.svelte';
   import { getSkinTone, setSkinTone } from '#lib/state/skin-tone.svelte';
@@ -12,7 +11,6 @@
 
   let { locale, altHref }: { locale: Locale; altHref: string } = $props();
 
-  const builder = builderState();
   const prefix = $derived(locale === 'ga' ? '/ga' : '');
   let dialog: HTMLDialogElement | undefined = $state();
   // The closed menu is empty: it costs the page nothing until it is asked for.
@@ -31,13 +29,14 @@
     ['categories', '/categories/', '🗂️', 'people-body'],
     ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion'],
     ['whatsNew', '/new/', '✨', 'food-drink'],
+    ['builder', '/combine/', '🧩', 'objects'],
     ['combinations', '/emoji-combinations/', '💕', 'smileys-emotion'],
     ['messages', '/emoji-messages/', '💬', 'travel-places'],
     ['textFaces', '/text-faces/', '🤷', 'flags'],
-    ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
+    ['textSymbols', '/text-symbols/', '⭐', 'objects'],
     ['byColour', '/emoji-by-colour/', '🎨', 'home'],
     ['emojiMeanings', '/emoji-meanings/', '🤔', 'animals-nature'],
-    ['howToType', '/how-to-type-emoji/', '⌨️', 'objects'],
+    ['howToType', '/how-to-type-emoji/', '⌨️', 'symbols'],
     ['compare', '/compare/', '⚖️', 'activities'],
     ['favourites', '/favourites/', '💛', 'travel-places'],
   ] as const;
@@ -74,14 +73,6 @@
           ><b>{t(locale, label)}</b><span class="e" aria-hidden="true">{glyph}</span></a
         >
       {/each}
-      <button
-        class="blk w-objects"
-        aria-pressed={builder.active}
-        onclick={() => {
-          toggleBuilder();
-          close();
-        }}><b>{t(locale, 'builder')}</b><span class="e" aria-hidden="true">🧱</span></button
-      >
     </nav>
     {#if install}
       <button

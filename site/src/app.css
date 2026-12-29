@@ -2090,12 +2090,12 @@ footer p a {
 }
 
 /* Sharing is for devices with a share menu. Told by the device, not a script. */
-:is(.bar, .tray) .share {
+:is(.bar, .tray, .combiner) .share {
   display: none;
 }
 
 @media (hover: none) and (pointer: coarse) {
-  :is(.bar, .tray) .share {
+  :is(.bar, .tray, .combiner) .share {
     display: grid;
   }
   .bar .share {
@@ -2107,6 +2107,12 @@ footer p a {
   }
   .tray .builder-actions {
     grid-template-columns: 2fr repeat(4, 1fr);
+  }
+  .combiner .builder-actions {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+  .builder-actions .link {
+    display: none;
   }
 }
 
@@ -2195,6 +2201,60 @@ body:has(.builder-note) {
   place-items: center;
   height: 54px;
   font-weight: 800;
+}
+
+/* A computer has no share menu: there the link is copied instead. */
+@media (hover: hover), (pointer: fine) {
+  .builder-actions {
+    grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+/* Combining on its own page: the row stays in sight under the header. */
+.combiner {
+  position: sticky;
+  top: 60px;
+  z-index: 9;
+  background: var(--bg);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.combiner .builder-actions {
+  background: var(--slab);
+  color: var(--slab-fg);
+}
+
+.combiner :is(.builder-items, .builder-empty) {
+  height: 84px;
+}
+
+.combiner .builder-item {
+  flex-basis: 64px;
+  font-size: 46px;
+}
+
+@media (min-width: 1000px) {
+  .combiner {
+    top: 68px;
+  }
+}
+
+.combiner .builder-empty {
+  font-size: 1.125rem;
+}
+
+.combiner .builder-note {
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: 10px var(--g);
+  background: var(--sun);
+  color: var(--ink);
+}
+
+@media (hover: hover), (pointer: fine) {
+  .combiner .builder-actions {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
 }
 
 .builder-actions .go {

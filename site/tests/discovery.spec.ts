@@ -279,7 +279,7 @@ test.describe('sharing from a phone', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     await page.locator('.tray .share').tap();
-    await expect.poll(() => shared(page)).toBe('🎉🥳\n\nhttps://emoj.ie/');
+    await expect.poll(() => shared(page)).toBe('🎉🥳\n\nhttps://emoj.ie/combine/#1f389.1f973');
   });
 });
 

@@ -65,7 +65,7 @@
       <a href="{prefix}/categories/">{t(data.locale, 'allCategories')}</a>
       <a href="{prefix}/collections/">{t(data.locale, 'collectionsTitle')}</a>
       <a href="{prefix}/new/">{t(data.locale, 'newShort')}</a>
-      <a href="{prefix}/compare/">{t(data.locale, 'compare')}</a>
+      <a href="{prefix}/combine/">{t(data.locale, 'builder')}</a>
     </nav>
     <div class="cq">
       <Recents />

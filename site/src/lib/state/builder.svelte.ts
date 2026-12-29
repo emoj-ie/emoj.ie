@@ -5,6 +5,7 @@
 
 import { currentLocale } from '../analytics';
 import { t } from '../i18n/messages';
+import { readCombineLink } from '../utils/combine-link';
 import { closeBar, showMessage } from './bar.svelte';
 
 const browser = typeof window !== 'undefined';
@@ -34,11 +35,24 @@ function readPersisted(): Persisted {
   }
 }
 
+/** Emoji that came in a link (see app.html) take the place of the last row. */
+function readSent(): string[] {
+  if (!browser) return [];
+  try {
+    const sent = readCombineLink(sessionStorage.getItem('emojie-sent') ?? '');
+    sessionStorage.removeItem('emojie-sent');
+    return sent;
+  } catch {
+    return [];
+  }
+}
+
 const initial = readPersisted();
+const sent = readSent();
 
 const state = $state({
   active: initial.active,
-  items: initial.items as string[],
+  items: sent.length ? sent : initial.items,
 });
 
 function persist(): void {
@@ -61,13 +75,6 @@ export function isBuilderActive(): boolean {
   return state.active;
 }
 
-export function toggleBuilder(): void {
-  state.active = !state.active;
-  // The tray and the bar share the bottom of the screen.
-  closeBar();
-  persist();
-}
-
 export function openBuilder(): void {
   state.active = true;
   closeBar();
@@ -78,6 +85,12 @@ export function closeBuilder(): void {
   state.active = false;
   closeBar();
   persist();
+}
+
+/** Start again from a row someone sent. */
+export function fillBuilder(items: string[]): void {
+  state.items = items;
+  openBuilder();
 }
 
 /** Append an emoji; enforces the soft cap with a friendly toast. */

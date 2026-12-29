@@ -37,6 +37,8 @@ const ROUTES = [
   '/emoji-messages/',
   '/emoji-messages/new-year/',
   '/ga/emoji-messages/',
+  '/combine/',
+  '/ga/combine/',
   '/ga/emoji-messages/thank-you/',
   '/ga/emoji-combinations/ireland/',
   '/text-faces/',
@@ -201,7 +203,10 @@ test.describe('home popular wall', () => {
     await expect(page.locator('.copy-toast-region')).toContainText('Copied 😂');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('😂');
 
-    await page.getByRole('button', { name: 'Builder', exact: true }).click();
+    await page.evaluate(() =>
+      sessionStorage.setItem('emojie-builder', '{"active":true,"items":[]}')
+    );
+    await page.reload();
     await first.click();
     await expect(page.locator('.builder-item')).toHaveCount(1);
   });

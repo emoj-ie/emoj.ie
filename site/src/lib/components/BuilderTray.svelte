@@ -2,7 +2,8 @@
   /**
    * Builder tray (issue #21): the string so far, with keyboard-complete
    * reorder and remove, and a synchronous Copy all. It takes the place of
-   * the copy bar while it is open.
+   * the copy bar while it is open. On its own page it is the `stage`: larger,
+   * under the header, and always there.
    */
   import {
     builderState,
@@ -11,18 +12,28 @@
     clearBuilder,
     closeBuilder,
   } from '#lib/state/builder.svelte';
-  import { writeClipboard, copyBlockedMessage } from '#lib/utils/copy';
+  import { copyBlockedMessage, copyText, writeClipboard } from '#lib/utils/copy';
   import { track, bucketCount } from '#lib/analytics';
   import { getBar, showMessage } from '#lib/state/bar.svelte';
   import { page } from '$app/state';
   import { returnFocus } from '#lib/utils/tap';
   import { t, localeFromParam } from '#lib/i18n/messages';
   import { shareLink } from '#lib/state/share-link.svelte';
+  import { combineLink } from '#lib/utils/combine-link';
   import { shareText } from '#lib/utils/share';
   import Icon from './Icon.svelte';
 
+  let { stage = false }: { stage?: boolean } = $props();
+
   const builder = builderState();
+  // The page was built with nothing in it; what was kept comes in after.
+  let ready = $state(false);
+  $effect(() => {
+    ready = true;
+  });
+  const items = $derived(ready ? builder.items : []);
   const locale = $derived(localeFromParam(page.params.lang));
+  const link = $derived(combineLink(items, locale));
 
   let trayEl = $state<HTMLElement | null>(null);
   let done = $state(false);
@@ -90,17 +101,22 @@
   }
 </script>
 
-{#if builder.active}
-  <div class="tray" role="toolbar" aria-label={t(locale, 'builderTray')} bind:this={trayEl}>
-    {#if builder.items.length === 0}
+{#if stage || builder.active}
+  <div
+    class={stage ? 'combiner' : 'tray'}
+    role="toolbar"
+    aria-label={t(locale, 'builderTray')}
+    bind:this={trayEl}
+  >
+    {#if items.length === 0}
       <p class="builder-empty">{getBar().message || t(locale, 'builderEmpty')}</p>
     {:else}
       {#if getBar().message}<p class="builder-note">{getBar().message}</p>{/if}
       <div class="builder-items">
-        {#each builder.items as item, i (i)}
+        {#each items as item, i (i)}
           <button
             class="builder-item e"
-            aria-label="{item} {i + 1}/{builder.items.length}. {t(locale, 'builderItem')}"
+            aria-label="{item} {i + 1}/{items.length}. {t(locale, 'builderItem')}"
             onclick={() => remove(i)}
             onkeydown={(e) => onItemKeydown(e, i)}>{item}</button
           >
@@ -108,28 +124,30 @@
       </div>
     {/if}
     <div class="builder-actions">
-      <button class="go" disabled={builder.items.length === 0} onclick={copyAll}
+      <button class="go" disabled={items.length === 0} onclick={copyAll}
         >{t(locale, done ? 'copied' : 'copyAll')}</button
       >
       <button
         class="share"
-        disabled={builder.items.length === 0}
+        disabled={items.length === 0}
         aria-label={t(locale, 'share')}
-        onclick={() =>
-          shareText(
-            builder.items.join(''),
-            shareLink.on ? `https://emoj.ie/${locale === 'ga' ? 'ga/' : ''}` : ''
-          )}><Icon name="share" /></button
+        onclick={() => shareText(items.join(''), shareLink.on ? link : '')}
+        ><Icon name="share" /></button
+      >
+      <button class="link" disabled={items.length === 0} onclick={() => copyText(link, 'builder')}
+        >{t(locale, 'copyLink')}</button
       >
       <button
-        disabled={builder.items.length === 0}
+        disabled={items.length === 0}
         aria-label={t(locale, 'undo')}
-        onclick={() => removeFromBuilder(builder.items.length - 1)}><Icon name="undo" /></button
+        onclick={() => removeFromBuilder(items.length - 1)}><Icon name="undo" /></button
       >
-      <button disabled={builder.items.length === 0} onclick={clear}>{t(locale, 'clear')}</button>
-      <button class="shut" aria-label={t(locale, 'close')} onclick={close}
-        ><Icon name="close" /></button
-      >
+      <button disabled={items.length === 0} onclick={clear}>{t(locale, 'clear')}</button>
+      {#if !stage}
+        <button class="shut" aria-label={t(locale, 'close')} onclick={close}
+          ><Icon name="close" /></button
+        >
+      {/if}
     </div>
   </div>
 {/if}
