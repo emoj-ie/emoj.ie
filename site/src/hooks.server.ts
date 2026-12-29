@@ -5,6 +5,10 @@ import type { Handle } from '@sveltejs/kit/hooks';
 export const handle: Handle = async ({ event, resolve }) => {
   const lang = event.params.lang === 'ga' ? 'ga' : 'en';
   return resolve(event, {
-    transformPageChunk: ({ html }) => html.replace('<html lang="en"', `<html lang="${lang}"`),
+    transformPageChunk: ({ html }) => {
+      const page = html.replace('<html lang="en"', `<html lang="${lang}"`);
+      // The Irish site goes on a home screen as itself, and opens in Irish.
+      return lang === 'ga' ? page.replace('site.webmanifest', 'site.ga.webmanifest') : page;
+    },
   });
 };

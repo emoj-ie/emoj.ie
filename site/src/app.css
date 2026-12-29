@@ -2283,6 +2283,32 @@ dialog[open] {
   color: var(--ink);
 }
 
+.inst {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 0 var(--g);
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.inst svg {
+  width: 24px;
+}
+
+.how {
+  flex: none;
+  padding: 12px var(--g);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .set {
   flex: none;
 }

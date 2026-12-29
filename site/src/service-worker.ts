@@ -7,7 +7,8 @@
  * Offline support (issue #11). Scope, so nobody guesses: after one visit —
  * home, full search (index precached), copying anything search finds, and
  * any previously visited page (runtime cache-on-visit). NOT a goal:
- * precaching ~2,000 detail pages or 4,000+ SVGs.
+ * precaching ~2,000 detail pages or 4,000+ SVGs. On a home screen, also the
+ * pages listed in /saved-pages.json, in the visitor's language.
  *
  * Cache invalidation: `version` from $app/env changes on every build,
  * which renames the caches; activate deletes the old ones. Deploying a
@@ -141,9 +142,30 @@ async function staleWhileRevalidate(request: Request, event: FetchEvent): Promis
   return cached ?? (await refresh) ?? Response.error();
 }
 
+/** Fetch what is on the list and not here yet, a few at a time. */
+async function save(locale: 'en' | 'ga'): Promise<void> {
+  const cache = await caches.open(CACHE_NAME);
+  const lists = await (await fetch('/saved-pages.json')).json();
+  const queue: string[] = lists[locale] ?? [];
+  const next = async (): Promise<void> => {
+    for (let url = queue.shift(); url; url = queue.shift()) {
+      if (await cache.match(url)) continue;
+      const response = await fetch(url).catch(() => undefined);
+      if (response?.ok) await cache.put(url, response);
+    }
+  };
+  await Promise.all([next(), next(), next(), next()]);
+}
+
+sw.addEventListener('message', (event) => {
+  // Failing means being offline: the next launch tries again.
+  if (event.data?.save) event.waitUntil(save(event.data.save).catch(() => {}));
+});
+
 async function cacheFirst(request: Request, event: FetchEvent): Promise<Response> {
   const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request);
+  // The router adds a query to page data; the file is the same without it.
+  const cached = await cache.match(request, { ignoreSearch: request.url.includes('__data.json') });
   if (cached) return cached;
   const response = await fetch(request);
   if (response.ok) {

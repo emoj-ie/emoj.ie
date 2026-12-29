@@ -1,7 +1,9 @@
 {
-  "name": "emoj.ie — fast emoji search",
+  "id": "/",
+  "lang": "en",
+  "name": "emoj.ie",
   "short_name": "emoj.ie",
-  "description": "Super fast emoji search, viewer, and info point.",
+  "description": "Search, copy and share emoji.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -19,6 +21,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Favourites",
+      "url": "/favourites/"
+    },
+    {
+      "name": "Messages with emoji",
+      "url": "/emoji-messages/"
+    },
+    {
+      "name": "Emoji combinations",
+      "url": "/emoji-combinations/"
     }
   ]
 }
