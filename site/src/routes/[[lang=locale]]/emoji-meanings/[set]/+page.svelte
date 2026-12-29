@@ -1,6 +1,6 @@
 <script lang="ts">
   import MeaningList from '#lib/components/MeaningList.svelte';
-  import MeaningTiles from '#lib/components/MeaningTiles.svelte';
+  import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { tileHref } from '#lib/data/tiles';
@@ -66,7 +66,7 @@
     <MeaningList items={s.items} locale={data.locale} world={data.world} />
   {/each}
   <h2>{t(data.locale, 'emojiMeanings')}</h2>
-  <MeaningTiles locale={data.locale} except={data.slug} />
+  <Cards cards={data.cards} />
 </main>
 
 <style>

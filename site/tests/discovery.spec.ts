@@ -158,6 +158,18 @@ test.describe('pages people search for', () => {
     expect((await page.goto(href!))?.status()).toBe(200);
   });
 
+  test('a message copies whole, in English and in Irish', async ({ page }) => {
+    await page.goto('/emoji-messages/');
+    await page.locator('.tiles .card').first().click();
+    await expect(page).toHaveURL('/emoji-messages/new-year/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.messages button')).toHaveCount(18);
+    await page.locator('.messages button').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('Happy New Year! 🎆🥂');
+    await page.getByRole('button', { name: /^Athbhliain faoi mhaise duit/ }).click();
+    await expect.poll(() => clipboardText(page)).toBe('Athbhliain faoi mhaise duit! 🎆');
+  });
+
   test('the lists of meanings say something about every emoji, and copy', async ({ page }) => {
     for (const [set, count] of Object.entries({ faces: 132, hands: 45, food: 137, flags: 270 })) {
       await page.goto(`/emoji-meanings/${set}/`);

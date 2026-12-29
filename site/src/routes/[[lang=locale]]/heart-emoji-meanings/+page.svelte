@@ -1,7 +1,7 @@
 <script lang="ts">
   import ColourTiles from '#lib/components/ColourTiles.svelte';
   import MeaningList from '#lib/components/MeaningList.svelte';
-  import MeaningTiles from '#lib/components/MeaningTiles.svelte';
+  import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { tileHref } from '#lib/data/tiles';
@@ -69,7 +69,7 @@
     <MeaningList items={section.hearts} locale={data.locale} world="smileys-emotion" />
   {/each}
   <h2>{t(data.locale, 'emojiMeanings')}</h2>
-  <MeaningTiles locale={data.locale} except="hearts" />
+  <Cards cards={data.cards} />
   <h2>{t(data.locale, 'byColour')}</h2>
   <ColourTiles locale={data.locale} also="hearts" />
 </main>

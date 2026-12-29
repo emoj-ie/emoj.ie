@@ -18,12 +18,14 @@
     <a href="{prefix}/collections/">{t(locale, 'collectionsTitle')}</a>
     <a href="{prefix}/compare/">{t(locale, 'compare')}</a>
     <a href="{prefix}/emoji-combinations/">{t(locale, 'combinations')}</a>
+    <a href="{prefix}/emoji-messages/">{t(locale, 'messages')}</a>
     <a href="{prefix}/text-faces/">{t(locale, 'textFaces')}</a>
     <a href="{prefix}/text-symbols/">{t(locale, 'textSymbols')}</a>
     <a href="{prefix}/emoji-meanings/">{t(locale, 'emojiMeanings')}</a>
     <a href="{prefix}/emoji-by-colour/">{t(locale, 'byColour')}</a>
     <a href="{prefix}/heart-emoji-meanings/">{t(locale, 'heartMeanings')}</a>
     <a href="{prefix}/how-to-type-emoji/">{t(locale, 'howToType')}</a>
+    <a href="{prefix}/favourites/">{t(locale, 'favourites')}</a>
     <a href="{prefix}/about/licensing/">{locale === 'ga' ? 'Ceadúnú' : 'Licensing'}</a>
   </nav>
   <p>

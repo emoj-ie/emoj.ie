@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { toTile } from '#lib/data/make-tiles';
 import type { EmojiEntry } from '#lib/data/types';
+import { meaningCards } from '#lib/discovery/cards';
 import { CONTINENTS, MEANING_SETS, meaningSet } from '#lib/discovery/meaning-sets';
 import { gaEntryForHex } from '#lib/i18n/ga-slugs';
 import { localeFromParam } from '#lib/i18n/messages';
@@ -69,6 +70,7 @@ export const load: PageServerLoad = async ({ params }) => {
   return {
     locale,
     slug: set.slug,
+    cards: meaningCards(locale, set.slug),
     glyph: set.glyph,
     world: set.world,
     words: set[locale],

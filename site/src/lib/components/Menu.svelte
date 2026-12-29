@@ -29,6 +29,7 @@
     ['collectionsTitle', '/collections/', '🎁', 'smileys-emotion'],
     ['whatsNew', '/new/', '✨', 'food-drink'],
     ['combinations', '/emoji-combinations/', '💕', 'smileys-emotion'],
+    ['messages', '/emoji-messages/', '💬', 'travel-places'],
     ['textFaces', '/text-faces/', '🤷', 'flags'],
     ['textSymbols', '/text-symbols/', '⭐', 'symbols'],
     ['byColour', '/emoji-by-colour/', '🎨', 'home'],
