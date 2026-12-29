@@ -1241,6 +1241,11 @@ button.blk:active {
   color: #161613;
 }
 
+.cmp i img {
+  width: 1.2em;
+  height: 1.2em;
+}
+
 .cmp i + i {
   color: #fff;
   background: var(--d);
@@ -1840,7 +1845,14 @@ p.say {
   color: #fff;
 }
 
+.two button img {
+  width: 1.1em;
+  height: 1.1em;
+}
+
 .two button {
+  display: grid;
+  place-items: center;
   height: min(50vw, 300px);
   font-size: min(36vw, 210px);
 }

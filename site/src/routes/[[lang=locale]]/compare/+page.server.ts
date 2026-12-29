@@ -1,6 +1,7 @@
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { localeFromParam } from '#lib/i18n/messages';
 import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
+import { comparedTiles } from '#lib/data/make-tiles';
 import type { PageServerLoad } from './$types';
 
 export const prerender = true;
@@ -13,8 +14,7 @@ export const load: PageServerLoad = async ({ params }) => {
     comparisons: COMPARISONS.map((c) => ({
       slug: c.slug,
       title: comparisonText(c, locale).title,
-      a: bySlug.get(c.aSlug)?.emoji ?? '',
-      b: bySlug.get(c.bSlug)?.emoji ?? '',
+      ...comparedTiles(c, model.emojiEntries),
       world: bySlug.get(c.aSlug)?.group ?? 'home',
     })),
     locale,

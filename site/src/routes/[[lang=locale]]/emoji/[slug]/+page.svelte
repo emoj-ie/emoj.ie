@@ -21,7 +21,7 @@
   import { titleSize } from '#lib/utils/title-size';
   import { organizationSchema, emojiDetailSchema } from '#lib/utils/seo';
   import { formatCodepoints, formatCopyValue, wrapShortcode } from '#lib/utils/copy-formats';
-  import { detailPageTitle, detailPageTitleGa } from '#lib/utils/meaning';
+  import { detailPageTitle, detailPageTitleGa } from '#lib/utils/page-title';
   import { buildFaq, faqSchema } from '#lib/utils/faq';
   import { versionSlug } from '#lib/data/version-info';
   import { t } from '#lib/i18n/messages';
@@ -115,6 +115,12 @@
       displayName,
       emoji: data.native ? emoji.emoji : '',
       meaning: data.meaning,
+      letters: /^1f1..-1f1..$/.test(emoji.hexLower)
+        ? emoji.hexLower
+            .split('-')
+            .map((h) => String.fromCharCode(parseInt(h, 16) - 0x1f1a5))
+            .join('')
+        : '',
       shortcode:
         emoji.shortcodes.github.length > 0 ? wrapShortcode(emoji.shortcodes.github[0]) : '',
       emojiVersion: emoji.emojiVersion || undefined,
@@ -151,7 +157,10 @@
   const spare = $derived((3 - (codes.length % 3)) % 3);
   const codeSpan = (i: number) => ((i === 0 && spare >= 1) || (i === 2 && spare === 2) ? 2 : 1);
 
-  const alsoIn = $derived((data.inComparisons?.length ?? 0) * 2 + data.inCollections.length);
+  const compared = $derived(data.inComparisons ?? []);
+  // One comparison sits beside the collections; more get a grid of their own.
+  const alone = $derived(compared.length > 1);
+  const alsoIn = $derived((alone ? 0 : compared.length * 2) + data.inCollections.length);
   const keywords = $derived(
     (loc === 'ga' ? (data.gaData?.keywords ?? []) : emoji.cldrKeywords).filter(
       (k) => k !== displayName
@@ -260,12 +269,14 @@
       />
     {/if}
 
+    {#if alone}
+      <div class="cmps in-lists">
+        {#each compared as c (c.slug)}<CompareTile {...c} world={data.world} />{/each}
+      </div>
+    {/if}
     {#if alsoIn > 0}
       <div class="tiles also in-lists" style="--last:{1 + ((3 - (alsoIn % 3)) % 3)}">
-        {#each data.inComparisons ?? [] as c (c.slug)}<CompareTile
-            {...c}
-            world={data.world}
-          />{/each}
+        {#each alone ? [] : compared as c (c.slug)}<CompareTile {...c} world={data.world} />{/each}
         {#each data.inCollections as c (c.slug)}<CollectionTile {...c} />{/each}
       </div>
     {/if}

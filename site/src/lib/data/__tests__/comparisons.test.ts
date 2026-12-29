@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { COMPARISONS } from '../comparisons';
+import { COMPARISONS, comparisonText } from '../comparisons';
 import dataset from '../generated/emoji.json';
 
 const slugs = new Set((dataset as { slug: string; isVariant?: boolean }[]).map((e) => e.slug));
@@ -27,12 +27,24 @@ describe('COMPARISONS', () => {
     }
   });
 
-  it('difference copy is substantial and mentions both emoji', () => {
+  it('Irish titles keep the page <title> within 65 characters', () => {
+    for (const c of COMPARISONS) {
+      const { title } = comparisonText(c, 'ga');
+      expect(`${title}: an difríocht | emoj.ie`.length, c.slug).toBeLessThanOrEqual(65);
+    }
+  });
+
+  it('difference copy is substantial and mentions both emoji, or names both flags', () => {
     const byChar = new Map(
       (dataset as { slug: string; emoji: string }[]).map((e) => [e.slug, e.emoji])
     );
     for (const c of COMPARISONS) {
       expect(c.difference.length, c.slug).toBeGreaterThan(120);
+      if (c.slug.endsWith('-flag')) {
+        for (const name of c.title.replace(/ flag$/, '').split(' vs '))
+          expect(c.difference, c.slug).toContain(name.replace(/ian$/, ''));
+        continue;
+      }
       expect(c.difference, c.slug).toContain(byChar.get(c.aSlug)!);
       expect(c.difference, c.slug).toContain(byChar.get(c.bSlug)!);
     }

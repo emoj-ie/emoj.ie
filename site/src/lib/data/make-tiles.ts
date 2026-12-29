@@ -1,4 +1,5 @@
 /** Build-time side of tiles.ts: turns dataset entries into grid tuples. */
+import type { Comparison } from './comparisons';
 import type { Locale } from '../i18n/messages';
 import { gaEntryForHex } from '../i18n/ga-slugs';
 import { rendersNatively } from './popular';
@@ -20,6 +21,16 @@ export function toTile(e: EmojiEntry, locale: Locale): Tile {
   ];
   while (tile.at(-1) === 0) tile.pop();
   return tile;
+}
+
+/** The two sides of a comparison tile, which shows no names of its own. */
+export function comparedTiles(c: Comparison, entries: EmojiEntry[]): { a: Tile; b: Tile } {
+  const side = (slug: string) =>
+    toTile(
+      entries.find((e) => !e.isVariant && e.pageSlug === slug)!,
+      'en'
+    );
+  return { a: side(c.aSlug), b: side(c.bSlug) };
 }
 
 /** OpenMoji's own icons have no real character behind most of them. */

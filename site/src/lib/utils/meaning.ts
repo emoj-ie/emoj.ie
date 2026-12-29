@@ -4,6 +4,7 @@
  * keywords, group and subgroup, in the site's friendly voice. Per-group
  * variants keep awkward cases (flags, symbols, components) reading naturally.
  */
+import { FLAGS } from '#lib/data/flag-meanings';
 import { MEANINGS } from '#lib/data/meanings';
 import { subgroupName } from '#lib/i18n/taxonomy';
 
@@ -67,7 +68,7 @@ const SAID: Record<string, string> = {
 };
 
 /** The two letters a country's flag is typed as: 🇫🇷 is F and R. */
-const flagLetters = (emoji: string) =>
+export const flagLetters = (emoji: string) =>
   [...emoji].map((c) => String.fromCharCode(c.codePointAt(0)! - 0x1f1e6 + 65)).join('');
 
 function countPeople(list: string): string {
@@ -89,7 +90,8 @@ function patterned({ emoji = '', annotation, subgroup }: MeaningInput): string |
     const place =
       SAID[annotation] ??
       `${THE.test(annotation) ? 'the ' : ''}${annotation}`.replace(' & ', ' and ');
-    return `The flag of ${place}. It is typed as the letters ${flagLetters(glyph)}, which is what most Windows computers show in place of the picture.`;
+    const design = FLAGS[flagLetters(glyph)];
+    return design && `The flag of ${place}: ${design}`;
   }
   if (subgroup === 'time' && /(o’clock|-thirty)$/.test(annotation)) {
     return `A clock showing ${annotation.replace('-', ' ')}: a time to meet, or a reminder.`;
@@ -150,34 +152,6 @@ export function describeEmoji(input: MeaningInput): string {
     return `The ${name} emoji, one of the ${family} group. Often used for ${joinNaturally(keywords)}.`;
   }
   return `The ${name} emoji, one of the ${family} group. Copy it with one tap and put it to work.`;
-}
-
-/**
- * Detail-page <title>, kept ≤ 60 characters by truncating the annotation
- * gracefully (whole words, ellipsis) rather than letting long names blow the
- * budget. `png` is whether the page has a picture to save as PNG.
- */
-export function detailPageTitle(
-  annotation: string,
-  emojiChar = '',
-  disambiguator = '',
-  png = true
-): string {
-  const suffix = ` emoji — copy, meaning, ${png ? 'PNG' : 'codes'} | emoj.ie`;
-  const budget = 60 - suffix.length;
-  let name = annotation;
-  if (name.length > budget) {
-    const cut = name.slice(0, budget - 1);
-    const lastSpace = cut.lastIndexOf(' ');
-    name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
-  }
-  // The emoji character makes every title unique (issue #23: truncation
-  // collides long annotation families) and shows the glyph in the SERP.
-  // It is excluded from the length budget — search engines measure pixels
-  // and render emoji tiny; the CI title check strips it the same way.
-  const char = emojiChar ? ` ${emojiChar}` : '';
-  const disambig = disambiguator ? ` (${disambiguator})` : '';
-  return `${name}${disambig}${char}${suffix}`;
 }
 
 /** Inputs for the GA meaning sentence (issue #24): the Irish annotation
@@ -241,24 +215,4 @@ export function describeEmojiGa(input: MeaningInputGa): string {
     return `An emoji "${name}". Úsáidtear é le haghaidh ${joinNaturallyGa(keywords)}. Cóipeáil le haon tapáil é.`;
   }
   return `An emoji "${name}". Cóipeáil le haon tapáil é agus bain úsáid as.`;
-}
-
-/** GA page title, same 60-char budget discipline as EN. */
-export function detailPageTitleGa(
-  annotation: string,
-  emojiChar = '',
-  disambiguator = '',
-  png = true
-): string {
-  const suffix = ` emoji — cóipeáil, brí, ${png ? 'PNG' : 'cóid'} | emoj.ie`;
-  const budget = 60 - suffix.length;
-  let name = annotation;
-  if (name.length > budget) {
-    const cut = name.slice(0, budget - 1);
-    const lastSpace = cut.lastIndexOf(' ');
-    name = `${(lastSpace > 10 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
-  }
-  const char = emojiChar ? ` ${emojiChar}` : '';
-  const disambig = disambiguator ? ` (${disambiguator})` : '';
-  return `${name}${disambig}${char}${suffix}`;
 }

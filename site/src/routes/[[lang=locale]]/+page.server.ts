@@ -1,6 +1,6 @@
 import { loadEmojiModel } from '#lib/data/load-emoji';
 import { CATEGORIES, PICKS, POPULAR, findByGlyph, splitEmoji } from '#lib/data/popular';
-import { toTile } from '#lib/data/make-tiles';
+import { comparedTiles, toTile } from '#lib/data/make-tiles';
 import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
 import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
 import { localeFromParam } from '#lib/i18n/messages';
@@ -42,8 +42,7 @@ export const load: PageServerLoad = async ({ params }) => {
     comparisons: COMPARISONS.slice(0, SHOWN_COMPARISONS).map((c) => ({
       slug: c.slug,
       title: comparisonText(c, locale).title,
-      a: bySlug.get(c.aSlug)!.emoji,
-      b: bySlug.get(c.bSlug)!.emoji,
+      ...comparedTiles(c, base),
       world: bySlug.get(c.aSlug)!.group,
     })),
     totals: { collections: COLLECTIONS.length, comparisons: COMPARISONS.length },

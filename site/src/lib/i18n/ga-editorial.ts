@@ -235,4 +235,114 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
     difference:
       'Bualadh bos é 👏: comhghairdeas, maith thú. Bíonn sé idir focail freisin 👏 le 👏 béim. Ardaíonn 🙌 an dá lámh le bua nó le moladh: “sea!”, “rinneamar é!”. Buail bos do bhua duine eile; ardaigh do lámha nuair is libh go léir an bua.',
   },
+  'ireland-vs-cote-d-ivoire-flag': {
+    title: 'Bratach: Éire nó an Cósta Eabhair',
+    difference:
+      'Na dathanna céanna, ach a mhalairt d’ord. Tosaíonn bratach na hÉireann le glas ag an gcuaille, ansin bán agus oráiste. Tosaíonn bratach an Chósta Eabhair le horáiste, ansin bán agus glas.',
+  },
+  'ireland-vs-italy-flag': {
+    title: 'Bratach: Éire nó an Iodáil',
+    difference:
+      'Féach ar an stríoc dheireanach. Tosaíonn an dá bhratach le glas agus bán, ach tá oráiste ag deireadh bhratach na hÉireann agus dearg ag deireadh bhratach na hIodáile.',
+  },
+  'romania-vs-chad-flag': {
+    title: 'Bratach: an Rómáin nó Sead',
+    difference:
+      'Tá an dá bhratach seo beagnach mar an gcéanna: stríoca gorma, buí agus dearga ina seasamh. Tá an gorm ar bhratach Shead beagán níos dorcha. Féach ar an ainm sula gcóipeálann tú ceann acu.',
+  },
+  'indonesia-vs-monaco-flag': {
+    title: 'Bratach: an Indinéis nó Monacó',
+    difference:
+      'Dearg os cionn bán atá ar an dá bhratach. Sa chruth atá an difríocht: tá bratach na hIndinéise níos leithne ná bratach Mhonacó. Féach ar an ainm sula gcóipeálann tú ceann acu.',
+  },
+  'indonesia-vs-poland-flag': {
+    title: 'Bratach: an Indinéis nó an Pholainn',
+    difference:
+      'Tá ceann acu bunoscionn leis an gceann eile. Tá dearg ar barr agus bán thíos ar bhratach na hIndinéise. Tá bán ar barr agus dearg thíos ar bhratach na Polainne.',
+  },
+  'netherlands-vs-luxembourg-flag': {
+    title: 'Bratach: an Ísiltír nó Lucsamburg',
+    difference:
+      'Stríoca dearga, bána agus gorma atá ar an dá bhratach. Sa ghorm atá an difríocht: gorm dorcha atá ar bhratach na hÍsiltíre agus gorm éadrom ar bhratach Lucsamburg.',
+  },
+  'australia-vs-new-zealand-flag': {
+    title: 'Bratach: an Astráil nó an Nua-Shéalainn',
+    difference:
+      'Comhair na réaltaí. Tá sé réalta bhána ar bhratach na hAstráile, agus ceann mór acu faoi Bhratach na Breataine. Tá ceithre réalta dhearga ar bhratach na Nua-Shéalainne.',
+  },
+  'mali-vs-guinea-flag': {
+    title: 'Bratach: Mailí nó an Ghuine',
+    difference:
+      'Na dathanna céanna, ach a mhalairt d’ord. Glas, buí agus dearg atá ar bhratach Mhailí. Dearg, buí agus glas atá ar bhratach na Guine.',
+  },
+  'senegal-vs-mali-flag': {
+    title: 'Bratach: an tSeineagáil nó Mailí',
+    difference:
+      'Féach an bhfuil réalta ann. Stríoca glasa, buí agus dearga atá ar an dá bhratach, san ord céanna. Tá réalta ghlas i lár bhratach na Seineagáile. Níl aon rud ar bhratach Mhailí.',
+  },
+  'slovenia-vs-slovakia-flag': {
+    title: 'Bratach: an tSlóivéin nó an tSlóvaic',
+    difference:
+      'Féach ar an sciath. Stríoca bána, gorma agus dearga atá ar an dá bhratach. Tá sliabh ar sciath na Slóivéine. Tá cros bhán dhúbailte ar sciath na Slóvaice.',
+  },
+  'norway-vs-iceland-flag': {
+    title: 'Bratach: an Iorua nó an Íoslainn',
+    difference:
+      'Tá an dearg agus an gorm malartaithe. Bratach dhearg le cros ghorm atá ag an Iorua. Bratach ghorm le cros dhearg atá ag an Íoslainn. Tá imeall bán ar an dá chros.',
+  },
+  'qatar-vs-bahrain-flag': {
+    title: 'Bratach: Catar nó Bairéin',
+    difference:
+      'Tá banda bán le himeall fiaclach ar an dá bhratach. Marún atá bratach Chatar, le naoi bpointe bhána. Dearg atá bratach Bhairéin, le cúig phointe bhána.',
+  },
+  'cuba-vs-puerto-rico-flag': {
+    title: 'Bratach: Cúba nó Pórtó Ríce',
+    difference:
+      'An dearadh céanna, ach tá an dearg agus an gorm malartaithe. Stríoca gorma agus triantán dearg atá ar bhratach Chúba. Stríoca dearga agus triantán gorm atá ar bhratach Phórtó Ríce.',
+  },
+  'united-states-vs-liberia-flag': {
+    title: 'Bratach: SAM nó an Libéir',
+    difference:
+      'Féach ar an gcúinne gorm. Tá 50 réalta bheaga ar bhratach Stáit Aontaithe Mheiriceá, agus 13 stríoc. Tá réalta mhór amháin ar bhratach na Libéire, agus 11 stríoc.',
+  },
+  'india-vs-niger-flag': {
+    title: 'Bratach: an India nó an Nígir',
+    difference:
+      'Féach ar an lár. Stríoca oráiste, bána agus glasa atá ar an dá bhratach. Tá roth dúghorm ar bhratach na hIndia. Tá ciorcal oráiste ar bhratach na Nígire.',
+  },
+  'colombia-vs-ecuador-flag': {
+    title: 'Bratach: an Cholóim nó Eacuadór',
+    difference:
+      'Féach an bhfuil armas ann. Stríoc leathan bhuí, agus gorm agus dearg fúithi, atá ar an dá bhratach. Níl aon rud ar bhratach na Colóime. Tá armas le héan mór ar bhratach Eacuadór.',
+  },
+  'austria-vs-latvia-flag': {
+    title: 'Bratach: an Ostair nó an Laitvia',
+    difference:
+      'Dearg, bán agus dearg atá ar an dá bhratach. Dearg geal agus trí stríoc chothroma atá ar bhratach na hOstaire. Dearg dorcha atá ar bhratach na Laitvia, agus tá an stríoc bhán níos caoile.',
+  },
+  'costa-rica-vs-thailand-flag': {
+    title: 'Bratach: Cósta Ríce nó an Téalainn',
+    difference:
+      'An patrún céanna, ach tá na dathanna malartaithe. Tá stríoc leathan dhearg i lár bhratach Chósta Ríce. Tá stríoc leathan ghorm i lár bhratach na Téalainne.',
+  },
+  'el-salvador-vs-nicaragua-flag': {
+    title: 'Bratach: an tSalvadóir nó Nicearagua',
+    difference:
+      'Féach ar an suaitheantas sa lár. Stríoca gorma, bána agus gorma atá ar an dá bhratach. Tá bláthfhleasc agus bratacha ar shuaitheantas na Salvadóire. Triantán i bhfáinne focal atá ar shuaitheantas Nicearagua.',
+  },
+  'italy-vs-mexico-flag': {
+    title: 'Bratach: an Iodáil nó Meicsiceo',
+    difference:
+      'Féach ar an lár. Stríoca glasa, bána agus dearga atá ar an dá bhratach. Tá iolar ag ithe nathrach ar bhratach Mheicsiceo. Níl aon rud ar bhratach na hIodáile.',
+  },
+  'belgium-vs-germany-flag': {
+    title: 'Bratach: an Bheilg nó an Ghearmáin',
+    difference:
+      'Féach ar threo na stríoc. Tá stríoca na Beilge ina seasamh: dubh, buí, dearg. Tá stríoca na Gearmáine ina luí: dubh ar barr, ansin dearg, ansin ór.',
+  },
+  'palestinian-territories-vs-jordan-flag': {
+    title: 'Bratach: an Phalaistín nó an Iordáin',
+    difference:
+      'Féach an bhfuil réalta ann. Stríoca dubha, bána agus glasa le triantán dearg atá ar an dá bhratach. Tá réalta bhán ar bhratach na hIordáine. Níl aon réalta ar bhratach na Palaistíne.',
+  },
 };
