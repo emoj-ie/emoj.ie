@@ -1,11 +1,12 @@
 <script lang="ts">
   import ColourTiles from '#lib/components/ColourTiles.svelte';
+  import MeaningList from '#lib/components/MeaningList.svelte';
+  import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { tileHref } from '#lib/data/tiles';
   import { t } from '#lib/i18n/messages';
   import { breadcrumbSchema, organizationSchema, webPageSchema } from '#lib/utils/seo';
-  import { tapTile } from '#lib/utils/tap';
 
   let { data } = $props();
 
@@ -32,6 +33,7 @@
     webPageSchema(title, description, canonicalUrl),
     breadcrumbSchema([
       { name: t(data.locale, 'breadcrumbHome'), url: home },
+      { name: t(data.locale, 'emojiMeanings'), url: `${home}emoji-meanings/` },
       { name: heading, url: canonicalUrl },
     ]),
     {
@@ -58,28 +60,16 @@
     glyph="❤️"
     crumbs={[
       { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },
+      { label: t(data.locale, 'emojiMeanings'), href: `${ga ? '/ga' : ''}/emoji-meanings/` },
       { label: heading },
     ]}
   />
   {#each sections as section (section.name)}
     <h2>{section.name}</h2>
-    <div class="hearts">
-      {#each section.hearts as { tile, meaning } (tile[1])}
-        <article>
-          <button
-            class="c e"
-            aria-label="{t(data.locale, 'copy')} {tile[2]}"
-            onclick={(e) => tapTile(tile, e.currentTarget, 'grid', 'smileys-emotion')}
-            >{tile[0]}</button
-          >
-          <div>
-            <h3><a href={tileHref(tile, ga)}>{tile[2]}</a></h3>
-            <p>{meaning}</p>
-          </div>
-        </article>
-      {/each}
-    </div>
+    <MeaningList items={section.hearts} locale={data.locale} world="smileys-emotion" />
   {/each}
+  <h2>{t(data.locale, 'emojiMeanings')}</h2>
+  <Cards cards={data.cards} />
   <h2>{t(data.locale, 'byColour')}</h2>
   <ColourTiles locale={data.locale} also="hearts" />
 </main>
@@ -93,54 +83,5 @@
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1.1;
-  }
-  .hearts {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  }
-  article {
-    display: grid;
-    grid-template-columns: 96px minmax(0, 1fr);
-    box-shadow: inset -1px -1px 0 var(--line);
-  }
-  button {
-    min-height: 104px;
-    font-size: 60px;
-  }
-  article > div {
-    align-self: center;
-    padding: 14px var(--g) 16px 4px;
-  }
-  h3 {
-    margin: 0;
-    font-size: 1.1875rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  h3 a::first-letter {
-    text-transform: uppercase;
-  }
-  h3 a {
-    display: inline-block;
-    padding-block: 4px;
-  }
-  h3 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  p {
-    font-size: 1rem;
-    line-height: 1.35;
-    text-wrap: pretty;
-  }
-  @media (width >= 640px) {
-    .hearts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (width >= 1100px) {
-    .hearts {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 </style>

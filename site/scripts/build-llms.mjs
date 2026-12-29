@@ -118,11 +118,16 @@ annotations where they exist. Details: ${SITE_URL}/about/licensing/
 ${groups.map((g) => `- [${GROUP_TITLES[g] ?? g}](${SITE_URL}/${g}/)`).join('\n')}
 
 - [Emoji by colour](${SITE_URL}/emoji-by-colour/)
+- [What each emoji means](${SITE_URL}/emoji-meanings/): [faces](${SITE_URL}/emoji-meanings/faces/),
+  [hands](${SITE_URL}/emoji-meanings/hands/), [animals](${SITE_URL}/emoji-meanings/animals/),
+  [food](${SITE_URL}/emoji-meanings/food/), [flags](${SITE_URL}/emoji-meanings/flags/)
 - [What each heart emoji means](${SITE_URL}/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](${SITE_URL}/compare/)
 - [How to type emoji on any device](${SITE_URL}/how-to-type-emoji/)
 - [Emoji combinations to copy](${SITE_URL}/emoji-combinations/): one page a theme, such as
   ${SITE_URL}/emoji-combinations/birthday/ or ${SITE_URL}/emoji-combinations/love/
+- [Messages with emoji to copy, in English and Irish](${SITE_URL}/emoji-messages/): such as
+  ${SITE_URL}/emoji-messages/new-year/ or ${SITE_URL}/emoji-messages/birthday/
 - [Text faces to copy](${SITE_URL}/text-faces/): ¯\\_(ツ)_/¯ and others
 - [Text symbols to copy](${SITE_URL}/text-symbols/): ♥ ★ → ✓
 

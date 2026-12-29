@@ -148,14 +148,41 @@ test.describe('pages people search for', () => {
     for (const path of ['/heart-emoji-meanings/', '/ga/heart-emoji-meanings/']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      await expect(page.locator('.hearts article')).toHaveCount(24);
-      for (const text of await page.locator('.hearts p').allTextContents())
+      await expect(page.locator('.meanings article')).toHaveCount(24);
+      for (const text of await page.locator('.meanings p').allTextContents())
         expect(text.length).toBeGreaterThan(20);
-      await page.locator('.hearts button').nth(1).click();
+      await page.locator('.meanings button').nth(1).click();
       await expect.poll(() => clipboardText(page)).toBe('🧡');
     }
-    const href = await page.locator('.hearts h3 a').first().getAttribute('href');
+    const href = await page.locator('.meanings h3 a').first().getAttribute('href');
     expect((await page.goto(href!))?.status()).toBe(200);
+  });
+
+  test('a message copies whole, in English and in Irish', async ({ page }) => {
+    await page.goto('/emoji-messages/');
+    await page.locator('.tiles .card').first().click();
+    await expect(page).toHaveURL('/emoji-messages/new-year/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.messages button')).toHaveCount(18);
+    await page.locator('.messages button').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('Happy New Year! 🎆🥂');
+    await page.getByRole('button', { name: /^Athbhliain faoi mhaise duit/ }).click();
+    await expect.poll(() => clipboardText(page)).toBe('Athbhliain faoi mhaise duit! 🎆');
+  });
+
+  test('the lists of meanings say something about every emoji, and copy', async ({ page }) => {
+    for (const [set, count] of Object.entries({ faces: 132, hands: 45, food: 137, flags: 270 })) {
+      await page.goto(`/emoji-meanings/${set}/`);
+      await expect(page.locator('.meanings article')).toHaveCount(count);
+      await expect(page.locator('.meanings p')).toHaveCount(count);
+      const broken = await page
+        .locator('.jump a')
+        .evaluateAll((all) => all.filter((a) => !document.querySelector(a.getAttribute('href')!)));
+      expect(broken).toHaveLength(0);
+    }
+    await page.waitForLoadState('networkidle');
+    await page.locator('.meanings button').first().click();
+    await expect.poll(() => clipboardText(page)).toBe('🇮🇪');
   });
 
   test('every colour page has its emoji, copies, and leads back', async ({ page }) => {

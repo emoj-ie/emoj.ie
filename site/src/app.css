@@ -1172,7 +1172,8 @@ button.blk:active {
   color: var(--slab-fg);
 }
 
-.col .long {
+.col .long,
+.card .long {
   font-size: min(0.8125rem, 3.7vw);
   letter-spacing: -0.045em;
 }
@@ -1937,11 +1938,18 @@ footer {
 }
 
 footer nav {
+  column-gap: 10px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 10px;
   color: #fff;
   font-weight: 700;
+}
+
+@media (max-width: 380px) {
+  footer nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 footer nav a {
@@ -2186,6 +2194,11 @@ dialog[open] {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-auto-rows: minmax(74px, 1fr);
+}
+
+/* An odd one out takes the whole row. */
+.mg > :nth-child(odd):last-child {
+  grid-column: 1/-1;
 }
 
 .mg .blk {
