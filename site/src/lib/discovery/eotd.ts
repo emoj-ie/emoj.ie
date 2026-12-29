@@ -1,29 +1,10 @@
 /**
- * Emoji of the Day (issue #20): computed client-side, deterministically —
- * no daily rebuild. Same emoji for every visitor on the same Dublin day;
- * works offline (the search index is SW-cached).
+ * Emoji of the day (issue #20): the same for every visitor on the same
+ * Dublin day. The dates and reasons are in days.ts, served as /days.json.
  */
 
 import type { SearchEntry } from '../search/engine';
-
-/** Groups eligible for EotD — flags/symbols/components/extras are duds. */
-export const EOTD_GROUPS = new Set([
-  'smileys-emotion',
-  'people-body',
-  'animals-nature',
-  'food-drink',
-  'activities',
-]);
-
-/** 32-bit FNV-1a over a string. */
-export function fnv1a(input: string): number {
-  let hash = 0x811c9dc5;
-  for (let i = 0; i < input.length; i += 1) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return hash >>> 0;
-}
+import type { Day } from './days';
 
 /** "YYYY-MM-DD" in Europe/Dublin for a given instant. */
 export function dublinDateString(now: Date = new Date()): string {
@@ -35,56 +16,22 @@ export function dublinDateString(now: Date = new Date()): string {
   }).format(now);
 }
 
-/** Context-line pool in the site voice, keyed by group. `{emoji}` and
- * `{name}` are replaced at render. Picked by the same day-hash, so the
- * line is stable per day too. Two lines per group: these strings ship in
- * the home bundle, and the third of each paid no rent under the 71,680 B
- * script budget (trimmed when the /compare/ route manifest landed). */
-const LINES: Record<string, string[]> = {
-  'smileys-emotion': [
-    '{emoji} {name} woke up and chose main-character energy.',
-    'Forecast: 100% chance of {emoji} {name} today.',
-  ],
-  'people-body': [
-    '{emoji} {name} reporting for duty. Put it to work.',
-    "Today's hero: {emoji} {name}. Every group chat needs one.",
-  ],
-  'animals-nature': [
-    'A wild {emoji} {name} appeared! It wants to be in your next message.',
-    '{emoji} {name} says hello. Say it back somewhere nice.',
-  ],
-  'food-drink': [
-    "Today's special: {emoji} {name}. Chef's kiss optional.",
-    '{emoji} {name} — because every chat is better with a snack.',
-  ],
-  activities: [
-    "Today's plan: {emoji} {name}. Attendance mandatory, fun guaranteed.",
-    '{emoji} {name} o\u2019clock. You know what to do.',
-  ],
-};
-
-const FALLBACK_LINES = ["Today's star: {emoji} {name}! Sprinkle it somewhere unexpected."];
-
 export interface EotdPick {
   entry: SearchEntry;
-  line: string;
+  reason: string;
 }
 
-/** Entries eligible for EotD, in stable (index) order. */
-export function eligibleEntries(entries: SearchEntry[]): SearchEntry[] {
-  return entries.filter((e) => EOTD_GROUPS.has(String(e.group || '')));
-}
+/** Without the invisible "show in colour" mark, which is optional. */
+export const plain = (emoji: string) => emoji.replaceAll('\ufe0f', '');
 
-/** Deterministic pick for a Dublin date string like "2026-12-26". */
-export function pickEotd(entries: SearchEntry[], dateString: string): EotdPick | null {
-  const eligible = eligibleEntries(entries);
-  if (eligible.length === 0) return null;
-  const hash = fnv1a(dateString);
-  const entry = eligible[hash % eligible.length];
-  const pool = LINES[String(entry.group || '')] ?? FALLBACK_LINES;
-  const template = pool[hash % pool.length];
-  const line = template
-    .replace('{emoji}', String(entry.emoji || ''))
-    .replace('{name}', String(entry.annotation || ''));
-  return { entry, line };
+/** The emoji for a date like "2026-12-26", and why. */
+export function pickEotd(
+  entries: SearchEntry[],
+  days: Record<string, Day>,
+  date: string
+): EotdPick | null {
+  // A day that moves about, like Easter, is listed with its year.
+  const [emoji, reason] = days[date] ?? days[date.slice(5)] ?? [];
+  const entry = emoji && entries.find((e) => plain(String(e.emoji)) === plain(emoji));
+  return entry && reason ? { entry, reason } : null;
 }

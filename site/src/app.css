@@ -1156,6 +1156,11 @@ button.blk:active {
   line-height: 1.3;
 }
 
+.day p b {
+  display: block;
+  margin-bottom: 3px;
+}
+
 .day > .e {
   position: absolute;
   right: -26px;

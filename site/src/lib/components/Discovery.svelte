@@ -7,8 +7,7 @@
   import { track, currentLocale } from '#lib/analytics';
 
   // Both features hydrate from the search index (already SW-cached and
-  // idle-warmed on home): deterministic EotD with zero extra requests,
-  // works offline. The tiles have fixed heights, so filling them in moves
+  // idle-warmed on home) and the list of days; both work offline. The tiles have fixed heights, so filling them in moves
   // nothing (issue #20).
   let entries = $state<SearchEntry[] | null>(null);
   // Surprise draws from renderable emoji only: extras-* are OpenMoji-/
@@ -30,9 +29,10 @@
     // never make first paint pay for the search index (issue #10 budget).
     const start = () => {
       loadSearchData()
-        .then((loaded) => {
+        .then(async (loaded) => {
           entries = loaded;
-          eotd = pickEotd(loaded, dublinDateString());
+          const days = await (await fetch('/days.json')).json();
+          eotd = pickEotd(loaded, days, dublinDateString());
         })
         .catch(() => {
           // Discovery is decorative; the page works without it.
@@ -69,8 +69,8 @@
 <section class="disc" aria-label="Discover">
   <div class="blk day w-{eotd?.entry.group ?? 'food-drink'}">
     <h2>Emoji of the day</h2>
-    <p>{eotd?.line ?? 'A new one every morning.'}</p>
     {#if eotd}
+      <p><b>{eotd.entry.annotation}</b>{eotd.reason}</p>
       <span class="e discovery-emoji" aria-hidden="true">{eotd.entry.emoji}</span>
       <div>
         <button onclick={() => eotd && copyEmoji(toCopyable(eotd.entry), 'discovery')}>Copy</button>
