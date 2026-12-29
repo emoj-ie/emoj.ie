@@ -301,7 +301,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
       'An dearadh céanna, ach tá an dearg agus an gorm malartaithe. Stríoca gorma agus triantán dearg atá ar bhratach Chúba. Stríoca dearga agus triantán gorm atá ar bhratach Phórtó Ríce.',
   },
   'united-states-vs-liberia-flag': {
-    title: 'Bratach: Stáit Aontaithe Mheiriceá nó an Libéir',
+    title: 'Bratach: SAM nó an Libéir',
     difference:
       'Féach ar an gcúinne gorm. Tá 50 réalta bheaga ar bhratach Stáit Aontaithe Mheiriceá, agus 13 stríoc. Tá réalta mhór amháin ar bhratach na Libéire, agus 11 stríoc.',
   },

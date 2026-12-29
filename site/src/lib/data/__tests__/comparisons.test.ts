@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { COMPARISONS } from '../comparisons';
+import { COMPARISONS, comparisonText } from '../comparisons';
 import dataset from '../generated/emoji.json';
 
 const slugs = new Set((dataset as { slug: string; isVariant?: boolean }[]).map((e) => e.slug));
@@ -24,6 +24,13 @@ describe('COMPARISONS', () => {
   it('titles keep the page <title> within 60 characters', () => {
     for (const c of COMPARISONS) {
       expect(`${c.title}: the difference | emoj.ie`.length, c.slug).toBeLessThanOrEqual(60);
+    }
+  });
+
+  it('Irish titles keep the page <title> within 65 characters', () => {
+    for (const c of COMPARISONS) {
+      const { title } = comparisonText(c, 'ga');
+      expect(`${title}: an difríocht | emoj.ie`.length, c.slug).toBeLessThanOrEqual(65);
     }
   });
 
