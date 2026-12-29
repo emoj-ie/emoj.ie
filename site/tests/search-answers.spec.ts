@@ -50,10 +50,12 @@ test.describe('pasted emoji', () => {
 });
 
 test('a short meaning still makes a useful search description', async ({ page }) => {
-  await page.goto('/emoji/play-button/');
-  await expect(page.locator('.meaning-text').first()).toHaveText('Play.');
+  await page.goto('/emoji/barber-pole/');
+  await expect(page.locator('.meaning-text').first()).toHaveText(
+    'A barber’s pole: time for a haircut.'
+  );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    '▶️ Play button emoji: Play. Copy it with one tap, save it as PNG or SVG, and see its codes.'
+    '💈 Barber pole emoji: A barber’s pole: time for a haircut. Copy it with one tap, save it as PNG or SVG, and see its codes.'
   );
 });
