@@ -6,18 +6,28 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- First, so the security policy it carries covers everything below. -->
-    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-cdk6tE1IDqrtm+ps5CGoYCYvuMREfNtuYl36IyMZSQ0=' https://plausible.io 'sha256-ju80/wbeH02KqB9VK0stqludbRAdbvaOaGXHvs7Ac9k='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
-		<link href="/_app/immutable/entry/start.CNXDAdOc.js" rel="modulepreload">
+    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-nH6ICtpQaKyF76YHPD6crVZbMZDxx7cXD9oCapMCgOA=' https://plausible.io 'sha256-UEtTYYEHny7+kUhh02N31xGjq/VpV1JjBXw8nJKDv3s='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+		<link href="/_app/immutable/entry/start.DJ8mg2y7.js" rel="modulepreload">
 		<link href="/_app/immutable/chunks/CIkEIPIH.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/CDSRuHAX.js" rel="modulepreload">
-		<link href="/_app/immutable/chunks/uOcBBD2A.js" rel="modulepreload">
-		<link href="/_app/immutable/entry/app.zdcV3Nq9.js" rel="modulepreload">
-		<link href="/_app/immutable/nodes/0.BRKU-PBB.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CWPQ_HPa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DyFSzUho.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.BVvICIu5.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.Cb8jMoc4.js" rel="modulepreload">
 		
-		<link href="/_app/immutable/assets/shared.Og7im5xy.css" rel="stylesheet">
-		<link href="/_app/immutable/assets/0.DSpbjzmh.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/shared.ByhexXr2.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.BUl522tU.css" rel="stylesheet">
 
     <script>
+      // Emoji someone sent in a link: taken off the address before anything
+      // else can read it, and handed to the page.
+      if (/\/combine\/$/.test(location.pathname) && location.hash.length > 1) {
+        try {
+          sessionStorage.setItem('emojie-sent', location.hash);
+        } catch (e) {
+          /* the page opens empty */
+        }
+        history.replaceState(null, '', location.pathname);
+      }
       // Apply the stored theme before first paint to avoid a flash.
       (function () {
         try {
@@ -65,16 +75,16 @@
     <div style="display: contents">
 			<script>
 				{
-					__sveltekit_18uazf4 = {
+					__sveltekit_1q3h0b9 = {
 						base: "",
-						version: "1798564242634"
+						version: "1798577650405"
 					};
 
 					const element = document.currentScript.parentElement;
 
-					import("/_app/immutable/entry/start.CNXDAdOc.js").then(async (kit) => {
-						kit.init(__sveltekit_18uazf4);
-						const app = await import("/_app/immutable/entry/app.zdcV3Nq9.js");
+					import("/_app/immutable/entry/start.DJ8mg2y7.js").then(async (kit) => {
+						kit.init(__sveltekit_1q3h0b9);
+						const app = await import("/_app/immutable/entry/app.BVvICIu5.js");
 						kit.start(app, element);
 					});
 
