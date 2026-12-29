@@ -6,14 +6,14 @@ import { describeEmoji } from '../meaning';
 const emoji: {
   emoji: string;
   annotation: string;
+  emojiVersion: string;
   group: string;
   subgroup: string;
   isVariant: boolean;
 }[] = JSON.parse(
   readFileSync(resolve(__dirname, '../../data/generated/emoji.json'), 'utf8')
 ).filter(
-  (e: { isVariant: boolean; group: string }) =>
-    !e.isVariant && !e.group.startsWith('extras-') && e.group !== 'component'
+  (e: { isVariant: boolean; group: string }) => !e.isVariant && !e.group.startsWith('extras-')
 );
 const say = (glyph: string) => {
   const found = emoji.find((e) => e.emoji === glyph)!;
@@ -35,6 +35,22 @@ describe('every emoji with a page', () => {
       expect(text, e.emoji).toMatch(/^[A-Z“].*[.!?”]$/su);
       expect(text, e.emoji).not.toMatch(/undefined|\s\s|\bA [aei]/);
       expect(text.length, e.emoji).toBeLessThanOrEqual(215);
+    }
+  });
+
+  it('says more than the name', () => {
+    const bare = emoji.filter((e) => say(e.emoji).length < 36);
+    expect(bare.map((e) => `${e.emoji} ${say(e.emoji)}`)).toEqual([]);
+  });
+
+  it('only mentions other emoji that most devices can show', () => {
+    const plain = (s: string) => s.replace(/\uFE0F|\p{Emoji_Modifier}/gu, '');
+    const known = new Map(emoji.map((e) => [plain(e.emoji), Number(e.emojiVersion)]));
+    for (const e of emoji) {
+      for (const { segment } of new Intl.Segmenter('en').segment(say(e.emoji))) {
+        if (!/\p{Extended_Pictographic}/u.test(segment)) continue;
+        expect(known.get(plain(segment)) ?? 99, `${segment} in ${e.emoji}`).toBeLessThanOrEqual(15);
+      }
     }
   });
 

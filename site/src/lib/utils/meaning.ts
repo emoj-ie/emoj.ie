@@ -98,9 +98,12 @@ function patterned({ emoji = '', annotation, subgroup }: MeaningInput): string |
     return `The number ${glyph[0]} in a box, like a key on a phone. Good for numbered lists and steps.`;
   }
   const [, set, who] = annotation.match(/^(family|kiss|couple with heart): (.+)$/) ?? [];
-  if (set === 'family') return `A family: ${countPeople(who)}.`;
-  if (set === 'kiss') return `A kiss between ${countPeople(who)}: love and romance.`;
-  if (set) return `A couple in love: ${countPeople(who)}.`;
+  if (set === 'family')
+    return `A family: ${countPeople(who)}. For home, parents and children, or a day out together.`;
+  if (set === 'kiss')
+    return `A kiss between ${countPeople(who)}: love, romance and Valentine’s Day.`;
+  if (set)
+    return `A couple in love: ${countPeople(who)}. For a partner, an anniversary or Valentine’s Day.`;
 
   // 👩‍🎤 means what 🧑‍🎤 means, said of a woman.
   const base = WRITTEN.get(glyph.replace(/^[👨👩]/u, '🧑').replace(/\u200d[♀♂]/gu, ''));
