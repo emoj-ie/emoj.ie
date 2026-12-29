@@ -131,7 +131,6 @@ export const SUBGROUP_NAMES_GA: Record<string, string> = {
   // flags
   flag: 'bratacha eile',
   'country-flag': 'bratacha tíortha',
-  'subdivision-flag': 'bratacha foranna',
 };
 
 export function categoryNameGa(key: string): string | null {

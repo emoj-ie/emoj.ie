@@ -95,7 +95,7 @@ test.describe('No broken emoji images', () => {
 
   test('subgroup grid images all load', async ({ page }) => {
     const failedLocal = trackLocalAssetFailures(page);
-    await page.goto('/flags/subdivision-flag/');
+    await page.goto('/flags/flag/');
     const report = await auditEmojiImages(page);
     const localBroken = report.filter((r) => r.src.startsWith('/assets/') && !r.ok);
     expect(localBroken, `missing local SVGs: ${JSON.stringify(localBroken)}`).toEqual([]);

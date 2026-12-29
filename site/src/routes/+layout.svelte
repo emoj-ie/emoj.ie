@@ -9,6 +9,7 @@
   import BuilderTray from '#lib/components/BuilderTray.svelte';
   import { cycleTheme } from '#lib/state/theme.svelte';
   import { applyStyle } from '#lib/state/style.svelte';
+  import { loadShareLink } from '#lib/state/share-link.svelte';
   import { closeBar } from '#lib/state/bar.svelte';
   import { getPageEmoji } from '#lib/state/page-copy.svelte';
   import { copyEmoji } from '#lib/utils/copy';
@@ -26,6 +27,7 @@
   // does not do this for us. Initial load keeps the browser's default.
   onMount(() => {
     applyStyle();
+    loadShareLink();
     // PWA install event (#26) — typed listener; svelte:window lacks the attr.
     const onInstalled = () => track('install', {});
     window.addEventListener('appinstalled', onInstalled);

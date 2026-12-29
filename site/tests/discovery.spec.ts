@@ -173,7 +173,7 @@ test.describe('pages people search for', () => {
   test('a computer copies: it has no share buttons', async ({ page }) => {
     await page.goto('/emoji-messages/birthday/');
     await expect(page.locator('.messages .share').first()).toBeHidden();
-    await expect(page.locator('.with-link')).toBeHidden();
+    await expect(page.locator('label', { hasText: 'Add a link to emoj.ie' })).toBeHidden();
   });
 
   test('the lists of meanings say something about every emoji, and copy', async ({ page }) => {
@@ -242,18 +242,52 @@ test.describe('sharing from a phone', () => {
     await expect
       .poll(() => shared(page))
       .toBe('Happy birthday! 🎂🎉\n\nhttps://emoj.ie/emoji-messages/birthday/');
-    await page.locator('.with-link').tap();
+    await page.locator('label', { hasText: 'Add a link to emoj.ie' }).tap();
     await share.tap();
     await expect.poll(() => shared(page)).toBe('Happy birthday! 🎂🎉');
     await page.goto('/emoji-messages/thank-you/');
-    await expect(page.locator('.with-link input')).not.toBeChecked();
+    await expect(page.locator('label input')).not.toBeChecked();
   });
 
   test('sympathy never brings a link', async ({ page }) => {
     await page.goto('/emoji-messages/sympathy/');
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('.with-link')).toHaveCount(0);
+    await expect(page.locator('label', { hasText: 'Add a link to emoj.ie' })).toHaveCount(0);
     await page.locator('.messages .share').first().tap();
     await expect.poll(() => shared(page)).toBe('I’m so sorry for your loss 🕊️🤍');
   });
+
+  test('a combination can be shared once it is copied', async ({ page }) => {
+    await page.goto('/emoji-combinations/birthday/');
+    await page.waitForLoadState('networkidle');
+    const first = page.locator('.even button').first();
+    const text = await first.getAttribute('aria-label');
+    await first.tap();
+    await page.locator('.bar .share').tap();
+    const sent = await shared(page);
+    expect(sent).toContain('\n\nhttps://emoj.ie/emoji-combinations/birthday/');
+    expect(text).toContain(sent!.split('\n')[0]);
+  });
+
+  test('what is made in the builder can be shared', async ({ page }) => {
+    await page.addInitScript(() =>
+      sessionStorage.setItem(
+        'emojie-builder',
+        JSON.stringify({ active: true, items: ['🎉', '🥳'] })
+      )
+    );
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.tray .share').tap();
+    await expect.poll(() => shared(page)).toBe('🎉🥳\n\nhttps://emoj.ie/');
+  });
+});
+
+test('England, Scotland and Wales are with the countries, and the old page leads there', async ({
+  page,
+}) => {
+  await page.goto('/flags/subdivision-flag/');
+  await expect(page).toHaveURL(/\/flags\/country-flag\/$/);
+  for (const slug of ['england', 'scotland', 'wales'])
+    await expect(page.locator(`a[href="/emoji/${slug}/"]`).first()).toBeAttached();
 });

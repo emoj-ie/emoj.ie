@@ -1,12 +1,12 @@
 <script lang="ts">
   import Icon from '#lib/components/Icon.svelte';
+  import LinkChoice from '#lib/components/LinkChoice.svelte';
   import MessageList from '#lib/components/MessageList.svelte';
-  import { onMount } from 'svelte';
   import Cards from '#lib/components/Cards.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { t } from '#lib/i18n/messages';
-  import { loadShareLink, shareLink } from '#lib/state/share-link.svelte';
+  import { shareLink } from '#lib/state/share-link.svelte';
   import { breadcrumbSchema, organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
@@ -30,7 +30,6 @@
   // Nobody wants a website's name under their condolences.
   const linkable = $derived(theme.slug !== 'sympathy');
   const link = $derived(linkable && shareLink.on ? canonicalUrl : '');
-  onMount(loadShareLink);
   const jsonLd = $derived([
     organizationSchema(),
     webPageSchema(title, description, canonicalUrl),
@@ -65,9 +64,7 @@
     ]}
   />
   {#if linkable}
-    <label class="with-link"
-      ><input type="checkbox" bind:checked={shareLink.on} />{t(data.locale, 'shareLink')}</label
-    >
+    <LinkChoice locale={data.locale} />
   {/if}
   {#if ga}{@render irish()}{@render english()}{:else}{@render english()}{@render irish()}{/if}
   {#if data.hasCombinations}
@@ -82,25 +79,6 @@
 </main>
 
 <style>
-  .with-link {
-    display: none;
-  }
-  @media (hover: none) and (pointer: coarse) {
-    .with-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 4px var(--g);
-      font-weight: 600;
-    }
-  }
-  input {
-    flex: none;
-    width: 22px;
-    height: 22px;
-    accent-color: var(--fg);
-  }
   h2 {
     padding: 12px var(--g) 11px;
     background: var(--slab);

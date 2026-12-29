@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LinkChoice from '#lib/components/LinkChoice.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
@@ -49,5 +50,6 @@
       <Rail items={data.sets} />
     </div>
   </div>
+  <LinkChoice locale={data.locale} />
   <div><TextSets sets={data.sets} locale={data.locale} even /></div>
 </main>

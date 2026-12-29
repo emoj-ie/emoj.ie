@@ -45,7 +45,7 @@ export const load: PageServerLoad = async ({ params }) => {
     const byLetters = new Map(
       base.filter((e) => e.subgroup === 'country-flag').map((e) => [flagLetters(e.emoji), e])
     );
-    const nations = base.filter((e) => e.subgroup === 'subdivision-flag');
+    const nations = base.filter((e) => /^\u{1F3F4}[\u{E0061}-\u{E007A}]/u.test(e.emoji));
     for (const c of CONTINENTS) {
       const flags = c.flags.split(' ').map((letters) => byLetters.get(letters)!);
       const list = section(c[locale], c.en === 'Europe' ? [...flags, ...nations] : flags);

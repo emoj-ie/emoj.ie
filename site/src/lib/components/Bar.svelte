@@ -8,6 +8,8 @@
   import { tick } from 'svelte';
   import { copyEmoji } from '#lib/utils/copy';
   import { t, localeFromParam } from '#lib/i18n/messages';
+  import { shareLink } from '#lib/state/share-link.svelte';
+  import { shareText } from '#lib/utils/share';
   import EmojiImage from './EmojiImage.svelte';
   import Icon from './Icon.svelte';
 
@@ -89,6 +91,14 @@
       >
     {:else}
       <p class="x"><b>{bar.message}</b></p>
+      {#if bar.text}
+        <button
+          class="share"
+          onclick={() =>
+            shareText(bar.text, shareLink.on ? `https://emoj.ie${page.url.pathname}` : '')}
+          ><Icon name="share" />{t(locale, 'share')}</button
+        >
+      {/if}
     {/if}
     <button aria-label={t(locale, 'close')} onclick={close}><Icon name="close" /></button>
   </div>
