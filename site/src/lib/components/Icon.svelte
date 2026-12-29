@@ -11,6 +11,7 @@
     arrow: 'M3 12h17M13 5l7 7-7 7',
     undo: 'M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3',
     save: 'M12 3v12M6 10l6 6 6-6M4 21h16',
+    share: 'M12 15V3M6.500 8.500 12 3l5.500 5.500M4 13v8h16v-8',
     heart: 'M12 20.500 3.500 12A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 8.500 6Z',
   };
   export type IconName = keyof typeof SHAPES | keyof typeof LINES;

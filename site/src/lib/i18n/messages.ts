@@ -59,6 +59,8 @@ export interface Messages {
   heartMeanings: string;
   emojiMeanings: string;
   messages: string;
+  share: string;
+  shareLink: string;
   byColour: string;
   howToType: string;
   favourites: string;
@@ -141,6 +143,8 @@ const messages = {
     heartMeanings: 'Heart emoji meanings',
     emojiMeanings: 'Emoji meanings',
     messages: 'Messages with emoji',
+    share: 'Share',
+    shareLink: 'Add a link to emoj.ie when sharing',
     byColour: 'Emoji by colour',
     howToType: 'How to type emoji',
     favourites: 'Favourites',
@@ -221,6 +225,8 @@ const messages = {
     heartMeanings: 'Bríonna na gcroíthe',
     emojiMeanings: 'Bríonna emoji',
     messages: 'Teachtaireachtaí',
+    share: 'Comhroinn',
+    shareLink: 'Cuir nasc le emoj.ie leis an teachtaireacht',
     byColour: 'Emoji de réir datha',
     howToType: 'Conas emoji a chlóscríobh',
     favourites: 'Ceanáin',
