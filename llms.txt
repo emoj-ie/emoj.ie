@@ -43,11 +43,16 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 - [Travel & places](https://emoj.ie/travel-places/)
 
 - [Emoji by colour](https://emoj.ie/emoji-by-colour/)
+- [What each emoji means](https://emoj.ie/emoji-meanings/): [faces](https://emoj.ie/emoji-meanings/faces/),
+  [hands](https://emoj.ie/emoji-meanings/hands/), [animals](https://emoj.ie/emoji-meanings/animals/),
+  [food](https://emoj.ie/emoji-meanings/food/), [flags](https://emoj.ie/emoji-meanings/flags/)
 - [What each heart emoji means](https://emoj.ie/heart-emoji-meanings/)
 - [Emoji comparisons: which one do I use?](https://emoj.ie/compare/)
 - [How to type emoji on any device](https://emoj.ie/how-to-type-emoji/)
 - [Emoji combinations to copy](https://emoj.ie/emoji-combinations/): one page a theme, such as
   https://emoj.ie/emoji-combinations/birthday/ or https://emoj.ie/emoji-combinations/love/
+- [Messages with emoji to copy, in English and Irish](https://emoj.ie/emoji-messages/): such as
+  https://emoj.ie/emoji-messages/new-year/ or https://emoj.ie/emoji-messages/birthday/
 - [Text faces to copy](https://emoj.ie/text-faces/): ¯\_(ツ)_/¯ and others
 - [Text symbols to copy](https://emoj.ie/text-symbols/): ♥ ★ → ✓
 
