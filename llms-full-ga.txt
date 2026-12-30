@@ -309,9 +309,9 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  oighear ar snámh | U+E2C1 | https://emoj.ie/ga/emoji/floating-ice/
  oighear briste ar snámh | U+E2C2 | https://emoj.ie/ga/emoji/floating-ice-broken/
  stáisiún taighde polach | U+E2C3 | https://emoj.ie/ga/emoji/polar-research-station/
- sampla de chroí oighir | U+E2C4 | https://emoj.ie/ga/emoji/ice-core-sample/
- seilf oighir | U+E2C6 | https://emoj.ie/ga/emoji/ice-shelf/
- seilf oighir ag leá | U+E2C7 | https://emoj.ie/ga/emoji/ice-shelf-melting/
+ sampla de chroíleacán oighir | U+E2C4 | https://emoj.ie/ga/emoji/ice-core-sample/
+ oighearchlár | U+E2C6 | https://emoj.ie/ga/emoji/ice-shelf/
+ oighearchlár ag leá | U+E2C7 | https://emoj.ie/ga/emoji/ice-shelf-melting/
  taiscéalaí polach | U+E2C8 | https://emoj.ie/ga/emoji/polar-explorer/
  taiscéalaí polach fireann | U+E2C9 | https://emoj.ie/ga/emoji/polar-explorer-man/
  taiscéalaí polach baineann | U+E2CA | https://emoj.ie/ga/emoji/polar-explorer-woman/
@@ -376,7 +376,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  plocóid leictreach dhearg | U+E0AA | https://emoj.ie/ga/emoji/electric-plug-red/
  amadóir | U+E0AB | https://emoj.ie/ga/emoji/timer/
  duine le masc leighis | U+E0AC | https://emoj.ie/ga/emoji/person-with-medical-mask/
- duine ag sraothartach san uillinn | U+E0AD | https://emoj.ie/ga/emoji/person-sneezing-into-elbow/
+ duine ag sraothartach isteach i lúb a uillinne | U+E0AD | https://emoj.ie/ga/emoji/person-sneezing-into-elbow/
  dromchla a dhíghalrú | U+E0AE | https://emoj.ie/ga/emoji/disinfect-surface/
  coraintín | U+E0AF | https://emoj.ie/ga/emoji/quarantine/
  scaradh sóisialta | U+E0B0 | https://emoj.ie/ga/emoji/social-distancing/
@@ -400,7 +400,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 🏴️‍🅰️ bratach dhearg agus dhubh | U+1F3F4 U+FE0F U+200D U+1F170 U+FE0F | https://emoj.ie/ga/emoji/red-and-black-flag/
 ⚑️‍🟥 bratach dhúdhearg | U+2691 U+FE0F U+200D U+1F7E5 | https://emoj.ie/ga/emoji/deep-red-flag/
 ⚑️‍🟦 bratach dhúghorm | U+2691 U+FE0F U+200D U+1F7E6 | https://emoj.ie/ga/emoji/deep-blue-flag/
-⚑️‍🟧 bratach dhúfhlannbhuí | U+2691 U+FE0F U+200D U+1F7E7 | https://emoj.ie/ga/emoji/deep-orange-flag/
+⚑️‍🟧 bratach oráiste dorcha | U+2691 U+FE0F U+200D U+1F7E7 | https://emoj.ie/ga/emoji/deep-orange-flag/
 ⚑️‍🟨 bratach dhúbhuí | U+2691 U+FE0F U+200D U+1F7E8 | https://emoj.ie/ga/emoji/deep-yellow-flag/
 ⚑️‍🟩 bratach dhúghlas | U+2691 U+FE0F U+200D U+1F7E9 | https://emoj.ie/ga/emoji/deep-green-flag/
 ⚑️‍🟩‍★️ bratach na Browncoats | U+2691 U+FE0F U+200D U+1F7E9 U+200D U+2605 U+FE0F | https://emoj.ie/ga/emoji/browncoat-flag/
@@ -438,8 +438,8 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  tonnta ECG | U+E308 | https://emoj.ie/ga/emoji/ecg-waves/
  mála garchabhrach | U+E309 | https://emoj.ie/ga/emoji/first-aid-bag/
  comhad othair | U+E30A | https://emoj.ie/ga/emoji/patient-file/
- cairt othair | U+E30B | https://emoj.ie/ga/emoji/patient-clipboard/
- sileadh sáile | U+E30C | https://emoj.ie/ga/emoji/saline-drip/
+ fáisc-chlár othair | U+E30B | https://emoj.ie/ga/emoji/patient-clipboard/
+ diltálaire sailíne | U+E30C | https://emoj.ie/ga/emoji/saline-drip/
  fuilaistriú | U+E30D | https://emoj.ie/ga/emoji/blood-transfusion/
  teanchair mhaipín | U+E30E | https://emoj.ie/ga/emoji/swab-pliers/
  buidéal te | U+E30F | https://emoj.ie/ga/emoji/hot-water-bottle/
@@ -452,11 +452,11 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  inchinn | U+E319 | https://emoj.ie/ga/emoji/brain-e319/
  éadaí leapa | U+E31A | https://emoj.ie/ga/emoji/bed-linen/
  athrú bindealáin | U+E31B | https://emoj.ie/ga/emoji/bandage-change/
- pian shúile | U+E31C | https://emoj.ie/ga/emoji/eye-pain/
+ pian sa tsúil | U+E31C | https://emoj.ie/ga/emoji/eye-pain/
  tinneas cinn | U+E31D | https://emoj.ie/ga/emoji/headache/
  tinneas cluaise | U+E31E | https://emoj.ie/ga/emoji/earache/
  cos bhriste | U+E31F | https://emoj.ie/ga/emoji/fracture-leg/
- pian ghlúine | U+E320 | https://emoj.ie/ga/emoji/knee-pain/
+ pian sa ghlúin | U+E320 | https://emoj.ie/ga/emoji/knee-pain/
  pian droma | U+E321 | https://emoj.ie/ga/emoji/backache/
  pian alt | U+E322 | https://emoj.ie/ga/emoji/joint-pain/
  teirmiméadar cliniciúil | U+E324 | https://emoj.ie/ga/emoji/clinical-thermometer/
@@ -492,13 +492,13 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  TARDIS | U+E149 | https://emoj.ie/ga/emoji/tardis/
  clogad gluaisrothair | U+E14A | https://emoj.ie/ga/emoji/motorbike-helmet/
  meaisín espresso | U+E150 | https://emoj.ie/ga/emoji/espresso-machine/
- pota caife Francach | U+E151 | https://emoj.ie/ga/emoji/french-press/
+ pota caife loine | U+E151 | https://emoj.ie/ga/emoji/french-press/
  pota moka | U+E152 | https://emoj.ie/ga/emoji/moka-pot/
  crúiscín bainne | U+E153 | https://emoj.ie/ga/emoji/milk-jug/
  síothlán leictreach caife | U+E154 | https://emoj.ie/ga/emoji/electric-coffee-percolator/
- meaisín caife sileáin | U+E155 | https://emoj.ie/ga/emoji/drip-coffee-maker/
+ silghléas caife | U+E155 | https://emoj.ie/ga/emoji/drip-coffee-maker/
  muileann caife | U+E156 | https://emoj.ie/ga/emoji/coffee-grinder/
- capall ag léim cliath | U+E157 | https://emoj.ie/ga/emoji/horse-jumping-hurdle/
+ capall ag léim thar chliath | U+E157 | https://emoj.ie/ga/emoji/horse-jumping-hurdle/
 👨‍🪩 DJ fireann | U+1F468 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj-man/
 👩‍🪩 DJ baineann | U+1F469 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj-woman/
 🧑‍🪩 DJ | U+1F9D1 U+200D U+1FAA9 | https://emoj.ie/ga/emoji/dj/
@@ -514,10 +514,10 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  straoiseog thraochta | U+E280 | https://emoj.ie/ga/emoji/exhausted-face/
  straoiseog dhíchreidmheach | U+E281 | https://emoj.ie/ga/emoji/incredulous-face/
  straoiseog dhubhach | U+E282 | https://emoj.ie/ga/emoji/dejected-face/
- straoiseog chrosta agus teanga amuigh | U+E283 | https://emoj.ie/ga/emoji/annoyed-face-with-tongue/
-🯆‍👗 figiúr cipíní i ngúna agus a lámha san aer | U+1FBC6 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-and-arms-raised/
-🯇‍👗 figiúr cipíní i ngúna ag claonadh ar chlé | U+1FBC7 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-left/
-🯈‍👗 figiúr cipíní i ngúna ag claonadh ar dheis | U+1FBC8 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-right/
+ straoiseog chrosta agus a teanga amuigh | U+E283 | https://emoj.ie/ga/emoji/annoyed-face-with-tongue/
+🯆‍👗 fíor chipíneach i ngúna agus a lámha san aer | U+1FBC6 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-and-arms-raised/
+🯇‍👗 fíor chipíneach i ngúna ag claonadh ar chlé | U+1FBC7 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-left/
+🯈‍👗 fíor chipíneach i ngúna ag claonadh ar dheis | U+1FBC8 U+200D U+1F457 | https://emoj.ie/ga/emoji/stick-figure-with-dress-leaning-right/
 ⬡️‍🌈 heicseagán tuar ceatha | U+2B21 U+FE0F U+200D U+1F308 | https://emoj.ie/ga/emoji/rainbow-hexagon/
 ⬡️‍🟥 heicseagán dearg | U+2B21 U+FE0F U+200D U+1F7E5 | https://emoj.ie/ga/emoji/red-hexagon/
 ⬡️‍🟦 heicseagán gorm | U+2B21 U+FE0F U+200D U+1F7E6 | https://emoj.ie/ga/emoji/blue-hexagon/
@@ -530,7 +530,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  sindeacáitiú gréasáin | U+E381 | https://emoj.ie/ga/emoji/web-syndication/
 ◉️‍🔴 súil dhearg | U+25C9 U+FE0F U+200D U+1F534 | https://emoj.ie/ga/emoji/red-eye/
 ◉️‍🔴‍▮️ HAL 9000 | U+25C9 U+FE0F U+200D U+1F534 U+200D U+25AE U+FE0F | https://emoj.ie/ga/emoji/hal-9000/
- sreangfhrámaí | U+E1C0 | https://emoj.ie/ga/emoji/wireframes/
+ sreangshamhlacha | U+E1C0 | https://emoj.ie/ga/emoji/wireframes/
  eagarthóir cóid | U+E1C1 | https://emoj.ie/ga/emoji/code-editor/
  carr féintiomána | U+E1C2 | https://emoj.ie/ga/emoji/autonomous-car/
  lasc | U+E1C3 | https://emoj.ie/ga/emoji/switch/
@@ -551,7 +551,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  arduino | U+E1D3 | https://emoj.ie/ga/emoji/arduino/
  sreang | U+E1D4 | https://emoj.ie/ga/emoji/wire/
  poitéinsiméadar | U+E1D5 | https://emoj.ie/ga/emoji/potentiometer/
- gréinchill | U+E1D6 | https://emoj.ie/ga/emoji/solar-cell/
+ grianchill | U+E1D6 | https://emoj.ie/ga/emoji/solar-cell/
  ciorcad | U+E1D7 | https://emoj.ie/ga/emoji/circuit/
  cód QR | U+E1D8 | https://emoj.ie/ga/emoji/qr-code/
  barrachód | U+E1D9 | https://emoj.ie/ga/emoji/barcode/
@@ -567,16 +567,16 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  schwäbisch gmünd ratshaus | U+E209 | https://emoj.ie/ga/emoji/schwabisch-gmund-ratshaus/
  túr teilifíse Stuttgart | U+E20A | https://emoj.ie/ga/emoji/stuttgart-fernsehturm/
  spástointeálaí | U+E20B | https://emoj.ie/ga/emoji/space-shuttle/
- teach caife i Vín | U+E20C | https://emoj.ie/ga/emoji/viennese-coffee-house/
+ teach caife Víneach | U+E20C | https://emoj.ie/ga/emoji/viennese-coffee-house/
  dúpholl | U+E20D | https://emoj.ie/ga/emoji/black-hole/
  sliabh faoi cheo | U+E20E | https://emoj.ie/ga/emoji/foggy-mountain/
  Pirimid Mhór Giza | U+E20F | https://emoj.ie/ga/emoji/great-pyramid-of-giza/
- Colasas Ródais | U+E210 | https://emoj.ie/ga/emoji/colossus-of-rhodes/
- Gairdíní Crochta na Bablóine | U+E211 | https://emoj.ie/ga/emoji/hanging-gardens-of-babylon/
- Teach Solais Alexandria | U+E212 | https://emoj.ie/ga/emoji/lighthouse-of-alexandria/
- másailéam Halicarnassus | U+E213 | https://emoj.ie/ga/emoji/mausoleum-at-halicarnassus/
- dealbh Zeus in Olympia | U+E214 | https://emoj.ie/ga/emoji/statue-of-zeus-at-olympia/
- teampall Artemis in Ephesus | U+E215 | https://emoj.ie/ga/emoji/temple-of-artemis-at-ephesus/
+ Colasas Ródas | U+E210 | https://emoj.ie/ga/emoji/colossus-of-rhodes/
+ Gairdíní Léibheann na Bablóine | U+E211 | https://emoj.ie/ga/emoji/hanging-gardens-of-babylon/
+ Faras Chathair Alastair | U+E212 | https://emoj.ie/ga/emoji/lighthouse-of-alexandria/
+ másailéam Hailicearnasas | U+E213 | https://emoj.ie/ga/emoji/mausoleum-at-halicarnassus/
+ dealbh Shéas in Oilimpia | U+E214 | https://emoj.ie/ga/emoji/statue-of-zeus-at-olympia/
+ teampall Artaimíse in Eifeasas | U+E215 | https://emoj.ie/ga/emoji/temple-of-artemis-at-ephesus/
  dealbh Oileán na Cásca | U+E216 | https://emoj.ie/ga/emoji/moai-e216/
  marc | U+E240 | https://emoj.ie/ga/emoji/mark/
  cnaipe scoránaithe | U+E241 | https://emoj.ie/ga/emoji/toggle-button/
@@ -609,7 +609,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  sábháil | U+E25C | https://emoj.ie/ga/emoji/save/
  cuir in eagar | U+E25D | https://emoj.ie/ga/emoji/edit/
  cnaipe baile | U+E25E | https://emoj.ie/ga/emoji/home-button/
- cnaipe breiseáin | U+E25F | https://emoj.ie/ga/emoji/add-button/
+ cnaipe “Cuir leis” | U+E25F | https://emoj.ie/ga/emoji/add-button/
  cartlann | U+E260 | https://emoj.ie/ga/emoji/archive/
  foramharc | U+E261 | https://emoj.ie/ga/emoji/overview/
  scrios | U+E262 | https://emoj.ie/ga/emoji/delete/
@@ -684,10 +684,10 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 - fleiscín-lúide | U+002D | https://emoj.ie/ga/emoji/fleiscin-luide/
 🄍 náid le slais i gciorcal | U+1F10D | https://emoj.ie/ga/emoji/circled-zero-with-slash/
 🄎 saighead thuathalach i gciorcal | U+1F10E | https://emoj.ie/ga/emoji/circled-anticlockwise-arrow/
-🄏 comhartha dollair le cúlslais i gciorcal | U+1F10F | https://emoj.ie/ga/emoji/circled-dollar-sign-with-overlaid-backslash/
+🄏 comhartha dollair i gciorcal agus cúlslais tríd | U+1F10F | https://emoj.ie/ga/emoji/circled-dollar-sign-with-overlaid-backslash/
 🄯 siombail copyleft | U+1F12F | https://emoj.ie/ga/emoji/copyleft-symbol/
 🅭 cc i gciorcal | U+1F16D | https://emoj.ie/ga/emoji/circled-cc/
-🅮 c le cúlslais i gciorcal | U+1F16E | https://emoj.ie/ga/emoji/circled-c-with-overlaid-backslash/
+🅮 c i gciorcal agus cúlslais tríd | U+1F16E | https://emoj.ie/ga/emoji/circled-c-with-overlaid-backslash/
 🅯 duine i gciorcal | U+1F16F | https://emoj.ie/ga/emoji/circled-human-figure/
 🉠 siombail chruinn fu | U+1F260 | https://emoj.ie/ga/emoji/rounded-symbol-for-fu/
 🉡 siombail chruinn lu | U+1F261 | https://emoj.ie/ga/emoji/rounded-symbol-for-lu/
@@ -696,17 +696,17 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 🉤 siombail chruinn shuangxi | U+1F264 | https://emoj.ie/ga/emoji/rounded-symbol-for-shuangxi/
 🉥 siombail chruinn cai | U+1F265 | https://emoj.ie/ga/emoji/rounded-symbol-for-cai/
 🐱‍💻 cat haiceara | U+1F431 U+200D U+1F4BB | https://emoj.ie/ga/emoji/hacker-cat/
-🯅 figiúr cipíní | U+1FBC5 | https://emoj.ie/ga/emoji/stick-figure/
-🯆 figiúr cipíní agus a lámha san aer | U+1FBC6 | https://emoj.ie/ga/emoji/stick-figure-with-arms-raised/
-🯇 figiúr cipíní ag claonadh ar chlé | U+1FBC7 | https://emoj.ie/ga/emoji/stick-figure-leaning-left/
-🯈 figiúr cipíní ag claonadh ar dheis | U+1FBC8 | https://emoj.ie/ga/emoji/stick-figure-leaning-right/
-🯉 figiúr cipíní i ngúna | U+1FBC9 | https://emoj.ie/ga/emoji/stick-figure-with-dress/
+🯅 fíor chipíneach | U+1FBC5 | https://emoj.ie/ga/emoji/stick-figure/
+🯆 fíor chipíneach agus a lámha san aer | U+1FBC6 | https://emoj.ie/ga/emoji/stick-figure-with-arms-raised/
+🯇 fíor chipíneach ag claonadh ar chlé | U+1FBC7 | https://emoj.ie/ga/emoji/stick-figure-leaning-left/
+🯈 fíor chipíneach ag claonadh ar dheis | U+1FBC8 | https://emoj.ie/ga/emoji/stick-figure-leaning-right/
+🯉 fíor chipíneach i ngúna | U+1FBC9 | https://emoj.ie/ga/emoji/stick-figure-with-dress/
 ℗ cóipcheart taifid fuaime | U+2117 | https://emoj.ie/ga/emoji/coipcheart-taifid-fuaime/
 ℠ marc seirbhíse | U+2120 | https://emoj.ie/ga/emoji/service-mark/
 ⊜ comhartha cothroime i gciorcal | U+229C | https://emoj.ie/ga/emoji/circled-equals/
 ⏻ siombail chumhachta | U+23FB | https://emoj.ie/ga/emoji/power-symbol/
-⏼ siombail cumhacht air agus as | U+23FC | https://emoj.ie/ga/emoji/power-on-off-symbol/
-⏽ siombail cumhacht air | U+23FD | https://emoj.ie/ga/emoji/power-on-symbol/
+⏼ siombail don lasc cumhachta | U+23FC | https://emoj.ie/ga/emoji/power-on-off-symbol/
+⏽ siombail don chumhacht a chur ar siúl | U+23FD | https://emoj.ie/ga/emoji/power-on-symbol/
 ⏾ siombail codlata | U+23FE | https://emoj.ie/ga/emoji/power-sleep-symbol/
 □ cearnóg tholl | U+25A1 | https://emoj.ie/ga/emoji/cearnog-tholl/
 ▬ dronuilleog líonta | U+25AC | https://emoj.ie/ga/emoji/dronuilleog-lionta/
@@ -717,10 +717,10 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 ◑ ciorcal leathlíonta ar dheis | U+25D1 | https://emoj.ie/ga/emoji/ciorcal-leathlionta-ar-dheis/
 ◧ cearnóg agus an leath chlé dubh | U+25E7 | https://emoj.ie/ga/emoji/square-with-left-half-black/
 ◨ cearnóg agus an leath dheas dubh | U+25E8 | https://emoj.ie/ga/emoji/square-with-right-half-black/
-◩ cearnóg agus an leath thuas ar chlé dubh | U+25E9 | https://emoj.ie/ga/emoji/square-with-upper-left-diagonal-black/
-◪ cearnóg agus an leath thíos ar dheis dubh | U+25EA | https://emoj.ie/ga/emoji/square-with-lower-right-diagonal-black/
-◭ triantán agus an leath chlé dubh | U+25ED | https://emoj.ie/ga/emoji/up-pointing-triangle-with-left-half-black/
-◮ triantán agus an leath dheas dubh | U+25EE | https://emoj.ie/ga/emoji/up-pointing-triangle-with-right-half-black/
+◩ cearnóg agus an triantán thuas ar chlé dubh | U+25E9 | https://emoj.ie/ga/emoji/square-with-upper-left-diagonal-black/
+◪ cearnóg agus an triantán thíos ar dheis dubh | U+25EA | https://emoj.ie/ga/emoji/square-with-lower-right-diagonal-black/
+◭ triantán lena bharr in airde agus an leath chlé dubh | U+25ED | https://emoj.ie/ga/emoji/up-pointing-triangle-with-left-half-black/
+◮ triantán lena bharr in airde agus an leath dheas dubh | U+25EE | https://emoj.ie/ga/emoji/up-pointing-triangle-with-right-half-black/
 ★ réalta dhubh | U+2605 | https://emoj.ie/ga/emoji/black-star/
 ⬌ saighead dhubh ar chlé agus ar dheis | U+2B0C | https://emoj.ie/ga/emoji/left-right-black-arrow/
 ⬍ saighead dhubh suas agus síos | U+2B0D | https://emoj.ie/ga/emoji/up-down-black-arrow/
