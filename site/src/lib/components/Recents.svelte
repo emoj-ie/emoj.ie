@@ -13,11 +13,11 @@
   import { addToBuilder, isBuilderActive } from '#lib/state/builder.svelte';
   import { getSkinTone } from '#lib/state/skin-tone.svelte';
   import { applySkinTone } from '#lib/utils/skin-tone-apply';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
   import { glyphFromHex } from '#lib/utils/glyph';
   import { rove } from '#lib/utils/rove';
 
-  const locale = $derived(localeFromParam(page.params.lang));
+  const locale = $derived(localeFromPath(page.url.pathname));
   let recents = $state.raw<string[]>([]);
   let names = $state.raw(new Map<string, { emoji: string; name: string; href: string }>());
 

@@ -4,10 +4,10 @@
    * every page.
    */
   import { page } from '$app/state';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
 
   const year = new Date().getFullYear();
-  const locale = $derived(localeFromParam(page.params.lang));
+  const locale = $derived(localeFromPath(page.url.pathname));
   const prefix = $derived(locale === 'ga' ? '/ga' : '');
 </script>
 

@@ -61,6 +61,9 @@ test.describe('offline support', () => {
     await page.goto('/emoji/birthday-cake/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveText('You’re offline');
 
+    await page.goto('/ga/emoji/seamrog/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toHaveText('Tá tú as líne');
+
     // A query-string-decorated URL of a cached page still serves the page,
     // not the fallback (shared links carry ?utm_source=…).
     await page.goto('/emoji/fire/?utm_source=shared', { waitUntil: 'domcontentloaded' });

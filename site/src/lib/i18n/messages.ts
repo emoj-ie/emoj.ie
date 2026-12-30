@@ -218,7 +218,7 @@ const messages = {
     device: 'Mo ghléas',
     useEverywhere: 'Úsáid i ngach áit',
     inUse: 'In úsáid',
-    relatedEmoji: 'Emojis gaolmhara',
+    relatedEmoji: 'Emoji ghaolmhara',
     whatsNew: 'Nuacht',
     emojisCount: 'emoji',
     menu: 'Roghchlár',
@@ -277,6 +277,10 @@ const messages = {
 export function t(locale: Locale, key: keyof Messages): string {
   return messages[locale][key];
 }
+
+/** The language of an address: also right on a page that does not exist. */
+export const localeFromPath = (pathname: string): Locale =>
+  /^\/ga(\/|$)/.test(pathname) ? 'ga' : 'en';
 
 /** Narrow an optional route param to a Locale. */
 export function localeFromParam(lang: string | undefined): Locale {

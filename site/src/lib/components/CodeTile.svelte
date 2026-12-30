@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import { writeClipboard } from '#lib/utils/copy';
   import { track, currentLocale, type CopyFormat } from '#lib/analytics';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
 
   let {
     label,
@@ -25,6 +25,6 @@
 
 <button class="blk cd" style="grid-column:span {span}" onclick={handleCopy}
   ><small>{label}</small><code>{value}</code><span aria-live="polite"
-    >{t(localeFromParam(page.params.lang), copied ? 'copied' : 'copy')}</span
+    >{t(localeFromPath(page.url.pathname), copied ? 'copied' : 'copy')}</span
   ></button
 >

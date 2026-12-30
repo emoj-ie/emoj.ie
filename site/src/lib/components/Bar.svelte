@@ -9,13 +9,13 @@
   import { returnFocus } from '#lib/utils/tap';
   import { tick } from 'svelte';
   import { copyEmoji } from '#lib/utils/copy';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
   import { shareLink } from '#lib/state/share-link.svelte';
   import { shareText } from '#lib/utils/share';
   import EmojiImage from './EmojiImage.svelte';
   import Icon from './Icon.svelte';
 
-  const locale = $derived(localeFromParam(page.params.lang));
+  const locale = $derived(localeFromPath(page.url.pathname));
   const builder = builderState();
   const bar = $derived(getBar());
   const copied = $derived(bar.copied);

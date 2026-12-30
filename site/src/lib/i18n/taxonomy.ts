@@ -112,6 +112,7 @@ const SUBGROUP_NAMES: Record<string, string> = {
   geometric: 'Shapes',
   flag: 'Signal & pride flags',
   'country-flag': 'Country flags',
+  'subdivision-flag': 'Regional flags',
   brand: 'Brands',
   'climate-environment': 'Climate',
   'ui-element': 'Interface',
@@ -136,6 +137,7 @@ export function categoryName(locale: Locale, key: string): string {
 }
 
 export function subgroupName(locale: Locale, key: string): string {
-  const ga = locale === 'ga' && subgroupNameGa(key);
-  return sentence(ga || SUBGROUP_NAMES[key] || humanize(key));
+  const own = locale === 'ga' ? subgroupNameGa(key) : SUBGROUP_NAMES[key];
+  // The bonus icons are sorted under the categories' own names too.
+  return own ? sentence(own) : categoryName(locale, key);
 }

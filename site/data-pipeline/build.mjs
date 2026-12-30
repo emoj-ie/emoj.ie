@@ -585,6 +585,10 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     }
   }
 
+  // Names CLDR does not have, for OpenMoji's own drawings and plain symbols.
+  // They change what a page says and never its address.
+  const ownGa = JSON.parse(await fsp.readFile(path.join(here, 'names-ga.json'), 'utf8'));
+
   const gaBase = [];
   let gaFallbacks = 0;
   for (const record of records) {
@@ -598,7 +602,7 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
       group: record.group,
       isVariant: false,
       slug: tts ? slugify(tts) : record.slug,
-      annotation: tts || record.annotation,
+      annotation: tts || ownGa[record.hexcode] || record.annotation,
       keywords: ga?.keywords ?? [],
       fallback: !tts,
     });
@@ -659,7 +663,8 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
       ...r,
       slug: ga.slug,
       annotation: ga.annotation,
-      keywords: cldrGa?.keywords ?? [],
+      // Found by the English name too, as when it was the only one.
+      keywords: cldrGa?.keywords ?? (ownGa[r.hexcode] ? [r.annotation] : []),
       tags: [],
       openmojiTags: [],
     };

@@ -1,12 +1,21 @@
 import { describe, it, expect } from 'vitest';
-import { t, localeFromParam, type Messages, type Locale } from '../messages';
+import { t, localeFromParam, localeFromPath, type Messages, type Locale } from '../messages';
+import { loadEmojiModel } from '../../data/load-emoji';
+import { subgroupName } from '../taxonomy';
+import { subgroupNameGa, categoryNameGa } from '../taxonomy-ga';
 import { slugify } from '../../data/slug';
+import ownNames from '../../../../data-pipeline/names-ga.json';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '../ga-slugs';
 
 describe('messages dictionary', () => {
   it('t() resolves both locales', () => {
     expect(t('en', 'breadcrumbHome')).toBe('Home');
     expect(t('ga', 'breadcrumbHome')).toBe('Baile');
+  });
+
+  it('localeFromPath reads the address', () => {
+    expect(['/ga', '/ga/', '/ga/nil/'].map(localeFromPath)).toEqual(['ga', 'ga', 'ga']);
+    expect(['/', '/gaming/', '/emoji/ga/'].map(localeFromPath)).toEqual(['en', 'en', 'en']);
   });
 
   it('localeFromParam defaults to en', () => {
@@ -40,11 +49,26 @@ describe('GA slugs (full locale)', () => {
     // (possibly already-suffixed) EN page slug. Either way the slug starts
     // with slugify(annotation).
     for (const entry of allGaEntries()) {
-      // Published while its name was misspelled; its address stays.
-      if (entry.slug === 'castile-and-le-n-flag') continue;
+      // Published under an English name: named in Irish since, address kept.
+      if (entry.hexcode in ownNames) continue;
       const base = slugify(entry.annotation);
       const ok = entry.slug === base || entry.slug.startsWith(`${base}-`);
       expect(ok, `${entry.hexcode}: ${entry.slug} vs ${base}`).toBe(true);
+    }
+  });
+
+  it('every section has an Irish name', async () => {
+    const { categories } = await loadEmojiModel();
+    for (const { key } of categories.flatMap((c) => c.subgroups)) {
+      expect(subgroupNameGa(key) ?? categoryNameGa(key), key).toBeTruthy();
+    }
+    expect(subgroupName('ga', 'food-drink')).toBe('Bia agus Deoch');
+    expect(subgroupName('en', 'food-drink')).toBe('Food & drink');
+  });
+
+  it('every name of our own is in use', () => {
+    for (const [hexcode, name] of Object.entries(ownNames)) {
+      expect(gaEntryForHex(hexcode)?.annotation, hexcode).toBe(name);
     }
   });
 

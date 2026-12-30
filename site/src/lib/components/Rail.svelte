@@ -4,7 +4,7 @@
    * without) script; script only keeps the current one marked and in view.
    */
   import { page } from '$app/state';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
   import EmojiImage from './EmojiImage.svelte';
 
   let {
@@ -48,7 +48,7 @@
   }
 </script>
 
-<nav class="rail" aria-label={t(localeFromParam(page.params.lang), 'sections')} {@attach follow}>
+<nav class="rail" aria-label={t(localeFromPath(page.url.pathname), 'sections')} {@attach follow}>
   {#each items as item (item.href)}
     <a
       href={item.href}
