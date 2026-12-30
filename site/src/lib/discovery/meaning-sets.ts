@@ -23,6 +23,8 @@ export interface MeaningSet {
 export interface Meaning {
   tile: Tile;
   meaning: string;
+  /** The date it belongs to, in a list of days. */
+  when?: string;
 }
 
 export const MEANING_SETS: MeaningSet[] = [

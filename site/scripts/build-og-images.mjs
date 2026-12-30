@@ -226,7 +226,7 @@ export async function buildOgImages({ outDir, log = console.log } = {}) {
       return;
     }
     const png = await renderCard({
-      annotation: record.annotation.replace('\uFFFD', 'ó'),
+      annotation: record.annotation,
       group: record.group,
       svgBytes,
       credit,

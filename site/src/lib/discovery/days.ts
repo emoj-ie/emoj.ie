@@ -2,9 +2,12 @@
  * Emoji of the day: every date has an emoji and the reason it was picked.
  *
  * Reasons are plain facts: a day that is marked, or something that happened
- * on that date. Built into /days.json; never import this into a page, or
+ * on that date. Built into /days.json; never import this into a page's own
+ * script (a +page.server.ts is fine), or
  * the whole year ends up in every visitor's download.
  */
+
+import { plain } from './eotd';
 
 const YEAR = `
 01-01 🥳 New Year’s Day
@@ -412,16 +415,41 @@ function moving(year: number): [string, Day][] {
   ];
 }
 
+/** The years the days that move about are worked out for. */
+const YEARS = Array.from({ length: 15 }, (_, i) => 2026 + i);
+
+/** The days that move about, with every date they fall on. */
+export const movingDays = () =>
+  moving(YEARS[0]).map(([, day], i) => ({ day, dates: YEARS.map((y) => moving(y)[i][0]) }));
+
 /** "MM-DD" for every date, and "YYYY-MM-DD" for days that move about. */
-export function emojiDays(firstYear = 2026, years = 15): Record<string, Day> {
+export function emojiDays(): Record<string, Day> {
   const days: Record<string, Day> = {};
   for (const line of YEAR.trim().split('\n')) {
     const [date, emoji, ...reason] = line.split(' ');
     // Something that happened says so: "… was born on this day in 1809".
     days[date] = [emoji, reason.join(' ').replace(/ in (\d{4})$/, ' on this day in $1')];
   }
-  for (let year = firstYear; year < firstYear + years; year += 1) {
+  for (const year of YEARS) {
     for (const [date, day] of moving(year)) days[date] = day;
   }
   return days;
+}
+
+let own: Map<string, { date: number; month: string; reason: string }> | undefined;
+
+/** The date that is an emoji's own, and why. */
+export function dayOf(emoji: string) {
+  own ??= new Map(
+    Object.entries(emojiDays())
+      .filter(([date]) => date.length === 5)
+      .map(([date, [e, reason]]) => {
+        const month = new Date(`2028-${date}`).toLocaleString('en-IE', {
+          month: 'long',
+          timeZone: 'UTC',
+        });
+        return [plain(e), { date: Number(date.slice(3)), month, reason }];
+      })
+  );
+  return own.get(plain(emoji));
 }

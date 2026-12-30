@@ -10,14 +10,15 @@
 </script>
 
 <div class="meanings">
-  {#each items as { tile, meaning } (tile[1])}
-    <article>
+  {#each items as { tile, meaning, when } (when ?? tile[1])}
+    <article class={{ dated: when }}>
       <button
         class="c"
         aria-label="{t(locale, 'copy')} {tile[2]}"
         onclick={(e) => tapTile(tile, e.currentTarget, 'grid', world)}><Glyph {tile} /></button
       >
       <div>
+        {#if when}<small>{when}</small>{/if}
         <h3><a href={tileHref(tile, locale === 'ga')}>{tile[2]}</a></h3>
         {#if meaning}<p>{meaning}</p>{/if}
       </div>
@@ -37,6 +38,10 @@
     content-visibility: auto;
     contain-intrinsic-height: auto 104px;
   }
+  /* Links lead into the middle of this long list, so its height must be real. */
+  .dated {
+    content-visibility: visible;
+  }
   button {
     min-height: 104px;
     font-size: 60px;
@@ -48,6 +53,9 @@
   article > div {
     align-self: center;
     padding: 14px var(--g) 16px 4px;
+  }
+  small {
+    font-weight: 700;
   }
   h3 {
     margin: 0;

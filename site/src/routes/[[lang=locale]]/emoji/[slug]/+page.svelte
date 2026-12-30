@@ -235,6 +235,13 @@
     <section class="say">
       <h2 class="faq-q">{faq[0].q}</h2>
       <p class="meaning-text">{faq[0].a}</p>
+      {#if data.day}
+        <p class="on-day">
+          <a href="/emoji-of-the-day/#{data.day.month.toLowerCase()}">Emoji of the day</a> on {data
+            .day.date}
+          {data.day.month}: {data.day.reason}.
+        </p>
+      {/if}
     </section>
 
     {#if data.skinToneVariants.length > 0}

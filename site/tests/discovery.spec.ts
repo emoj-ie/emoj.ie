@@ -20,6 +20,25 @@ test.describe('emoji of the day', () => {
     expect((await clipboardText(page)).length).toBeGreaterThan(0);
   });
 
+  test('has a page with the whole year, which knows today', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-03-28T12:00:00Z'));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Emoji of the day' }).click();
+    await page.waitForURL('**/emoji-of-the-day/');
+    await expect(page.locator('.day p')).toHaveText(/Easter Sunday$/);
+    await expect(page.locator('.meanings article')).toHaveCount(371);
+    // Easter in a year the page does not list, on what is otherwise April Fools' Day.
+    await page.clock.setFixedTime(new Date('2029-04-01T12:00:00Z'));
+    for (const path of ['/', '/emoji-of-the-day/']) {
+      await page.goto(path);
+      await expect(page.locator('.day p')).toHaveText(/Easter Sunday$/);
+    }
+    await page.goto('/emoji/penguin/');
+    await expect(page.locator('.on-day')).toHaveText(
+      /Emoji of the day on 20\s+January: Penguin Awareness Day\./
+    );
+  });
+
   test('same pick across reloads (deterministic for the day)', async ({ page }) => {
     await page.goto('/');
     const first = await page.locator('.day .discovery-emoji').textContent();

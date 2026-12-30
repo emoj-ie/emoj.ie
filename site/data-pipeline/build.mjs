@@ -8,6 +8,7 @@
  * Slugs are FROZEN once published: this script hard-fails if a rebuild would
  * change or drop any slug already present in the committed slugs.json.
  */
+import { spelled } from './spelling.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -188,7 +189,7 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
   // extras) stay as they were first published, since later releases drop some,
   // and an emoji keeps the group its page was first published under.
   const first = JSON.parse(await fsp.readFile(resolved['openmoji-first'].path, 'utf8')).map(
-    (entry, index) => ({ ...entry, filePosition: index })
+    (entry, index) => ({ ...spelled(entry), filePosition: index })
   );
   const isExtra = (entry) => entry.group.startsWith('extras-');
   const placed = new Map(first.map((e) => [e.hexcode, { group: e.group, subgroups: e.subgroups }]));
@@ -196,7 +197,7 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
     await fsp.readFile(resolved.openmoji.extracted['package/data/openmoji.json'], 'utf8')
   )
     .filter((entry) => !isExtra(entry))
-    .map((entry) => ({ ...entry, ...placed.get(entry.hexcode) }));
+    .map((entry) => ({ ...spelled(entry), ...placed.get(entry.hexcode) }));
   const extras = first.filter(isExtra);
 
   // filePosition preserves OpenMoji's array order: extras carry no `order`

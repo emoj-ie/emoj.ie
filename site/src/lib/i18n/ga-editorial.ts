@@ -3,62 +3,51 @@
 export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = {
   'party-time': {
     title: 'Am Cóisire',
-    blurb:
-      'Gach rud atá uait chun tús a chur leis an gceiliúradh, cibé áit a bhfuil tú. Coinfití ar dtús, ceisteanna ina dhiaidh sin.',
+    blurb: 'Coinfití, balúin, ceol agus deochanna do chóisir nó do chuireadh.',
   },
   'cozy-night-in': {
     title: 'Oíche Chluthar Istigh',
-    blurb:
-      'Pluid ort, an fón ina thost, an domhan diúltaithe go béasach. Seo iad na huaireanta boga.',
+    blurb: 'Coinnle, stocaí, deochanna teo, leabhair agus teilifís d’oíche sa bhaile.',
   },
   'food-fight': {
     title: 'Troid Bia',
-    blurb:
-      'Gach rud blasta bailithe le chéile in aon áit chontúirteach amháin. Má tá ocras ort, ar do phriacal féin a bheidh tú ag brabhsáil.',
+    blurb: 'Pizza, burgair, sushi, taoschnónna agus bianna eile.',
   },
   'nature-walk': {
     title: 'Siúlóid sa Dúlra',
-    blurb:
-      'Aer úr do do mhéarchlár. Tóg an bealach fada trí dhuilleoga, solas agus créatúir bheaga.',
+    blurb: 'Duilleoga, crainn, muisiriúin, sléibhte agus créatúir bheaga.',
   },
   'love-notes': {
     title: 'Litreacha Grá',
-    blurb:
-      'Don chéadsearc, don chomóradh pósta agus do gach rud a chuireann do chroí ag preabadh. Láimhseáil go cúramach.',
+    blurb: 'Croíthe, póga agus litreacha do pháirtithe agus do chomóradh.',
   },
   'game-night': {
     title: 'Oíche Chluichí',
-    blurb:
-      'Iomaíocht chairdiúil, comhghuaillíochtaí amhrasacha agus clár amháin ar a laghad bunoscionn. Go mbuaí an ordóg is fearr.',
+    blurb: 'Díslí, cártaí, ficheall, dairteanna agus físchluichí.',
   },
   'spooky-season': {
     title: 'Séasúr na dTaibhsí',
-    blurb: 'Puimcíní, taibhsí agus méid réasúnta screadaíola. Is gearr uainn Oíche Shamhna.',
+    blurb: 'Puimcíní, taibhsí, ialtóga, damháin alla agus blaoscanna d’Oíche Shamhna.',
   },
   'winter-warmers': {
     title: 'Teas an Gheimhridh',
-    blurb:
-      'Fuar amuigh, te teolaí istigh. Cuir iad seo in aice leis an radaitheoir agus mothaigh do bharraicíní arís.',
+    blurb: 'Deochanna teo, scaifeanna, lámhainní, cótaí agus sneachta do laethanta fuara.',
   },
   'sea-and-sunshine': {
     title: 'Farraige agus Grian',
-    blurb:
-      'Salann san aer, gaineamh i ngach rud. Cuir an samhradh i mbuidéal agus seol chuig cara é.',
+    blurb: 'Tonnta, sliogáin, grian agus uachtar reoite don trá.',
   },
   'study-sesh': {
     title: 'Seisiún Staidéir',
-    blurb:
-      'Caiféin, fócas agus scaoll beag roimh an spriocdháta. Tá am agat, cinnte, do chaibidil amháin eile.',
+    blurb: 'Leabhair, pinn, caife agus ríomhairí glúine don staidéar agus do scrúduithe.',
   },
   'big-mood-energy': {
     title: 'Mothúcháin Mhóra',
-    blurb:
-      'Do na laethanta nuair a chaithfidh emoji amháin an t-alt ar fad a iompar. Mothú mór, clóscríobh beag.',
+    blurb: 'Muinín, bród agus fuinneamh: matáin, tine, roicéid agus corn.',
   },
   'irish-weather': {
     title: 'Aimsir na hÉireann',
-    blurb:
-      'Daichead cineál báistí, ceithre shéasúr roimh am lóin. Tabhair leat scáth báistí, geansaí agus dóchas.',
+    blurb: 'Báisteach, gaoth, ceo, bogha báistí agus scáthanna, le beagán gréine.',
   },
   'new-year': {
     title: 'Athbhliain faoi mhaise',
