@@ -76,7 +76,7 @@ test('the full builder says so, in the tray, in the page language', async ({ pag
   await page.goto('/ga/');
   await page.locator('.m .c').first().click();
   await expect(page.locator('.tray .builder-note')).toContainText('50');
-  await expect(page.locator('.tray .go')).toHaveText('Cóipeáil uile');
+  await expect(page.locator('.tray .go')).toHaveText('Cóipeáil gach rud');
   await page.locator('.tray').getByRole('button', { name: 'Glan' }).click();
   await expect(page.locator('.tray .builder-empty')).toContainText('Tapáil');
   await expect(page.locator('.tray .shut')).toBeFocused();
@@ -184,4 +184,15 @@ test('shortcodes are the ones apps know, in both languages', async ({ page }) =>
     await page.locator('.search-result', { hasText: '😂' }).click();
     await expect.poll(() => clipboard(page)).toBe(':joy:');
   }
+});
+
+test('the longest word in the Irish menu fits its tile, clear of the picture', async ({ page }) => {
+  await page.setViewportSize({ width: 342, height: 760 });
+  await page.goto('/ga/');
+  await page.getByRole('button', { name: 'Roghchlár' }).first().click();
+  const tile = page.locator('.mg a[href$="/emoji-messages/"]');
+  const word = (await tile.locator('b').boundingBox())!;
+  const picture = (await tile.locator('.e').boundingBox())!;
+  expect(await tile.locator('b').evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
+  expect(word.y + word.height).toBeLessThanOrEqual(picture.y + 6);
 });

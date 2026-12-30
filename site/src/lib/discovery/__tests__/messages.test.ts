@@ -50,9 +50,7 @@ describe('messages', () => {
       expect(`${m.en} messages with emoji to copy and paste | emoj.ie`.length).toBeLessThanOrEqual(
         65
       );
-      expect(`${m.ga}: teachtaireachtaí emoji le cóipeáil | emoj.ie`.length).toBeLessThanOrEqual(
-        65
-      );
+      expect(`${m.ga}: teachtaireachtaí | emoj.ie`.length).toBeLessThanOrEqual(65);
     }
   });
 });

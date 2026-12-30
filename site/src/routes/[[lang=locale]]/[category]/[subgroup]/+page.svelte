@@ -6,7 +6,7 @@
   import Names from '#lib/components/Names.svelte';
   import Poster from '#lib/components/Poster.svelte';
   import Rail from '#lib/components/Rail.svelte';
-  import { organizationSchema } from '#lib/utils/seo';
+  import { fitting, organizationSchema } from '#lib/utils/seo';
   import { t } from '#lib/i18n/messages';
   import { categoryName, subgroupName } from '#lib/i18n/taxonomy';
 
@@ -18,7 +18,10 @@
   const subgroupTitle = $derived(subgroupName(loc, data.subgroup.key));
   const title = $derived(
     loc === 'ga'
-      ? `${subgroupTitle} — ${data.items.length} emoji le cóipeáil | emoj.ie`
+      ? fitting(
+          `${subgroupTitle} — ${data.items.length} emoji le cóipeáil | emoj.ie`,
+          `${subgroupTitle} — ${data.items.length} emoji | emoj.ie`
+        )
       : `${subgroupTitle} emoji — copy all ${data.items.length} | emoj.ie`
   );
   const canonicalUrl = $derived(`${SITE_URL}${data.subgroup.route}`);

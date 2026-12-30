@@ -2218,6 +2218,7 @@ body:has(.builder-note) {
   place-items: center;
   height: 54px;
   font-weight: 800;
+  line-height: 1.15;
 }
 
 /* A computer has no share menu: there the link is copied instead. */
@@ -2353,6 +2354,16 @@ dialog[open] {
   bottom: -16px;
   z-index: -1;
   font-size: 66px;
+}
+
+/* A word as wide as its tile: smaller, with its picture clear below it. */
+.mg .long {
+  font-size: min(1.1875rem, 5.4vw);
+}
+
+.mg .long + .e {
+  bottom: -12px;
+  font-size: 50px;
 }
 
 .mg [aria-pressed='true'] {

@@ -7,7 +7,7 @@
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { t } from '#lib/i18n/messages';
   import { shareLink } from '#lib/state/share-link.svelte';
-  import { breadcrumbSchema, organizationSchema, webPageSchema } from '#lib/utils/seo';
+  import { breadcrumbSchema, fitting, organizationSchema, webPageSchema } from '#lib/utils/seo';
 
   let { data } = $props();
 
@@ -16,7 +16,10 @@
   const heading = $derived(ga ? theme.name : `${theme.name} messages`);
   const title = $derived(
     ga
-      ? `${theme.name}: teachtaireachtaí emoji le cóipeáil | emoj.ie`
+      ? fitting(
+          `${theme.name}: teachtaireachtaí emoji le cóipeáil | emoj.ie`,
+          `${theme.name}: teachtaireachtaí | emoj.ie`
+        )
       : `${theme.name} messages with emoji to copy and paste | emoj.ie`
   );
   const description = $derived(

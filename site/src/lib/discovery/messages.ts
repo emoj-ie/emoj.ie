@@ -326,7 +326,7 @@ export const MESSAGE_THEMES: MessageTheme[] = [
     glyph: '💐',
     world: 'home',
     en: 'Get well soon',
-    ga: 'Biseach',
+    ga: 'Go dtaga biseach ort go luath',
     asked: 'get well|get well soon|feel better|feel better soon|sick|speedy recovery|biseach',
     english: [
       'Get well soon! 💐🤞',
@@ -387,7 +387,7 @@ export const MESSAGE_THEMES: MessageTheme[] = [
     glyph: '🎉',
     world: 'food-drink',
     en: 'Happy Friday',
-    ga: 'An Aoine',
+    ga: 'Aoine shona',
     asked:
       'friday|happy friday|its friday|tgif|weekend|happy weekend|have a good weekend|aoine|deireadh seachtaine',
     english: [

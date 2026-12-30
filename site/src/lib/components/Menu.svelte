@@ -70,7 +70,10 @@
     <nav class="mg" aria-label={t(locale, 'menu')}>
       {#each links as [label, href, glyph, world] (href)}
         <a class="blk w-{world}" href="{prefix}{href}"
-          ><b>{t(locale, label)}</b><span class="e" aria-hidden="true">{glyph}</span></a
+          ><b class={{ long: /\S{14}/.test(t(locale, label)) }}>{t(locale, label)}</b><span
+            class="e"
+            aria-hidden="true">{glyph}</span
+          ></a
         >
       {/each}
     </nav>

@@ -122,3 +122,7 @@ export function categoryPageSchema(category: CategoryInput): Record<string, any>
     },
   };
 }
+
+/** The first of these titles that a search result shows whole, or the last. */
+export const fitting = (...titles: string[]): string =>
+  titles.find((title) => title.length <= 65) ?? titles[titles.length - 1];
