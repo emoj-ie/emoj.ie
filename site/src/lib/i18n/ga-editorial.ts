@@ -11,7 +11,8 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   'food-fight': {
     title: 'Troid Bia',
-    blurb: 'Pizza, burgair, sushi, taoschnónna agus bianna eile.',
+    blurb:
+      'Pizza, burgair, taco, sushi, taoschnónna agus bianna eile a bhfuil dúil ag daoine iontu.',
   },
   'nature-walk': {
     title: 'Siúlóid sa Dúlra',
@@ -129,7 +130,7 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   workout: {
     title: 'Aclaíocht',
     blurb:
-      'Meáchain, rith, síneadh agus uisce do laethanta giomnáisiam agus do phleananna traenála.',
+      'Meáchain, rith, síneadh agus uisce do laethanta sa ghiomnáisiam agus do phleananna traenála.',
   },
   'match-day': {
     title: 'Lá an Chluiche',
@@ -145,7 +146,7 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   diwali: {
     title: 'Diwali',
-    blurb: 'Lampaí, milseáin, tinte ealaíne agus dathanna geala d’fhéile na soilse.',
+    blurb: 'Lampaí, milseáin, tinte ealaíne agus dathanna an lusa bhuí d’fhéile na soilse.',
   },
   'ramadan-and-eid': {
     title: 'Ramadan agus Eid',
@@ -155,9 +156,9 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
 
 export const COMPARISONS_GA: Record<string, { title: string; difference: string }> = {
   'shamrock-vs-four-leaf-clover': {
-    title: 'Seamróg nó seamair cheithre dhuille',
+    title: 'Seamróg nó seamair Mhuire',
     difference:
-      'Comhair na duilleoga: tá trí cinn ar an tseamróg ☘️ agus ceithre cinn ar an tseamair 🍀. Siombail d’Éirinn agus do Naomh Pádraig í an tseamróg, mar sin úsáid í d’aon rud Éireannach. Comhartha áidh í an tseamair cheithre dhuille: guigh ádh do dhuine le 🍀 agus Lá Fhéile Pádraig sona dó le ☘️.',
+      'Comhair na duilleoga: tá trí cinn ar an tseamróg ☘️ agus ceithre cinn ar an tseamair 🍀. Siombail d’Éirinn agus do Naomh Pádraig í an tseamróg, mar sin úsáid í d’aon rud Éireannach. Comhartha áidh í seamair Mhuire, a bhfuil ceithre dhuilleog uirthi: guigh ádh do dhuine le 🍀 agus Lá Fhéile Pádraig sona dó le ☘️.',
   },
   'grinning-face-vs-grinning-face-with-big-eyes': {
     title: 'Aghaidh gháiriteach nó súile móra',
@@ -192,7 +193,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'thumbs-up-vs-ok-hand': {
     title: 'Ordóg in airde nó comhartha OK',
     difference:
-      'Aontú ginearálta é 👍️: sea, ceart go leor, go breá. Déanann 👌 fáinne leis an méar agus an ordóg a chiallaíonn “díreach i gceart”, níos gaire do “foirfe” ná do “maith go leor”. I bhfreagra gearr, d’fhéadfadh 👍️ a bheith giorraisc; bíonn 👌 beagán níos teolaí.',
+      'Aontú ginearálta é 👍️: sea, ceart go leor, go breá. Déanann 👌 fáinne leis an méar agus an ordóg a chiallaíonn “díreach i gceart”, níos gaire do “foirfe” ná do “maith go leor”. I bhfreagra gearr, d’fhéadfadh 👍️ a bheith giorraisc; bíonn 👌 beagán níos cairdiúla.',
   },
   'confounded-face-vs-confused-face': {
     title: 'Ciaptha nó mearaithe',
@@ -222,7 +223,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'clapping-hands-vs-raising-hands': {
     title: 'Bualadh bos nó lámha in airde',
     difference:
-      'Bualadh bos é 👏: comhghairdeas, maith thú. Bíonn sé idir focail freisin 👏 le 👏 béim. Ardaíonn 🙌 an dá lámh le bua nó le moladh: “sea!”, “rinneamar é!”. Buail bos do bhua duine eile; ardaigh do lámha nuair is libh go léir an bua.',
+      'Bualadh bos é 👏: comhghairdeas, maith thú. Cuirtear idir focail freisin é le béim: maith 👏 thú 👏 féin. Ardaíonn 🙌 an dá lámh le bua nó le moladh: “sea!”, “rinneamar é!”. Buail bos do bhua duine eile; ardaigh do lámha nuair is libh go léir an bua.',
   },
   'ireland-vs-cote-d-ivoire-flag': {
     title: 'Bratach: Éire nó an Cósta Eabhair',
@@ -282,7 +283,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'qatar-vs-bahrain-flag': {
     title: 'Bratach: Catar nó Bairéin',
     difference:
-      'Tá banda bán le himeall fiaclach ar an dá bhratach. Marún atá bratach Chatar, le naoi bpointe bhána. Dearg atá bratach Bhairéin, le cúig phointe bhána.',
+      'Tá banda bán le himeall fiaclach ar an dá bhratach. Dath marúin atá ar bhratach Chatar, le naoi bpointe bhána. Dath dearg atá ar bhratach Bhairéin, le cúig phointe bhána.',
   },
   'cuba-vs-puerto-rico-flag': {
     title: 'Bratach: Cúba nó Pórtó Ríce',
@@ -307,7 +308,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'austria-vs-latvia-flag': {
     title: 'Bratach: an Ostair nó an Laitvia',
     difference:
-      'Dearg, bán agus dearg atá ar an dá bhratach. Dearg geal agus trí stríoc chothroma atá ar bhratach na hOstaire. Dearg dorcha atá ar bhratach na Laitvia, agus tá an stríoc bhán níos caoile.',
+      'Dearg, bán agus dearg atá ar an dá bhratach. Dearg geal agus trí stríoc ar comhleithead atá ar bhratach na hOstaire. Dearg dorcha atá ar bhratach na Laitvia, agus tá an stríoc bhán níos caoile.',
   },
   'costa-rica-vs-thailand-flag': {
     title: 'Bratach: Cósta Ríce nó an Téalainn',
