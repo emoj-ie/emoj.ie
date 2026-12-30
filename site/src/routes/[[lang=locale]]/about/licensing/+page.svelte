@@ -39,7 +39,9 @@
       licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       sourceUrl: 'https://openmoji.org',
       sourceLabel: 'openmoji.org',
-      note: 'All emojis designed by OpenMoji, the open-source emoji and icon project. OpenMoji is a project of HfG Schwäbisch Gmünd.',
+      note: 'All emojis designed by OpenMoji, the open-source emoji and icon project. OpenMoji is a project of HfG Schwäbisch Gmünd. Changed here: ⮏ (2B8F) is mirrored.',
+      noteGa:
+        'All emojis designed by OpenMoji, the open-source emoji and icon project. OpenMoji is a project of HfG Schwäbisch Gmünd. Athraithe anseo: tá ⮏ (2B8F) iompaithe ina íomhá scátháin.',
     },
     {
       name: 'Twemoji',
