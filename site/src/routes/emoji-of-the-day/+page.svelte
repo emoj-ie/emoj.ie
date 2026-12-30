@@ -28,12 +28,10 @@
   // The page is built once, so only the visitor's own clock knows the date.
   let today = $state.raw<Meaning>();
   onMount(() => {
-    const [year, month, day] = dublinDateString().split('-').map(Number);
-    const words = new Intl.DateTimeFormat('en-IE', { timeZone: 'UTC', dateStyle: 'long' }).format(
-      new Date(Date.UTC(year, month - 1, day))
-    );
-    const moved = data.moving.find((m) => m.when!.split(' and ').includes(words));
-    today = moved ?? data.months[month - 1].items[day - 1];
+    const date = dublinDateString();
+    const [month, day] = date.slice(5).split('-').map(Number);
+    today =
+      data.moving.find((m) => m.dates.includes(date)) ?? data.months[month - 1].items[day - 1];
   });
 </script>
 

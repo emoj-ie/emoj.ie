@@ -415,19 +415,22 @@ function moving(year: number): [string, Day][] {
   ];
 }
 
-/** The days that move about, with their next few dates. */
-export const movingDays = (years: number[]) =>
-  moving(years[0]).map(([, day], i) => ({ day, dates: years.map((y) => moving(y)[i][0]) }));
+/** The years the days that move about are worked out for. */
+const YEARS = Array.from({ length: 15 }, (_, i) => 2026 + i);
+
+/** The days that move about, with every date they fall on. */
+export const movingDays = () =>
+  moving(YEARS[0]).map(([, day], i) => ({ day, dates: YEARS.map((y) => moving(y)[i][0]) }));
 
 /** "MM-DD" for every date, and "YYYY-MM-DD" for days that move about. */
-export function emojiDays(firstYear = 2026, years = 15): Record<string, Day> {
+export function emojiDays(): Record<string, Day> {
   const days: Record<string, Day> = {};
   for (const line of YEAR.trim().split('\n')) {
     const [date, emoji, ...reason] = line.split(' ');
     // Something that happened says so: "… was born on this day in 1809".
     days[date] = [emoji, reason.join(' ').replace(/ in (\d{4})$/, ' on this day in $1')];
   }
-  for (let year = firstYear; year < firstYear + years; year += 1) {
+  for (const year of YEARS) {
     for (const [date, day] of moving(year)) days[date] = day;
   }
   return days;

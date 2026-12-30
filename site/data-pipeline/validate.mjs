@@ -38,6 +38,7 @@ for (const r of records) {
   for (const field of ['hexcode', 'annotation', 'group', 'subgroup', 'slug']) {
     if (!r[field] || typeof r[field] !== 'string') fail(`${id}: missing/empty ${field}`);
   }
+  if (JSON.stringify(r).includes('\uFFFD')) fail(`${id}: unreadable character (U+FFFD)`);
   if (!HEX_RE.test(r.hexcode)) fail(`${id}: hexcode fails ${HEX_RE}`);
   if (byHex.has(r.hexcode)) fail(`${id}: duplicate hexcode`);
   if (

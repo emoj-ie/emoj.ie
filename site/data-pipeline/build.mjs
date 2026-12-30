@@ -8,6 +8,7 @@
  * Slugs are FROZEN once published: this script hard-fails if a rebuild would
  * change or drop any slug already present in the committed slugs.json.
  */
+import { spelled } from './spelling.mjs';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -45,9 +46,6 @@ function charToHexKey(symbol) {
   );
   return stripFe0f(normalizeHex(codepoints.join('-')));
 }
-
-/** OpenMoji's file has one letter it could not read: the ó of León. */
-const spelled = (text) => text.replaceAll('\uFFFD', 'ó');
 
 /** "flag: Ascension Island" → "Ascension Island", for annotation and tags.
  *  The published site's URLs were built from flag annotations WITHOUT the
@@ -190,16 +188,16 @@ export async function buildDataset({ outDir = DEFAULT_OUT_DIR, log = console.log
   // Unicode emoji come from the current OpenMoji release. Its own icons (the
   // extras) stay as they were first published, since later releases drop some,
   // and an emoji keeps the group its page was first published under.
-  const first = JSON.parse(
-    spelled(await fsp.readFile(resolved['openmoji-first'].path, 'utf8'))
-  ).map((entry, index) => ({ ...entry, filePosition: index }));
+  const first = JSON.parse(await fsp.readFile(resolved['openmoji-first'].path, 'utf8')).map(
+    (entry, index) => ({ ...spelled(entry), filePosition: index })
+  );
   const isExtra = (entry) => entry.group.startsWith('extras-');
   const placed = new Map(first.map((e) => [e.hexcode, { group: e.group, subgroups: e.subgroups }]));
   const release = JSON.parse(
-    spelled(await fsp.readFile(resolved.openmoji.extracted['package/data/openmoji.json'], 'utf8'))
+    await fsp.readFile(resolved.openmoji.extracted['package/data/openmoji.json'], 'utf8')
   )
     .filter((entry) => !isExtra(entry))
-    .map((entry) => ({ ...entry, ...placed.get(entry.hexcode) }));
+    .map((entry) => ({ ...spelled(entry), ...placed.get(entry.hexcode) }));
   const extras = first.filter(isExtra);
 
   // filePosition preserves OpenMoji's array order: extras carry no `order`

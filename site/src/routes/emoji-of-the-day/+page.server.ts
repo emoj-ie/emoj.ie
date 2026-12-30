@@ -35,9 +35,17 @@ export const load: PageServerLoad = async () => {
   return {
     locale: 'en' as const,
     months,
-    moving: movingDays([2027, 2028]).map(({ day, dates }) =>
-      item(day, dates.map((d) => inWords(d, { dateStyle: 'long' })).join(' and '))
-    ),
+    // Listed for the next two years; known for as long as the homepage knows.
+    moving: movingDays().map(({ day, dates }) => ({
+      ...item(
+        day,
+        dates
+          .filter((d) => /^202[78]/.test(d))
+          .map((d) => inWords(d, { dateStyle: 'long' }))
+          .join(' and ')
+      ),
+      dates,
+    })),
     bodyClass: 'page-category',
   };
 };
