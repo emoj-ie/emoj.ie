@@ -21,8 +21,8 @@
 
   // Legacy-URL rescue (issue #15): the pre-SvelteKit scheme ended detail
   // routes with "--{hex}" (e.g. /smileys-emotion/face-smiling/
-  // grinning-face--1f600/). No redirects exist by decision — but when a
-  // stray visitor lands here from one, we can parse the hex and offer the
+  // grinning-face--1f600/). The /emoji/ ones are forwarded (see
+  // scripts/build-forwards.mjs); for the rest, parse the hex and offer the
   // right page directly.
   let rescued = $state<SearchEntry | null>(null);
 

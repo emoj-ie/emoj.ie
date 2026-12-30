@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * 404 as a recovery surface + the legacy-URL stance (issue #15): no
- * redirects exist by decision, so the 404 page must help stray visitors
- * self-recover — including parsing the old "--{hex}" URL pattern.
+ * 404 as a recovery surface + old addresses (issue #15): the /emoji/
+ * and /category/ ones forward to today's page; for any other, the 404 page
+ * helps, including by parsing the old "--{hex}" pattern.
  */
 
 test.describe('404 recovery', () => {
@@ -57,3 +57,16 @@ test('an unknown page settles instead of reloading', async ({ page }) => {
   await page.waitForTimeout(1000);
   expect(documents).toBe(1);
 });
+
+for (const [from, to] of [
+  ['/emoji/grinning-face--1f600/', '/emoji/grinning-face/'],
+  ['/emoji/recycling-symbol--267b/', '/emoji/recycling-symbol/'],
+  ['/category/', '/categories/'],
+  ['/category/activities/sport/', '/activities/sport/'],
+]) {
+  test(`${from} forwards to ${to}`, async ({ page }) => {
+    await page.goto(from);
+    await page.waitForURL(`**${to}`);
+    await expect(page.locator('h1')).toBeVisible();
+  });
+}
