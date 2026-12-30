@@ -739,7 +739,7 @@ export const MESSAGE_THEMES: MessageTheme[] = [
       'We’ll miss them too 💔',
     ],
     irish: [
-      ['Tá brón orm faoi do bhris 🕯️', 'I am sorry for your loss'],
+      ['Ní maith liom do thrioblóid 🕯️', 'I am sorry for your trouble'],
       ['Déanaim comhbhrón leat 🤍', 'I offer you my sympathy'],
       ['Ag smaoineamh oraibh 💭', 'Thinking of you all'],
       ['Suaimhneas síoraí 🕊️', 'Eternal rest'],
