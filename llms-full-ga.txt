@@ -335,7 +335,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  grúpa tionóil | U+E081 | https://emoj.ie/ga/emoji/assembly-group/
  treoir ón údarás | U+E082 | https://emoj.ie/ga/emoji/authority-instruction/
  cabhrú le daoine eile | U+E083 | https://emoj.ie/ga/emoji/help-others/
- luigh, clúdaigh agus coinnigh greim | U+E084 | https://emoj.ie/ga/emoji/drop-cover-hold/
+ crom, clúdaigh agus coinnigh greim | U+E084 | https://emoj.ie/ga/emoji/drop-cover-hold/
  aslonnú | U+E085 | https://emoj.ie/ga/emoji/evacuate/
  aslonnú ingearach | U+E086 | https://emoj.ie/ga/emoji/evacuate-vertical/
  aslonnú síos an staighre | U+E087 | https://emoj.ie/ga/emoji/evacuate-downstairs/
@@ -458,7 +458,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  cos bhriste | U+E31F | https://emoj.ie/ga/emoji/fracture-leg/
  pian sa ghlúin | U+E320 | https://emoj.ie/ga/emoji/knee-pain/
  pian droma | U+E321 | https://emoj.ie/ga/emoji/backache/
- pian alt | U+E322 | https://emoj.ie/ga/emoji/joint-pain/
+ pian sna hailt | U+E322 | https://emoj.ie/ga/emoji/joint-pain/
  teirmiméadar cliniciúil | U+E324 | https://emoj.ie/ga/emoji/clinical-thermometer/
  siosúr bindealáin | U+E325 | https://emoj.ie/ga/emoji/bandage-scissors/
  maidí croise | U+E326 | https://emoj.ie/ga/emoji/crutches/
@@ -495,7 +495,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
  pota caife loine | U+E151 | https://emoj.ie/ga/emoji/french-press/
  pota moka | U+E152 | https://emoj.ie/ga/emoji/moka-pot/
  crúiscín bainne | U+E153 | https://emoj.ie/ga/emoji/milk-jug/
- síothlán leictreach caife | U+E154 | https://emoj.ie/ga/emoji/electric-coffee-percolator/
+ síothlán caife leictreach | U+E154 | https://emoj.ie/ga/emoji/electric-coffee-percolator/
  silghléas caife | U+E155 | https://emoj.ie/ga/emoji/drip-coffee-maker/
  muileann caife | U+E156 | https://emoj.ie/ga/emoji/coffee-grinder/
  capall ag léim thar chliath | U+E157 | https://emoj.ie/ga/emoji/horse-jumping-hurdle/
@@ -695,7 +695,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 🉣 siombail chruinn xi | U+1F263 | https://emoj.ie/ga/emoji/rounded-symbol-for-xi/
 🉤 siombail chruinn shuangxi | U+1F264 | https://emoj.ie/ga/emoji/rounded-symbol-for-shuangxi/
 🉥 siombail chruinn cai | U+1F265 | https://emoj.ie/ga/emoji/rounded-symbol-for-cai/
-🐱‍💻 cat haiceara | U+1F431 U+200D U+1F4BB | https://emoj.ie/ga/emoji/hacker-cat/
+🐱‍💻 cat haiceálaí | U+1F431 U+200D U+1F4BB | https://emoj.ie/ga/emoji/hacker-cat/
 🯅 fíor chipíneach | U+1FBC5 | https://emoj.ie/ga/emoji/stick-figure/
 🯆 fíor chipíneach agus a lámha san aer | U+1FBC6 | https://emoj.ie/ga/emoji/stick-figure-with-arms-raised/
 🯇 fíor chipíneach ag claonadh ar chlé | U+1FBC7 | https://emoj.ie/ga/emoji/stick-figure-leaning-left/
