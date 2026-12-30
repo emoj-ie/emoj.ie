@@ -1,7 +1,6 @@
 <script lang="ts">
   /**
-   * Whole messages you tap to copy, with a translation under them if there is
-   * one. On a phone each can go straight to an app through the share menu.
+   * Whole messages you tap to copy. On a phone each can go straight to an app through the share menu.
    */
   import FlagText from './FlagText.svelte';
   import Icon from './Icon.svelte';
@@ -11,13 +10,10 @@
 
   let {
     items,
-    lang,
     locale,
     link = '',
   }: {
-    items: [string, string?][];
-    /** What the messages are written in. */
-    lang: Locale;
+    items: string[];
     locale: Locale;
     /** Goes with a shared message; nothing does without one. */
     link?: string;
@@ -30,11 +26,10 @@
 </script>
 
 <div class="messages">
-  {#each items as [text, said] (text)}
+  {#each items as text (text)}
     <div>
       <button class={['say', { ok: last === text }]} onclick={() => copy(text)}
-        ><span {lang}><FlagText {text} /></span>{#if said}<small lang="en">{said}</small
-          >{/if}</button
+        ><span><FlagText {text} /></span></button
       >
       <button
         class="share"
@@ -75,7 +70,6 @@
   .say {
     display: grid;
     align-content: center;
-    gap: 3px;
     min-height: 68px;
     padding: 12px var(--g);
     font-size: 1.1875rem;
@@ -89,10 +83,6 @@
     width: 1.3em;
     height: 1.3em;
     vertical-align: -0.3em;
-  }
-  small {
-    font-size: 0.9375rem;
-    font-weight: 500;
   }
   button:hover {
     background: var(--tint);

@@ -13,16 +13,16 @@
 
   const ga = $derived(data.locale === 'ga');
   const theme = $derived(data.theme);
-  const heading = $derived(ga ? theme.ga : `${theme.en} messages`);
+  const heading = $derived(ga ? theme.name : `${theme.name} messages`);
   const title = $derived(
     ga
-      ? `${theme.ga}: teachtaireachtaí emoji le cóipeáil | emoj.ie`
-      : `${theme.en} messages with emoji to copy and paste | emoj.ie`
+      ? `${theme.name}: teachtaireachtaí emoji le cóipeáil | emoj.ie`
+      : `${theme.name} messages with emoji to copy and paste | emoj.ie`
   );
   const description = $derived(
     ga
-      ? `Teachtaireachtaí le hemoji le cóipeáil: ${theme.irish[0][0]} ${theme.irish[1][0]} I nGaeilge agus i mBéarla.`
-      : `${theme.en} messages with emoji, in English and Irish. Tap one to copy it: ${theme.english[0]}`
+      ? `Teachtaireachtaí le hemoji le cóipeáil: ${theme.messages.slice(0, 2).join(' ')}`
+      : `${theme.name} messages with emoji. Tap one to copy it: ${theme.messages.slice(0, 2).join(' ')}`
   );
   const root = $derived(`${ga ? '/ga' : ''}/`);
   const home = $derived(`https://emoj.ie${root}`);
@@ -43,15 +43,6 @@
 
 <SeoHead {title} {description} {canonicalUrl} {jsonLd} alternates={data.alternates} />
 
-{#snippet english()}
-  <h2>{ga ? 'I mBéarla' : 'In English'}</h2>
-  <MessageList items={theme.english.map((m) => [m])} lang="en" locale={data.locale} {link} />
-{/snippet}
-{#snippet irish()}
-  <h2>{ga ? 'I nGaeilge' : 'In Irish'}</h2>
-  <MessageList items={theme.irish} lang="ga" locale={data.locale} {link} />
-{/snippet}
-
 <main id="main-content" class="w-{theme.world}">
   <Poster
     title={heading}
@@ -66,11 +57,11 @@
   {#if linkable}
     <LinkChoice locale={data.locale} />
   {/if}
-  {#if ga}{@render irish()}{@render english()}{:else}{@render english()}{@render irish()}{/if}
+  <MessageList items={theme.messages} locale={data.locale} {link} />
   {#if data.hasCombinations}
     <h2>
       <a href="{root}emoji-combinations/{theme.slug}/"
-        >{t(data.locale, 'combinations')}: {theme[data.locale]}<Icon name="arrow" /></a
+        >{t(data.locale, 'combinations')}: {theme.name}<Icon name="arrow" /></a
       >
     </h2>
   {/if}

@@ -201,9 +201,6 @@
       <div class="name">
         <Breadcrumbs items={breadcrumbItems} />
         <h1 class="emoji-detail-title" style={titleSize(displayName)}>{displayName}</h1>
-        {#if data.otherName && data.otherName !== displayName}
-          <p lang={loc === 'ga' ? 'en' : 'ga'}>{data.otherName}</p>
-        {/if}
       </div>
       <div class="act emoji-actions">
         {#if data.pictureOnly}

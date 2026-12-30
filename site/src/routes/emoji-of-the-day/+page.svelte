@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import MeaningList from '#lib/components/MeaningList.svelte';
   import Poster from '#lib/components/Poster.svelte';
+  import ShareDay from '#lib/components/ShareDay.svelte';
   import SeoHead from '#lib/components/SeoHead.svelte';
   import { tileHref } from '#lib/data/tiles';
   import { dublinDateString } from '#lib/discovery/eotd';
@@ -54,6 +55,7 @@
           >{t('en', 'copy')}</button
         >
         <a href={tileHref(today.tile, false)}>About it</a>
+        <ShareDay emoji={today.tile[0]} reason={today.meaning} />
       </div>
     {/if}
   </section>

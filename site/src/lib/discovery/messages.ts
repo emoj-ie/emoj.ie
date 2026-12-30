@@ -12,7 +12,7 @@ export interface MessageTheme {
   /** Searches that offer these: lower case, no accents, split by "|". */
   asked: string;
   english: string[];
-  /** Irish, and what it says in English. */
+  /** Irish, and what it says in English for whoever checks it: not shown. */
   irish: [string, string][];
 }
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ShareDay from './ShareDay.svelte';
   import { loadSearchData } from '#lib/search/index';
   import type { SearchEntry } from '#lib/search/engine';
   import { pickEotd, dublinDateString, type EotdPick } from '#lib/discovery/eotd';
@@ -75,6 +76,7 @@
       <div>
         <button onclick={() => eotd && copyEmoji(toCopyable(eotd.entry), 'discovery')}>Copy</button>
         <a href={String(eotd.entry.detailRoute)}>About it</a>
+        <ShareDay emoji={String(eotd.entry.emoji)} reason={eotd.reason} />
       </div>
     {/if}
   </div>
