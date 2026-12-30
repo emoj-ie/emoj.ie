@@ -51,7 +51,7 @@ annotations where they exist. Details: https://emoj.ie/about/licensing/
 - [How to type emoji on any device](https://emoj.ie/how-to-type-emoji/)
 - [Emoji combinations to copy](https://emoj.ie/emoji-combinations/): one page a theme, such as
   https://emoj.ie/emoji-combinations/birthday/ or https://emoj.ie/emoji-combinations/love/
-- [Messages with emoji to copy, in English and Irish](https://emoj.ie/emoji-messages/): such as
+- [Messages with emoji to copy](https://emoj.ie/emoji-messages/): such as
   https://emoj.ie/emoji-messages/new-year/ or https://emoj.ie/emoji-messages/birthday/
 - [Emoji of the day](https://emoj.ie/emoji-of-the-day/): an emoji for every date, and why
 - [Combine emoji](https://emoj.ie/combine/): put several in a row, then copy them all or share a link
