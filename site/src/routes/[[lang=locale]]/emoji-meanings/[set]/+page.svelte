@@ -97,6 +97,12 @@
     font-weight: 900;
     letter-spacing: -0.04em;
     line-height: 1.1;
-    scroll-margin-top: 68px;
+    /* No row of links stays under the header here. */
+    scroll-margin-top: -54px;
+  }
+  @media (width >= 1000px) {
+    h2 {
+      scroll-margin-top: 0;
+    }
   }
 </style>

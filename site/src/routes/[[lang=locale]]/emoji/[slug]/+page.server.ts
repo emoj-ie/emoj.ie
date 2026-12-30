@@ -5,6 +5,7 @@ import { CATEGORY_GLYPHS, rendersNatively } from '#lib/data/popular';
 import { comparedTiles, isPictureOnly, toTile } from '#lib/data/make-tiles';
 import { describeEmoji, describeEmojiGa } from '#lib/utils/meaning';
 import { gaEntryForHex, gaEntryForSlug, allGaEntries } from '#lib/i18n/ga-slugs';
+import { dayOf } from '#lib/discovery/days';
 import { COLLECTIONS, collectionText } from '#lib/discovery/collections';
 import { COMPARISONS, comparisonText } from '#lib/data/comparisons';
 import { localeFromParam } from '#lib/i18n/messages';
@@ -142,9 +143,11 @@ export const load: PageServerLoad = async ({ params }) => {
     : [];
 
   const combinations = combinationsWith(emoji.emoji);
+  const day = locale === 'en' && !emoji.isVariant ? dayOf(emoji.emoji) : undefined;
 
   return {
     ...(combinations.length > 1 ? { combinations } : {}),
+    ...(day ? { day } : {}),
     ...(tonedStyles.length ? { tonedStyles } : {}),
     needsTitleDisambiguation,
     inCollections,

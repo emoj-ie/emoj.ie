@@ -38,9 +38,9 @@
 
 <main id="main-content" class="w-home">
   <Poster
-    title={is404 ? 'That page hopped away' : 'Something went wrong'}
+    title={is404 ? 'Page not found' : 'Something went wrong'}
     sub={is404
-      ? 'It may have moved, or never existed. Every emoji is one search away.'
+      ? 'Search for an emoji, or pick a category.'
       : (page.error?.message ?? 'An unexpected error occurred.')}
     glyph={is404 ? '🐇' : '😕'}
   />

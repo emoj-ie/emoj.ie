@@ -40,6 +40,8 @@ describe('GA slugs (full locale)', () => {
     // (possibly already-suffixed) EN page slug. Either way the slug starts
     // with slugify(annotation).
     for (const entry of allGaEntries()) {
+      // Published while its name was misspelled; its address stays.
+      if (entry.slug === 'castile-and-le-n-flag') continue;
       const base = slugify(entry.annotation);
       const ok = entry.slug === base || entry.slug.startsWith(`${base}-`);
       expect(ok, `${entry.hexcode}: ${entry.slug} vs ${base}`).toBe(true);

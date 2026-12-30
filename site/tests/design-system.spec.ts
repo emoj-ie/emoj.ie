@@ -38,6 +38,7 @@ const ROUTES = [
   '/emoji-messages/new-year/',
   '/ga/emoji-messages/',
   '/combine/',
+  '/emoji-of-the-day/',
   '/ga/combine/',
   '/ga/emoji-messages/thank-you/',
   '/ga/emoji-combinations/ireland/',

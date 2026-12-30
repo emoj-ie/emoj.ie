@@ -20,8 +20,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'party-time',
     title: 'Party Time 🎉',
-    blurb:
-      'Everything you need to start the celebration, no venue required. Confetti first, questions later.',
+    blurb: 'Confetti, balloons, music and drinks for a party or an invitation.',
     hexcodes: [
       '1F389',
       '1F38A',
@@ -42,7 +41,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'cozy-night-in',
     title: 'Cozy Night In 🕯️',
-    blurb: 'Blanket on, phone on silent, world politely declined. These are the soft hours.',
+    blurb: 'Candles, socks, hot drinks, books and television for a night at home.',
     hexcodes: [
       '1F56F',
       '1F9E6',
@@ -63,8 +62,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'food-fight',
     title: 'Food Fight 🍕',
-    blurb:
-      'The main characters of every craving, assembled in one dangerous place. Browse hungry at your own risk.',
+    blurb: 'Pizza, burgers, tacos, sushi, doughnuts and other favourite foods.',
     hexcodes: [
       '1F355',
       '1F354',
@@ -87,8 +85,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'nature-walk',
     title: 'Nature Walk 🌿',
-    blurb:
-      'Fresh air for your keyboard. Take the scenic route through leaves, light and little creatures.',
+    blurb: 'Leaves, trees, mushrooms, mountains and small creatures.',
     hexcodes: [
       '1F33F',
       '1F333',
@@ -110,8 +107,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'love-notes',
     title: 'Love Notes 💌',
-    blurb:
-      'For crushes, anniversaries and everything that makes your chest do the thing. Handle with care.',
+    blurb: 'Hearts, kisses and letters for partners, crushes and anniversaries.',
     hexcodes: [
       '1F48C',
       '2764',
@@ -132,8 +128,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'game-night',
     title: 'Game Night 🎲',
-    blurb:
-      'Friendly competition, questionable alliances, at least one flipped board. May the best thumb win.',
+    blurb: 'Dice, cards, chess, darts and video games.',
     hexcodes: [
       '1F3B2',
       '1F3AE',
@@ -154,8 +149,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'spooky-season',
     title: 'Spooky Season 🎃',
-    blurb:
-      'Pumpkins, phantoms and a perfectly reasonable amount of screaming. The veil is thin, the vibes are thick.',
+    blurb: 'Pumpkins, ghosts, bats, spiders and skulls for Halloween.',
     hexcodes: [
       '1F383',
       '1F47B',
@@ -176,7 +170,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'winter-warmers',
     title: 'Winter Warmers ☕',
-    blurb: 'Cold outside, toasty in here. Stack these next to a radiator and feel your toes again.',
+    blurb: 'Hot drinks, scarves, gloves, coats and snow for cold days.',
     hexcodes: [
       '2615',
       '1F9E3',
@@ -197,8 +191,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'sea-and-sunshine',
     title: 'Sea & Sunshine 🌊',
-    blurb:
-      'Salt in the air, sand in everything. Bottle the summer and send it to someone who needs it.',
+    blurb: 'Waves, shells, sun and ice cream for the beach.',
     hexcodes: [
       '1F30A',
       '2600',
@@ -219,8 +212,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'study-sesh',
     title: 'Study Sesh 📚',
-    blurb:
-      'Caffeine, focus and the gentle panic of a deadline. You absolutely have time for one more chapter.',
+    blurb: 'Books, pens, coffee and laptops for study and exams.',
     hexcodes: [
       '1F4DA',
       '1F4D6',
@@ -241,8 +233,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'big-mood-energy',
     title: 'Big Mood Energy 😤',
-    blurb:
-      'For days when one emoji has to carry the whole paragraph. Maximum feeling, minimum typing.',
+    blurb: 'Confidence, pride and energy: muscles, fire, rockets and trophies.',
     hexcodes: [
       '1F624',
       '1F4AA',
@@ -263,8 +254,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'irish-weather',
     title: 'Irish Weather ☘️🌧️',
-    blurb:
-      'Forty shades of rain, four seasons before lunch. Pack a brolly, a jumper and unshakeable optimism.',
+    blurb: 'Rain, wind, fog, rainbows and umbrellas, with a little sun.',
     hexcodes: [
       '2618',
       '1F327',

@@ -1148,6 +1148,13 @@ button.blk:active {
   line-height: 0.95;
 }
 
+/* Tall enough for a thumb, without moving anything. */
+.day h2 a {
+  display: block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+
 .day p {
   max-width: 24ch;
   margin-top: 7px;
@@ -2661,6 +2668,9 @@ dialog[open] {
   }
   .blk {
     padding: 14px 16px;
+  }
+  .blk.day {
+    padding-inline: var(--g);
   }
   .tiles .blk {
     min-height: 168px;

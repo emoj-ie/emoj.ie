@@ -68,7 +68,7 @@
 
 <section class="disc" aria-label="Discover">
   <div class="blk day w-{eotd?.entry.group ?? 'food-drink'}">
-    <h2>Emoji of the day</h2>
+    <h2><a href="/emoji-of-the-day/">Emoji of the day</a></h2>
     {#if eotd}
       <p><b>{eotd.entry.annotation}</b>{eotd.reason}</p>
       <span class="e discovery-emoji" aria-hidden="true">{eotd.entry.emoji}</span>
