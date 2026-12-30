@@ -662,7 +662,7 @@ Formáid: {emoji} {ainm} | {códphointí} | {url}
 🏴󠁥󠁳󠁡󠁳󠁿 asturian flag | U+1F3F4 U+E0065 U+E0073 U+E0061 U+E0073 U+E007F | https://emoj.ie/ga/emoji/asturian-flag/
 🏴󠁥󠁳󠁣󠁢󠁿 cantabria flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0062 U+E007F | https://emoj.ie/ga/emoji/cantabria-flag/
 🏴󠁥󠁳󠁣󠁥󠁿 ceuta flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0065 U+E007F | https://emoj.ie/ga/emoji/ceuta-flag/
-🏴󠁥󠁳󠁣󠁬󠁿 castile and le�n flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006C U+E007F | https://emoj.ie/ga/emoji/castile-and-le-n-flag/
+🏴󠁥󠁳󠁣󠁬󠁿 castile and león flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006C U+E007F | https://emoj.ie/ga/emoji/castile-and-le-n-flag/
 🏴󠁥󠁳󠁣󠁭󠁿 castile-la mancha flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006D U+E007F | https://emoj.ie/ga/emoji/castile-la-mancha-flag/
 🏴󠁥󠁳󠁣󠁮󠁿 canary islands flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E006E U+E007F | https://emoj.ie/ga/emoji/canary-islands-flag/
 🏴󠁥󠁳󠁣󠁴󠁿 catalonia flag | U+1F3F4 U+E0065 U+E0073 U+E0063 U+E0074 U+E007F | https://emoj.ie/ga/emoji/catalonia-flag/
