@@ -14,6 +14,7 @@
   import { closeBar } from '#lib/state/bar.svelte';
   import { getPageEmoji } from '#lib/state/page-copy.svelte';
   import { copyEmoji } from '#lib/utils/copy';
+  import { localeFromPath } from '#lib/i18n/messages';
 
   let { children } = $props();
 
@@ -32,12 +33,13 @@
   });
 
   afterNavigate((navigation) => {
-    if (navigation.type === 'enter') return;
-    closeBar();
     // The server hook sets <html lang> only at render time; the language
     // switcher navigates client-side, so screen readers would keep the old
-    // pronunciation rules without this (issue #22 review).
-    document.documentElement.lang = page.params?.lang === 'ga' ? 'ga' : 'en';
+    // pronunciation rules without this (issue #22 review). An Irish address
+    // that does not exist gets the shared 404.html, built in English.
+    document.documentElement.lang = localeFromPath(page.url.pathname);
+    if (navigation.type === 'enter') return;
+    closeBar();
     const main = document.getElementById('main-content');
     if (main) {
       main.setAttribute('tabindex', '-1');

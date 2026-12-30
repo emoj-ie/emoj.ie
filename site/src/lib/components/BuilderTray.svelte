@@ -17,7 +17,7 @@
   import { getBar, showMessage } from '#lib/state/bar.svelte';
   import { page } from '$app/state';
   import { returnFocus } from '#lib/utils/tap';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
   import { shareLink } from '#lib/state/share-link.svelte';
   import { combineLink } from '#lib/utils/combine-link';
   import { shareText } from '#lib/utils/share';
@@ -32,7 +32,7 @@
     ready = true;
   });
   const items = $derived(ready ? builder.items : []);
-  const locale = $derived(localeFromParam(page.params.lang));
+  const locale = $derived(localeFromPath(page.url.pathname));
   const link = $derived(combineLink(items, locale));
 
   let trayEl = $state<HTMLElement | null>(null);

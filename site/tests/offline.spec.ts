@@ -60,6 +60,33 @@ test.describe('offline support', () => {
     // only, never on a 404 response.
     await page.goto('/emoji/birthday-cake/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveText('You’re offline');
+    // With its styles, and with a search that works, however deep the address.
+    await expect(page.locator('header').first()).not.toHaveCSS(
+      'background-color',
+      'rgba(0, 0, 0, 0)'
+    );
+    await expect(async () => {
+      await page.locator('.search-island input[type="search"]').fill('');
+      await page.locator('.search-island input[type="search"]').fill('fire');
+      await expect(page.locator('.search-island .search-result').first()).toBeVisible({
+        timeout: 1500,
+      });
+    }).toPass({ timeout: 10_000 });
+
+    await page.goto('/ga/emoji/seamrog/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toHaveText('Tá tú as líne');
+    // Search works there too, though no Irish page was ever opened.
+    await expect(async () => {
+      await page.locator('.search-island input[type="search"]').fill('');
+      await page.locator('.search-island input[type="search"]').fill('seamróg');
+      await expect(page.locator('.search-island .search-result').first()).toContainText('seamróg', {
+        ignoreCase: true,
+        timeout: 1500,
+      });
+    }).toPass({ timeout: 10_000 });
+    // Nothing adds the missing slash without a connection.
+    await page.goto('/ga', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('h1')).toHaveText('Tá tú as líne');
 
     // A query-string-decorated URL of a cached page still serves the page,
     // not the fallback (shared links carry ?utm_source=…).

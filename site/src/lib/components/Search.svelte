@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { t, localeFromParam as lfp } from '#lib/i18n/messages';
+  import { t, localeFromPath as lfp } from '#lib/i18n/messages';
   import { onMount, tick } from 'svelte';
   import { afterNavigate, goto } from '$app/navigation';
   import { loadSearchData, messageThemes, searchAnswers } from '#lib/search/index';
@@ -33,7 +33,7 @@
   // let the slower, superseded locale win the cache.
   let loadGeneration = 0;
   let announceTimer: ReturnType<typeof setTimeout> | null = null;
-  const uiLocale = $derived(lfp(page.params.lang));
+  const uiLocale = $derived(lfp(page.url.pathname));
   let inputEl: HTMLInputElement | undefined = $state();
   let containerEl: HTMLDivElement | undefined = $state();
   // Roving result highlight for ↓/↑/Enter (issue #17).
@@ -41,7 +41,7 @@
   let resultAnnouncement = $state('');
 
   async function ensureDataLoaded() {
-    const locale = lfp(page.params.lang);
+    const locale = lfp(page.url.pathname);
     if (dataLoaded && loadedLocale === locale) return;
     // Hold searches while the right locale's index is in flight so a
     // keystroke can't rank against the other locale's data.

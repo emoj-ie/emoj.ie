@@ -131,6 +131,22 @@ export const SUBGROUP_NAMES_GA: Record<string, string> = {
   // flags
   flag: 'bratacha eile',
   'country-flag': 'bratacha tíortha',
+  'subdivision-flag': 'bratacha réigiún',
+  // extras-openmoji and extras-unicode
+  'symbol-other': 'ceadúnais agus comharthaí eile',
+  'regional-indicator': 'litreacha réigiúnacha',
+  emergency: 'éigeandáil',
+  brand: 'brandaí',
+  'ui-element': 'comhéadan',
+  healthcare: 'cúram sláinte',
+  technology: 'teicneolaíocht',
+  'climate-environment': 'aeráid',
+  interaction: 'gothaí tadhaill',
+  gardening: 'garraíodóireacht',
+  people: 'daoine',
+  // component
+  'skin-tone': 'toin chnis',
+  'hair-style': 'stíleanna gruaige',
 };
 
 export function categoryNameGa(key: string): string | null {

@@ -46,7 +46,15 @@ const shell = [
 ];
 // Pages and data that make the offline scope work. 404.html is the SPA
 // shell: offline, it can render any route whose data is already cached.
-const PRECACHE_PAGES = ['/', '/offline/', '/404.html', '/search-index.json', '/days.json'];
+const PRECACHE_PAGES = [
+  '/',
+  '/offline/',
+  '/ga/offline/',
+  '/404.html',
+  '/search-index.json',
+  '/search-index.ga.json',
+  '/days.json',
+];
 
 sw.addEventListener('install', (event) => {
   event.waitUntil(
@@ -121,7 +129,8 @@ async function networkFirstNavigation(request: Request, event: FetchEvent): Prom
       if (shell) return shell;
     }
     // 3. The friendly offline page.
-    return (await cache.match('/offline/')) ?? Response.error();
+    const root = /^\/ga(\/|$)/.test(pageUrl.pathname) ? '/ga' : '';
+    return (await cache.match(`${root}/offline/`)) ?? Response.error();
   }
 }
 

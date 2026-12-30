@@ -18,6 +18,14 @@ test.describe('404 recovery', () => {
     await expect(page.locator('.search-island .search-result').first()).toBeVisible();
   });
 
+  test('an Irish address that does not exist is in Irish', async ({ page }) => {
+    await page.goto('/ga/nil-se-ann/');
+    await expect(page.locator('h1')).toHaveText('Níor aimsíodh an leathanach');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ga');
+    await expect(page.locator('.search-island input')).toHaveAttribute('placeholder', /Cuardaigh/);
+    await expect(page.locator('main')).not.toContainText('Food');
+  });
+
   test('legacy --hex URL offers the right emoji', async ({ page }) => {
     await page.goto('/smileys-emotion/face-smiling/grinning-face--1f600/');
     await expect(page.locator('h1')).toHaveText('Page not found');

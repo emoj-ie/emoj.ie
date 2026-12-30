@@ -93,6 +93,7 @@
     },
     {
       name: 'emoj.ie site code',
+      nameGa: 'Cód an tsuímh emoj.ie',
       what: 'The code for this site.',
       whatGa: 'Cód an tsuímh seo.',
       license: 'MIT',
@@ -125,7 +126,7 @@
 
     {#each sources as source (source.name)}
       <section class="license-source">
-        <h2>{source.name}</h2>
+        <h2>{(ga && source.nameGa) || source.name}</h2>
         <p>{ga ? source.whatGa : source.what}</p>
         <ul>
           <li>

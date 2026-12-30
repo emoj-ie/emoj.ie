@@ -26,7 +26,7 @@
  },
  "2120": {
   "slug": "service-mark",
-  "annotation": "service mark",
+  "annotation": "marc seirbhíse",
   "keywords": []
  },
  "2122": {
@@ -178,7 +178,7 @@
  },
  "2605": {
   "slug": "black-star",
-  "annotation": "black star",
+  "annotation": "réalta dhubh",
   "keywords": []
  },
  "2611": {
@@ -835,7 +835,7 @@
  },
  "1F1E6": {
   "slug": "regional-indicator-a",
-  "annotation": "regional indicator A",
+  "annotation": "táscaire réigiúnach A",
   "keywords": []
  },
  "1F1E6-1F1E8": {
@@ -910,7 +910,7 @@
  },
  "1F1E6-1F1F6-1F48E": {
   "slug": "true-south-antarctica-flag",
-  "annotation": "true south (antarctica) flag",
+  "annotation": "bratach na hAntartaice (True South)",
   "keywords": []
  },
  "1F1E6-1F1F7": {
@@ -964,7 +964,7 @@
  },
  "1F1E7": {
   "slug": "regional-indicator-b",
-  "annotation": "regional indicator B",
+  "annotation": "táscaire réigiúnach B",
   "keywords": []
  },
  "1F1E7-1F1E6": {
@@ -1116,7 +1116,7 @@
  },
  "1F1E8": {
   "slug": "regional-indicator-c",
-  "annotation": "regional indicator C",
+  "annotation": "táscaire réigiúnach C",
   "keywords": []
  },
  "1F1E8-1F1E6": {
@@ -1268,7 +1268,7 @@
  },
  "1F1E9": {
   "slug": "regional-indicator-d",
-  "annotation": "regional indicator D",
+  "annotation": "táscaire réigiúnach D",
   "keywords": []
  },
  "1F1E9-1F1EA": {
@@ -1322,7 +1322,7 @@
  },
  "1F1EA": {
   "slug": "regional-indicator-e",
-  "annotation": "regional indicator E",
+  "annotation": "táscaire réigiúnach E",
   "keywords": []
  },
  "1F1EA-1F1E6": {
@@ -1390,7 +1390,7 @@
  },
  "1F1EB": {
   "slug": "regional-indicator-f",
-  "annotation": "regional indicator F",
+  "annotation": "táscaire réigiúnach F",
   "keywords": []
  },
  "1F1EB-1F1EE": {
@@ -1437,7 +1437,7 @@
  },
  "1F1EC": {
   "slug": "regional-indicator-g",
-  "annotation": "regional indicator G",
+  "annotation": "táscaire réigiúnach G",
   "keywords": []
  },
  "1F1EC-1F1E6": {
@@ -1575,7 +1575,7 @@
  },
  "1F1ED": {
   "slug": "regional-indicator-h",
-  "annotation": "regional indicator H",
+  "annotation": "táscaire réigiúnach H",
   "keywords": []
  },
  "1F1ED-1F1F0": {
@@ -1622,7 +1622,7 @@
  },
  "1F1EE": {
   "slug": "regional-indicator-i",
-  "annotation": "regional indicator I",
+  "annotation": "táscaire réigiúnach I",
   "keywords": []
  },
  "1F1EE-1F1E8": {
@@ -1704,7 +1704,7 @@
  },
  "1F1EF": {
   "slug": "regional-indicator-j",
-  "annotation": "regional indicator J",
+  "annotation": "táscaire réigiúnach J",
   "keywords": []
  },
  "1F1EF-1F1EA": {
@@ -1737,7 +1737,7 @@
  },
  "1F1F0": {
   "slug": "regional-indicator-k",
-  "annotation": "regional indicator K",
+  "annotation": "táscaire réigiúnach K",
   "keywords": []
  },
  "1F1F0-1F1EA": {
@@ -1819,7 +1819,7 @@
  },
  "1F1F1": {
   "slug": "regional-indicator-l",
-  "annotation": "regional indicator L",
+  "annotation": "táscaire réigiúnach L",
   "keywords": []
  },
  "1F1F1-1F1E6": {
@@ -1901,7 +1901,7 @@
  },
  "1F1F2": {
   "slug": "regional-indicator-m",
-  "annotation": "regional indicator M",
+  "annotation": "táscaire réigiúnach M",
   "keywords": []
  },
  "1F1F2-1F1E6": {
@@ -2067,7 +2067,7 @@
  },
  "1F1F3": {
   "slug": "regional-indicator-n",
-  "annotation": "regional indicator N",
+  "annotation": "táscaire réigiúnach N",
   "keywords": []
  },
  "1F1F3-1F1E6": {
@@ -2156,7 +2156,7 @@
  },
  "1F1F4": {
   "slug": "regional-indicator-o",
-  "annotation": "regional indicator O",
+  "annotation": "táscaire réigiúnach O",
   "keywords": []
  },
  "1F1F4-1F1F2": {
@@ -2168,7 +2168,7 @@
  },
  "1F1F5": {
   "slug": "regional-indicator-p",
-  "annotation": "regional indicator P",
+  "annotation": "táscaire réigiúnach P",
   "keywords": []
  },
  "1F1F5-1F1E6": {
@@ -2271,7 +2271,7 @@
  },
  "1F1F6": {
   "slug": "regional-indicator-q",
-  "annotation": "regional indicator Q",
+  "annotation": "táscaire réigiúnach Q",
   "keywords": []
  },
  "1F1F6-1F1E6": {
@@ -2283,7 +2283,7 @@
  },
  "1F1F7": {
   "slug": "regional-indicator-r",
-  "annotation": "regional indicator R",
+  "annotation": "táscaire réigiúnach R",
   "keywords": []
  },
  "1F1F7-1F1EA": {
@@ -2323,7 +2323,7 @@
  },
  "1F1F8": {
   "slug": "regional-indicator-s",
-  "annotation": "regional indicator S",
+  "annotation": "táscaire réigiúnach S",
   "keywords": []
  },
  "1F1F8-1F1E6": {
@@ -2475,7 +2475,7 @@
  },
  "1F1F9": {
   "slug": "regional-indicator-t",
-  "annotation": "regional indicator T",
+  "annotation": "táscaire réigiúnach T",
   "keywords": []
  },
  "1F1F9-1F1E6": {
@@ -2599,7 +2599,7 @@
  },
  "1F1FA": {
   "slug": "regional-indicator-u",
-  "annotation": "regional indicator U",
+  "annotation": "táscaire réigiúnach U",
   "keywords": []
  },
  "1F1FA-1F1E6": {
@@ -2653,7 +2653,7 @@
  },
  "1F1FB": {
   "slug": "regional-indicator-v",
-  "annotation": "regional indicator V",
+  "annotation": "táscaire réigiúnach V",
   "keywords": []
  },
  "1F1FB-1F1E6": {
@@ -2707,7 +2707,7 @@
  },
  "1F1FC": {
   "slug": "regional-indicator-w",
-  "annotation": "regional indicator W",
+  "annotation": "táscaire réigiúnach W",
   "keywords": []
  },
  "1F1FC-1F1EB": {
@@ -2726,7 +2726,7 @@
  },
  "1F1FD": {
   "slug": "regional-indicator-x",
-  "annotation": "regional indicator X",
+  "annotation": "táscaire réigiúnach X",
   "keywords": []
  },
  "1F1FD-1F1F0": {
@@ -2738,7 +2738,7 @@
  },
  "1F1FE": {
   "slug": "regional-indicator-y",
-  "annotation": "regional indicator Y",
+  "annotation": "táscaire réigiúnach Y",
   "keywords": []
  },
  "1F1FE-1F1EA": {
@@ -2757,7 +2757,7 @@
  },
  "1F1FF": {
   "slug": "regional-indicator-z",
-  "annotation": "regional indicator Z",
+  "annotation": "táscaire réigiúnach Z",
   "keywords": []
  },
  "1F1FF-1F1E6": {
@@ -3686,7 +3686,7 @@
  },
  "1F3F3-1F7E6-1F7E9-1F7E8": {
   "slug": "berber-flag",
-  "annotation": "berber flag",
+  "annotation": "bratach na mBeirbeireach",
   "keywords": []
  },
  "1F3F3-FE0F": {
@@ -3699,52 +3699,52 @@
  },
  "1F3F3-FE0F-200D-1F4CC-200D-2699-FE0F": {
   "slug": "nail-and-gear-flag",
-  "annotation": "nail and gear flag",
+  "annotation": "bratach an tairne agus an ghiair",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E5": {
   "slug": "red-flag",
-  "annotation": "red flag",
+  "annotation": "bratach dhearg",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E6": {
   "slug": "blue-flag",
-  "annotation": "blue flag",
+  "annotation": "bratach ghorm",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E6-200D-1F30C": {
   "slug": "united-federation-of-planets-flag-star-trek",
-  "annotation": "united federation of planets flag (star trek)",
+  "annotation": "bratach Chónaidhm Aontaithe na bPláinéad (Star Trek)",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E7": {
   "slug": "orange-flag",
-  "annotation": "orange flag",
+  "annotation": "bratach fhlannbhuí",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E8": {
   "slug": "yellow-flag",
-  "annotation": "yellow flag",
+  "annotation": "bratach bhuí",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E9": {
   "slug": "green-flag",
-  "annotation": "green flag",
+  "annotation": "bratach ghlas",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7E9-200D-2B50-200D-1F7E9": {
   "slug": "esperanto-flag",
-  "annotation": "esperanto flag",
+  "annotation": "bratach Esperanto",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7EA": {
   "slug": "purple-flag",
-  "annotation": "purple flag",
+  "annotation": "bratach chorcra",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F7EB": {
   "slug": "brown-flag",
-  "annotation": "brown flag",
+  "annotation": "bratach dhonn",
   "keywords": []
  },
  "1F3F3-FE0F-200D-1F308": {
@@ -3792,122 +3792,122 @@
  },
  "1F3F4-E0061-E0076-E007F": {
   "slug": "alabama-flag",
-  "annotation": "Alabama flag",
+  "annotation": "bratach Alabama",
   "keywords": []
  },
  "1F3F4-E0063-E0061-E0071-E0063-E007F": {
   "slug": "quebec-flag",
-  "annotation": "quebec flag",
+  "annotation": "bratach Québec",
   "keywords": []
  },
  "1F3F4-E0064-E0065-E0062-E0065-E007F": {
   "slug": "berlin-flag",
-  "annotation": "berlin flag",
+  "annotation": "bratach Bheirlín",
   "keywords": []
  },
  "1F3F4-E0064-E0065-E0062-E0079-E007F": {
   "slug": "bavaria-flag",
-  "annotation": "bavaria flag",
+  "annotation": "bratach na Baváire",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E006D-E006C-E007F": {
   "slug": "melilla-flag",
-  "annotation": "melilla flag",
+  "annotation": "bratach Melilla",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E006D-E0063-E007F": {
   "slug": "murcia-flag",
-  "annotation": "murcia flag",
+  "annotation": "bratach Murcia",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E006D-E0064-E007F": {
   "slug": "madrid-autonomous-community-flag",
-  "annotation": "madrid autonomous community flag",
+  "annotation": "bratach Chomhphobal Uathrialach Mhaidrid",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E006E-E0063-E007F": {
   "slug": "navarra-chartered-community",
-  "annotation": "navarra chartered community",
+  "annotation": "bratach Navarra",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0061-E006E-E007F": {
   "slug": "andalusia-flag",
-  "annotation": "andalusia flag",
+  "annotation": "bratach na hAndalúise",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0061-E0072-E007F": {
   "slug": "aragon-flag",
-  "annotation": "aragon flag",
+  "annotation": "bratach Aragón",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0061-E0073-E007F": {
   "slug": "asturian-flag",
-  "annotation": "asturian flag",
+  "annotation": "bratach Asturias",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E006C-E007F": {
   "slug": "castile-and-le-n-flag",
-  "annotation": "castile and león flag",
+  "annotation": "bratach na Caistíle agus León",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E006D-E007F": {
   "slug": "castile-la-mancha-flag",
-  "annotation": "castile-la mancha flag",
+  "annotation": "bratach Castilla-La Mancha",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E006E-E007F": {
   "slug": "canary-islands-flag",
-  "annotation": "canary islands flag",
+  "annotation": "bratach na nOileán Canárach",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E0062-E007F": {
   "slug": "cantabria-flag",
-  "annotation": "cantabria flag",
+  "annotation": "bratach Cantabria",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E0065-E007F": {
   "slug": "ceuta-flag",
-  "annotation": "ceuta flag",
+  "annotation": "bratach Ceuta",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0063-E0074-E007F": {
   "slug": "catalonia-flag",
-  "annotation": "catalonia flag",
+  "annotation": "bratach na Catalóine",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0065-E0078-E007F": {
   "slug": "extremadura-flag",
-  "annotation": "extremadura flag",
+  "annotation": "bratach Extremadura",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0067-E0061-E007F": {
   "slug": "galicia-flag",
-  "annotation": "galicia flag",
+  "annotation": "bratach na Gailíse",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0069-E0062-E007F": {
   "slug": "balearic-islands-flag",
-  "annotation": "balearic islands flag",
+  "annotation": "bratach na nOileán Bailéarach",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0070-E0076-E007F": {
   "slug": "basque-flag",
-  "annotation": "basque flag",
+  "annotation": "bratach Thír na mBascach",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0072-E0069-E007F": {
   "slug": "la-rioja-flag",
-  "annotation": "la rioja flag",
+  "annotation": "bratach La Rioja",
   "keywords": []
  },
  "1F3F4-E0065-E0073-E0076-E0063-E007F": {
   "slug": "valencian-community-flag",
-  "annotation": "valencian community flag",
+  "annotation": "bratach Chomhphobal Valencia",
   "keywords": []
  },
  "1F3F4-E0066-E0072-E0062-E0072-E0065-E007F": {
   "slug": "bretagne-flag",
-  "annotation": "bretagne flag",
+  "annotation": "bratach na Briotáine",
   "keywords": []
  },
  "1F3F4-E0067-E0062-E0065-E006E-E0067-E007F": {
@@ -3933,27 +3933,27 @@
  },
  "1F3F4-E0075-E0073-E0063-E006F-E007F": {
   "slug": "colorado-flag",
-  "annotation": "colorado flag",
+  "annotation": "bratach Colorado",
   "keywords": []
  },
  "1F3F4-E0075-E0073-E0063-E0061-E007F": {
   "slug": "california-flag",
-  "annotation": "california flag",
+  "annotation": "bratach California",
   "keywords": []
  },
  "1F3F4-E0075-E0073-E0074-E0078-E007F": {
   "slug": "texas-flag",
-  "annotation": "texas flag",
+  "annotation": "bratach Texas",
   "keywords": []
  },
  "1F3F4-E0077-E0064-E0063-E007F": {
   "slug": "washington-d-c",
-  "annotation": "Washington D.C.",
+  "annotation": "bratach Washington D.C.",
   "keywords": []
  },
  "1F3F4-FE0F-200D-1F170-FE0F": {
   "slug": "red-and-black-flag",
-  "annotation": "red and black flag",
+  "annotation": "bratach dhearg agus dhubh",
   "keywords": []
  },
  "1F3F5": {
@@ -7285,7 +7285,7 @@
  },
  "1F9D1-200D-1FAA9": {
   "slug": "dj",
-  "annotation": "dj",
+  "annotation": "DJ",
   "keywords": []
  },
  "1F9D1-200D-2695-FE0F": {
@@ -8170,37 +8170,37 @@
  },
  "1F10D": {
   "slug": "circled-zero-with-slash",
-  "annotation": "circled zero with slash",
+  "annotation": "náid le slais i gciorcal",
   "keywords": []
  },
  "1F10E": {
   "slug": "circled-anticlockwise-arrow",
-  "annotation": "circled anticlockwise arrow",
+  "annotation": "saighead thuathalach i gciorcal",
   "keywords": []
  },
  "1F10F": {
   "slug": "circled-dollar-sign-with-overlaid-backslash",
-  "annotation": "circled dollar sign with overlaid backslash",
+  "annotation": "comhartha dollair le cúlslais i gciorcal",
   "keywords": []
  },
  "1F12F": {
   "slug": "copyleft-symbol",
-  "annotation": "copyleft symbol",
+  "annotation": "siombail copyleft",
   "keywords": []
  },
  "1F16D": {
   "slug": "circled-cc",
-  "annotation": "circled cc",
+  "annotation": "cc i gciorcal",
   "keywords": []
  },
  "1F16E": {
   "slug": "circled-c-with-overlaid-backslash",
-  "annotation": "circled c with overlaid backslash",
+  "annotation": "c le cúlslais i gciorcal",
   "keywords": []
  },
  "1F16F": {
   "slug": "circled-human-figure",
-  "annotation": "circled human figure",
+  "annotation": "duine i gciorcal",
   "keywords": []
  },
  "1F17E": {
@@ -11658,32 +11658,32 @@
  },
  "1F260": {
   "slug": "rounded-symbol-for-fu",
-  "annotation": "rounded symbol for fu",
+  "annotation": "siombail chruinn fu",
   "keywords": []
  },
  "1F261": {
   "slug": "rounded-symbol-for-lu",
-  "annotation": "rounded symbol for lu",
+  "annotation": "siombail chruinn lu",
   "keywords": []
  },
  "1F262": {
   "slug": "rounded-symbol-for-shou",
-  "annotation": "rounded symbol for shou",
+  "annotation": "siombail chruinn shou",
   "keywords": []
  },
  "1F263": {
   "slug": "rounded-symbol-for-xi",
-  "annotation": "rounded symbol for xi",
+  "annotation": "siombail chruinn xi",
   "keywords": []
  },
  "1F264": {
   "slug": "rounded-symbol-for-shuangxi",
-  "annotation": "rounded symbol for shuangxi",
+  "annotation": "siombail chruinn shuangxi",
   "keywords": []
  },
  "1F265": {
   "slug": "rounded-symbol-for-cai",
-  "annotation": "rounded symbol for cai",
+  "annotation": "siombail chruinn cai",
   "keywords": []
  },
  "1F300": {
@@ -13206,7 +13206,7 @@
  },
  "1F431-200D-1F4BB": {
   "slug": "hacker-cat",
-  "annotation": "hacker cat",
+  "annotation": "cat haiceara",
   "keywords": []
  },
  "1F432": {
@@ -14006,7 +14006,7 @@
  },
  "1F468-200D-1FAA9": {
   "slug": "dj-man",
-  "annotation": "dj man",
+  "annotation": "DJ fireann",
   "keywords": []
  },
  "1F468-200D-2695-FE0F": {
@@ -14374,7 +14374,7 @@
  },
  "1F469-200D-1FAA9": {
   "slug": "dj-woman",
-  "annotation": "dj woman",
+  "annotation": "DJ baineann",
   "keywords": []
  },
  "1F469-200D-2695-FE0F": {
@@ -18875,37 +18875,37 @@
  },
  "1FAD9-200D-1F7E5": {
   "slug": "jar-with-red-content",
-  "annotation": "jar with red content",
+  "annotation": "próca le hábhar dearg",
   "keywords": []
  },
  "1FAD9-200D-1F7E6": {
   "slug": "jar-with-blue-content",
-  "annotation": "jar with blue content",
+  "annotation": "próca le hábhar gorm",
   "keywords": []
  },
  "1FAD9-200D-1F7E7": {
   "slug": "jar-with-orange-content",
-  "annotation": "jar with orange content",
+  "annotation": "próca le hábhar flannbhuí",
   "keywords": []
  },
  "1FAD9-200D-1F7E8": {
   "slug": "jar-with-yellow-content",
-  "annotation": "jar with yellow content",
+  "annotation": "próca le hábhar buí",
   "keywords": []
  },
  "1FAD9-200D-1F7E9": {
   "slug": "jar-with-green-content",
-  "annotation": "jar with green content",
+  "annotation": "próca le hábhar glas",
   "keywords": []
  },
  "1FAD9-200D-1F7EA": {
   "slug": "jar-with-purple-content",
-  "annotation": "jar with purple content",
+  "annotation": "próca le hábhar corcra",
   "keywords": []
  },
  "1FAD9-200D-1F7EB": {
   "slug": "jar-with-brown-content",
-  "annotation": "jar with brown content",
+  "annotation": "próca le hábhar donn",
   "keywords": []
  },
  "1FADA": {
@@ -19275,42 +19275,42 @@
  },
  "1FBC5": {
   "slug": "stick-figure",
-  "annotation": "stick figure",
+  "annotation": "figiúr cipíní",
   "keywords": []
  },
  "1FBC6": {
   "slug": "stick-figure-with-arms-raised",
-  "annotation": "stick figure with arms raised",
+  "annotation": "figiúr cipíní agus a lámha san aer",
   "keywords": []
  },
  "1FBC6-200D-1F457": {
   "slug": "stick-figure-with-dress-and-arms-raised",
-  "annotation": "stick figure with dress and arms raised",
+  "annotation": "figiúr cipíní i ngúna agus a lámha san aer",
   "keywords": []
  },
  "1FBC7": {
   "slug": "stick-figure-leaning-left",
-  "annotation": "stick figure leaning left",
+  "annotation": "figiúr cipíní ag claonadh ar chlé",
   "keywords": []
  },
  "1FBC7-200D-1F457": {
   "slug": "stick-figure-with-dress-leaning-left",
-  "annotation": "stick figure with dress leaning left",
+  "annotation": "figiúr cipíní i ngúna ag claonadh ar chlé",
   "keywords": []
  },
  "1FBC8": {
   "slug": "stick-figure-leaning-right",
-  "annotation": "stick figure leaning right",
+  "annotation": "figiúr cipíní ag claonadh ar dheis",
   "keywords": []
  },
  "1FBC8-200D-1F457": {
   "slug": "stick-figure-with-dress-leaning-right",
-  "annotation": "stick figure with dress leaning right",
+  "annotation": "figiúr cipíní i ngúna ag claonadh ar dheis",
   "keywords": []
  },
  "1FBC9": {
   "slug": "stick-figure-with-dress",
-  "annotation": "stick figure with dress",
+  "annotation": "figiúr cipíní i ngúna",
   "keywords": []
  },
  "002A-FE0F-20E3": {
@@ -19322,12 +19322,12 @@
  },
  "2B0C": {
   "slug": "left-right-black-arrow",
-  "annotation": "left right black arrow",
+  "annotation": "saighead dhubh ar chlé agus ar dheis",
   "keywords": []
  },
  "2B0D": {
   "slug": "up-down-black-arrow",
-  "annotation": "up down black arrow",
+  "annotation": "saighead dhubh suas agus síos",
   "keywords": []
  },
  "2B1B": {
@@ -19352,17 +19352,17 @@
  },
  "2B1F": {
   "slug": "black-pentagon",
-  "annotation": "black pentagon",
+  "annotation": "peinteagán dubh",
   "keywords": []
  },
  "2B2E": {
   "slug": "black-vertical-ellipse",
-  "annotation": "black vertical ellipse",
+  "annotation": "éilips ingearach dubh",
   "keywords": []
  },
  "2B2F": {
   "slug": "white-vertical-ellipse",
-  "annotation": "white vertical ellipse",
+  "annotation": "éilips ingearach bán",
   "keywords": []
  },
  "2B05": {
@@ -19406,72 +19406,72 @@
  },
  "2B8F": {
   "slug": "anticlockwise-triangle-headed-top-u-shaped-arrow",
-  "annotation": "anticlockwise triangle-headed top u-shaped arrow",
+  "annotation": "saighead thuathalach i gcruth U",
   "keywords": []
  },
  "2B20": {
   "slug": "white-pentagon",
-  "annotation": "white pentagon",
+  "annotation": "peinteagán bán",
   "keywords": []
  },
  "2B21": {
   "slug": "white-hexagon",
-  "annotation": "white hexagon",
+  "annotation": "heicseagán bán",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7E5": {
   "slug": "red-hexagon",
-  "annotation": "red hexagon",
+  "annotation": "heicseagán dearg",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7E6": {
   "slug": "blue-hexagon",
-  "annotation": "blue hexagon",
+  "annotation": "heicseagán gorm",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7E7": {
   "slug": "orange-hexagon",
-  "annotation": "orange hexagon",
+  "annotation": "heicseagán flannbhuí",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7E8": {
   "slug": "yellow-hexagon",
-  "annotation": "yellow hexagon",
+  "annotation": "heicseagán buí",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7E9": {
   "slug": "green-hexagon",
-  "annotation": "green hexagon",
+  "annotation": "heicseagán glas",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7EA": {
   "slug": "purple-hexagon",
-  "annotation": "purple hexagon",
+  "annotation": "heicseagán corcra",
   "keywords": []
  },
  "2B21-FE0F-200D-1F7EB": {
   "slug": "brown-hexagon",
-  "annotation": "brown hexagon",
+  "annotation": "heicseagán donn",
   "keywords": []
  },
  "2B21-FE0F-200D-1F308": {
   "slug": "rainbow-hexagon",
-  "annotation": "rainbow hexagon",
+  "annotation": "heicseagán tuar ceatha",
   "keywords": []
  },
  "2B22": {
   "slug": "black-hexagon",
-  "annotation": "black hexagon",
+  "annotation": "heicseagán dubh",
   "keywords": []
  },
  "2B23": {
   "slug": "horizontal-black-hexagon",
-  "annotation": "horizontal black hexagon ",
+  "annotation": "heicseagán dubh cothrománach",
   "keywords": []
  },
  "2B24": {
   "slug": "black-large-circle",
-  "annotation": "black large circle",
+  "annotation": "ciorcal mór dubh",
   "keywords": []
  },
  "2B50": {
@@ -19497,42 +19497,42 @@
  },
  "2B58": {
   "slug": "heavy-circle",
-  "annotation": "heavy circle",
+  "annotation": "ciorcal tiubh",
   "keywords": []
  },
  "2BBA": {
   "slug": "overlapping-white-squares",
-  "annotation": "overlapping white squares",
+  "annotation": "cearnóga bána ag forluí",
   "keywords": []
  },
  "2BBB": {
   "slug": "overlapping-white-and-black-squares",
-  "annotation": "overlapping white and black squares",
+  "annotation": "cearnóga bána agus dubha ag forluí",
   "keywords": []
  },
  "2BBC": {
   "slug": "overlapping-black-squares",
-  "annotation": "overlapping black squares",
+  "annotation": "cearnóga dubha ag forluí",
   "keywords": []
  },
  "2BC3": {
   "slug": "horizontal-black-octagon",
-  "annotation": "horizontal black octagon",
+  "annotation": "ochtagán dubh cothrománach",
   "keywords": []
  },
  "2BC4": {
   "slug": "black-octagon",
-  "annotation": "black octagon",
+  "annotation": "ochtagán dubh",
   "keywords": []
  },
  "2BEA": {
   "slug": "star-with-left-half-black",
-  "annotation": "star with left half black",
+  "annotation": "réalta agus an leath chlé dubh",
   "keywords": []
  },
  "2BEB": {
   "slug": "star-with-right-half-black",
-  "annotation": "star with right half black",
+  "annotation": "réalta agus an leath dheas dubh",
   "keywords": []
  },
  "002D": {
@@ -19736,22 +19736,22 @@
  },
  "23FB": {
   "slug": "power-symbol",
-  "annotation": "power symbol",
+  "annotation": "siombail chumhachta",
   "keywords": []
  },
  "23FC": {
   "slug": "power-on-off-symbol",
-  "annotation": "power on-off symbol",
+  "annotation": "siombail cumhacht air agus as",
   "keywords": []
  },
  "23FD": {
   "slug": "power-on-symbol",
-  "annotation": "power on symbol",
+  "annotation": "siombail cumhacht air",
   "keywords": []
  },
  "23FE": {
   "slug": "power-sleep-symbol",
-  "annotation": "power sleep symbol",
+  "annotation": "siombail codlata",
   "keywords": []
  },
  "24C2": {
@@ -19847,7 +19847,7 @@
  },
  "25C9-FE0F-200D-1F534": {
   "slug": "red-eye",
-  "annotation": "red eye",
+  "annotation": "súil dhearg",
   "keywords": []
  },
  "25C9-FE0F-200D-1F534-200D-25AE-FE0F": {
@@ -19871,32 +19871,32 @@
  },
  "25E7": {
   "slug": "square-with-left-half-black",
-  "annotation": "square with left half black",
+  "annotation": "cearnóg agus an leath chlé dubh",
   "keywords": []
  },
  "25E8": {
   "slug": "square-with-right-half-black",
-  "annotation": "square with right half black",
+  "annotation": "cearnóg agus an leath dheas dubh",
   "keywords": []
  },
  "25E9": {
   "slug": "square-with-upper-left-diagonal-black",
-  "annotation": "square with upper left diagonal black",
+  "annotation": "cearnóg agus an leath thuas ar chlé dubh",
   "keywords": []
  },
  "25EA": {
   "slug": "square-with-lower-right-diagonal-black",
-  "annotation": "square with lower right diagonal black",
+  "annotation": "cearnóg agus an leath thíos ar dheis dubh",
   "keywords": []
  },
  "25ED": {
   "slug": "up-pointing-triangle-with-left-half-black",
-  "annotation": "up-pointing triangle with left half black",
+  "annotation": "triantán agus an leath chlé dubh",
   "keywords": []
  },
  "25EE": {
   "slug": "up-pointing-triangle-with-right-half-black",
-  "annotation": "up-pointing triangle with right half black",
+  "annotation": "triantán agus an leath dheas dubh",
   "keywords": []
  },
  "25FB": {
@@ -20422,7 +20422,7 @@
  },
  "229C": {
   "slug": "circled-equals",
-  "annotation": "circled equals",
+  "annotation": "comhartha cothroime i gciorcal",
   "keywords": []
  },
  "231A": {
@@ -20744,42 +20744,42 @@
  },
  "2691-FE0F-200D-1F7E5": {
   "slug": "deep-red-flag",
-  "annotation": "deep red flag",
+  "annotation": "bratach dhúdhearg",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E6": {
   "slug": "deep-blue-flag",
-  "annotation": "deep blue flag",
+  "annotation": "bratach dhúghorm",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E7": {
   "slug": "deep-orange-flag",
-  "annotation": "deep orange flag",
+  "annotation": "bratach dhúfhlannbhuí",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E8": {
   "slug": "deep-yellow-flag",
-  "annotation": "deep yellow flag",
+  "annotation": "bratach dhúbhuí",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E9": {
   "slug": "deep-green-flag",
-  "annotation": "deep green flag",
+  "annotation": "bratach dhúghlas",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E9-200D-2605-FE0F": {
   "slug": "browncoat-flag",
-  "annotation": "browncoat flag",
+  "annotation": "bratach na Browncoats",
   "keywords": []
  },
  "2691-FE0F-200D-1F7EA": {
   "slug": "deep-purple-flag",
-  "annotation": "deep purple flag",
+  "annotation": "bratach dhúchorcra",
   "keywords": []
  },
  "2691-FE0F-200D-1F7EB": {
   "slug": "deep-brown-flag",
-  "annotation": "deep brown flag",
+  "annotation": "bratach dhúdhonn",
   "keywords": []
  },
  "2764-FE0F-200D-1F525": {
@@ -20809,117 +20809,117 @@
  },
  "E000": {
   "slug": "goldfish",
-  "annotation": "goldfish",
+  "annotation": "iasc órga",
   "keywords": []
  },
  "E0A0": {
   "slug": "north",
-  "annotation": "north",
+  "annotation": "ó thuaidh",
   "keywords": []
  },
  "E0A1": {
   "slug": "transmission",
-  "annotation": "transmission",
+  "annotation": "tarchur",
   "keywords": []
  },
  "E0A2": {
   "slug": "sos-stencil",
-  "annotation": "sos stencil",
+  "annotation": "stionsal SOS",
   "keywords": []
  },
  "E0A3": {
   "slug": "ok-stencil",
-  "annotation": "ok stencil",
+  "annotation": "stionsal OK",
   "keywords": []
  },
  "E0A4": {
   "slug": "no-stencil",
-  "annotation": "no stencil",
+  "annotation": "stionsal NO",
   "keywords": []
  },
  "E0A5": {
   "slug": "warning-strip",
-  "annotation": "warning strip",
+  "annotation": "stiall rabhaidh",
   "keywords": []
  },
  "E0A6": {
   "slug": "warning-strip-right",
-  "annotation": "warning strip right",
+  "annotation": "stiall rabhaidh ar dheis",
   "keywords": []
  },
  "E0A7": {
   "slug": "arrow-turn-right",
-  "annotation": "arrow turn right",
+  "annotation": "saighead ag casadh ar dheis",
   "keywords": []
  },
  "E0A8": {
   "slug": "emergency-exit-door",
-  "annotation": "emergency exit door",
+  "annotation": "doras éalaithe éigeandála",
   "keywords": []
  },
  "E0A9": {
   "slug": "location-indicator-red",
-  "annotation": "location indicator red",
+  "annotation": "táscaire suímh dearg",
   "keywords": []
  },
  "E0AA": {
   "slug": "electric-plug-red",
-  "annotation": "electric plug red",
+  "annotation": "plocóid leictreach dhearg",
   "keywords": []
  },
  "E0AB": {
   "slug": "timer",
-  "annotation": "timer",
+  "annotation": "amadóir",
   "keywords": []
  },
  "E0AC": {
   "slug": "person-with-medical-mask",
-  "annotation": "person with medical mask",
+  "annotation": "duine le masc leighis",
   "keywords": []
  },
  "E0AD": {
   "slug": "person-sneezing-into-elbow",
-  "annotation": "person sneezing into elbow",
+  "annotation": "duine ag sraothartach san uillinn",
   "keywords": []
  },
  "E0AE": {
   "slug": "disinfect-surface",
-  "annotation": "disinfect surface",
+  "annotation": "dromchla a dhíghalrú",
   "keywords": []
  },
  "E0AF": {
   "slug": "quarantine",
-  "annotation": "quarantine",
+  "annotation": "coraintín",
   "keywords": []
  },
  "E0B0": {
   "slug": "social-distancing",
-  "annotation": "social distancing",
+  "annotation": "scaradh sóisialta",
   "keywords": []
  },
  "E0B1": {
   "slug": "sanitizer-spray",
-  "annotation": "sanitizer spray",
+  "annotation": "sprae díghalraithe",
   "keywords": []
  },
  "E0B2": {
   "slug": "wash-hands",
-  "annotation": "wash hands",
+  "annotation": "lámha a ní",
   "keywords": []
  },
  "E0B3": {
   "slug": "temperature-taking",
-  "annotation": "temperature taking",
+  "annotation": "teocht a thógáil",
   "keywords": []
  },
  "E0B4": {
   "slug": "medical-gloves",
-  "annotation": "medical gloves",
+  "annotation": "lámhainní leighis",
   "keywords": []
  },
  "E0C0": {
   "slug": "half-orange-fruit",
-  "annotation": "half orange fruit",
+  "annotation": "leath oráiste",
   "keywords": []
  },
  "E0C1": {
@@ -20929,17 +20929,17 @@
  },
  "E0C2": {
   "slug": "lentils-with-spaetzle",
-  "annotation": "lentils with spaetzle",
+  "annotation": "lintilí le spätzle",
   "keywords": []
  },
  "E0C3": {
   "slug": "pretzel-e0c3",
-  "annotation": "pretzel",
+  "annotation": "preatsal",
   "keywords": []
  },
  "E0C4": {
   "slug": "pomegranate",
-  "annotation": "pomegranate",
+  "annotation": "pomagránait",
   "keywords": []
  },
  "E0C5": {
@@ -20949,37 +20949,37 @@
  },
  "E0C6": {
   "slug": "roasted-coffee-bean",
-  "annotation": "roasted coffee bean",
+  "annotation": "pónaire caife rósta",
   "keywords": []
  },
  "E0C7": {
   "slug": "cake",
-  "annotation": "cake",
+  "annotation": "cáca",
   "keywords": []
  },
  "E0C8": {
   "slug": "champignon-brown",
-  "annotation": "champignon brown",
+  "annotation": "beacán donn",
   "keywords": []
  },
  "E0C9": {
   "slug": "champignon-white",
-  "annotation": "champignon white",
+  "annotation": "beacán bán",
   "keywords": []
  },
  "E0CA": {
   "slug": "boule-bread",
-  "annotation": "boule bread",
+  "annotation": "builín cruinn",
   "keywords": []
  },
  "E0CB": {
   "slug": "glass-bottle",
-  "annotation": "glass bottle",
+  "annotation": "buidéal gloine",
   "keywords": []
  },
  "E0CC": {
   "slug": "plastic-bottle",
-  "annotation": "plastic bottle",
+  "annotation": "buidéal plaisteach",
   "keywords": []
  },
  "E0FF": {
@@ -20989,47 +20989,47 @@
  },
  "E001": {
   "slug": "donkey-e001",
-  "annotation": "donkey",
+  "annotation": "asal",
   "keywords": []
  },
  "E1C0": {
   "slug": "wireframes",
-  "annotation": "wireframes",
+  "annotation": "sreangfhrámaí",
   "keywords": []
  },
  "E1C1": {
   "slug": "code-editor",
-  "annotation": "code editor",
+  "annotation": "eagarthóir cóid",
   "keywords": []
  },
  "E1C2": {
   "slug": "autonomous-car",
-  "annotation": "autonomous car",
+  "annotation": "carr féintiomána",
   "keywords": []
  },
  "E1C3": {
   "slug": "switch",
-  "annotation": "switch",
+  "annotation": "lasc",
   "keywords": []
  },
  "E1C4": {
   "slug": "surveillance",
-  "annotation": "surveillance",
+  "annotation": "faireachas",
   "keywords": []
  },
  "E1C6": {
   "slug": "augmented-reality",
-  "annotation": "augmented reality",
+  "annotation": "réaltacht bhreisithe",
   "keywords": []
  },
  "E1C7": {
   "slug": "led",
-  "annotation": "led",
+  "annotation": "LED",
   "keywords": []
  },
  "E1C8": {
   "slug": "motor",
-  "annotation": "motor",
+  "annotation": "mótar",
   "keywords": []
  },
  "E1C9": {
@@ -21039,32 +21039,32 @@
  },
  "E1CA": {
   "slug": "virtual-reality",
-  "annotation": "virtual reality",
+  "annotation": "réaltacht fhíorúil",
   "keywords": []
  },
  "E1CB": {
   "slug": "cable",
-  "annotation": "cable",
+  "annotation": "cábla",
   "keywords": []
  },
  "E1CC": {
   "slug": "tablet",
-  "annotation": "tablet",
+  "annotation": "táibléad",
   "keywords": []
  },
  "E1CD": {
   "slug": "gps",
-  "annotation": "gps",
+  "annotation": "GPS",
   "keywords": []
  },
  "E1CE": {
   "slug": "smartwatch",
-  "annotation": "smartwatch",
+  "annotation": "uaireadóir cliste",
   "keywords": []
  },
  "E1CF": {
   "slug": "washing-machine",
-  "annotation": "washing machine",
+  "annotation": "meaisín níocháin",
   "keywords": []
  },
  "E1D0": {
@@ -21074,12 +21074,12 @@
  },
  "E1D1": {
   "slug": "keyboard-e1d1",
-  "annotation": "keyboard",
+  "annotation": "méarchlár",
   "keywords": []
  },
  "E1D2": {
   "slug": "drone",
-  "annotation": "drone",
+  "annotation": "drón",
   "keywords": []
  },
  "E1D3": {
@@ -21089,177 +21089,177 @@
  },
  "E1D4": {
   "slug": "wire",
-  "annotation": "wire",
+  "annotation": "sreang",
   "keywords": []
  },
  "E1D5": {
   "slug": "potentiometer",
-  "annotation": "potentiometer",
+  "annotation": "poitéinsiméadar",
   "keywords": []
  },
  "E1D6": {
   "slug": "solar-cell",
-  "annotation": "solar cell",
+  "annotation": "gréinchill",
   "keywords": []
  },
  "E1D7": {
   "slug": "circuit",
-  "annotation": "circuit",
+  "annotation": "ciorcad",
   "keywords": []
  },
  "E1D8": {
   "slug": "qr-code",
-  "annotation": "qr code",
+  "annotation": "cód QR",
   "keywords": []
  },
  "E1D9": {
   "slug": "barcode",
-  "annotation": "barcode",
+  "annotation": "barrachód",
   "keywords": []
  },
  "E002": {
   "slug": "poppy",
-  "annotation": "poppy",
+  "annotation": "poipín",
   "keywords": []
  },
  "E2C0": {
   "slug": "iceberg",
-  "annotation": "iceberg",
+  "annotation": "cnoc oighir",
   "keywords": []
  },
  "E2C1": {
   "slug": "floating-ice",
-  "annotation": "floating ice",
+  "annotation": "oighear ar snámh",
   "keywords": []
  },
  "E2C2": {
   "slug": "floating-ice-broken",
-  "annotation": "floating ice broken",
+  "annotation": "oighear briste ar snámh",
   "keywords": []
  },
  "E2C3": {
   "slug": "polar-research-station",
-  "annotation": "polar research station",
+  "annotation": "stáisiún taighde polach",
   "keywords": []
  },
  "E2C4": {
   "slug": "ice-core-sample",
-  "annotation": "ice core sample",
+  "annotation": "sampla de chroí oighir",
   "keywords": []
  },
  "E2C6": {
   "slug": "ice-shelf",
-  "annotation": "ice shelf",
+  "annotation": "seilf oighir",
   "keywords": []
  },
  "E2C7": {
   "slug": "ice-shelf-melting",
-  "annotation": "ice shelf melting",
+  "annotation": "seilf oighir ag leá",
   "keywords": []
  },
  "E2C8": {
   "slug": "polar-explorer",
-  "annotation": "polar explorer",
+  "annotation": "taiscéalaí polach",
   "keywords": []
  },
  "E2C9": {
   "slug": "polar-explorer-man",
-  "annotation": "polar explorer man",
+  "annotation": "taiscéalaí polach fireann",
   "keywords": []
  },
  "E2CA": {
   "slug": "polar-explorer-woman",
-  "annotation": "polar explorer woman",
+  "annotation": "taiscéalaí polach baineann",
   "keywords": []
  },
  "E2CB": {
   "slug": "oil-spill",
-  "annotation": "oil spill",
+  "annotation": "doirteadh ola",
   "keywords": []
  },
  "E2CC": {
   "slug": "exhaust-gases-factory",
-  "annotation": "exhaust gases factory",
+  "annotation": "gáis sceite ó mhonarcha",
   "keywords": []
  },
  "E2CD": {
   "slug": "solar-energy",
-  "annotation": "solar energy",
+  "annotation": "fuinneamh gréine",
   "keywords": []
  },
  "E2CE": {
   "slug": "meat-consumption",
-  "annotation": "meat consumption",
+  "annotation": "ithe feola",
   "keywords": []
  },
  "E2CF": {
   "slug": "exhaust-gases-car",
-  "annotation": "exhaust gases car",
+  "annotation": "gáis sceite ó charr",
   "keywords": []
  },
  "E2D0": {
   "slug": "sea-level-rise",
-  "annotation": "sea level rise",
+  "annotation": "ardú leibhéal na farraige",
   "keywords": []
  },
  "E2D1": {
   "slug": "wind-energy",
-  "annotation": "wind energy",
+  "annotation": "fuinneamh gaoithe",
   "keywords": []
  },
  "E2D2": {
   "slug": "reusable-bag",
-  "annotation": "reusable bag",
+  "annotation": "mála in-athúsáidte",
   "keywords": []
  },
  "E2D3": {
   "slug": "radioactive-waste",
-  "annotation": "radioactive waste",
+  "annotation": "dramhaíl radaighníomhach",
   "keywords": []
  },
  "E2D4": {
   "slug": "nuclear-power-plant",
-  "annotation": "nuclear power plant",
+  "annotation": "stáisiún cumhachta núicléiche",
   "keywords": []
  },
  "E2D5": {
   "slug": "nuclear-power-plant-ruin",
-  "annotation": "nuclear power plant ruin",
+  "annotation": "fothrach stáisiúin cumhachta núicléiche",
   "keywords": []
  },
  "E2D6": {
   "slug": "geiger-counter",
-  "annotation": "geiger counter",
+  "annotation": "áiritheoir Geiger",
   "keywords": []
  },
  "E2D7": {
   "slug": "nuclear-worker-man",
-  "annotation": "nuclear worker man",
+  "annotation": "oibrí núicléach fireann",
   "keywords": []
  },
  "E2D8": {
   "slug": "nuclear-worker-woman",
-  "annotation": "nuclear worker woman",
+  "annotation": "oibrí núicléach baineann",
   "keywords": []
  },
  "E2D9": {
   "slug": "nuclear-protection",
-  "annotation": "nuclear protection",
+  "annotation": "cosaint núicléach",
   "keywords": []
  },
  "E2DA": {
   "slug": "atom-bomb",
-  "annotation": "atom bomb",
+  "annotation": "buama adamhach",
   "keywords": []
  },
  "E003": {
   "slug": "doe",
-  "annotation": "doe",
+  "annotation": "eilit",
   "keywords": []
  },
  "E004": {
   "slug": "spouting-orca",
-  "annotation": "spouting-orca",
+  "annotation": "cráin dhubh ag séideadh uisce",
   "keywords": []
  },
  "E04A": {
@@ -21294,7 +21294,7 @@
  },
  "E005": {
   "slug": "orca",
-  "annotation": "orca",
+  "annotation": "cráin dhubh",
   "keywords": []
  },
  "E05A": {
@@ -21329,7 +21329,7 @@
  },
  "E006": {
   "slug": "narwhal",
-  "annotation": "narwhal",
+  "annotation": "narbhal",
   "keywords": []
  },
  "E06A": {
@@ -21354,267 +21354,267 @@
  },
  "E007": {
   "slug": "beluga",
-  "annotation": "beluga",
+  "annotation": "míol mór bán",
   "keywords": []
  },
  "E008": {
   "slug": "porpoise",
-  "annotation": "porpoise",
+  "annotation": "muc mhara",
   "keywords": []
  },
  "E08A": {
   "slug": "wild-fire",
-  "annotation": "wild fire",
+  "annotation": "dóiteán fiáin",
   "keywords": []
  },
  "E08B": {
   "slug": "evacuate-fire",
-  "annotation": "evacuate fire",
+  "annotation": "aslonnú ó dhóiteán",
   "keywords": []
  },
  "E08C": {
   "slug": "warning-tsunami",
-  "annotation": "warning tsunami",
+  "annotation": "rabhadh súnámaí",
   "keywords": []
  },
  "E08D": {
   "slug": "warning-volcano",
-  "annotation": "warning volcano",
+  "annotation": "rabhadh bolcáin",
   "keywords": []
  },
  "E08E": {
   "slug": "warning-fire",
-  "annotation": "warning fire",
+  "annotation": "rabhadh dóiteáin",
   "keywords": []
  },
  "E08F": {
   "slug": "authority",
-  "annotation": "authority",
+  "annotation": "údarás",
   "keywords": []
  },
  "E009": {
   "slug": "pigeon",
-  "annotation": "pigeon",
+  "annotation": "colúr",
   "keywords": []
  },
  "E09A": {
   "slug": "volcano-ashes",
-  "annotation": "volcano ashes",
+  "annotation": "luaith bholcánach",
   "keywords": []
  },
  "E09B": {
   "slug": "tsunami",
-  "annotation": "tsunami",
+  "annotation": "súnámaí",
   "keywords": []
  },
  "E09C": {
   "slug": "earthquake",
-  "annotation": "earthquake",
+  "annotation": "crith talún",
   "keywords": []
  },
  "E09D": {
   "slug": "landslide",
-  "annotation": "landslide",
+  "annotation": "sciorradh talún",
   "keywords": []
  },
  "E09E": {
   "slug": "avalanche",
-  "annotation": "avalanche",
+  "annotation": "maidhm shneachta",
   "keywords": []
  },
  "E09F": {
   "slug": "flood",
-  "annotation": "flood",
+  "annotation": "tuile",
   "keywords": []
  },
  "E010": {
   "slug": "macaw",
-  "annotation": "macaw",
+  "annotation": "macá",
   "keywords": []
  },
  "E10A": {
   "slug": "swipe-right",
-  "annotation": "swipe right",
+  "annotation": "svaidhpeáil ar dheis",
   "keywords": []
  },
  "E10B": {
   "slug": "swipe-down",
-  "annotation": "swipe down",
+  "annotation": "svaidhpeáil síos",
   "keywords": []
  },
  "E10C": {
   "slug": "finger-pushing-button",
-  "annotation": "finger pushing button",
+  "annotation": "méar ag brú cnaipe",
   "keywords": []
  },
  "E10D": {
   "slug": "exit",
-  "annotation": "exit",
+  "annotation": "slí amach",
   "keywords": []
  },
  "E011": {
   "slug": "microbe-e011",
-  "annotation": "microbe",
+  "annotation": "miocrób",
   "keywords": []
  },
  "E14A": {
   "slug": "motorbike-helmet",
-  "annotation": "motorbike helmet",
+  "annotation": "clogad gluaisrothair",
   "keywords": []
  },
  "E20A": {
   "slug": "stuttgart-fernsehturm",
-  "annotation": "stuttgart fernsehturm",
+  "annotation": "túr teilifíse Stuttgart",
   "keywords": []
  },
  "E20B": {
   "slug": "space-shuttle",
-  "annotation": "space shuttle",
+  "annotation": "spástointeálaí",
   "keywords": []
  },
  "E20C": {
   "slug": "viennese-coffee-house",
-  "annotation": "viennese coffee house",
+  "annotation": "teach caife i Vín",
   "keywords": []
  },
  "E20D": {
   "slug": "black-hole",
-  "annotation": "black hole",
+  "annotation": "dúpholl",
   "keywords": []
  },
  "E20E": {
   "slug": "foggy-mountain",
-  "annotation": "foggy mountain",
+  "annotation": "sliabh faoi cheo",
   "keywords": []
  },
  "E20F": {
   "slug": "great-pyramid-of-giza",
-  "annotation": "great pyramid of giza",
+  "annotation": "Pirimid Mhór Giza",
   "keywords": []
  },
  "E24A": {
   "slug": "interview",
-  "annotation": "interview",
+  "annotation": "agallamh",
   "keywords": []
  },
  "E24B": {
   "slug": "intricate",
-  "annotation": "intricate",
+  "annotation": "casta",
   "keywords": []
  },
  "E24C": {
   "slug": "simple",
-  "annotation": "simple",
+  "annotation": "simplí",
   "keywords": []
  },
  "E24D": {
   "slug": "return",
-  "annotation": "return",
+  "annotation": "fill",
   "keywords": []
  },
  "E24E": {
   "slug": "close",
-  "annotation": "close",
+  "annotation": "dún",
   "keywords": []
  },
  "E24F": {
   "slug": "forward",
-  "annotation": "forward",
+  "annotation": "ar aghaidh",
   "keywords": []
  },
  "E25A": {
   "slug": "hold",
-  "annotation": "hold",
+  "annotation": "coinnigh",
   "keywords": []
  },
  "E25B": {
   "slug": "duplicate",
-  "annotation": "duplicate",
+  "annotation": "déan cóip",
   "keywords": []
  },
  "E25C": {
   "slug": "save",
-  "annotation": "save",
+  "annotation": "sábháil",
   "keywords": []
  },
  "E25D": {
   "slug": "edit",
-  "annotation": "edit",
+  "annotation": "cuir in eagar",
   "keywords": []
  },
  "E25E": {
   "slug": "home-button",
-  "annotation": "home button",
+  "annotation": "cnaipe baile",
   "keywords": []
  },
  "E25F": {
   "slug": "add-button",
-  "annotation": "add button",
+  "annotation": "cnaipe breiseáin",
   "keywords": []
  },
  "E30A": {
   "slug": "patient-file",
-  "annotation": "patient file",
+  "annotation": "comhad othair",
   "keywords": []
  },
  "E30B": {
   "slug": "patient-clipboard",
-  "annotation": "patient clipboard",
+  "annotation": "cairt othair",
   "keywords": []
  },
  "E30C": {
   "slug": "saline-drip",
-  "annotation": "saline drip",
+  "annotation": "sileadh sáile",
   "keywords": []
  },
  "E30D": {
   "slug": "blood-transfusion",
-  "annotation": "blood transfusion",
+  "annotation": "fuilaistriú",
   "keywords": []
  },
  "E30E": {
   "slug": "swab-pliers",
-  "annotation": "swab pliers",
+  "annotation": "teanchair mhaipín",
   "keywords": []
  },
  "E30F": {
   "slug": "hot-water-bottle",
-  "annotation": "hot-water bottle",
+  "annotation": "buidéal te",
   "keywords": []
  },
  "E31A": {
   "slug": "bed-linen",
-  "annotation": "bed linen",
+  "annotation": "éadaí leapa",
   "keywords": []
  },
  "E31B": {
   "slug": "bandage-change",
-  "annotation": "bandage change",
+  "annotation": "athrú bindealáin",
   "keywords": []
  },
  "E31C": {
   "slug": "eye-pain",
-  "annotation": "eye pain",
+  "annotation": "pian shúile",
   "keywords": []
  },
  "E31D": {
   "slug": "headache",
-  "annotation": "headache",
+  "annotation": "tinneas cinn",
   "keywords": []
  },
  "E31E": {
   "slug": "earache",
-  "annotation": "earache",
+  "annotation": "tinneas cluaise",
   "keywords": []
  },
  "E31F": {
   "slug": "fracture-leg",
-  "annotation": "fracture leg",
+  "annotation": "cos bhriste",
   "keywords": []
  },
  "E32B": {
   "slug": "scales",
-  "annotation": "scales",
+  "annotation": "scálaí",
   "keywords": []
  },
  "E040": {
@@ -21769,182 +21769,182 @@
  },
  "E080": {
   "slug": "assembly-point",
-  "annotation": "assembly point",
+  "annotation": "pointe tionóil",
   "keywords": []
  },
  "E081": {
   "slug": "assembly-group",
-  "annotation": "assembly group",
+  "annotation": "grúpa tionóil",
   "keywords": []
  },
  "E082": {
   "slug": "authority-instruction",
-  "annotation": "authority instruction",
+  "annotation": "treoir ón údarás",
   "keywords": []
  },
  "E083": {
   "slug": "help-others",
-  "annotation": "help others",
+  "annotation": "cabhrú le daoine eile",
   "keywords": []
  },
  "E084": {
   "slug": "drop-cover-hold",
-  "annotation": "drop cover hold",
+  "annotation": "luigh, clúdaigh agus coinnigh greim",
   "keywords": []
  },
  "E085": {
   "slug": "evacuate",
-  "annotation": "evacuate",
+  "annotation": "aslonnú",
   "keywords": []
  },
  "E086": {
   "slug": "evacuate-vertical",
-  "annotation": "evacuate vertical",
+  "annotation": "aslonnú ingearach",
   "keywords": []
  },
  "E087": {
   "slug": "evacuate-downstairs",
-  "annotation": "evacuate downstairs",
+  "annotation": "aslonnú síos an staighre",
   "keywords": []
  },
  "E088": {
   "slug": "evacuate-to-shelter",
-  "annotation": "evacuate to shelter",
+  "annotation": "aslonnú go foscadh",
   "keywords": []
  },
  "E089": {
   "slug": "structural-fire",
-  "annotation": "structural fire",
+  "annotation": "dóiteán foirgnimh",
   "keywords": []
  },
  "E090": {
   "slug": "first-aid",
-  "annotation": "first aid",
+  "annotation": "garchabhair",
   "keywords": []
  },
  "E091": {
   "slug": "flagged-point",
-  "annotation": "flagged point",
+  "annotation": "pointe marcáilte le bratach",
   "keywords": []
  },
  "E092": {
   "slug": "flagged-building",
-  "annotation": "flagged building",
+  "annotation": "foirgneamh marcáilte le bratach",
   "keywords": []
  },
  "E093": {
   "slug": "authority-building",
-  "annotation": "authority building",
+  "annotation": "foirgneamh údaráis",
   "keywords": []
  },
  "E094": {
   "slug": "signpost",
-  "annotation": "signpost",
+  "annotation": "cuaille eolais",
   "keywords": []
  },
  "E095": {
   "slug": "mobile-info",
-  "annotation": "mobile info",
+  "annotation": "eolas ar an bhfón",
   "keywords": []
  },
  "E096": {
   "slug": "mobile-message",
-  "annotation": "mobile message",
+  "annotation": "teachtaireacht fóin",
   "keywords": []
  },
  "E097": {
   "slug": "charge-plug",
-  "annotation": "charge plug",
+  "annotation": "plocóid luchtaithe",
   "keywords": []
  },
  "E098": {
   "slug": "shelter",
-  "annotation": "shelter",
+  "annotation": "foscadh",
   "keywords": []
  },
  "E099": {
   "slug": "volcano-eruption",
-  "annotation": "volcano eruption",
+  "annotation": "brúchtadh bolcáin",
   "keywords": []
  },
  "E100": {
   "slug": "tap",
-  "annotation": "tap",
+  "annotation": "tapáil",
   "keywords": []
  },
  "E101": {
   "slug": "double-tap",
-  "annotation": "double tap",
+  "annotation": "tapáil faoi dhó",
   "keywords": []
  },
  "E102": {
   "slug": "three-finger-operation",
-  "annotation": "three finger operation",
+  "annotation": "gníomh le trí mhéar",
   "keywords": []
  },
  "E103": {
   "slug": "move",
-  "annotation": "move",
+  "annotation": "bogadh",
   "keywords": []
  },
  "E104": {
   "slug": "scroll-e104",
-  "annotation": "scroll",
+  "annotation": "scrollú",
   "keywords": []
  },
  "E105": {
   "slug": "swipe",
-  "annotation": "swipe",
+  "annotation": "svaidhpeáil",
   "keywords": []
  },
  "E106": {
   "slug": "scroll-horizontal",
-  "annotation": "scroll horizontal",
+  "annotation": "scrollú cothrománach",
   "keywords": []
  },
  "E107": {
   "slug": "page-move",
-  "annotation": "page move",
+  "annotation": "leathanach a bhogadh",
   "keywords": []
  },
  "E108": {
   "slug": "swipe-left",
-  "annotation": "swipe left",
+  "annotation": "svaidhpeáil ar chlé",
   "keywords": []
  },
  "E109": {
   "slug": "swipe-up",
-  "annotation": "swipe up",
+  "annotation": "svaidhpeáil suas",
   "keywords": []
  },
  "E140": {
   "slug": "first-aid-kit",
-  "annotation": "first aid kit",
+  "annotation": "fearas garchabhrach",
   "keywords": []
  },
  "E141": {
   "slug": "armchair",
-  "annotation": "armchair",
+  "annotation": "cathaoir uilleach",
   "keywords": []
  },
  "E142": {
   "slug": "picture",
-  "annotation": "picture",
+  "annotation": "pictiúr",
   "keywords": []
  },
  "E143": {
   "slug": "lighter",
-  "annotation": "lighter",
+  "annotation": "lastóir",
   "keywords": []
  },
  "E144": {
   "slug": "outlet",
-  "annotation": "outlet",
+  "annotation": "soicéad",
   "keywords": []
  },
  "E145": {
   "slug": "guy-fawkes-mask",
-  "annotation": "guy fawkes mask",
+  "annotation": "masc Guy Fawkes",
   "keywords": []
  },
  "E146": {
@@ -21954,7 +21954,7 @@
  },
  "E147": {
   "slug": "european-name-badge",
-  "annotation": "european name badge",
+  "annotation": "suaitheantas ainm Eorpach",
   "keywords": []
  },
  "E148": {
@@ -21964,57 +21964,57 @@
  },
  "E149": {
   "slug": "tardis",
-  "annotation": "tardis",
+  "annotation": "TARDIS",
   "keywords": []
  },
  "E150": {
   "slug": "espresso-machine",
-  "annotation": "espresso machine",
+  "annotation": "meaisín espresso",
   "keywords": []
  },
  "E151": {
   "slug": "french-press",
-  "annotation": "french press",
+  "annotation": "pota caife Francach",
   "keywords": []
  },
  "E152": {
   "slug": "moka-pot",
-  "annotation": "moka pot",
+  "annotation": "pota moka",
   "keywords": []
  },
  "E153": {
   "slug": "milk-jug",
-  "annotation": "milk jug",
+  "annotation": "crúiscín bainne",
   "keywords": []
  },
  "E154": {
   "slug": "electric-coffee-percolator",
-  "annotation": "electric coffee percolator",
+  "annotation": "síothlán leictreach caife",
   "keywords": []
  },
  "E155": {
   "slug": "drip-coffee-maker",
-  "annotation": "drip coffee maker",
+  "annotation": "meaisín caife sileáin",
   "keywords": []
  },
  "E156": {
   "slug": "coffee-grinder",
-  "annotation": "coffee grinder",
+  "annotation": "muileann caife",
   "keywords": []
  },
  "E157": {
   "slug": "horse-jumping-hurdle",
-  "annotation": "horse jumping hurdle",
+  "annotation": "capall ag léim cliath",
   "keywords": []
  },
  "E181": {
   "slug": "drunk-person",
-  "annotation": "drunk person",
+  "annotation": "duine ar meisce",
   "keywords": []
  },
  "E182": {
   "slug": "person-with-dog",
-  "annotation": "person with dog",
+  "annotation": "duine le madra",
   "keywords": []
  },
  "E183": {
@@ -22024,7 +22024,7 @@
  },
  "E184": {
   "slug": "horse-riding",
-  "annotation": "horse riding",
+  "annotation": "marcaíocht ar chapall",
   "keywords": []
  },
  "E185": {
@@ -22034,12 +22034,12 @@
  },
  "E186": {
   "slug": "man-barista",
-  "annotation": "man barista",
+  "annotation": "barista fireann",
   "keywords": []
  },
  "E187": {
   "slug": "woman-barista",
-  "annotation": "woman barista",
+  "annotation": "barista baineann",
   "keywords": []
  },
  "E188": {
@@ -22049,42 +22049,42 @@
  },
  "E189": {
   "slug": "windsurfing",
-  "annotation": "windsurfing",
+  "annotation": "clársheoltóireacht",
   "keywords": []
  },
  "E200": {
   "slug": "cafeteria",
-  "annotation": "cafeteria",
+  "annotation": "caifitéire",
   "keywords": []
  },
  "E201": {
   "slug": "emergency-exit",
-  "annotation": "emergency exit",
+  "annotation": "slí amach éigeandála",
   "keywords": []
  },
  "E202": {
   "slug": "stairway",
-  "annotation": "stairway",
+  "annotation": "staighre",
   "keywords": []
  },
  "E203": {
   "slug": "town",
-  "annotation": "town",
+  "annotation": "baile",
   "keywords": []
  },
  "E204": {
   "slug": "elevator-e204",
-  "annotation": "elevator",
+  "annotation": "ardaitheoir",
   "keywords": []
  },
  "E205": {
   "slug": "eiffel-tower",
-  "annotation": "eiffel tower",
+  "annotation": "Túr Eiffel",
   "keywords": []
  },
  "E206": {
   "slug": "parking-garage",
-  "annotation": "parking garage",
+  "annotation": "carrchlós ilstórach",
   "keywords": []
  },
  "E207": {
@@ -22104,107 +22104,107 @@
  },
  "E210": {
   "slug": "colossus-of-rhodes",
-  "annotation": "colossus of rhodes",
+  "annotation": "Colasas Ródais",
   "keywords": []
  },
  "E211": {
   "slug": "hanging-gardens-of-babylon",
-  "annotation": "hanging gardens of babylon",
+  "annotation": "Gairdíní Crochta na Bablóine",
   "keywords": []
  },
  "E212": {
   "slug": "lighthouse-of-alexandria",
-  "annotation": "lighthouse of alexandria",
+  "annotation": "Teach Solais Alexandria",
   "keywords": []
  },
  "E213": {
   "slug": "mausoleum-at-halicarnassus",
-  "annotation": "mausoleum at halicarnassus",
+  "annotation": "másailéam Halicarnassus",
   "keywords": []
  },
  "E214": {
   "slug": "statue-of-zeus-at-olympia",
-  "annotation": "statue of zeus at olympia",
+  "annotation": "dealbh Zeus in Olympia",
   "keywords": []
  },
  "E215": {
   "slug": "temple-of-artemis-at-ephesus",
-  "annotation": "temple of artemis at ephesus",
+  "annotation": "teampall Artemis in Ephesus",
   "keywords": []
  },
  "E216": {
   "slug": "moai-e216",
-  "annotation": "moai",
+  "annotation": "dealbh Oileán na Cásca",
   "keywords": []
  },
  "E240": {
   "slug": "mark",
-  "annotation": "mark",
+  "annotation": "marc",
   "keywords": []
  },
  "E241": {
   "slug": "toggle-button",
-  "annotation": "toggle button",
+  "annotation": "cnaipe scoránaithe",
   "keywords": []
  },
  "E242": {
   "slug": "location-indicator",
-  "annotation": "location indicator",
+  "annotation": "táscaire suímh",
   "keywords": []
  },
  "E243": {
   "slug": "scale",
-  "annotation": "scale",
+  "annotation": "scála",
   "keywords": []
  },
  "E244": {
   "slug": "locomotion",
-  "annotation": "locomotion",
+  "annotation": "gluaiseacht",
   "keywords": []
  },
  "E245": {
   "slug": "toggle-button-state-b",
-  "annotation": "toggle button state B",
+  "annotation": "cnaipe scoránaithe, staid B",
   "keywords": []
  },
  "E246": {
   "slug": "people-dialogue",
-  "annotation": "people dialogue",
+  "annotation": "daoine ag comhrá",
   "keywords": []
  },
  "E247": {
   "slug": "safety",
-  "annotation": "safety",
+  "annotation": "sábháilteacht",
   "keywords": []
  },
  "E248": {
   "slug": "chats",
-  "annotation": "chats",
+  "annotation": "comhráite",
   "keywords": []
  },
  "E249": {
   "slug": "collaboration",
-  "annotation": "collaboration",
+  "annotation": "comhoibriú",
   "keywords": []
  },
  "E250": {
   "slug": "hamburger-menu",
-  "annotation": "hamburger menu",
+  "annotation": "roghchlár burgair",
   "keywords": []
  },
  "E251": {
   "slug": "upload",
-  "annotation": "upload",
+  "annotation": "uaslódáil",
   "keywords": []
  },
  "E252": {
   "slug": "download",
-  "annotation": "download",
+  "annotation": "íoslódáil",
   "keywords": []
  },
  "E253": {
   "slug": "share",
-  "annotation": "share",
+  "annotation": "comhroinn",
   "keywords": []
  },
  "E254": {
@@ -22214,277 +22214,277 @@
  },
  "E255": {
   "slug": "copy",
-  "annotation": "copy",
+  "annotation": "cóipeáil",
   "keywords": []
  },
  "E256": {
   "slug": "contacts",
-  "annotation": "contacts",
+  "annotation": "teagmhálaithe",
   "keywords": []
  },
  "E257": {
   "slug": "filter",
-  "annotation": "filter",
+  "annotation": "scagaire",
   "keywords": []
  },
  "E258": {
   "slug": "cursor",
-  "annotation": "cursor",
+  "annotation": "cúrsóir",
   "keywords": []
  },
  "E259": {
   "slug": "details",
-  "annotation": "details",
+  "annotation": "sonraí",
   "keywords": []
  },
  "E260": {
   "slug": "archive",
-  "annotation": "archive",
+  "annotation": "cartlann",
   "keywords": []
  },
  "E261": {
   "slug": "overview",
-  "annotation": "overview",
+  "annotation": "foramharc",
   "keywords": []
  },
  "E262": {
   "slug": "delete",
-  "annotation": "delete",
+  "annotation": "scrios",
   "keywords": []
  },
  "E263": {
   "slug": "comment",
-  "annotation": "comment",
+  "annotation": "nóta tráchta",
   "keywords": []
  },
  "E264": {
   "slug": "more-information",
-  "annotation": "more information",
+  "annotation": "tuilleadh eolais",
   "keywords": []
  },
  "E265": {
   "slug": "sort",
-  "annotation": "sort",
+  "annotation": "sórtáil",
   "keywords": []
  },
  "E266": {
   "slug": "inbox",
-  "annotation": "inbox",
+  "annotation": "bosca isteach",
   "keywords": []
  },
  "E267": {
   "slug": "compose",
-  "annotation": "compose",
+  "annotation": "scríobh",
   "keywords": []
  },
  "E268": {
   "slug": "add-contact",
-  "annotation": "add contact",
+  "annotation": "cuir teagmhálaí leis",
   "keywords": []
  },
  "E269": {
   "slug": "link-e269",
-  "annotation": "link",
+  "annotation": "nasc",
   "keywords": []
  },
  "E280": {
   "slug": "exhausted-face",
-  "annotation": "exhausted face",
+  "annotation": "straoiseog thraochta",
   "keywords": []
  },
  "E281": {
   "slug": "incredulous-face",
-  "annotation": "incredulous face",
+  "annotation": "straoiseog dhíchreidmheach",
   "keywords": []
  },
  "E282": {
   "slug": "dejected-face",
-  "annotation": "dejected face",
+  "annotation": "straoiseog dhubhach",
   "keywords": []
  },
  "E283": {
   "slug": "annoyed-face-with-tongue",
-  "annotation": "annoyed face with tongue",
+  "annotation": "straoiseog chrosta agus teanga amuigh",
   "keywords": []
  },
  "E300": {
   "slug": "female-doctor",
-  "annotation": "female doctor",
+  "annotation": "dochtúir baineann",
   "keywords": []
  },
  "E301": {
   "slug": "male-doctor",
-  "annotation": "male doctor",
+  "annotation": "dochtúir fireann",
   "keywords": []
  },
  "E302": {
   "slug": "female-nurse",
-  "annotation": "female nurse",
+  "annotation": "altra baineann",
   "keywords": []
  },
  "E303": {
   "slug": "male-nurse",
-  "annotation": "male nurse",
+  "annotation": "altra fireann",
   "keywords": []
  },
  "E305": {
   "slug": "pills",
-  "annotation": "pills",
+  "annotation": "piollaí",
   "keywords": []
  },
  "E306": {
   "slug": "plaster",
-  "annotation": "plaster",
+  "annotation": "greimlín",
   "keywords": []
  },
  "E307": {
   "slug": "medication",
-  "annotation": "medication",
+  "annotation": "cógas",
   "keywords": []
  },
  "E308": {
   "slug": "ecg-waves",
-  "annotation": "ecg waves",
+  "annotation": "tonnta ECG",
   "keywords": []
  },
  "E309": {
   "slug": "first-aid-bag",
-  "annotation": "first aid bag",
+  "annotation": "mála garchabhrach",
   "keywords": []
  },
  "E312": {
   "slug": "liver",
-  "annotation": "liver",
+  "annotation": "ae",
   "keywords": []
  },
  "E313": {
   "slug": "stomach",
-  "annotation": "stomach",
+  "annotation": "goile",
   "keywords": []
  },
  "E314": {
   "slug": "large-intestine",
-  "annotation": "large intestine",
+  "annotation": "stéig mhór",
   "keywords": []
  },
  "E315": {
   "slug": "intestine",
-  "annotation": "intestine",
+  "annotation": "stéig",
   "keywords": []
  },
  "E316": {
   "slug": "kidney",
-  "annotation": "kidney",
+  "annotation": "duán",
   "keywords": []
  },
  "E318": {
   "slug": "forceps",
-  "annotation": "forceps",
+  "annotation": "teanchair",
   "keywords": []
  },
  "E319": {
   "slug": "brain-e319",
-  "annotation": "brain",
+  "annotation": "inchinn",
   "keywords": []
  },
  "E320": {
   "slug": "knee-pain",
-  "annotation": "knee pain",
+  "annotation": "pian ghlúine",
   "keywords": []
  },
  "E321": {
   "slug": "backache",
-  "annotation": "backache",
+  "annotation": "pian droma",
   "keywords": []
  },
  "E322": {
   "slug": "joint-pain",
-  "annotation": "joint pain",
+  "annotation": "pian alt",
   "keywords": []
  },
  "E324": {
   "slug": "clinical-thermometer",
-  "annotation": "clinical thermometer",
+  "annotation": "teirmiméadar cliniciúil",
   "keywords": []
  },
  "E325": {
   "slug": "bandage-scissors",
-  "annotation": "bandage scissors",
+  "annotation": "siosúr bindealáin",
   "keywords": []
  },
  "E326": {
   "slug": "crutches",
-  "annotation": "crutches",
+  "annotation": "maidí croise",
   "keywords": []
  },
  "E327": {
   "slug": "wheel-chair",
-  "annotation": "wheel chair",
+  "annotation": "cathaoir rothaí",
   "keywords": []
  },
  "E328": {
   "slug": "stretcher",
-  "annotation": "stretcher",
+  "annotation": "sínteán",
   "keywords": []
  },
  "E329": {
   "slug": "ct-scan",
-  "annotation": "ct scan",
+  "annotation": "scanadh CT",
   "keywords": []
  },
  "E340": {
   "slug": "gardener-man",
-  "annotation": "gardener man",
+  "annotation": "garraíodóir fireann",
   "keywords": []
  },
  "E341": {
   "slug": "gardener-woman",
-  "annotation": "gardener woman",
+  "annotation": "garraíodóir baineann",
   "keywords": []
  },
  "E342": {
   "slug": "gardening-gloves",
-  "annotation": "gardening gloves",
+  "annotation": "lámhainní garraíodóireachta",
   "keywords": []
  },
  "E343": {
   "slug": "lawn-mower",
-  "annotation": "lawn mower",
+  "annotation": "lomaire faiche",
   "keywords": []
  },
  "E344": {
   "slug": "wheelbarrow",
-  "annotation": "wheelbarrow",
+  "annotation": "barra rotha",
   "keywords": []
  },
  "E345": {
   "slug": "spade",
-  "annotation": "spade",
+  "annotation": "spád",
   "keywords": []
  },
  "E346": {
   "slug": "trowel",
-  "annotation": "trowel",
+  "annotation": "lián",
   "keywords": []
  },
  "E347": {
   "slug": "axe-e347",
-  "annotation": "axe",
+  "annotation": "tua",
   "keywords": []
  },
  "E348": {
   "slug": "saw",
-  "annotation": "saw",
+  "annotation": "sábh",
   "keywords": []
  },
  "E380": {
   "slug": "no-handshaking",
-  "annotation": "no handshaking",
+  "annotation": "ná croith lámh",
   "keywords": []
  },
  "E381": {
   "slug": "web-syndication",
-  "annotation": "web syndication",
+  "annotation": "sindeacáitiú gréasáin",
   "keywords": []
  },
  "F000": {

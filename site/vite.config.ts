@@ -53,6 +53,9 @@ export default defineConfig({
         // 'always' it would emit 404/index.html, which Pages ignores.
         fallback: '404.html',
       }),
+      // The service worker answers any address with the offline page, so its
+      // styles and scripts must not depend on how deep that address is.
+      paths: { relative: false },
       // Delivered as a <meta> tag, because GitHub Pages cannot send headers.
       // That rules out frame-ancestors, which browsers ignore in a meta tag.
       csp: {

@@ -4,11 +4,11 @@
   import Menu from './Menu.svelte';
   import StylePicker from './StylePicker.svelte';
   import { page } from '$app/state';
-  import { t, localeFromParam } from '#lib/i18n/messages';
+  import { t, localeFromPath } from '#lib/i18n/messages';
   import { builderState } from '#lib/state/builder.svelte';
   import { cycleTheme } from '#lib/state/theme.svelte';
 
-  const locale = $derived(localeFromParam(page.params.lang));
+  const locale = $derived(localeFromPath(page.url.pathname));
   const prefix = $derived(locale === 'ga' ? '/ga' : '');
   // Same page in the other language when there is one, else that language's
   // home (issue #22 — no auto-detection redirects).

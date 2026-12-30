@@ -3,9 +3,21 @@
   import Poster from '#lib/components/Poster.svelte';
   import { page } from '$app/state';
   import { loadSearchData } from '#lib/search/index';
+  import { localeFromPath } from '#lib/i18n/messages';
   import type { SearchEntry } from '#lib/search/engine';
 
   const is404 = $derived(page.status === 404);
+  const locale = $derived(localeFromPath(page.url.pathname));
+  const ga = $derived(locale === 'ga');
+  const heading = $derived(
+    is404
+      ? ga
+        ? 'Níor aimsíodh an leathanach'
+        : 'Page not found'
+      : ga
+        ? 'Tharla earráid'
+        : 'Something went wrong'
+  );
 
   // Legacy-URL rescue (issue #15): the pre-SvelteKit scheme ended detail
   // routes with "--{hex}" (e.g. /smileys-emotion/face-smiling/
@@ -19,7 +31,7 @@
     const match = /--([0-9a-f]{2,6}(?:-[0-9a-f]{2,6})*)\/?$/i.exec(window.location.pathname);
     if (!match) return;
     const hex = match[1].toLowerCase();
-    loadSearchData()
+    loadSearchData(locale)
       .then((entries) => {
         rescued =
           entries.find((e) => e.hexLower === hex || e.hexLower === hex.replace(/-fe0f/g, '')) ??
@@ -32,22 +44,28 @@
 </script>
 
 <svelte:head>
-  <title>{is404 ? 'Page Not Found' : 'Something Went Wrong'} | emoj.ie</title>
+  <title>{heading} | emoj.ie</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
 <main id="main-content" class="w-home">
   <Poster
-    title={is404 ? 'Page not found' : 'Something went wrong'}
+    title={heading}
     sub={is404
-      ? 'Search for an emoji, or pick a category.'
-      : (page.error?.message ?? 'An unexpected error occurred.')}
+      ? ga
+        ? 'Cuardaigh emoji, nó roghnaigh catagóir.'
+        : 'Search for an emoji, or pick a category.'
+      : ga
+        ? 'Bain triail eile as.'
+        : (page.error?.message ?? 'An unexpected error occurred.')}
     glyph={is404 ? '🐇' : '😕'}
   />
   {#if rescued}
     <a href={String(rescued.detailRoute)} class="blk rescue-link">
-      <small>Were you looking for</small><b>{rescued.emoji} {rescued.annotation}?</b>
+      <small>{ga ? 'An raibh tú ag lorg' : 'Were you looking for'}</small><b
+        >{rescued.emoji} {rescued.annotation}?</b
+      >
     </a>
   {/if}
-  <CategoryWall locale="en" />
+  <CategoryWall {locale} />
 </main>
