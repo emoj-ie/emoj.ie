@@ -178,14 +178,19 @@ test.describe('pages people search for', () => {
     expect((await page.goto(href!))?.status()).toBe(200);
   });
 
-  test('a message copies whole, in English and in Irish', async ({ page }) => {
+  test('a message copies whole, and each page keeps to its language', async ({ page }) => {
     await page.goto('/emoji-messages/');
     await page.locator('.tiles .card').first().click();
     await expect(page).toHaveURL('/emoji-messages/new-year/');
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('.messages .say')).toHaveCount(18);
+    await expect(page.locator('.messages .say')).toHaveCount(12);
     await page.locator('.messages .say').first().click();
     await expect.poll(() => clipboardText(page)).toBe('Happy New Year! 🎆🥂');
+    await expect(page.locator('main [lang]')).toHaveCount(0);
+    await page.goto('/ga/emoji-messages/new-year/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.messages .say')).toHaveCount(6);
+    await expect(page.locator('main')).not.toContainText('Happy New Year');
     await page.getByRole('button', { name: /^Athbhliain faoi mhaise duit/ }).click();
     await expect.poll(() => clipboardText(page)).toBe('Athbhliain faoi mhaise duit! 🎆');
   });
@@ -267,6 +272,17 @@ test.describe('sharing from a phone', () => {
     await expect.poll(() => shared(page)).toBe('Happy birthday! 🎂🎉');
     await page.goto('/emoji-messages/thank-you/');
     await expect(page.locator('label input')).not.toBeChecked();
+  });
+
+  test('the emoji of the day goes with its reason and link', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-03-28T12:00:00Z'));
+    for (const path of ['/', '/emoji-of-the-day/']) {
+      await page.goto(path);
+      await page.getByRole('button', { name: 'Share today’s emoji' }).tap();
+      await expect
+        .poll(() => shared(page))
+        .toMatch(/^Today’s emoji is \S+\nEaster Sunday\n\nhttps:\/\/emoj\.ie\/emoji-of-the-day\/$/);
+    }
   });
 
   test('sympathy never brings a link', async ({ page }) => {

@@ -176,8 +176,6 @@ export const load: PageServerLoad = async ({ params }) => {
     native: rendersNatively(emoji),
     pictureOnly: isPictureOnly(emoji.group),
     styles: stylesOf(emoji.hexcode),
-    /** The name in the other language, when it differs. */
-    otherName: locale === 'ga' ? emoji.annotation : (gaCounterpart?.annotation ?? ''),
     meaning,
     related,
     skinToneVariants,

@@ -16,8 +16,8 @@
   );
   const description = $derived(
     ga
-      ? 'Teachtaireachtaí le hemoji, i nGaeilge agus i mBéarla: an Athbhliain, breithlá, an Nollaig, maidin mhaith, oíche mhaith agus eile.'
-      : 'Messages with emoji, ready to send: New Year, birthday, thank you, good luck, good morning, good night, love, sorry and more, in English and Irish.'
+      ? 'Teachtaireachtaí le hemoji: an Athbhliain, breithlá, an Nollaig, maidin mhaith, oíche mhaith agus eile.'
+      : 'Messages with emoji, ready to send: New Year, birthday, thank you, good luck, good morning, good night, love, sorry and more.'
   );
   const home = $derived(`https://emoj.ie${ga ? '/ga' : ''}/`);
   const canonicalUrl = $derived(`${home}emoji-messages/`);
@@ -36,7 +36,7 @@
 <main id="main-content" class="w-home">
   <Poster
     title={heading}
-    sub={ga ? 'I nGaeilge agus i mBéarla.' : 'Ready to send, in English and Irish.'}
+    sub={ga ? 'Réidh le seoladh' : 'Ready to send'}
     glyph="💬"
     crumbs={[
       { label: t(data.locale, 'breadcrumbHome'), href: ga ? '/ga/' : '/' },

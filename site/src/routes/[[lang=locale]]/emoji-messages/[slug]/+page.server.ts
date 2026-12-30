@@ -16,7 +16,14 @@ export const load: PageServerLoad = ({ params }) => {
   const path = `/emoji-messages/${theme.slug}/`;
   return {
     locale,
-    theme,
+    theme: {
+      slug: theme.slug,
+      glyph: theme.glyph,
+      world: theme.world,
+      name: theme[locale],
+      // A page is in one language: the other one has its own page.
+      messages: locale === 'ga' ? theme.irish.map(([text]) => text) : theme.english,
+    },
     cards: messageCards(locale, theme.slug),
     hasCombinations: THEMES.some((c) => c.slug === theme.slug),
     altPath: locale === 'ga' ? path : `/ga${path}`,

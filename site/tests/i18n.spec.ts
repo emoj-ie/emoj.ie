@@ -20,6 +20,8 @@ test('GA emoji page serves the Irish name at the CLDR slug', async ({ page }) =>
   await page.goto('/ga/emoji/seamrog/');
   expect(await page.locator('html').getAttribute('lang')).toBe('ga');
   await expect(page.locator('h1')).toHaveText('seamróg');
+  // One language to a page.
+  await expect(page.locator('main [lang="en"]')).toHaveCount(0);
   await expect(page).toHaveTitle(/seamróg/);
   // Breadcrumb home is localized.
   await expect(page.locator('nav a', { hasText: 'Baile' })).toBeVisible();

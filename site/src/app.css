@@ -1575,17 +1575,6 @@ button.blk:active {
   color: var(--t);
 }
 
-.name p {
-  margin-top: 8px;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.2;
-}
-
-.name p::first-letter {
-  text-transform: uppercase;
-}
-
 .act {
   display: flex;
   height: 60px;
@@ -2107,13 +2096,24 @@ footer p a {
 }
 
 /* Sharing is for devices with a share menu. Told by the device, not a script. */
-:is(.bar, .tray, .combiner) .share {
+:is(.bar, .tray, .combiner, .day) .share {
   display: none;
 }
 
 @media (hover: none) and (pointer: coarse) {
-  :is(.bar, .tray, .combiner) .share {
+  :is(.bar, .tray, .combiner, .day) .share {
     display: grid;
+  }
+  .day div > * {
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+  .day .share {
+    background: var(--sun);
+  }
+  .day .share svg {
+    width: 22px;
+    height: 22px;
   }
   .bar .share {
     grid-auto-flow: column;
