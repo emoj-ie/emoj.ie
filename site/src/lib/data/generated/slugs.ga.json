@@ -8180,7 +8180,7 @@
  },
  "1F10F": {
   "slug": "circled-dollar-sign-with-overlaid-backslash",
-  "annotation": "comhartha dollair le cúlslais i gciorcal",
+  "annotation": "comhartha dollair i gciorcal agus cúlslais tríd",
   "keywords": []
  },
  "1F12F": {
@@ -8195,7 +8195,7 @@
  },
  "1F16E": {
   "slug": "circled-c-with-overlaid-backslash",
-  "annotation": "c le cúlslais i gciorcal",
+  "annotation": "c i gciorcal agus cúlslais tríd",
   "keywords": []
  },
  "1F16F": {
@@ -19275,42 +19275,42 @@
  },
  "1FBC5": {
   "slug": "stick-figure",
-  "annotation": "figiúr cipíní",
+  "annotation": "fíor chipíneach",
   "keywords": []
  },
  "1FBC6": {
   "slug": "stick-figure-with-arms-raised",
-  "annotation": "figiúr cipíní agus a lámha san aer",
+  "annotation": "fíor chipíneach agus a lámha san aer",
   "keywords": []
  },
  "1FBC6-200D-1F457": {
   "slug": "stick-figure-with-dress-and-arms-raised",
-  "annotation": "figiúr cipíní i ngúna agus a lámha san aer",
+  "annotation": "fíor chipíneach i ngúna agus a lámha san aer",
   "keywords": []
  },
  "1FBC7": {
   "slug": "stick-figure-leaning-left",
-  "annotation": "figiúr cipíní ag claonadh ar chlé",
+  "annotation": "fíor chipíneach ag claonadh ar chlé",
   "keywords": []
  },
  "1FBC7-200D-1F457": {
   "slug": "stick-figure-with-dress-leaning-left",
-  "annotation": "figiúr cipíní i ngúna ag claonadh ar chlé",
+  "annotation": "fíor chipíneach i ngúna ag claonadh ar chlé",
   "keywords": []
  },
  "1FBC8": {
   "slug": "stick-figure-leaning-right",
-  "annotation": "figiúr cipíní ag claonadh ar dheis",
+  "annotation": "fíor chipíneach ag claonadh ar dheis",
   "keywords": []
  },
  "1FBC8-200D-1F457": {
   "slug": "stick-figure-with-dress-leaning-right",
-  "annotation": "figiúr cipíní i ngúna ag claonadh ar dheis",
+  "annotation": "fíor chipíneach i ngúna ag claonadh ar dheis",
   "keywords": []
  },
  "1FBC9": {
   "slug": "stick-figure-with-dress",
-  "annotation": "figiúr cipíní i ngúna",
+  "annotation": "fíor chipíneach i ngúna",
   "keywords": []
  },
  "002A-FE0F-20E3": {
@@ -19741,12 +19741,12 @@
  },
  "23FC": {
   "slug": "power-on-off-symbol",
-  "annotation": "siombail cumhacht air agus as",
+  "annotation": "siombail don lasc cumhachta",
   "keywords": []
  },
  "23FD": {
   "slug": "power-on-symbol",
-  "annotation": "siombail cumhacht air",
+  "annotation": "siombail don chumhacht a chur ar siúl",
   "keywords": []
  },
  "23FE": {
@@ -19881,22 +19881,22 @@
  },
  "25E9": {
   "slug": "square-with-upper-left-diagonal-black",
-  "annotation": "cearnóg agus an leath thuas ar chlé dubh",
+  "annotation": "cearnóg agus an triantán thuas ar chlé dubh",
   "keywords": []
  },
  "25EA": {
   "slug": "square-with-lower-right-diagonal-black",
-  "annotation": "cearnóg agus an leath thíos ar dheis dubh",
+  "annotation": "cearnóg agus an triantán thíos ar dheis dubh",
   "keywords": []
  },
  "25ED": {
   "slug": "up-pointing-triangle-with-left-half-black",
-  "annotation": "triantán agus an leath chlé dubh",
+  "annotation": "triantán lena bharr in airde agus an leath chlé dubh",
   "keywords": []
  },
  "25EE": {
   "slug": "up-pointing-triangle-with-right-half-black",
-  "annotation": "triantán agus an leath dheas dubh",
+  "annotation": "triantán lena bharr in airde agus an leath dheas dubh",
   "keywords": []
  },
  "25FB": {
@@ -20754,7 +20754,7 @@
  },
  "2691-FE0F-200D-1F7E7": {
   "slug": "deep-orange-flag",
-  "annotation": "bratach dhúfhlannbhuí",
+  "annotation": "bratach oráiste dorcha",
   "keywords": []
  },
  "2691-FE0F-200D-1F7E8": {
@@ -20879,7 +20879,7 @@
  },
  "E0AD": {
   "slug": "person-sneezing-into-elbow",
-  "annotation": "duine ag sraothartach san uillinn",
+  "annotation": "duine ag sraothartach isteach i lúb a uillinne",
   "keywords": []
  },
  "E0AE": {
@@ -20994,7 +20994,7 @@
  },
  "E1C0": {
   "slug": "wireframes",
-  "annotation": "sreangfhrámaí",
+  "annotation": "sreangshamhlacha",
   "keywords": []
  },
  "E1C1": {
@@ -21099,7 +21099,7 @@
  },
  "E1D6": {
   "slug": "solar-cell",
-  "annotation": "gréinchill",
+  "annotation": "grianchill",
   "keywords": []
  },
  "E1D7": {
@@ -21144,17 +21144,17 @@
  },
  "E2C4": {
   "slug": "ice-core-sample",
-  "annotation": "sampla de chroí oighir",
+  "annotation": "sampla de chroíleacán oighir",
   "keywords": []
  },
  "E2C6": {
   "slug": "ice-shelf",
-  "annotation": "seilf oighir",
+  "annotation": "oighearchlár",
   "keywords": []
  },
  "E2C7": {
   "slug": "ice-shelf-melting",
-  "annotation": "seilf oighir ag leá",
+  "annotation": "oighearchlár ag leá",
   "keywords": []
  },
  "E2C8": {
@@ -21474,7 +21474,7 @@
  },
  "E20C": {
   "slug": "viennese-coffee-house",
-  "annotation": "teach caife i Vín",
+  "annotation": "teach caife Víneach",
   "keywords": []
  },
  "E20D": {
@@ -21549,7 +21549,7 @@
  },
  "E25F": {
   "slug": "add-button",
-  "annotation": "cnaipe breiseáin",
+  "annotation": "cnaipe “Cuir leis”",
   "keywords": []
  },
  "E30A": {
@@ -21559,12 +21559,12 @@
  },
  "E30B": {
   "slug": "patient-clipboard",
-  "annotation": "cairt othair",
+  "annotation": "fáisc-chlár othair",
   "keywords": []
  },
  "E30C": {
   "slug": "saline-drip",
-  "annotation": "sileadh sáile",
+  "annotation": "diltálaire sailíne",
   "keywords": []
  },
  "E30D": {
@@ -21594,7 +21594,7 @@
  },
  "E31C": {
   "slug": "eye-pain",
-  "annotation": "pian shúile",
+  "annotation": "pian sa tsúil",
   "keywords": []
  },
  "E31D": {
@@ -21974,7 +21974,7 @@
  },
  "E151": {
   "slug": "french-press",
-  "annotation": "pota caife Francach",
+  "annotation": "pota caife loine",
   "keywords": []
  },
  "E152": {
@@ -21994,7 +21994,7 @@
  },
  "E155": {
   "slug": "drip-coffee-maker",
-  "annotation": "meaisín caife sileáin",
+  "annotation": "silghléas caife",
   "keywords": []
  },
  "E156": {
@@ -22004,7 +22004,7 @@
  },
  "E157": {
   "slug": "horse-jumping-hurdle",
-  "annotation": "capall ag léim cliath",
+  "annotation": "capall ag léim thar chliath",
   "keywords": []
  },
  "E181": {
@@ -22104,32 +22104,32 @@
  },
  "E210": {
   "slug": "colossus-of-rhodes",
-  "annotation": "Colasas Ródais",
+  "annotation": "Colasas Ródas",
   "keywords": []
  },
  "E211": {
   "slug": "hanging-gardens-of-babylon",
-  "annotation": "Gairdíní Crochta na Bablóine",
+  "annotation": "Gairdíní Léibheann na Bablóine",
   "keywords": []
  },
  "E212": {
   "slug": "lighthouse-of-alexandria",
-  "annotation": "Teach Solais Alexandria",
+  "annotation": "Faras Chathair Alastair",
   "keywords": []
  },
  "E213": {
   "slug": "mausoleum-at-halicarnassus",
-  "annotation": "másailéam Halicarnassus",
+  "annotation": "másailéam Hailicearnasas",
   "keywords": []
  },
  "E214": {
   "slug": "statue-of-zeus-at-olympia",
-  "annotation": "dealbh Zeus in Olympia",
+  "annotation": "dealbh Shéas in Oilimpia",
   "keywords": []
  },
  "E215": {
   "slug": "temple-of-artemis-at-ephesus",
-  "annotation": "teampall Artemis in Ephesus",
+  "annotation": "teampall Artaimíse in Eifeasas",
   "keywords": []
  },
  "E216": {
@@ -22304,7 +22304,7 @@
  },
  "E283": {
   "slug": "annoyed-face-with-tongue",
-  "annotation": "straoiseog chrosta agus teanga amuigh",
+  "annotation": "straoiseog chrosta agus a teanga amuigh",
   "keywords": []
  },
  "E300": {
@@ -22389,7 +22389,7 @@
  },
  "E320": {
   "slug": "knee-pain",
-  "annotation": "pian ghlúine",
+  "annotation": "pian sa ghlúin",
   "keywords": []
  },
  "E321": {

@@ -19,7 +19,8 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   'love-notes': {
     title: 'Litreacha Grá',
-    blurb: 'Croíthe, póga agus litreacha do pháirtithe agus do chomóradh.',
+    blurb:
+      'Croíthe, póga agus litreacha do pháirtithe, do dhaoine a bhfuil dúil agat iontu agus do chomóradh bliana.',
   },
   'game-night': {
     title: 'Oíche Chluichí',
@@ -43,11 +44,11 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   'big-mood-energy': {
     title: 'Mothúcháin Mhóra',
-    blurb: 'Muinín, bród agus fuinneamh: matáin, tine, roicéid agus corn.',
+    blurb: 'Muinín, bród agus fuinneamh: matáin, tine, roicéid agus coirn.',
   },
   'irish-weather': {
     title: 'Aimsir na hÉireann',
-    blurb: 'Báisteach, gaoth, ceo, bogha báistí agus scáthanna, le beagán gréine.',
+    blurb: 'Báisteach, gaoth, ceo, bogha báistí agus scáthanna fearthainne, le beagán gréine.',
   },
   'new-year': {
     title: 'Athbhliain faoi mhaise',
@@ -56,7 +57,7 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   christmas: {
     title: 'An Nollaig',
     blurb:
-      'Crainn, bronntanais, Daidí na Nollag agus sneachta, do chártaí agus do theachtaireachtaí teaghlaigh.',
+      'Crainn, bronntanais, Daidí na Nollag agus sneachta do chártaí, d’fhotheidil agus do chomhráite teaghlaigh.',
   },
   birthday: {
     title: 'Lá Breithe',
@@ -89,16 +90,15 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   autumn: {
     title: 'An Fómhar',
-    blurb: 'Duilleoga ag titim, bia an fhómhair agus éadaí teo.',
+    blurb: 'Duilleoga ag titim, bia an fhómhair agus sraitheanna d’éadaí teo.',
   },
   congratulations: {
     title: 'Comhghairdeas',
-    blurb: 'Bualadh bos, coirn agus sláinte do phost nua, do scrúdú nó d’aon dea-scéal.',
+    blurb: 'Bualadh bos, coirn agus sláintí do phost, do scrúdú nó d’aon dea-scéal.',
   },
   'good-luck': {
     title: 'Ádh Mór',
-    blurb:
-      'Seamair cheithre dhuille, méara crosáilte agus comharthaí áidh roimh scrúdú, cluiche nó agallamh.',
+    blurb: 'Seamair, méara crosáilte agus briochtaí sonais roimh scrúdú, cluiche nó agallamh.',
   },
   'thank-you': {
     title: 'Go Raibh Maith Agat',
@@ -106,16 +106,16 @@ export const COLLECTIONS_GA: Record<string, { title: string; blurb: string }> = 
   },
   sympathy: {
     title: 'Comhbhrón',
-    blurb: 'Emoji ciúine agus caoine do theachtaireacht comhbhróin.',
+    blurb: 'Emoji ciúine agus caoine do theachtaireacht chomhbhróin.',
   },
   pride: {
     title: 'Bród',
     blurb:
-      'Bratacha an bhogha báistí agus bratach trasinscneach, croíthe i ngach dath agus emoji cóisire.',
+      'Bratacha an bhogha báistí agus bratach thrasinscneach, croíthe i ngach dath agus emoji cóisire.',
   },
   travel: {
     title: 'Taisteal',
-    blurb: 'Eitleáin, pasanna, léarscáileanna agus málaí don turas agus do na grianghraif.',
+    blurb: 'Eitleáin, pasanna, léarscáileanna agus cásanna don turas agus do na grianghraif.',
   },
   'new-baby': {
     title: 'Leanbh Nua',
@@ -157,12 +157,12 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'shamrock-vs-four-leaf-clover': {
     title: 'Seamróg nó seamair cheithre dhuille',
     difference:
-      'Comhair na duilleoga: tá trí cinn ar an tseamróg ☘️ agus ceithre cinn ar an tseamair 🍀. Siombail d’Éirinn agus do Naomh Pádraig í an tseamróg, mar sin úsáid í d’aon rud Éireannach. Comhartha áidh í an tseamair cheithre dhuille: guigh ádh ar dhuine le 🍀 agus Lá Fhéile Pádraig sona le ☘️.',
+      'Comhair na duilleoga: tá trí cinn ar an tseamróg ☘️ agus ceithre cinn ar an tseamair 🍀. Siombail d’Éirinn agus do Naomh Pádraig í an tseamróg, mar sin úsáid í d’aon rud Éireannach. Comhartha áidh í an tseamair cheithre dhuille: guigh ádh do dhuine le 🍀 agus Lá Fhéile Pádraig sona dó le ☘️.',
   },
   'grinning-face-vs-grinning-face-with-big-eyes': {
     title: 'Aghaidh gháiriteach nó súile móra',
     difference:
-      'Sna súile atá an difríocht: tá súile ciúine ubhchruthacha ag 😀, agus tá súile móra ar leathadh ag 😃. Léann 😀 mar ghiúmar maith simplí. Cuireann 😃 beagán sceitimíní nó iontais leis, amhail is go bhfuil dea-scéala díreach faighte agat.',
+      'Sna súile atá an difríocht: tá súile ciúine ubhchruthacha ag 😀, agus tá súile móra ar leathadh ag 😃. Tugann 😀 le fios go bhfuil dea-ghiúmar ort. Cuireann 😃 beagán sceitimíní nó iontais leis, amhail is go bhfuil dea-scéala díreach faighte agat.',
   },
   'beaming-face-vs-grinning-face-with-smiling-eyes': {
     title: 'Straois nó gáire, súile gealgháireacha',
@@ -172,12 +172,12 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'face-with-tears-of-joy-vs-rolling-on-the-floor-laughing': {
     title: 'Deora áthais nó sna trithí',
     difference:
-      'Gáire ina sheasamh é 😂, le deoir ar gach leiceann. Tá 🤣 iompaithe ar a thaobh, ag gáire chomh mór sin nach féidir leis suí díreach. Úsáid 😂 do rud atá greannmhar agus 🤣 do rud atá thar a bheith greannmhar. Cuir cúpla ceann i ndiaidh a chéile le béim a chur air.',
+      'Tá 😂 ag gáire agus a cheann díreach, le deoir ar gach leiceann. Tá 🤣 iompaithe ar a thaobh, ag gáire chomh mór sin nach féidir leis suí díreach. Úsáid 😂 do rud atá greannmhar agus 🤣 do rud atá thar a bheith greannmhar. Cuir cúpla ceann i ndiaidh a chéile le béim a chur air.',
   },
   'loudly-crying-face-vs-crying-face': {
     title: 'Ag caoineadh go hard nó go ciúin',
     difference:
-      'Sileann 😢 deoir chiúin amháin; caoineann 😭 ina slaoda agus a bhéal ar leathadh. Léann 😢 mar bhrón ciúin dáiríre. Is é 😭 an ceann drámatúil: fíorbhriseadh croí, ach chomh minic céanna mothú láidir ar bith, fiú “tá sé seo rómhaith”.',
+      'Sileann 😢 deoir chiúin amháin; bíonn 😭 ag gol go faíoch agus a bhéal ar leathadh. Cuireann 😢 brón ciúin dáiríre in iúl. Is é 😭 an ceann drámatúil: fíorbhriseadh croí, ach chomh minic céanna mothú láidir ar bith, fiú “tá sé seo rómhaith”.',
   },
   'red-heart-vs-heart-suit': {
     title: 'Croí dearg nó hart na gcártaí',
@@ -195,9 +195,9 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
       'Aontú ginearálta é 👍️: sea, ceart go leor, go breá. Déanann 👌 fáinne leis an méar agus an ordóg a chiallaíonn “díreach i gceart”, níos gaire do “foirfe” ná do “maith go leor”. I bhfreagra gearr, d’fhéadfadh 👍️ a bheith giorraisc; bíonn 👌 beagán níos teolaí.',
   },
   'confounded-face-vs-confused-face': {
-    title: 'Ciaptha nó mearbhall',
+    title: 'Ciaptha nó mearaithe',
     difference:
-      'Fáscann 😖 a aghaidh ar fad le frustrachas: ciaptha, cráite, “ách”. Ní dhéanann 😕 ach a bhéal a chlaonadh, beagán trína chéile nó gan a bheith cinnte. Úsáid 😕 do “hmm, níl sé sin ceart” agus 😖 do “tá sé seo do mo chur as mo mheabhair”.',
+      'Fáisceann 😖 a aghaidh ar fad le frustrachas: ciaptha, cráite, “ách”. Ní dhéanann 😕 ach a bhéal a chlaonadh, beagán trína chéile nó gan a bheith cinnte. Úsáid 😕 do “hmm, níl sé sin ceart” agus 😖 do “tá sé seo do mo chur as mo mheabhair”.',
   },
   'sleepy-face-vs-sleeping-face': {
     title: 'Codlatach nó ina chodladh',
@@ -205,7 +205,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
       'Tá 😪 codlatach ach ina dhúiseacht: boilgeog óna shrón atá ann, ón manga, agus ní deoir. Tá 😴 ina chodladh go sámh, agus zzz os a chionn. Úsáid 😪 do “tá mé traochta” agus 😴 do “oíche mhaith”, nó lena rá go bhfuil rud éigin leadránach.',
   },
   'face-with-crossed-out-eyes-vs-face-with-spiral-eyes': {
-    title: 'Súile croiseanna nó súile bíseacha',
+    title: 'Croiseanna in áit súl nó súile bíseacha',
     difference:
       'Tá X in áit gach súile ag 😵: leagtha amach, “ní chreidim a bhfaca mé”. Tá bís in áit gach súile ag 😵‍💫: meadhrán, mearbhall, an ceann ag casadh le barraíocht eolais. Don gheit, úsáid 😵; don mhearbhall, úsáid 😵‍💫.',
   },
@@ -242,7 +242,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'indonesia-vs-monaco-flag': {
     title: 'Bratach: an Indinéis nó Monacó',
     difference:
-      'Dearg os cionn bán atá ar an dá bhratach. Sa chruth atá an difríocht: tá bratach na hIndinéise níos leithne ná bratach Mhonacó. Féach ar an ainm sula gcóipeálann tú ceann acu.',
+      'Dearg os cionn an bháin atá ar an dá bhratach. Sa chruth atá an difríocht: tá bratach na hIndinéise níos leithne ná bratach Mhonacó. Féach ar an ainm sula gcóipeálann tú ceann acu.',
   },
   'indonesia-vs-poland-flag': {
     title: 'Bratach: an Indinéis nó an Pholainn',
@@ -292,7 +292,7 @@ export const COMPARISONS_GA: Record<string, { title: string; difference: string 
   'united-states-vs-liberia-flag': {
     title: 'Bratach: SAM nó an Libéir',
     difference:
-      'Féach ar an gcúinne gorm. Tá 50 réalta bheaga ar bhratach Stáit Aontaithe Mheiriceá, agus 13 stríoc. Tá réalta mhór amháin ar bhratach na Libéire, agus 11 stríoc.',
+      'Féach ar an gcúinne gorm. Tá 50 réalta bheag ar bhratach Stáit Aontaithe Mheiriceá, agus 13 stríoc. Tá réalta mhór amháin ar bhratach na Libéire, agus 11 stríoc.',
   },
   'india-vs-niger-flag': {
     title: 'Bratach: an India nó an Nígir',

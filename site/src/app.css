@@ -2218,6 +2218,7 @@ body:has(.builder-note) {
   place-items: center;
   height: 54px;
   font-weight: 800;
+  line-height: 1.15;
 }
 
 /* A computer has no share menu: there the link is copied instead. */

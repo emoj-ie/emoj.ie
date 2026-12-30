@@ -76,7 +76,7 @@ test('the full builder says so, in the tray, in the page language', async ({ pag
   await page.goto('/ga/');
   await page.locator('.m .c').first().click();
   await expect(page.locator('.tray .builder-note')).toContainText('50');
-  await expect(page.locator('.tray .go')).toHaveText('Cóipeáil uile');
+  await expect(page.locator('.tray .go')).toHaveText('Cóipeáil gach rud');
   await page.locator('.tray').getByRole('button', { name: 'Glan' }).click();
   await expect(page.locator('.tray .builder-empty')).toContainText('Tapáil');
   await expect(page.locator('.tray .shut')).toBeFocused();
