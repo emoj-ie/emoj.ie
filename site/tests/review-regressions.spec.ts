@@ -185,3 +185,14 @@ test('shortcodes are the ones apps know, in both languages', async ({ page }) =>
     await expect.poll(() => clipboard(page)).toBe(':joy:');
   }
 });
+
+test('the longest word in the Irish menu fits its tile, clear of the picture', async ({ page }) => {
+  await page.setViewportSize({ width: 342, height: 760 });
+  await page.goto('/ga/');
+  await page.getByRole('button', { name: 'Roghchlár' }).first().click();
+  const tile = page.locator('.mg a[href$="/emoji-messages/"]');
+  const word = (await tile.locator('b').boundingBox())!;
+  const picture = (await tile.locator('.e').boundingBox())!;
+  expect(await tile.locator('b').evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
+  expect(word.y + word.height).toBeLessThanOrEqual(picture.y + 6);
+});

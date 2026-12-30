@@ -2356,6 +2356,16 @@ dialog[open] {
   font-size: 66px;
 }
 
+/* A word as wide as its tile: smaller, with its picture clear below it. */
+.mg .long {
+  font-size: min(1.1875rem, 5.4vw);
+}
+
+.mg .long + .e {
+  bottom: -12px;
+  font-size: 50px;
+}
+
 .mg [aria-pressed='true'] {
   background: var(--sun);
   color: var(--ink);
