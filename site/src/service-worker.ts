@@ -52,6 +52,7 @@ const PRECACHE_PAGES = [
   '/ga/offline/',
   '/404.html',
   '/search-index.json',
+  '/search-index.ga.json',
   '/days.json',
 ];
 
@@ -128,7 +129,7 @@ async function networkFirstNavigation(request: Request, event: FetchEvent): Prom
       if (shell) return shell;
     }
     // 3. The friendly offline page.
-    const root = pageUrl.pathname.startsWith('/ga/') ? '/ga' : '';
+    const root = /^\/ga(\/|$)/.test(pageUrl.pathname) ? '/ga' : '';
     return (await cache.match(`${root}/offline/`)) ?? Response.error();
   }
 }
