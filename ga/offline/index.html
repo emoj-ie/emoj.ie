@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ga">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- First, so the security policy it carries covers everything below. -->
+    <meta http-equiv="content-security-policy" content="default-src 'none'; worker-src 'self'; connect-src 'self' https://plausible.io; font-src 'self'; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-nH6ICtpQaKyF76YHPD6crVZbMZDxx7cXD9oCapMCgOA=' https://plausible.io 'sha256-BvA4W5tHksOCTUBLcGUVxdnfuxIs5O5jztZNxiQi8qU='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'self'">
+		<link href="/_app/immutable/entry/start.BlAf9ANX.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CIkEIPIH.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bj1btXqf.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/p2ppqg6f.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.Be0dthYn.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.Dl8NP7S6.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/26.C0UgFHcF.js" rel="modulepreload">
+		<!--1t153bb--><meta name="description" content="Níl an leathanach seo sábháilte fós."/> <link rel="canonical" href="https://emoj.ie/ga/offline/"/> <!--[-1--><!--]--> <meta name="robots" content="noindex, follow"/> <meta property="og:type" content="website"/> <meta property="og:title" content="Tá tú as líne | emoj.ie"/> <meta property="og:description" content="Níl an leathanach seo sábháilte fós."/> <meta property="og:url" content="https://emoj.ie/ga/offline/"/> <meta property="og:image" content="https://emoj.ie/og/default.png"/> <!--[0--><meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/><!--]--> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:title" content="Tá tú as líne | emoj.ie"/> <meta name="twitter:description" content="Níl an leathanach seo sábháilte fós."/> <meta name="twitter:image" content="https://emoj.ie/og/default.png"/> <!----><!----><!----><title>Tá tú as líne | emoj.ie</title>
+		<link href="/_app/immutable/assets/shared.zIdyfXvT.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/0.DDbWooG_.css" rel="stylesheet">
+
+    <script>
+      // Emoji someone sent in a link: taken off the address before anything
+      // else can read it, and handed to the page.
+      if (/\/combine\/$/.test(location.pathname) && location.hash.length > 1) {
+        try {
+          sessionStorage.setItem('emojie-sent', location.hash);
+        } catch (e) {
+          /* the page opens empty */
+        }
+        history.replaceState(null, '', location.pathname);
+      }
+      // Apply the stored theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var resolved =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', resolved);
+          // Keep a row free for recently copied emoji, so it never pushes in.
+          if ((localStorage.getItem('recentEmojis') || '').length > 2)
+            document.documentElement.setAttribute('data-recents', '');
+          // A picked emoji style: do not show the device's emoji first.
+          var style = localStorage.getItem('emojiStyle');
+          if (style) document.documentElement.setAttribute('data-style', style);
+        } catch (e) {
+          /* default styling applies */
+        }
+      })();
+      // `/` goes to the search box. Here so that it works from the first moment,
+      // before the rest of the page's script has loaded.
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+          return;
+        var box = document.querySelector('.search-island input[type="search"]');
+        if (!box) return;
+        e.preventDefault();
+        box.focus();
+      });
+    </script>
+
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.ga.webmanifest" />
+    <meta name="theme-color" content="#ffd42e" />
+
+    <script defer data-domain="emoj.ie" src="https://plausible.io/js/script.js"></script>
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><div style="display: contents"><a href="#main-content" class="skip-link">Léim go dtí an príomhábhar</a> <header class="top header-container"><a href="/ga/" class="logo" aria-label="emoj.ie home"><!--[0--><svg viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M17 0a17 17 0 1 0 0 34 17 17 0 0 0 0-34ZM11.500 8.500a2.300 3.200 0 1 1 0 6.400 2.300 3.200 0 0 1 0-6.400Zm11 0a2.300 3.200 0 1 1 0 6.400 2.300 3.200 0 0 1 0-6.400ZM7.500 18.500h19a9.500 9.500 0 0 1-19 0Z"></path></svg><!--]--><!----><b>emoj.ie</b></a> <div class="search-island" data-search-seq="0" data-search-count="0"><span class="sr" aria-live="polite"></span> <div class="header-search" role="search"><!--[-1--><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="i-search" aria-hidden="true"><path d="M10 3.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM15 15l6 6"></path></svg><!--]--><!----> <input type="search" placeholder="Cuardaigh emoji" aria-label="Cuardaigh emoji" autocomplete="off" enterkeyhint="search" value="" role="combobox" aria-expanded="false" aria-controls="search-results-listbox"/></div> <!--[-1--><!--]--></div><!----> <nav class="links" aria-label="Roghchlár"><a href="/ga/categories/">Catagóirí</a> <a class="wide" href="/ga/collections/">Bailiúcháin</a> <a href="/ga/new/">Nuacht</a> <a class="wide" href="/ga/compare/">Cuir i gcomparáid</a> <a class="locale-switch" href="/offline/" data-sveltekit-reset="false" lang="en">English</a> <a href="/ga/combine/">Cumaisc</a> <button class="style-btn" aria-label="Stíl emoji" popovertarget="style-pop"><span class="e" aria-hidden="true">😀</span></button> <button class="theme-btn" aria-label="Téama"><!--[0--><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.500v15a7.500 7.500 0 0 1 0-15Z"></path></svg><!--]--><!----></button></nav> <button class="burger" aria-label="Roghchlár" aria-haspopup="dialog"><!--[-1--><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="i-menu" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h13"></path></svg><!--]--><!----></button></header> <div id="style-pop" popover=""><!--[-1--><!--]--></div> <dialog aria-label="Roghchlár"><!--[-1--><!--]--></dialog><!----><!----> <!--[--><!--[-1--><!--[--><!----> <main id="main-content" class="w-home"><div class="poster"><!--[-1--><!--]--> <h1 style="--h:3.25rem">Tá tú as líne</h1> <!--[0--><p>Níl an leathanach seo sábháilte fós, ach oibríonn an cuardach, agus gach leathanach ar thug tú cuairt air cheana.</p><!--]--> <!----> <!--[0--><span class="e" aria-hidden="true">📡</span><!--]--></div><!----> <nav class="wall" aria-label="Catagóirí"><!--[--><!--[0--><a class="w-smileys-emotion" href="/ga/smileys-emotion/"><b>Straoiseoga</b><!--[-1--><!--]--><span class="e" aria-hidden="true">😀</span></a><!--]--><!--[0--><a class="w-people-body" href="/ga/people-body/"><b>Daoine</b><!--[-1--><!--]--><span class="e" aria-hidden="true">👋</span></a><!--]--><!--[0--><a class="w-animals-nature" href="/ga/animals-nature/"><b>Ainmhithe</b><!--[-1--><!--]--><span class="e" aria-hidden="true">🦊</span></a><!--]--><!--[0--><a class="w-food-drink" href="/ga/food-drink/"><b>Bia</b><!--[-1--><!--]--><span class="e" aria-hidden="true">🍕</span></a><!--]--><!--[0--><a class="w-travel-places" href="/ga/travel-places/"><b>Taisteal</b><!--[-1--><!--]--><span class="e" aria-hidden="true">🚀</span></a><!--]--><!--[0--><a class="w-activities" href="/ga/activities/"><b>Gníomhaíochtaí</b><!--[-1--><!--]--><span class="e" aria-hidden="true">⚽</span></a><!--]--><!--[0--><a class="w-objects" href="/ga/objects/"><b>Rudaí</b><!--[-1--><!--]--><span class="e" aria-hidden="true">💡</span></a><!--]--><!--[0--><a class="w-symbols" href="/ga/symbols/"><b>Siombailí</b><!--[-1--><!--]--><span class="e" aria-hidden="true">💠</span></a><!--]--><!--[0--><a class="w-flags" href="/ga/flags/"><b>Bratacha</b><!--[-1--><!--]--><span class="e" aria-hidden="true">🏁</span></a><!--]--><!--]--></nav><!----></main><!--]--><!--]--><!--]--><!----> <footer><nav aria-label="Buntásc"><a href="/ga/categories/">Catagóirí</a> <a href="/ga/new/">Nuacht</a> <a href="/ga/collections/">Bailiúcháin</a> <a href="/ga/compare/">Cuir i gcomparáid</a> <a href="/ga/emoji-combinations/">Teaglamaí emoji</a> <a href="/ga/emoji-messages/">Teachtaireachtaí</a> <a href="/ga/text-faces/">Aghaidheanna téacs</a> <a href="/ga/text-symbols/">Siombailí téacs</a> <a href="/ga/emoji-meanings/">Bríonna emoji</a> <a href="/ga/emoji-by-colour/">Emoji de réir datha</a> <a href="/ga/heart-emoji-meanings/">Bríonna na gcroíthe</a> <a href="/ga/how-to-type-emoji/">Conas emoji a chlóscríobh</a> <a href="/ga/favourites/">Ceanáin</a> <a href="/ga/about/licensing/">Ceadúnú</a></nav> <p>Saothar ealaíne emoji: <a href="https://openmoji.org" target="_blank" rel="noopener noreferrer">OpenMoji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p> <p>© 2026 emoj.ie</p></footer><!----> <!--[0--><!--[-1--><!--]--><!--]--> <p class="sr copy-toast-region" aria-live="polite"></p> <!--[-1--><!--]--><!----></div><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1d8p462 = {
+						base: "",
+						version: "1798618926093"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.BlAf9ANX.js").then(async (kit) => {
+						kit.init(__sveltekit_1d8p462);
+						const app = await import("/_app/immutable/entry/app.Be0dthYn.js");
+						kit.start(app, element, {
+							node_ids: [0, 26],
+							data: [null,{type:"data",data:{locale:"ga",altPath:"/offline/"},uses:{params:["lang"]}}],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = '/service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised, { type: 'module' });
+						});
+					}
+				}
+			</script>
+		</div>
+  </body>
+</html>
