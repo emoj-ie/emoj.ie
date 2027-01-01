@@ -36,6 +36,7 @@ const ROUTES = [
   '/emoji-combinations/birthday/',
   '/emoji-messages/',
   '/emoji-messages/new-year/',
+  '/emoji-messages/st-brigids-day/',
   '/ga/emoji-messages/',
   '/combine/',
   '/emoji-of-the-day/',

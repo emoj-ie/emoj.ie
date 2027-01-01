@@ -42,6 +42,9 @@ export function normalizeHtml(html) {
     .replace(/_app\/immutable\/[^"' )]+/g, '_app/immutable/')
     .replace(/sveltekit_[a-z0-9]+/g, 'sveltekit_')
     .replace(/\bversion\s*:\s*"\d+"/g, 'version:""')
+    // The footer's year turns on every page at once each January. Held at
+    // the year the stored hashes were made with, so they stay good.
+    .replace(/© \d{4} emoj\.ie/g, '© 2026 emoj.ie')
     // The security policy lists a hash of the start-up script, which
     // holds the version stamp above, so it changes with every build.
     .replace(/'sha256-[A-Za-z0-9+/=]+'/g, "'sha256-'")

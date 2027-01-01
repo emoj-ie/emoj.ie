@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { asWords, messagesFor } from '../../search/messages';
+import { messageCards } from '../cards';
 import { MESSAGE_THEMES } from '../messages';
 import { searchMessages, themeAnswers } from '../search-messages';
 
@@ -15,7 +16,7 @@ describe('messages', () => {
         expect(text).not.toMatch(/['"]|\s\s/);
       }
     }
-    expect(MESSAGE_THEMES).toHaveLength(24);
+    expect(MESSAGE_THEMES).toHaveLength(25);
   });
 
   it('are asked for in words as search reads them, each by one theme', () => {
@@ -29,6 +30,8 @@ describe('messages', () => {
     ['happy new y', 'new-year'],
     ['Valentine’s Day', 'valentines-day'],
     ["st patrick's day", 'st-patricks-day'],
+    ['St Brigid’s Day', 'st-brigids-day'],
+    ['Lá Fhéile Bríde', 'st-brigids-day'],
     ['Go raibh maith agat!', 'thank-you'],
     ['Lá breithe sona', 'birthday'],
     ['love', 'love'],
@@ -43,6 +46,14 @@ describe('messages', () => {
     expect(Object.keys(themeAnswers).filter((k) => !themeAnswers[k].length)).toEqual([]);
     expect(themeAnswers['la fheile padraig'][0]).toBe('☘️');
     expect(themeAnswers['ta bron orm'][0]).toBe('🙏');
+    expect(themeAnswers['la fheile bride'][0]).toBe('🌱');
+  });
+
+  it('fill the last row of cards, three or six to a row', () => {
+    for (const locale of ['en', 'ga'] as const) {
+      expect(messageCards(locale).length % 6).toBe(0);
+      expect(messageCards(locale, 'st-brigids-day')).toHaveLength(12);
+    }
   });
 
   it('fit a search result', () => {

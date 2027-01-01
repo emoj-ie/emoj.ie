@@ -31,6 +31,11 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(page('Zz9k', "'none'"))).not.toBe(normalizeHtml(page('Zz9k')));
   });
 
+  it('ignores the year in the footer, so January does not re-date every page', () => {
+    const page = (year: number) => PAGE('a', '1', `<p>© ${year} emoj.ie</p>`);
+    expect(normalizeHtml(page(2027))).toBe(normalizeHtml(page(2026)));
+  });
+
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
     // A false {#if} around a <section> leaves markers and template
     // whitespace at the structural seam; both normalize away.

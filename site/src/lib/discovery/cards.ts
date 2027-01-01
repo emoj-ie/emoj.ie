@@ -48,7 +48,8 @@ export function meaningCards(locale: Locale, except = ''): Card[] {
   return cards;
 }
 
-/** Every theme, or the eleven that follow this one and the way back. */
+/** Every theme and five neighbours, so the last row is always full, or the
+ * eleven themes that follow this one and the way back. */
 export function messageCards(locale: Locale, except = ''): Card[] {
   const index = `${root(locale)}/emoji-messages/`;
   const at = MESSAGE_THEMES.findIndex((m) => m.slug === except);
@@ -64,6 +65,22 @@ export function messageCards(locale: Locale, except = ''): Card[] {
   }));
   if (at >= 0)
     cards.push({ href: index, title: t(locale, 'messages'), glyphs: ['💬'], world: 'home' });
+  else
+    cards.push(
+      ...(
+        [
+          ['emoji-meanings', 'emojiMeanings', '🤔'],
+          ['heart-emoji-meanings', 'heartMeanings', '❤️'],
+          ['emoji-by-colour', 'byColour', '🎨'],
+          ['text-symbols', 'textSymbols', '⭐'],
+          ['collections', 'collectionsTitle', '🎁'],
+        ] as const
+      ).map(([slug, title, glyph]) => ({
+        href: `${root(locale)}/${slug}/`,
+        title: t(locale, title),
+        glyphs: [glyph],
+      }))
+    );
   return cards;
 }
 
