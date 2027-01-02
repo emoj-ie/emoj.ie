@@ -32,8 +32,16 @@ describe('normalizeHtml', () => {
   });
 
   it('ignores the year in the footer, so January does not re-date every page', () => {
-    const page = (year: number) => PAGE('a', '1', `<p>© ${year} emoj.ie</p>`);
+    const page = (footer: number, notice = 2026) =>
+      PAGE(
+        'a',
+        '1',
+        `<main><p>The emoj.ie style. © ${notice} emoj.ie, all rights reserved.</p>` +
+          `<p>© ${notice} emoj.ie</p></main><footer><p>© ${footer} emoj.ie</p></footer>`
+      );
     expect(normalizeHtml(page(2027))).toBe(normalizeHtml(page(2026)));
+    // The same words on the page itself, as on the licensing page, are content.
+    expect(normalizeHtml(page(2027, 2027))).not.toBe(normalizeHtml(page(2027)));
   });
 
   it('ignores hydration comment markers (a false {#if} must not re-date pages)', () => {
