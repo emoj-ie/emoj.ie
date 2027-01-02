@@ -195,6 +195,15 @@ test.describe('pages people search for', () => {
     await expect.poll(() => clipboardText(page)).toBe('Athbhliain faoi mhaise duit! 🎆');
   });
 
+  test('St Brigid’s Day has its messages in Irish, and they copy', async ({ page }) => {
+    await page.goto('/ga/emoji-messages/st-brigids-day/');
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('h1')).toHaveText('Lá Fhéile Bríde');
+    await expect(page.locator('.messages .say')).toHaveCount(6);
+    await page.getByRole('button', { name: /^Rinne mé Cros Bhríde/ }).click();
+    await expect.poll(() => clipboardText(page)).toBe('Rinne mé Cros Bhríde! 🌾');
+  });
+
   test('a computer copies: it has no share buttons', async ({ page }) => {
     await page.goto('/emoji-messages/birthday/');
     await expect(page.locator('.messages .share').first()).toBeHidden();
@@ -272,6 +281,15 @@ test.describe('sharing from a phone', () => {
     await expect.poll(() => shared(page)).toBe('Happy birthday! 🎂🎉');
     await page.goto('/emoji-messages/thank-you/');
     await expect(page.locator('label input')).not.toBeChecked();
+  });
+
+  test('an Irish message goes with the Irish link', async ({ page }) => {
+    await page.goto('/ga/emoji-messages/st-brigids-day/');
+    await page.waitForLoadState('networkidle');
+    await page.locator('.messages .share').first().tap();
+    await expect
+      .poll(() => shared(page))
+      .toBe('Lá Fhéile Bríde sona duit! 🌱\n\nhttps://emoj.ie/ga/emoji-messages/st-brigids-day/');
   });
 
   test('the emoji of the day goes with its reason and link', async ({ page }) => {

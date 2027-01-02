@@ -82,6 +82,7 @@ const WRITTEN: Record<string, string> = {
   'christmas|xmas|happy christmas|merry christmas|nollaig': '🎄 🎅 🎁 🤶 ⛄ ❄️ 🦌 🌟',
   'santa|santy': '🎅 🤶 🎄 🎁 🦌 🛷',
   'new year|new years|happy new year': '🎆 🥳 🎉 🍾 🥂 🎊 🎇',
+  'st brigids day|st brigid|brigids day|imbolc': '🌱 🌼 💚 🌾 🐑 🌷 ☀️',
   'valentine|valentines|valentines day': '❤️ 💘 🌹 💌 💝 🥰 🍫',
   'easter|happy easter': '🐣 🐰 🥚 🐇 🍫 ✝️ 🌷',
   'halloween|samhain': '🎃 👻 💀 🧛 🕷️ 🦇 🍬 🧙',
